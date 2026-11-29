@@ -142,6 +142,31 @@ server's own audio path.
 > Linn Kazoo, need `openhome = 1` in upmpdcli's configuration — editable from the **Config**
 > tab.
 
+## Google Cast speakers
+
+Audiogravi<sup>ty</sup> also plays to speakers that support **Google Cast** — a Google Nest
+speaker, an amplifier or a speaker *Chromecast built-in*, a Chromecast plugged into an
+amplifier.
+
+1. Open **Library → Sources**. Under **Audio Output**, tap **Scan Cast speakers**.
+2. The speakers found on your network appear below the button, by the name you gave them
+   in the Google Home app. Tap one: it becomes the output.
+3. Play an album, a playlist or a station as usual: the music goes to that speaker.
+
+<img src="images/ios-cast-speakers.webp" alt="The Audio Output section: the box's DAC and a UPnP renderer, then the Google Cast speaker Salon selected and playing, with Disconnect, its volume and the Scan Cast speakers button" width="360">
+
+- **Disconnect**, on the selected speaker, sends the music back to the box's own output.
+  Its **volume** is next to it: it is the speaker's own.
+- **One network speaker at a time.** Choosing a Cast speaker sets aside the UPnP renderer
+  you were playing to, and the reverse.
+- The speaker plays the **whole list** you send it, track after track. **Up next**, the
+  **Queue**, **+** and the transport work as they do with a UPnP renderer.
+- **Formats.** The speaker plays what it can read. Your **Apple Lossless** files are
+  converted to FLAC by the box on the way, without any loss. **DSD** is never sent to a
+  Cast speaker: DSD tracks are left out of what you play, and a list holding only DSD is
+  refused, with the reason.
+- A **left-swipe** on a speaker removes it from the list, once you confirm.
+
 ## The signal path, and the chain you describe
 
 The **Pipeline** tab (Pro) draws the route your music takes, device by device: the box, the
@@ -480,6 +505,14 @@ Beside the graph, the controls zoom (**FIT** frames the whole chain), **RESET** 
 layout, and show or hide the **LEGEND**, a **MINIMAP** and the **NETWORK** links. Two
 switches, off by default, add your idle **analog sources** (turntable, tuner…) and the
 **controllers** — the phones and apps that drive the box.
+
+When the music goes to a **network speaker** — a UPnP renderer or a Google Cast speaker —
+the chain ends with it: the speaker appears under your converter, reached from the box
+over the network, and the list shows its card with what it plays. A station or a media
+server's track goes to the speaker straight from where it is, so the link from the box
+stays still.
+
+<img src="images/ios-pipeline-network-speaker.webp" alt="The Pipeline on a phone while a Google Cast speaker plays: the card of the stream, Google Cast and the local library, then the chain from the Music Streamer over Cast to the speaker Salon" width="360">
 
 Beside the graph — under it in a narrower window — the same chain reads as a list: one
 card per stream, with the chain it takes and, for a service that can be steered, pills

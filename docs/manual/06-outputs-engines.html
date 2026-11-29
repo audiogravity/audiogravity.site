@@ -78,6 +78,7 @@
                 <li><a href="#the-output-selector">The output selector</a></li>
                 <li><a href="#local-dac">Local DAC</a></li>
                 <li><a href="#network-upnp-renderers">Network UPnP renderers</a></li>
+                <li><a href="#google-cast-speakers">Google Cast speakers</a></li>
                 <li><a href="#the-signal-path-and-the-chain-you-describe">The signal path, and the chain you describe</a></li>
                 <li><a href="#hqplayer">HQPlayer</a></li>
                 <li><a href="#hqplayer-embedded">HQPlayer Embedded</a></li>
@@ -96,11 +97,12 @@
             <article class="man-md">
 <h1>6. Outputs &amp; engines</h1>
 <details class="man-outline-menu">
-<summary><span>On this page</span><span class="man-menu-count">9</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<summary><span>On this page</span><span class="man-menu-count">10</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <ul class="man-outline">
     <li><a href="#the-output-selector">The output selector</a></li>
     <li><a href="#local-dac">Local DAC</a></li>
     <li><a href="#network-upnp-renderers">Network UPnP renderers</a></li>
+    <li><a href="#google-cast-speakers">Google Cast speakers</a></li>
     <li><a href="#the-signal-path-and-the-chain-you-describe">The signal path, and the chain you describe</a></li>
     <li><a href="#hqplayer">HQPlayer</a></li>
     <li><a href="#hqplayer-embedded">HQPlayer Embedded</a></li>
@@ -238,6 +240,30 @@ see the music was started elsewhere. Controllers that speak only <strong>OpenHom
 Linn Kazoo, need <code>openhome = 1</code> in upmpdcli's configuration — editable from the <strong>Config</strong>
 tab.</p>
 </blockquote>
+<h2 id="google-cast-speakers">Google Cast speakers</h2>
+<p>Audiogravi<sup>ty</sup> also plays to speakers that support <strong>Google Cast</strong> — a Google Nest
+speaker, an amplifier or a speaker <em>Chromecast built-in</em>, a Chromecast plugged into an
+amplifier.</p>
+<ol>
+<li>Open <strong>Library → Sources</strong>. Under <strong>Audio Output</strong>, tap <strong>Scan Cast speakers</strong>.</li>
+<li>The speakers found on your network appear below the button, by the name you gave them
+in the Google Home app. Tap one: it becomes the output.</li>
+<li>Play an album, a playlist or a station as usual: the music goes to that speaker.</li>
+</ol>
+<img loading="lazy" src="images/ios-cast-speakers.webp" alt="The Audio Output section: the box's DAC and a UPnP renderer, then the Google Cast speaker Salon selected and playing, with Disconnect, its volume and the Scan Cast speakers button" width="360">
+<ul>
+<li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the box's own output.
+Its <strong>volume</strong> is next to it: it is the speaker's own.</li>
+<li><strong>One network speaker at a time.</strong> Choosing a Cast speaker sets aside the UPnP renderer
+you were playing to, and the reverse.</li>
+<li>The speaker plays the <strong>whole list</strong> you send it, track after track. <strong>Up next</strong>, the
+<strong>Queue</strong>, <strong>+</strong> and the transport work as they do with a UPnP renderer.</li>
+<li><strong>Formats.</strong> The speaker plays what it can read. Your <strong>Apple Lossless</strong> files are
+converted to FLAC by the box on the way, without any loss. <strong>DSD</strong> is never sent to a
+Cast speaker: DSD tracks are left out of what you play, and a list holding only DSD is
+refused, with the reason.</li>
+<li>A <strong>left-swipe</strong> on a speaker removes it from the list, once you confirm.</li>
+</ul>
 <h2 id="the-signal-path-and-the-chain-you-describe">The signal path, and the chain you describe</h2>
 <p>The <strong>Pipeline</strong> tab (Pro) draws the route your music takes, device by device: the box, the
 converter, the amplifier, the speakers, and the cables between them. Audiogravi<sup>ty</sup>
@@ -560,6 +586,12 @@ can carry, untouched, the format the box is sending.</p>
 layout, and show or hide the <strong>LEGEND</strong>, a <strong>MINIMAP</strong> and the <strong>NETWORK</strong> links. Two
 switches, off by default, add your idle <strong>analog sources</strong> (turntable, tuner…) and the
 <strong>controllers</strong> — the phones and apps that drive the box.</p>
+<p>When the music goes to a <strong>network speaker</strong> — a UPnP renderer or a Google Cast speaker —
+the chain ends with it: the speaker appears under your converter, reached from the box
+over the network, and the list shows its card with what it plays. A station or a media
+server's track goes to the speaker straight from where it is, so the link from the box
+stays still.</p>
+<img loading="lazy" src="images/ios-pipeline-network-speaker.webp" alt="The Pipeline on a phone while a Google Cast speaker plays: the card of the stream, Google Cast and the local library, then the chain from the Music Streamer over Cast to the speaker Salon" width="360">
 <p>Beside the graph — under it in a narrower window — the same chain reads as a list: one
 card per stream, with the chain it takes and, for a service that can be steered, pills
 to send it to another output (USB, optical, HDMI…). Under the list — beside it in a

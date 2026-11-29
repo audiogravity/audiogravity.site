@@ -7,7 +7,21 @@ Synthesized overview of each release. Every change, line by line, is in
 
 ## Unreleased
 
-_Nothing yet._
+### Outputs
+
+**Play to your Google Cast speakers.** A Google Nest speaker, an amplifier or a speaker
+*Chromecast built-in*, a Chromecast plugged into an amplifier: in **Library › Sources**, under
+**Audio Output**, **Scan Cast speakers** finds them by the names you gave them in the Google Home
+app, and a tap makes one the output. Play an album, a playlist or a station as usual: the
+speaker receives the whole list and plays it track after track, while Up next, the Queue and the
+transport follow it as they do a UPnP renderer, its own volume beside it. Your Apple Lossless
+files reach it converted to FLAC, without any loss, and DSD is never sent to it. One network
+speaker plays at a time, Cast or UPnP. In Starter as in Pro.
+
+**The Pipeline follows the music to your network speaker.** When a UPnP renderer or a Google
+Cast speaker plays, the Pipeline tab no longer stays blank: the chain ends with the speaker,
+reached from the box over the network, and its card shows what it plays — as it starts,
+pauses or goes on to the next track.
 
 ---
 

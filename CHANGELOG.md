@@ -9,6 +9,8 @@ and this landing) are documented here. Format based on
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-29
+
 ### Added
 - **[core][ui][manual] Google Cast speakers as an output.** A Google Nest speaker, an amplifier or a speaker *Chromecast built-in*, a Chromecast plugged into an amplifier: *Library › Sources › Audio Output › Scan Cast speakers* finds them on the network, and a tap makes one the output. The speaker is handed the whole list and plays it track after track; Up next, the Queue, **+** and the transport work as with a UPnP renderer, and its own volume sits beside it. One network speaker at a time: choosing a Cast speaker sets aside the UPnP renderer, and the reverse. Apple Lossless files are converted to FLAC by the box on the way, without loss — the next one while the current one plays, so the music runs on from track to track; DSD is never sent to a Cast speaker. Available in Starter, as a UPnP renderer is.
 - **[core][ui][manual] The Pipeline tab shows the network speaker the music goes to.** With a UPnP renderer or a Google Cast speaker as the output, nothing played inside the box and the Pipeline tab showed nothing while the music played across the room. The chain now ends with the speaker: drawn under your converter, reached from the box by a network link — active while the box serves the track, still for a station or a media server's track the speaker fetches itself —, with its service and its track inside the box, and its card in the list beside the graph. It follows the speaker as it starts, pauses or goes on to the next track.

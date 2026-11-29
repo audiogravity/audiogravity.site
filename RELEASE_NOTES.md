@@ -7,6 +7,12 @@ Synthesized overview of each release. Every change, line by line, is in
 
 ## Unreleased
 
+_Nothing yet._
+
+---
+
+## 1.1.0 — 2026-11-29
+
 ### Outputs
 
 **Play to your Google Cast speakers.** A Google Nest speaker, an amplifier or a speaker

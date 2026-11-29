@@ -1,14 +1,14 @@
 # Audiogravi<sup>ty</sup> — Test Report
 
-Generated: **2026-11-23 10:40 UTC**
+Generated: **2026-11-29 17:14 UTC**
 
 ## Summary
 
 | | Tests | Passed | Failed | Skipped | Duration |
 |---|---:|---:|---:|---:|---:|
-| **core** PASS | 7736 | 7736 | 0 | 0 | 209.2s |
-| **ui** PASS | 4803 | 4803 | 0 | 0 | 46.9s |
-| **Total** PASS | **12539** | **12539** | **0** | **0** | **256.1s** |
+| **core** PASS | 7936 | 7936 | 0 | 0 | 224.2s |
+| **ui** PASS | 4848 | 4848 | 0 | 0 | 49.2s |
+| **Total** PASS | **12784** | **12784** | **0** | **0** | **273.4s** |
 
 ## Detail
 
@@ -377,16 +377,16 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_all_three_routes_are_gone_when_off[/openapi.json] (0.01s)
   - [+] test_all_three_routes_answer_when_on[/docs] (0.01s)
   - [+] test_all_three_routes_answer_when_on[/redoc] (0.01s)
-  - [+] test_all_three_routes_answer_when_on[/openapi.json] (0.02s)
-  - [+] test_schema_describes_the_api_when_on (0.01s)
+  - [+] test_all_three_routes_answer_when_on[/openapi.json] (0.01s)
+  - [+] test_schema_describes_the_api_when_on (0.02s)
   - [+] test_entry_point_does_not_advertise_what_it_does_not_serve (0.01s)
-  - [+] test_entry_point_advertises_the_reference_when_on (0.02s)
+  - [+] test_entry_point_advertises_the_reference_when_on (0.01s)
 
 **tests.test_app**
 
   - [+] test_coreapp_uses_default_json_response_class
   - [+] test_responses_serialize_to_json
-  - [+] test_tab_stats_has_no_connected_users_counter (0.14s)
+  - [+] test_tab_stats_has_no_connected_users_counter (0.15s)
 
 **tests.test_apply_audio_config.TestAFileTheCoreWouldLoad**
 
@@ -407,7 +407,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_it_keeps_the_owner_of_the_live_file (0.03s)
   - [+] test_a_write_that_fails_leaves_the_live_file_as_it_was (0.02s)
   - [+] test_a_copy_the_core_does_not_start_on_is_taken_back (0.03s)
-  - [+] test_a_copy_after_which_the_core_does_not_come_back_is_taken_back (0.04s)
+  - [+] test_a_copy_after_which_the_core_does_not_come_back_is_taken_back (0.05s)
 
 **tests.test_apply_audio_config.TestAFileTheCoreWouldRefuse**
 
@@ -427,9 +427,9 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_apply_audio_config.TestWhenTheCoreCannotHelp**
 
   - [+] test_a_core_that_does_not_answer_changes_nothing (0.02s)
-  - [+] test_an_answer_cut_short_is_no_answer (0.02s)
-  - [+] test_a_restart_systemctl_refuses_is_reported (0.02s)
-  - [+] test_a_core_that_does_not_come_back_is_reported (0.03s)
+  - [+] test_an_answer_cut_short_is_no_answer (0.03s)
+  - [+] test_a_restart_systemctl_refuses_is_reported (0.03s)
+  - [+] test_a_core_that_does_not_come_back_is_reported (0.04s)
   - [+] test_a_core_running_other_profiles_than_the_file_is_reported (0.03s)
 
 **tests.test_apply_audio_config.TestTheCommandLine**
@@ -452,7 +452,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_audio_app_config.TestPackageEventReload**
 
-  - [+] test_reload_on_package_events[package_state-True] (0.70s)
+  - [+] test_reload_on_package_events[package_state-True] (0.71s)
   - [+] test_reload_on_package_events[packages_updated-True] (0.70s)
   - [+] test_reload_on_package_events[some_other_event-False] (0.71s)
 
@@ -465,12 +465,12 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_audio_app_config.TestRestartServiceDedup**
 
-  - [+] test_restart_service_returns_success
+  - [+] test_restart_service_returns_success (0.01s)
   - [+] test_restart_service_returns_failed_on_error
 
 **tests.test_audio_app_config.TestRunCommandTimeout**
 
-  - [+] test_timeout_kills_hanging_process (1.01s)
+  - [+] test_timeout_kills_hanging_process (1.00s)
   - [+] test_successful_command_returns_output
 
 **tests.test_audio_app_config.TestListBackupsTotalCount**
@@ -516,9 +516,9 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_audio_app_config.TestLicenceGate**
 
-  - [+] test_config_editing_works_without_a_licence (0.03s)
+  - [+] test_config_editing_works_without_a_licence (0.02s)
   - [+] test_guided_provisioning_works_without_a_licence_too (0.03s)
-  - [+] test_guided_provisioning_stays_admin_only (0.03s)
+  - [+] test_guided_provisioning_stays_admin_only (0.02s)
 
 **tests.test_audio_app_config.TestConfigTileInstallState**
 
@@ -613,7 +613,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_no_cards_file_returns_empty
   - [+] test_no_cards_file_result_is_cached
-  - [+] test_single_card_parsed
+  - [+] test_single_card_parsed (0.01s)
   - [+] test_two_cards_parsed
   - [+] test_capture_devices_are_excluded
   - [+] test_device_order_is_deterministic
@@ -631,7 +631,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_audio_hw.TestCacheBehaviour**
 
   - [+] test_cache_hit_on_second_call
-  - [+] test_force_refresh_bypasses_cache (0.01s)
+  - [+] test_force_refresh_bypasses_cache
   - [+] test_read_error_does_not_poison_cache
 
 **tests.test_audio_hw.TestGetCardById**
@@ -1007,14 +1007,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_provision_200_maps_request_to_provisioner (0.03s)
   - [+] test_provision_initial_requires_valid_password (0.03s)
   - [+] test_provision_wrong_password_returns_401 (0.03s)
-  - [+] test_provision_missing_password_returns_401 (0.03s)
+  - [+] test_provision_missing_password_returns_401 (0.02s)
   - [+] test_provision_regenerate_missing_password_returns_401 (0.03s)
-  - [+] test_provision_passes_library_usb_fields (0.02s)
+  - [+] test_provision_passes_library_usb_fields (0.03s)
   - [+] test_provision_value_error_returns_400 (0.03s)
   - [+] test_provision_missing_card_name_returns_422 (0.02s)
-  - [+] test_patch_output_200_no_password_required (0.03s)
-  - [+] test_patch_output_missing_card_name_returns_422 (0.03s)
-  - [+] test_patch_output_value_error_returns_400 (0.02s)
+  - [+] test_patch_output_200_no_password_required (0.02s)
+  - [+] test_patch_output_missing_card_name_returns_422 (0.02s)
+  - [+] test_patch_output_value_error_returns_400 (0.03s)
   - [+] test_patch_library_200_no_password_required (0.03s)
 
 **tests.test_audio_stack_router.TestTheDopSwitch**
@@ -1028,8 +1028,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_audio_stack_router.TestTheDsdFullVolumeSwitch**
 
   - [+] test_200_no_password_required (0.02s)
-  - [+] test_the_value_is_required (0.02s)
-  - [+] test_a_refusal_is_a_400_with_its_reason (0.04s)
+  - [+] test_the_value_is_required (0.03s)
+  - [+] test_a_refusal_is_a_400_with_its_reason (0.02s)
 
 **tests.test_auth.TestGetApiKeyNotifyExemption**
 
@@ -1040,7 +1040,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_auth.TestLogin**
 
-  - [+] test_login_valid (0.39s)
+  - [+] test_login_valid (0.40s)
   - [+] test_login_wrong_password (0.38s)
   - [+] test_login_unknown_user (0.38s)
 
@@ -1048,31 +1048,31 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_list_users (0.02s)
   - [+] test_create_and_delete_user (0.39s)
-  - [+] test_update_user_role (0.39s)
+  - [+] test_update_user_role (0.41s)
   - [+] test_cannot_delete_self (0.02s)
 
 **tests.test_auth.TestProtectedFlag**
 
   - [+] test_user_model_has_protected_field
-  - [+] test_create_user_accepts_protected_flag (0.37s)
+  - [+] test_create_user_accepts_protected_flag (0.39s)
   - [+] test_unprotected_user_has_protected_false_by_default (0.37s)
   - [+] test_delete_guard_rejects_protected (0.37s)
-  - [+] test_update_disable_guard_rejects_protected (0.36s)
+  - [+] test_update_disable_guard_rejects_protected (0.37s)
   - [+] test_cannot_delete_self (0.02s)
   - [+] test_unprotected_account_can_be_deleted (0.39s)
-  - [+] test_unprotected_account_can_be_disabled (0.39s)
+  - [+] test_unprotected_account_can_be_disabled (0.40s)
 
 **tests.test_auth.TestChangesThatWouldLockAnAdminOut**
 
-  - [+] test_own_account_cannot_be_disabled (0.41s)
+  - [+] test_own_account_cannot_be_disabled (0.40s)
   - [+] test_own_role_cannot_change (0.39s)
-  - [+] test_own_role_sent_unchanged_is_accepted (0.38s)
-  - [+] test_protected_account_keeps_its_role (0.38s)
-  - [+] test_another_admin_can_still_be_demoted_and_disabled (0.76s)
+  - [+] test_own_role_sent_unchanged_is_accepted (0.39s)
+  - [+] test_protected_account_keeps_its_role (0.39s)
+  - [+] test_another_admin_can_still_be_demoted_and_disabled (0.77s)
 
 **tests.test_auth.TestCreateUserReturns201**
 
-  - [+] test_create_user_returns_201 (0.38s)
+  - [+] test_create_user_returns_201 (0.39s)
 
 **tests.test_auth.TestUpdateUserEmptyPassword**
 
@@ -1081,11 +1081,11 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_auth.TestDisabledUserLogin**
 
-  - [+] test_disabled_user_cannot_login (0.75s)
+  - [+] test_disabled_user_cannot_login (0.76s)
 
 **tests.test_auth.TestJwtContainsJti**
 
-  - [+] test_jwt_has_jti_claim (0.01s)
+  - [+] test_jwt_has_jti_claim (0.02s)
 
 **tests.test_auth.TestCreateUserWhitespacePassword**
 
@@ -1103,13 +1103,13 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_auth.TestUpdateUserReturnsUpdatedState**
 
-  - [+] test_update_returns_new_role (0.38s)
+  - [+] test_update_returns_new_role (0.39s)
 
 **tests.test_auth.TestVerifyAdminPassword**
 
   - [+] test_skips_when_jwt_disabled
   - [+] test_valid_password_when_jwt_enabled
-  - [+] test_wrong_password_when_jwt_enabled (0.01s)
+  - [+] test_wrong_password_when_jwt_enabled
   - [+] test_unknown_user_when_jwt_enabled
 
 **tests.test_auth.TestWebauthnLoginBeginNoEnumeration**
@@ -1161,30 +1161,241 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_serves_cache_without_ls_call
   - [+] test_cold_cache_falls_back_to_live_fetch
 
+**tests.test_cast_client.TestWireFormat**
+
+  - [+] test_round_trip
+  - [+] test_encoding_is_the_protobuf_one
+  - [+] test_long_strings_get_multibyte_lengths
+  - [+] test_unknown_fields_are_skipped
+  - [+] test_binary_payload_reads_as_none
+  - [+] test_malformed_bodies_are_refused[\x12\x05ab]
+  - [+] test_malformed_bodies_are_refused[\x08\x80]
+  - [+] test_malformed_bodies_are_refused[\x0b]
+  - [+] test_malformed_bodies_are_refused[\x08\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff]
+  - [+] test_frame_is_length_prefixed
+  - [+] test_frame_refuses_empty_and_oversize_bodies[0]
+  - [+] test_frame_refuses_empty_and_oversize_bodies[65537]
+
+**tests.test_cast_client.TestMediaStatusMerge**
+
+  - [+] test_a_partial_status_keeps_what_it_does_not_mention
+  - [+] test_a_new_session_starts_afresh
+  - [+] test_idle_reason_absent_means_cleared
+  - [+] test_the_next_item_of_a_list_replaces_the_last_one_s_media
+  - [+] test_the_loading_mark_goes_once_the_track_plays
+  - [+] test_media_inside_extended_status_counts
+  - [+] test_an_empty_status_is_no_session
+
+**tests.test_cast_client.TestConnect**
+
+  - [+] test_opens_the_platform_channel_then_reads_the_status (0.11s)
+  - [+] test_an_unreachable_device_says_so (0.15s)
+  - [+] test_a_running_media_receiver_is_taken_over (0.10s)
+
+**tests.test_cast_client.TestLoad**
+
+  - [+] test_starts_the_media_receiver_then_loads_the_track (0.08s)
+  - [+] test_a_live_stream_is_loaded_as_one (0.08s)
+  - [+] test_a_refused_track_raises_with_the_reply (0.04s)
+  - [+] test_two_plays_at_once_start_the_receiver_once (0.10s)
+
+**tests.test_cast_client.TestChunks**
+
+  - [+] test_a_short_list_is_one_message
+  - [+] test_a_long_list_is_split_under_the_message_limit
+  - [+] test_one_item_too_big_for_any_message_is_refused
+  - [+] test_items_play_on_their_own_and_preload_the_next
+
+**tests.test_cast_client.TestQueue**
+
+  - [+] test_the_list_is_loaded_on_the_media_receiver (0.10s)
+  - [+] test_a_long_list_arrives_whole_in_several_messages (0.07s)
+  - [+] test_an_empty_list_is_refused_before_sending (0.17s)
+  - [+] test_tracks_are_appended_and_the_list_moved_through (0.04s)
+  - [+] test_nothing_to_append_to_says_so (0.05s)
+
+**tests.test_cast_client.TestCommands**
+
+  - [+] test_commands_name_the_media_session (0.11s)
+  - [+] test_no_track_loaded_sends_nothing (0.12s)
+  - [+] test_volume_is_clamped_and_read_back (0.10s)
+  - [+] test_stopping_the_application_forgets_it (0.09s)
+
+**tests.test_cast_client.TestWhatTheDevicePushes**
+
+  - [+] test_a_status_from_the_device_reaches_the_owner (0.15s)
+  - [+] test_a_media_status_from_another_application_is_ignored (0.16s)
+  - [+] test_another_sender_taking_the_device_is_seen (0.06s)
+  - [+] test_the_application_closing_its_channel_is_seen (0.18s)
+  - [+] test_a_ping_from_the_device_is_answered (0.08s)
+
+**tests.test_cast_client.TestLosingTheDevice**
+
+  - [+] test_the_device_closing_the_socket_is_reported_once (0.28s)
+  - [+] test_a_waiting_request_fails_when_the_connection_dies (0.13s)
+  - [+] test_a_silent_device_is_lost_on_the_heartbeat (0.28s)
+  - [+] test_an_answering_device_survives_the_heartbeat (0.57s)
+  - [+] test_an_oversize_frame_drops_the_connection (0.10s)
+  - [+] test_a_request_without_answer_times_out (0.15s)
+  - [+] test_closing_says_goodbye_and_never_reports_a_loss (0.12s)
+
+**tests.test_cast_discovery.TestRecords**
+
+  - [+] test_txt_entries
+  - [+] test_a_speaker_from_its_record
+  - [+] test_no_id_is_no_speaker
+  - [+] test_a_nameless_device_is_called_by_its_service_name
+
+**tests.test_cast_discovery.TestDiscovery**
+
+  - [+] test_every_answering_device_once
+  - [+] test_signals_before_the_browser_is_known_are_kept
+  - [+] test_a_device_that_does_not_resolve_is_left_out
+  - [+] test_the_window_ends_the_search_without_all_for_now (0.20s)
+  - [+] test_no_avahi_says_so
+  - [+] test_one_device_by_its_id
+
+**tests.test_cast_manager.TestSelection**
+
+  - [+] test_connect_selects_persists_and_deselects_the_upnp_renderer
+  - [+] test_a_failed_connect_changes_nothing
+  - [+] test_selecting_another_speaker_stops_the_first
+  - [+] test_the_known_entry_follows_a_speaker_that_moved
+  - [+] test_disconnect_deselects_and_keeps_it_known
+  - [+] test_remove_forgets_it
+
+**tests.test_cast_manager.TestStartUp**
+
+  - [+] test_the_selection_survives_a_restart
+  - [+] test_reconnect_retries_until_it_answers (0.04s)
+  - [+] test_selected_while_it_reconnects_is_still_selected (0.06s)
+  - [+] test_an_unreadable_file_selects_nothing
+
+**tests.test_cast_manager.TestProvider**
+
+  - [+] test_the_output_entry_names_what_connecting_takes
+  - [+] test_selecting_a_upnp_renderer_deselects_the_cast_speaker
+
+**tests.test_cast_manager.TestRouter**
+
+  - [+] test_connect_status_volume_disconnect (0.04s)
+  - [+] test_a_body_naming_another_speaker_is_refused (0.02s)
+  - [+] test_an_unreachable_speaker_is_a_503 (0.03s)
+  - [+] test_discovery_failing_is_a_503 (0.02s)
+  - [+] test_volume_out_of_range_is_refused (0.02s)
+  - [+] test_remove_is_a_204 (0.02s)
+
+**tests.test_cast_manager.TestReviewFindings**
+
+  - [+] test_selecting_the_selected_speaker_again_keeps_its_music
+  - [+] test_the_selected_speaker_reconnecting_is_reconnected_in_place
+  - [+] test_a_failed_reselection_keeps_retrying (0.01s)
+  - [+] test_a_failed_switch_leaves_the_selected_speaker_retrying (0.06s)
+
+**tests.test_cast_service.TestContentType**
+
+  - [+] test_by_extension_relay_or_station[http://192.0.2.1:8000/library/stream/a%20b.flac?sig=1-audio/flac]
+  - [+] test_by_extension_relay_or_station[http://192.0.2.1:8000/library/stream/c.mp3?sig=1-audio/mpeg]
+  - [+] test_by_extension_relay_or_station[http://192.0.2.1:8000/qobuz/stream/12345-audio/flac]
+  - [+] test_by_extension_relay_or_station[http://radio.example/live-audio/mpeg]
+
+**tests.test_cast_service.TestConnection**
+
+  - [+] test_connect_makes_it_ready_and_says_so (0.11s)
+  - [+] test_an_unreachable_speaker_raises_a_runtime_error (0.05s)
+  - [+] test_a_speaker_that_moved_is_found_by_its_id (0.09s)
+  - [+] test_disconnect_stops_the_receiver_and_forgets (0.07s)
+
+**tests.test_cast_service.TestTheListGoesToTheSpeaker**
+
+  - [+] test_the_whole_list_is_loaded_once (0.09s)
+  - [+] test_dsd_is_left_out (0.07s)
+  - [+] test_dsd_alone_is_refused_before_anything_is_sent (0.06s)
+  - [+] test_a_station_is_loaded_live_and_cannot_be_moved_within (0.14s)
+  - [+] test_each_track_is_announced_as_the_speaker_reaches_it (0.10s)
+  - [+] test_a_speaker_refusing_its_ids_still_plays_the_list (0.08s)
+  - [+] test_a_track_without_its_id_is_found_by_its_address (0.09s)
+
+**tests.test_cast_service.TestMovingThroughTheList**
+
+  - [+] test_next_previous_and_a_tap_on_a_track (0.08s)
+  - [+] test_added_tracks_join_the_end (0.08s)
+  - [+] test_adding_with_no_list_plays (0.09s)
+  - [+] test_another_sender_taking_over_ends_ag_s_list (0.14s)
+
+**tests.test_cast_service.TestTransport**
+
+  - [+] test_states_read_in_the_shared_vocabulary[status0-PLAYING] (0.10s)
+  - [+] test_states_read_in_the_shared_vocabulary[status1-PAUSED_PLAYBACK] (0.11s)
+  - [+] test_states_read_in_the_shared_vocabulary[status2-TRANSITIONING] (0.14s)
+  - [+] test_states_read_in_the_shared_vocabulary[status3-STOPPED] (0.08s)
+  - [+] test_states_read_in_the_shared_vocabulary[status4-TRANSITIONING] (0.08s)
+  - [+] test_states_read_in_the_shared_vocabulary[status5-STOPPED] (0.09s)
+  - [+] test_states_read_in_the_shared_vocabulary[status6-NO_MEDIA_PRESENT] (0.07s)
+  - [+] test_states_read_in_the_shared_vocabulary[status7-TRANSITIONING] (0.13s)
+  - [+] test_pause_resume_seek_volume (0.12s)
+  - [+] test_a_paused_station_is_loaded_again_to_play_live (0.15s)
+  - [+] test_play_after_the_end_plays_the_list_again (0.09s)
+  - [+] test_stop_ends_the_list (0.08s)
+  - [+] test_seek_refused_where_the_device_offers_none (0.17s)
+  - [+] test_commands_without_a_connection_say_so
+
+**tests.test_cast_service.TestLosingTheSpeaker**
+
+  - [+] test_lost_then_back (0.12s)
+  - [+] test_no_reconnect_after_a_disconnect (0.37s)
+
+**tests.test_cast_service.TestCastAddress**
+
+  - [+] test_an_alac_library_file_goes_through_the_conversion
+  - [+] test_a_proxy_prefix_is_kept
+  - [+] test_what_plays_as_it_is_keeps_its_address[http://192.0.2.1:8000/library/stream/a/b.flac?sig=a72fa5c5750958a3ad6a096a85131cb592ebab5c760ed2fde9a470d6c97a5e49-library]
+  - [+] test_what_plays_as_it_is_keeps_its_address[http://192.0.2.1:8000/qobuz/stream/123-qobuz]
+  - [+] test_what_plays_as_it_is_keeps_its_address[http://radio.example/live.aac-radio]
+  - [+] test_what_plays_as_it_is_keeps_its_address[http://192.0.2.9:9790/minimserver/x.flac-upnp]
+  - [+] test_a_media_server_s_alac_goes_through_the_remote_conversion
+
+**tests.test_cast_service.TestConvertedTracks**
+
+  - [+] test_the_device_gets_the_conversion_and_ag_keeps_its_own_address (0.14s)
+  - [+] test_the_next_track_is_converted_while_one_plays (0.08s)
+  - [+] test_one_conversion_at_a_time_and_only_the_latest_wanted (0.83s)
+  - [+] test_a_track_sent_as_it_is_needs_nothing_ahead (0.27s)
+  - [+] test_nothing_is_converted_ahead_after_a_disconnect (0.60s)
+
+**tests.test_cast_service.TestReviewFindings**
+
+  - [+] test_one_media_server_track_plays_as_a_list_of_one (0.09s)
+  - [+] test_a_station_resumed_live_is_still_ag_s (0.06s)
+  - [+] test_play_after_the_last_track_plays_the_list_again (0.07s)
+  - [+] test_play_between_two_tracks_is_not_a_replay (0.06s)
+  - [+] test_another_sender_s_music_leaves_no_remaining_ag_tracks (0.09s)
+  - [+] test_a_lost_speaker_is_looked_up_only_now_and_then (0.39s)
+
 **tests.test_cdn_stream_endpoint.TestTheRouteIsReachableWithoutAnApiKey**
 
   - [+] test_the_path_sits_under_a_public_prefix[qobuz] (0.01s)
-  - [+] test_the_path_sits_under_a_public_prefix[hra] (0.01s)
+  - [+] test_the_path_sits_under_a_public_prefix[hra]
 
 **tests.test_cdn_stream_endpoint.TestTheLocalMpdPath**
 
   - [+] test_redirect_mode_answers_302_to_the_resolved_url[qobuz] (0.02s)
-  - [+] test_redirect_mode_answers_302_to_the_resolved_url[hra] (0.02s)
-  - [+] test_the_id_reaches_the_resolver_whole[qobuz] (0.02s)
+  - [+] test_redirect_mode_answers_302_to_the_resolved_url[hra] (0.01s)
+  - [+] test_the_id_reaches_the_resolver_whole[qobuz] (0.01s)
   - [+] test_the_id_reaches_the_resolver_whole[hra] (0.01s)
   - [+] test_the_resolver_is_looked_up_on_every_request[qobuz] (0.01s)
   - [+] test_the_resolver_is_looked_up_on_every_request[hra] (0.01s)
 
 **tests.test_cdn_stream_endpoint.TestTheCodecTheServiceServes**
 
-  - [+] test_a_queued_track_is_given_the_codec_of_what_is_served[qobuz] (0.01s)
+  - [+] test_a_queued_track_is_given_the_codec_of_what_is_served[qobuz] (0.02s)
   - [+] test_a_queued_track_is_given_the_codec_of_what_is_served[hra] (0.01s)
   - [+] test_a_track_nobody_queued_gets_no_entry[qobuz] (0.01s)
   - [+] test_a_track_nobody_queued_gets_no_entry[hra] (0.01s)
 
 **tests.test_cdn_stream_endpoint.TestWhatAnUnauthenticatedCallerCanDo**
 
-  - [+] test_a_crafted_id_cannot_forge_a_journal_line[qobuz] (0.02s)
+  - [+] test_a_crafted_id_cannot_forge_a_journal_line[qobuz] (0.01s)
   - [+] test_a_crafted_id_cannot_forge_a_journal_line[hra] (0.01s)
   - [+] test_upstream_error_text_cannot_forge_one_either
   - [+] test_an_empty_id_never_reaches_the_service[qobuz] (0.01s)
@@ -1195,9 +1406,9 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_cdn_stream_endpoint.TestTheRendererPath**
 
   - [+] test_a_full_request_returns_200_and_the_body[qobuz] (0.01s)
-  - [+] test_a_full_request_returns_200_and_the_body[hra] (0.01s)
-  - [+] test_a_range_request_is_forwarded_and_its_headers_relayed[qobuz] (0.01s)
-  - [+] test_a_range_request_is_forwarded_and_its_headers_relayed[hra] (0.01s)
+  - [+] test_a_full_request_returns_200_and_the_body[hra] (0.02s)
+  - [+] test_a_range_request_is_forwarded_and_its_headers_relayed[qobuz] (0.02s)
+  - [+] test_a_range_request_is_forwarded_and_its_headers_relayed[hra] (0.23s)
   - [+] test_the_signed_url_is_sent_byte_for_byte[qobuz] (0.01s)
   - [+] test_the_signed_url_is_sent_byte_for_byte[hra] (0.01s)
 
@@ -1207,24 +1418,24 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_relay_from_the_start_registers_the_format_its_head_names[hra] (0.01s)
   - [+] test_a_relay_asked_from_byte_zero_counts_as_the_start[qobuz] (0.02s)
   - [+] test_a_relay_asked_from_byte_zero_counts_as_the_start[hra] (0.01s)
-  - [+] test_a_seek_reads_no_head[qobuz] (0.01s)
+  - [+] test_a_seek_reads_no_head[qobuz] (0.02s)
   - [+] test_a_seek_reads_no_head[hra] (0.01s)
-  - [+] test_bytes_naming_no_format_are_relayed_all_the_same[qobuz] (0.01s)
+  - [+] test_bytes_naming_no_format_are_relayed_all_the_same[qobuz] (0.02s)
   - [+] test_bytes_naming_no_format_are_relayed_all_the_same[hra] (0.01s)
 
 **tests.test_cdn_stream_endpoint.TestWhatFailureLooksLike**
 
   - [+] test_a_resolver_that_raises_answers_503[qobuz] (0.01s)
   - [+] test_a_resolver_that_raises_answers_503[hra] (0.01s)
-  - [+] test_the_reason_a_resolver_failed_goes_to_the_journal_not_to_the_caller[qobuz] (0.01s)
+  - [+] test_the_reason_a_resolver_failed_goes_to_the_journal_not_to_the_caller[qobuz] (0.03s)
   - [+] test_the_reason_a_resolver_failed_goes_to_the_journal_not_to_the_caller[hra] (0.01s)
   - [+] test_a_refusing_cdn_keeps_its_own_status[qobuz] (0.01s)
   - [+] test_a_refusing_cdn_keeps_its_own_status[hra] (0.01s)
   - [+] test_a_refusing_cdn_is_written_down[qobuz] (0.01s)
   - [+] test_a_refusing_cdn_is_written_down[hra] (0.01s)
-  - [+] test_an_unreachable_cdn_answers_503[qobuz] (0.02s)
+  - [+] test_an_unreachable_cdn_answers_503[qobuz] (0.01s)
   - [+] test_an_unreachable_cdn_answers_503[hra] (0.01s)
-  - [+] test_the_failure_log_names_the_track[qobuz] (0.02s)
+  - [+] test_the_failure_log_names_the_track[qobuz] (0.01s)
   - [+] test_the_failure_log_names_the_track[hra] (0.01s)
 
 **tests.test_concurrency.TestSingleFlight**
@@ -1233,7 +1444,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_one_fill_even_when_it_declines_to_memoise (0.01s)
   - [+] test_a_declined_result_is_asked_for_again_next_time
   - [+] test_a_filled_memo_never_calls_the_fill
-  - [+] test_separate_keys_do_not_wait_on_each_other (0.05s)
+  - [+] test_separate_keys_do_not_wait_on_each_other (0.06s)
   - [+] test_a_failure_is_shared_rather_than_repeated (0.01s)
   - [+] test_a_caller_that_gives_up_does_not_cancel_the_others (0.06s)
   - [+] test_it_survives_a_second_event_loop (0.03s)
@@ -1304,7 +1515,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_config_validation.TestOneSetOfRules**
 
   - [+] test_what_the_check_refuses_the_core_does_not_load[a profile starting an undeclared service]
-  - [+] test_what_the_check_refuses_the_core_does_not_load[a profile stopping an undeclared service]
+  - [+] test_what_the_check_refuses_the_core_does_not_load[a profile stopping an undeclared service] (0.01s)
   - [+] test_what_the_check_refuses_the_core_does_not_load[a service named twice in a list]
   - [+] test_what_the_check_refuses_the_core_does_not_load[a unit that is not a .service]
   - [+] test_what_the_check_refuses_the_core_does_not_load[an empty service label]
@@ -1323,8 +1534,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_what_the_loader_cannot_read_is_refused[{"services": {}, "profiles": {}, "_comment": NaN}] (0.01s)
   - [+] test_what_the_loader_cannot_read_is_refused[{"services": {}, "profiles": {}, "_comment": Infinity}] (0.01s)
   - [+] test_what_the_loader_cannot_read_is_refused[{"services": {}, "profiles": {}, "_comment": "\ud800"}] (0.01s)
-  - [+] test_what_the_loader_cannot_read_is_refused[{"services": {,}]
-  - [+] test_a_document_that_is_not_an_object_is_refused (0.01s)
+  - [+] test_what_the_loader_cannot_read_is_refused[{"services": {,}] (0.01s)
+  - [+] test_a_document_that_is_not_an_object_is_refused
   - [+] test_the_shipped_file_passes_as_its_bytes (0.01s)
 
 **tests.test_config_validation.TestCriticalConsistencyWarnings**
@@ -1557,13 +1768,13 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_restart_and_reload_go_to_the_manager
   - [+] test_a_refused_restart_is_false_for_the_fallback
-  - [+] test_the_real_manager_offers_them_under_these_names (0.02s)
+  - [+] test_the_real_manager_offers_them_under_these_names (0.01s)
   - [+] test_the_boot_state_is_read_from_the_bus (0.01s)
 
 **tests.test_dbus_client.TestOnePropertyOfOneUnit**
 
   - [+] test_a_failed_read_is_none_and_drops_the_proxy
-  - [+] test_the_real_bus_answers_under_these_names (0.03s)
+  - [+] test_the_real_bus_answers_under_these_names (0.02s)
   - [+] test_a_unit_systemd_does_not_know_reads_inactive (0.01s)
 
 **tests.test_dbus_client.TestTheMachineState**
@@ -1594,7 +1805,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_dbus_client.TestStatesWithTheirResult**
 
-  - [+] test_one_call_for_all_and_the_result_of_a_starting_one_only
+  - [+] test_one_call_for_all_and_the_result_of_a_starting_one_only (0.01s)
   - [+] test_a_start_whose_result_cannot_be_read_is_no_answer
   - [+] test_no_answer_from_the_bus
 
@@ -1684,7 +1895,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_dpkg_is_read_in_the_c_locale
   - [+] test_an_answer_with_no_readable_candidate_is_no_verdict
   - [+] test_an_empty_answer_still_means_apt_knows_none_of_them
-  - [+] test_the_real_apt_cache_names_a_candidate (2.75s)
+  - [+] test_the_real_apt_cache_names_a_candidate (2.81s)
 
 **tests.test_deb_depends.TestWhatIsInstalledIsNotAskedOfApt**
 
@@ -1725,8 +1936,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_deb_file.TestReadLocal**
 
   - [+] test_it_reads_a_small_package_whole
-  - [+] test_it_reads_only_the_window_of_a_large_one (0.57s)
-  - [+] test_the_window_is_enough_for_a_real_control_member (1.50s)
+  - [+] test_it_reads_only_the_window_of_a_large_one (0.56s)
+  - [+] test_the_window_is_enough_for_a_real_control_member (1.22s)
   - [+] test_a_missing_file_raises
 
 **tests.test_deb_file.TestHostileHeaders**
@@ -1746,13 +1957,13 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_deb_file.TestControlMemberEnd**
 
-  - [+] test_it_is_known_from_the_headers_alone
+  - [+] test_it_is_known_from_the_headers_alone (0.01s)
   - [+] test_it_is_unknown_before_the_control_header
   - [+] test_it_is_unknown_for_a_non_package
 
 **tests.test_dependency_licences**
 
-  - [+] test_no_runtime_dependency_is_under_a_gpl_family_licence (0.09s)
+  - [+] test_no_runtime_dependency_is_under_a_gpl_family_licence (0.08s)
   - [+] test_a_package_not_installed_is_reported_not_skipped
   - [+] test_the_pattern_tells_gpl_from_the_permissive_licences
   - [+] test_a_licence_named_only_by_a_classifier_is_seen
@@ -1877,7 +2088,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_track_started_over_is_read_again
   - [+] test_a_track_playing_on_keeps_what_was_told
   - [+] test_a_closed_card_is_an_unknown_kept_for_the_track
-  - [+] test_a_paused_track_is_not_read
+  - [+] test_a_paused_track_is_not_read (0.01s)
   - [+] test_a_paused_track_keeps_what_was_told
   - [+] test_only_for_the_box_s_own_mpd[another player]
   - [+] test_only_for_the_box_s_own_mpd[a network speaker]
@@ -1911,7 +2122,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_dsd_volume.TestADsdOnANetworkRenderer**
 
   - [+] test_it_holds_no_card_of_the_box
-  - [+] test_its_item_does_not_stand_for_dsd_on_the_box (0.21s)
+  - [+] test_its_item_does_not_stand_for_dsd_on_the_box
   - [+] test_a_dsd_moving_to_the_speaker_gives_the_dac_back
   - [+] test_a_dsd_on_the_box_is_held_as_before[local]
   - [+] test_a_dsd_on_the_box_is_held_as_before[None]
@@ -1924,7 +2135,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_dsd_volume.TestDsdEnd**
 
   - [+] test_dsd_ended_gives_the_dac_its_volume_back
-  - [+] test_stopped_state_ends_the_session
+  - [+] test_stopped_state_ends_the_session (0.01s)
   - [+] test_empty_items_ends_the_session
   - [+] test_unknown_end_keeps_the_dac_at_full
 
@@ -1937,7 +2148,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_held_at_once_when_it_turns_out_not_converted
   - [+] test_remembered_for_its_player_only
   - [+] test_remembered_for_that_rate_only
-  - [+] test_a_conversion_mpd_s_configuration_makes_is_known_from_the_first_second (0.01s)
+  - [+] test_a_conversion_mpd_s_configuration_makes_is_known_from_the_first_second
   - [+] test_hqplayer_whose_volume_acts_on_dsd_keeps_the_protection
   - [+] test_what_is_remembered_is_bounded
 
@@ -1953,7 +2164,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_a_change_of_the_held_card_brings_it_back
   - [+] test_other_changes_are_ignored[True-True-1]
-  - [+] test_other_changes_are_ignored[True-False-0]
+  - [+] test_other_changes_are_ignored[True-False-0] (0.01s)
   - [+] test_other_changes_are_ignored[False-False-0]
   - [+] test_the_monitor_is_held_once_and_let_go_once
 
@@ -1969,10 +2180,10 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_dsd_volume.TestActiveCard**
 
   - [+] test_no_card_playing_is_nothing_not_card_zero
-  - [+] test_one_card_playing_is_that_card (0.01s)
+  - [+] test_one_card_playing_is_that_card
   - [+] test_of_several_the_one_its_player_holds
-  - [+] test_of_several_none_when_it_cannot_be_told[holders0-owners0]
-  - [+] test_of_several_none_when_it_cannot_be_told[None-owners1]
+  - [+] test_of_several_none_when_it_cannot_be_told[holders0-owners0] (0.01s)
+  - [+] test_of_several_none_when_it_cannot_be_told[None-owners1] (0.01s)
   - [+] test_a_holder_unread_is_skipped
   - [+] test_the_holders_of_a_player[src_mpd-holders0]
   - [+] test_the_holders_of_a_player[src_hqplayer-holders1]
@@ -2000,7 +2211,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_every_router_module_is_classified
   - [+] test_a_pro_module_is_guarded_as_a_whole (0.01s)
   - [+] test_every_mixed_route_says_which_edition (0.07s)
-  - [+] test_starter_routes_are_not_stale (0.06s)
+  - [+] test_starter_routes_are_not_stale (0.07s)
   - [+] test_scan_sees_every_kind_of_edition_guard[router = APIRouter()\n@router.get("/x")\nasync def x(): ...-expected0]
   - [+] test_scan_sees_every_kind_of_edition_guard[router = APIRouter()\n@router.get("/x", dependencies=[Depends(require_full_license)])\nasync def x(): ...-expected1]
   - [+] test_scan_sees_every_kind_of_edition_guard[def a():\n    router = APIRouter(dependencies=[Depends(require_full_license)])\n    @router.get("/x")\n    async def x(): ...\ndef b():\n    router = APIRouter()\n    @router.get("/y")\n    async def y(): ...-expected2]
@@ -2021,6 +2232,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_which_sources_are_pro[src_shairport-sync-False]
   - [+] test_which_sources_are_pro[src_upmpdcli-False]
   - [+] test_which_sources_are_pro[upnp_renderer-False]
+  - [+] test_which_sources_are_pro[cast_renderer-False]
   - [+] test_which_sources_are_pro[src_qobuz-True]
   - [+] test_which_sources_are_pro[src_tidal-True]
   - [+] test_which_sources_are_pro[src_highresaudio-True]
@@ -2077,60 +2289,60 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_pro_source_is_refused_without_pro[trial-src_hqplayer-False]
   - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/qobuz-shelves-None] (0.24s)
   - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/qobuz-playlist-tags-None] (0.23s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/tidal-shelves-None] (0.24s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/highresaudio-categories-None] (0.25s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/roon-zones-None] (0.23s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/upnp-known-servers-None] (0.23s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/tidal-shelves-None] (0.23s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/highresaudio-categories-None] (0.23s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/roon-zones-None] (0.51s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/upnp-known-servers-None] (0.25s)
   - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/albums?source_id=src_tidal-None] (0.23s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/search?source_id=src_qobuz&q=miles-None] (0.54s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/search?source_id=src_qobuz&q=miles-None] (0.22s)
   - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/library/queue?source_id=src_mono-sgen-None] (0.23s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[POST-/library/queue-body9] (0.24s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[POST-/player/control-body10] (0.23s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[POST-/player/source-body11] (0.24s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[POST-/library/queue-body9] (0.23s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[POST-/player/control-body10] (0.25s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[POST-/player/source-body11] (0.23s)
   - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/hqplayer/status-None] (0.23s)
-  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/services/mpd/properties-None] (0.24s)
+  - [+] test_a_starter_box_is_refused_the_pro_routes[GET-/services/mpd/properties-None] (0.65s)
   - [+] test_an_id_without_its_prefix_is_refused_as_well[POST-/player/control-body0] (0.23s)
   - [+] test_an_id_without_its_prefix_is_refused_as_well[POST-/player/source-body1] (0.23s)
-  - [+] test_an_id_without_its_prefix_is_refused_as_well[POST-/library/queue-body2] (0.62s)
+  - [+] test_an_id_without_its_prefix_is_refused_as_well[POST-/library/queue-body2] (0.23s)
   - [+] test_an_id_without_its_prefix_is_refused_as_well[GET-/library/albums?source_id=qobuz-None] (0.23s)
-  - [+] test_a_starter_box_plays_the_music_on_the_box (0.27s)
+  - [+] test_a_starter_box_plays_the_music_on_the_box (0.23s)
   - [+] test_a_command_to_no_target_is_checked_against_the_active_source (0.23s)
-  - [+] test_a_box_with_pro_is_refused_nothing (0.24s)
-  - [+] test_the_box_s_own_queue_takes_no_streaming_track_for_a_file[http://127.0.0.1:8000/qobuz/stream/12345-True] (0.23s)
+  - [+] test_a_box_with_pro_is_refused_nothing (0.23s)
+  - [+] test_the_box_s_own_queue_takes_no_streaming_track_for_a_file[http://127.0.0.1:8000/qobuz/stream/12345-True] (0.24s)
   - [+] test_the_box_s_own_queue_takes_no_streaming_track_for_a_file[https://streaming-qobuz-std.akamaized.net/file?uid=1&eid=55555&fmt=27-True] (0.23s)
-  - [+] test_the_box_s_own_queue_takes_no_streaming_track_for_a_file[Pink Floyd/The Wall/01 In the Flesh.flac-False] (0.23s)
+  - [+] test_the_box_s_own_queue_takes_no_streaming_track_for_a_file[Pink Floyd/The Wall/01 In the Flesh.flac-False] (0.69s)
   - [+] test_a_box_with_pro_queues_a_relay_as_it_pleases (0.23s)
-  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/steering/switch-output-body0] (0.08s)
+  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/steering/switch-output-body0] (0.09s)
   - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/steering/switch-output-body1] (0.08s)
   - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/steering/switch-output-body2] (0.08s)
-  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/steering/switch-output-body3] (0.52s)
+  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/steering/switch-output-body3] (0.08s)
   - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/audio-stack/output-body4] (0.08s)
-  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[GET-/audio_app_config/hqplayerd/config-None] (0.10s)
-  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/audio_app_config/hqplayerd/config-body6] (0.08s)
-  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[GET-/audio_app_config/naa/backups-None] (0.09s)
-  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/audio_app_config/naa/backups/networkaudiod.xml.bak/restore-None] (0.08s)
+  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[GET-/audio_app_config/hqplayerd/config-None] (0.08s)
+  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/audio_app_config/hqplayerd/config-body6] (0.09s)
+  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[GET-/audio_app_config/naa/backups-None] (0.08s)
+  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/audio_app_config/naa/backups/networkaudiod.xml.bak/restore-None] (0.09s)
   - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/audio_pipeline/control-body9] (0.08s)
-  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/audio_pipeline/control-body10] (0.09s)
-  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/steering/switch-output-body0] (0.08s)
-  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/steering/switch-output-body1] (0.09s)
-  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/audio-stack/output-body2] (0.08s)
-  - [+] test_a_starter_box_sets_and_plays_the_rest[GET-/audio_app_config/mpd/config-None] (0.09s)
-  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/audio_app_config/upmpdcli/config-body4] (0.08s)
-  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/audio_pipeline/control-body5] (0.09s)
-  - [+] test_a_box_with_pro_sets_hqplayer (0.08s)
-  - [+] test_a_station_is_judged_on_its_address[http://127.0.0.1:8000/qobuz/stream/12345-True] (0.09s)
+  - [+] test_a_starter_box_keeps_off_pro_settings_and_tracks[POST-/audio_pipeline/control-body10] (0.11s)
+  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/steering/switch-output-body0] (0.09s)
+  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/steering/switch-output-body1] (0.08s)
+  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/audio-stack/output-body2] (0.09s)
+  - [+] test_a_starter_box_sets_and_plays_the_rest[GET-/audio_app_config/mpd/config-None] (0.08s)
+  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/audio_app_config/upmpdcli/config-body4] (0.09s)
+  - [+] test_a_starter_box_sets_and_plays_the_rest[POST-/audio_pipeline/control-body5] (0.08s)
+  - [+] test_a_box_with_pro_sets_hqplayer (0.09s)
+  - [+] test_a_station_is_judged_on_its_address[http://127.0.0.1:8000/qobuz/stream/12345-True] (0.08s)
   - [+] test_a_station_is_judged_on_its_address[http://icecast.radiofrance.fr/fip-hifi.aac-False] (0.08s)
   - [+] test_the_radio_judges_the_address_it_resolved_before_playing
-  - [+] test_a_starter_box_relays_no_streaming_track[/qobuz/stream/12345] (0.03s)
+  - [+] test_a_starter_box_relays_no_streaming_track[/qobuz/stream/12345] (0.36s)
   - [+] test_a_starter_box_relays_no_streaming_track[/highresaudio/stream/a1b2_c3d4] (0.03s)
-  - [+] test_a_starter_box_relays_no_streaming_track[/tidal/stream/987] (0.04s)
+  - [+] test_a_starter_box_relays_no_streaming_track[/tidal/stream/987] (0.03s)
   - [+] test_a_box_with_pro_relays_them[/qobuz/stream/12345] (0.03s)
   - [+] test_a_box_with_pro_relays_them[/highresaudio/stream/a1b2_c3d4] (0.03s)
   - [+] test_a_box_with_pro_relays_them[/tidal/stream/987] (0.03s)
   - [+] test_a_media_server_track_converted_for_hqplayer_is_pro[starter_licence-True] (0.23s)
-  - [+] test_a_media_server_track_converted_for_hqplayer_is_pro[pro_licence-False] (0.25s)
+  - [+] test_a_media_server_track_converted_for_hqplayer_is_pro[pro_licence-False] (0.27s)
   - [+] test_the_play_button_route_says_the_queue_holds_streaming_tracks_alone (0.23s)
-  - [+] test_the_play_button_route_says_the_dac_is_held (0.24s)
+  - [+] test_the_play_button_route_says_the_dac_is_held (0.23s)
 
 **tests.test_editions.TestEveryQueuedTrackCarriesItsEdition**
 
@@ -2148,14 +2360,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_it_is_a_refusal_for_want_of_pro
   - [+] test_queueing_alone_is_not_refused
   - [+] test_a_network_speaker_still_plays
-  - [+] test_the_player_does_not_take_hqplayer_for_the_output (0.01s)
+  - [+] test_the_player_does_not_take_hqplayer_for_the_output
   - [+] test_the_player_takes_it_for_the_output_with_pro
   - [+] test_the_player_asks_for_a_host_as_the_plays_do
 
 **tests.test_editions.TestATrackOfTheQueuePlayedFromIt**
 
   - [+] test_plays_on_the_box_when_the_music_goes_out_there
-  - [+] test_hqplayer_as_the_output_refuses_it_naming_it (0.36s)
+  - [+] test_hqplayer_as_the_output_refuses_it_naming_it
   - [+] test_a_network_speaker_refuses_it_naming_the_speaker
   - [+] test_a_starter_box_never_sends_hqplayer_anything_and_plays_it
   - [+] test_the_box_s_own_hqplayer_holding_the_dac_is_said_as_by_the_play_button
@@ -2391,9 +2603,9 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_a_stream_that_never_ends_names_its_format
   - [+] test_a_redirection_is_followed_each_address_checked
-  - [+] test_a_redirection_the_guard_refuses_is_not_fetched (0.01s)
+  - [+] test_a_redirection_the_guard_refuses_is_not_fetched
   - [+] test_a_stream_that_never_starts_is_given_up (5.01s)
-  - [+] test_a_station_on_the_lan_is_refused_when_no_listener_chose_it
+  - [+] test_a_station_on_the_lan_is_refused_when_no_listener_chose_it (0.01s)
 
 **tests.test_genres.TestTables**
 
@@ -2562,7 +2774,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_highresaudio.TestConnectionState**
 
   - [+] test_a_subscribed_account_says_so (0.01s)
-  - [+] test_a_purchases_only_account_says_so (0.01s)
+  - [+] test_a_purchases_only_account_says_so (0.02s)
   - [+] test_disconnected_has_no_opinion (0.01s)
 
 **tests.test_highresaudio.TestHighresaudioPersistence**
@@ -2775,16 +2987,16 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_highresaudio_library.TestOneRequestPerMemo**
 
-  - [+] test_five_readers_cause_one_fetch[categories] (0.01s)
+  - [+] test_five_readers_cause_one_fetch[categories] (0.02s)
   - [+] test_five_readers_cause_one_fetch[genres] (0.02s)
   - [+] test_five_readers_cause_one_fetch[labels] (0.02s)
   - [+] test_five_readers_cause_one_fetch[search filters] (0.02s)
   - [+] test_five_readers_cause_one_fetch[playlist groups] (0.02s)
   - [+] test_five_readers_cause_one_fetch_even_when_it_is_not_memoised[categories] (0.02s)
   - [+] test_five_readers_cause_one_fetch_even_when_it_is_not_memoised[genres] (0.02s)
-  - [+] test_five_readers_cause_one_fetch_even_when_it_is_not_memoised[labels] (0.01s)
+  - [+] test_five_readers_cause_one_fetch_even_when_it_is_not_memoised[labels] (0.02s)
   - [+] test_five_readers_cause_one_fetch_even_when_it_is_not_memoised[search filters] (0.02s)
-  - [+] test_five_readers_cause_one_fetch_even_when_it_is_not_memoised[playlist groups] (0.01s)
+  - [+] test_five_readers_cause_one_fetch_even_when_it_is_not_memoised[playlist groups] (0.02s)
 
 **tests.test_highresaudio_library.TestHraPlaylistCreate**
 
@@ -2929,9 +3141,9 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_status (0.04s)
   - [+] test_filters (0.04s)
-  - [+] test_shapers (0.03s)
-  - [+] test_modes (0.03s)
-  - [+] test_discover (0.03s)
+  - [+] test_shapers (0.04s)
+  - [+] test_modes (0.06s)
+  - [+] test_discover (0.06s)
 
 **tests.test_hqplayer.TestHQPlayerHasDspConfig**
 
@@ -2973,13 +3185,13 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_hqplayer.TestNaaAvailableInConnection**
 
-  - [+] test_naa_available_true_when_service_active (0.05s)
+  - [+] test_naa_available_true_when_service_active (0.04s)
   - [+] test_naa_available_false_when_service_inactive (0.04s)
 
 **tests.test_hqplayer.TestHQPlayerHasNoDirectPushRoute**
 
-  - [+] test_play_route_is_gone (0.03s)
-  - [+] test_play_library_route_is_gone (0.03s)
+  - [+] test_play_route_is_gone (0.04s)
+  - [+] test_play_library_route_is_gone (0.39s)
 
 **tests.test_hqplayer.TestNaaLiveness**
 
@@ -3000,9 +3212,9 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_hqplayer.TestPlaybackWatch**
 
-  - [+] test_an_advancing_position_is_the_proof_of_success (0.01s)
+  - [+] test_an_advancing_position_is_the_proof_of_success (0.02s)
   - [+] test_playing_with_a_frozen_position_is_reported (0.11s)
-  - [+] test_an_unanswered_status_is_never_a_verdict (0.31s)
+  - [+] test_an_unanswered_status_is_never_a_verdict (0.32s)
   - [+] test_a_silent_warm_up_that_finally_plays_is_not_reported (0.05s)
   - [+] test_a_confirmed_stopped_is_reported (0.31s)
   - [+] test_a_track_stuck_in_pause_is_reported (0.32s)
@@ -3014,7 +3226,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_shared_status_cache_is_never_evicted (0.02s)
   - [+] test_the_first_reading_is_taken_without_waiting (0.51s)
   - [+] test_a_push_over_a_playing_track_still_confirms (0.03s)
-  - [+] test_a_stopped_ending_is_not_blamed_on_the_sound_card (0.32s)
+  - [+] test_a_stopped_ending_is_not_blamed_on_the_sound_card (0.31s)
   - [+] test_the_window_covers_the_measured_dsd_warm_up
   - [+] test_the_patience_covers_the_measured_radio_start
   - [+] test_a_frozen_position_is_still_caught_before_the_window_ends (0.35s)
@@ -3144,7 +3356,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_hqplayer_measurement_wins
   - [+] test_a_measurement_is_not_replaced_mid_track
   - [+] test_a_transient_stop_keeps_the_declared_scale
-  - [+] test_the_next_track_gets_its_own_length
+  - [+] test_the_next_track_gets_its_own_length (0.01s)
   - [+] test_a_live_stream_next_does_not_inherit_it
 
 **tests.test_hqplayer.TestPushPlaylist**
@@ -3285,7 +3497,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_hqplayer.TestDiscoveryScansWhereTheBoxIsNow**
 
-  - [+] test_the_address_is_probed_afresh (0.01s)
+  - [+] test_the_address_is_probed_afresh (0.02s)
   - [+] test_the_box_itself_is_not_offered (0.01s)
 
 **tests.test_hqplayer.TestTheCardChoosesAnotherMachine**
@@ -3344,7 +3556,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_reads_product_engine_and_major
   - [+] test_falls_back_to_the_engine_when_version_is_absent
   - [+] test_a_major_of_zero_is_not_mistaken_for_absent
-  - [+] test_asks_once_and_keeps_the_answer (0.01s)
+  - [+] test_asks_once_and_keeps_the_answer
   - [+] test_a_refusal_is_not_kept_as_an_identity
   - [+] test_a_silent_instance_is_not_asked_again_and_again
   - [+] test_an_answer_that_lands_after_the_target_moved_is_dropped
@@ -3364,7 +3576,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_hqplayer.TestForgettingWhoHqplayerWas**
 
   - [+] test_the_status_poll_drops_it
-  - [+] test_changing_address_drops_it
+  - [+] test_changing_address_drops_it (0.01s)
 
 **tests.test_hqplayer.TestPairingComparison**
 
@@ -3496,7 +3708,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_hqplayer_local_instance.TestOneLookup**
 
-  - [+] test_every_module_finds_the_service_through_registered (0.15s)
+  - [+] test_every_module_finds_the_service_through_registered (0.16s)
 
 **tests.test_hqplayer_local_instance.TestFindingTheDeclaration**
 
@@ -3547,7 +3759,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_hqplayer_local_instance.TestIdentity**
 
-  - [+] test_an_identity_is_kept_with_its_instance
+  - [+] test_an_identity_is_kept_with_its_instance (0.02s)
   - [+] test_another_instance_s_identity_is_not_served
   - [+] test_an_answer_for_a_target_that_moved_is_not_kept
   - [+] test_a_read_in_flight_for_one_instance_is_not_handed_to_the_other
@@ -3647,7 +3859,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_another_refusal_is_hqplayers_own
   - [+] test_the_next_status_read_asks_hqplayer_again
   - [+] test_so_does_every_dsp_setting[set_filter-70]
-  - [+] test_so_does_every_dsp_setting[set_shaper-7] (0.01s)
+  - [+] test_so_does_every_dsp_setting[set_shaper-7]
   - [+] test_so_does_every_dsp_setting[set_mode-1]
 
 **tests.test_hqplayer_volume_range.TestTheVolumeRoute**
@@ -3657,7 +3869,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_value_that_is_no_number_is_refused[nan]
   - [+] test_a_value_that_is_no_number_is_refused[inf]
   - [+] test_a_value_that_is_no_number_is_refused[-inf]
-  - [+] test_a_fixed_volume_says_so (0.04s)
+  - [+] test_a_fixed_volume_says_so (0.05s)
   - [+] test_the_status_route_carries_the_range (0.04s)
 
 **tests.test_http_content_range.TestContentRange**
@@ -3706,7 +3918,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_http_user_agent.TestOutboundRequestsIdentifyAG**
 
-  - [+] test_the_raw_shared_session_identifies_ag (0.01s)
+  - [+] test_the_raw_shared_session_identifies_ag
   - [+] test_get_json_and_get_bytes_still_identify_ag
   - [+] test_the_simulations_url_probe_identifies_ag
   - [+] test_a_caller_can_still_impose_its_own_user_agent
@@ -3735,8 +3947,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_library.TestLibrary**
 
   - [+] test_upnp_known_servers_route_exists (0.17s)
-  - [+] test_search_route_exists (0.49s)
-  - [+] test_queue_route_exists (0.17s)
+  - [+] test_search_route_exists (0.17s)
+  - [+] test_queue_route_exists (0.18s)
 
 **tests.test_library.TestUpnpSearchTrackId**
 
@@ -3753,7 +3965,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_album_no_known_server_raises
   - [+] test_album_browses_children_and_adds_all
   - [+] test_an_album_cast_to_a_speaker_carries_each_length
-  - [+] test_an_album_added_with_a_speaker_joins_its_list_named
+  - [+] test_an_album_added_with_a_speaker_joins_its_list_named (0.02s)
   - [+] test_a_track_added_with_a_speaker_joins_its_list
   - [+] test_a_single_track_added_from_the_browser_joins_the_speaker_s_list
   - [+] test_album_play_clears_queue
@@ -3766,56 +3978,56 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_stream_no_station_plays_keeps_its_file_name
   - [+] test_a_station_another_app_started_reads_as_the_name_it_announces
   - [+] test_a_title_registered_with_a_stations_address_is_kept (0.01s)
-  - [+] test_queue_local_track_origin_library
+  - [+] test_queue_local_track_origin_library (0.01s)
 
 **tests.test_library.TestUpnpAlbumWhole**
 
-  - [+] test_reads_every_page_of_a_long_album (0.01s)
+  - [+] test_reads_every_page_of_a_long_album (0.02s)
   - [+] test_reads_on_to_an_empty_page_when_the_server_gives_no_count (0.01s)
   - [+] test_refuses_at_the_first_page_a_container_announced_past_the_bound
-  - [+] test_takes_a_container_of_exactly_the_bound_when_no_count_is_given (0.08s)
+  - [+] test_takes_a_container_of_exactly_the_bound_when_no_count_is_given (0.09s)
   - [+] test_refuses_a_container_past_the_bound_when_no_count_is_given (0.01s)
-  - [+] test_a_container_too_long_answers_400_not_503 (0.19s)
+  - [+] test_a_container_too_long_answers_400_not_503 (0.17s)
   - [+] test_a_failed_browse_is_an_error_not_an_empty_album
   - [+] test_plays_from_the_track_asked_for_leaving_the_ones_before_out
   - [+] test_starts_where_the_track_now_is_when_it_moved
   - [+] test_refuses_a_start_on_a_track_no_longer_there
   - [+] test_a_playlist_of_the_server_is_read_as_an_album
-  - [+] test_hqplayer_too_is_handed_the_album_from_the_track_asked_for (0.01s)
+  - [+] test_hqplayer_too_is_handed_the_album_from_the_track_asked_for
 
 **tests.test_library.TestUnknownSourceIsNotAnEmptyOne**
 
-  - [+] test_an_id_no_source_carries_is_a_bad_request[/library/albums?source_id=src_nope] (0.17s)
-  - [+] test_an_id_no_source_carries_is_a_bad_request[/library/search?source_id=src_nope&q=a] (0.17s)
-  - [+] test_a_real_source_with_no_local_catalogue_answers_empty_albums (0.17s)
+  - [+] test_an_id_no_source_carries_is_a_bad_request[/library/albums?source_id=src_nope] (0.19s)
+  - [+] test_an_id_no_source_carries_is_a_bad_request[/library/search?source_id=src_nope&q=a] (0.16s)
+  - [+] test_a_real_source_with_no_local_catalogue_answers_empty_albums (0.18s)
   - [+] test_a_real_source_with_no_local_catalogue_answers_empty_search (0.17s)
 
 **tests.test_library.TestTheRefreshParameterReachesTheService**
 
   - [+] test_refresh_true_is_forwarded (0.17s)
-  - [+] test_an_ordinary_page_asks_for_no_refresh (0.17s)
+  - [+] test_an_ordinary_page_asks_for_no_refresh (0.16s)
 
 **tests.test_library.TestTheRescanRoutes**
 
-  - [+] test_post_starts_a_scan (0.17s)
+  - [+] test_post_starts_a_scan (0.49s)
   - [+] test_get_only_waits (0.17s)
-  - [+] test_a_scan_still_running_is_said (0.16s)
-  - [+] test_whether_the_scan_changed_the_library_is_relayed[post-True] (0.17s)
-  - [+] test_whether_the_scan_changed_the_library_is_relayed[post-False] (0.51s)
-  - [+] test_whether_the_scan_changed_the_library_is_relayed[get-True] (0.16s)
+  - [+] test_a_scan_still_running_is_said (0.17s)
+  - [+] test_whether_the_scan_changed_the_library_is_relayed[post-True] (0.16s)
+  - [+] test_whether_the_scan_changed_the_library_is_relayed[post-False] (0.20s)
+  - [+] test_whether_the_scan_changed_the_library_is_relayed[get-True] (0.17s)
   - [+] test_whether_the_scan_changed_the_library_is_relayed[get-False] (0.17s)
   - [+] test_an_unknown_source_is_refused (0.17s)
   - [+] test_a_source_without_a_folder_is_refused (0.17s)
-  - [+] test_what_the_reader_can_act_on_is_relayed[error0] (0.16s)
+  - [+] test_what_the_reader_can_act_on_is_relayed[error0] (0.17s)
   - [+] test_what_the_reader_can_act_on_is_relayed[error1] (0.17s)
-  - [+] test_an_mpd_that_fails_mid_way_is_a_503[error0] (0.17s)
+  - [+] test_an_mpd_that_fails_mid_way_is_a_503[error0] (0.16s)
   - [+] test_an_mpd_that_fails_mid_way_is_a_503[error1] (0.17s)
   - [+] test_an_mpd_that_fails_mid_way_is_a_503[error2] (0.17s)
-  - [+] test_anything_else_is_logged_and_answered_as_albums_does (0.17s)
+  - [+] test_anything_else_is_logged_and_answered_as_albums_does (0.54s)
 
 **tests.test_library.TestMpdRescan**
 
-  - [+] test_asks_for_a_scan_then_waits_inside_the_bound
+  - [+] test_asks_for_a_scan_then_waits_inside_the_bound (0.01s)
   - [+] test_says_whether_the_scan_changed_the_library[1787900000-True]
   - [+] test_says_whether_the_scan_changed_the_library[1787465528-False]
   - [+] test_a_scan_still_running_tells_nothing_yet
@@ -3824,7 +4036,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_wait_keeps_the_baseline_it_started_with
   - [+] test_presses_that_share_a_scan_share_its_baseline
   - [+] test_a_press_that_joins_the_cores_queued_scan_takes_its_baseline
-  - [+] test_a_later_refresh_compares_with_its_own_scan (0.01s)
+  - [+] test_a_later_refresh_compares_with_its_own_scan
   - [+] test_a_wait_without_a_scan_asked_since_the_core_started_cannot_tell
   - [+] test_an_mpd_without_a_stamp_cannot_tell[None]
   - [+] test_an_mpd_without_a_stamp_cannot_tell[0]
@@ -3844,14 +4056,14 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_library.TestRadioQueueRouting**
 
-  - [+] test_radio_reads_the_shared_mpd_queue (0.17s)
+  - [+] test_radio_reads_the_shared_mpd_queue (0.18s)
   - [+] test_a_source_with_no_local_queue_still_short_circuits (0.17s)
 
 **tests.test_library.TestUpnpQueueRouting**
 
-  - [+] test_upnp_source_routes_to_upnp_queue (0.18s)
-  - [+] test_mpd_source_still_routes_to_mpd_queue (0.52s)
-  - [+] test_an_unclassified_source_is_refused_with_501 (0.17s)
+  - [+] test_upnp_source_routes_to_upnp_queue (0.17s)
+  - [+] test_mpd_source_still_routes_to_mpd_queue (0.18s)
+  - [+] test_an_unclassified_source_is_refused_with_501 (0.18s)
 
 **tests.test_library.TestQueueRequestValidation**
 
@@ -3948,7 +4160,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_refused_move_raises_with_mpds_reason
   - [+] test_one_neighbour_other_than_itself_or_nothing_is_sent[neighbours0]
   - [+] test_one_neighbour_other_than_itself_or_nothing_is_sent[neighbours1]
-  - [+] test_one_neighbour_other_than_itself_or_nothing_is_sent[neighbours2]
+  - [+] test_one_neighbour_other_than_itself_or_nothing_is_sent[neighbours2] (0.01s)
   - [+] test_one_neighbour_other_than_itself_or_nothing_is_sent[neighbours3]
   - [+] test_no_mpd_engine_is_a_value_error_and_nothing_is_sent
 
@@ -3970,7 +4182,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_track_play_routes_to_renderer
   - [+] test_an_add_joins_the_speaker_s_list
-  - [+] test_no_renderer_uses_mpd (0.01s)
+  - [+] test_no_renderer_uses_mpd
   - [+] test_album_queues_all_tracks_via_play_queue
   - [+] test_album_proxy_url_is_lan_reachable
 
@@ -3983,7 +4195,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_library.TestRendererRouting**
 
-  - [+] test_a_ready_renderer_becomes_the_destination (0.01s)
+  - [+] test_a_ready_renderer_becomes_the_destination
   - [+] test_no_renderer_means_the_local_path
   - [+] test_a_renderer_still_reconnecting_is_refused_not_diverted
   - [+] test_nothing_selected_at_all_stays_local
@@ -4023,7 +4235,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_library.TestResolveOutput**
 
   - [+] test_the_box_own_hqplayer_needs_no_naa
-  - [+] test_the_target_is_known_before_it_is_read
+  - [+] test_the_target_is_known_before_it_is_read (0.01s)
   - [+] test_local_when_hqplayer_is_not_the_output
   - [+] test_hqplayer_takes_the_local_library
   - [+] test_hqplayer_takes_a_stream_url
@@ -4034,7 +4246,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_conflict_with_the_box_s_own_names_a_way_out_that_exists
   - [+] test_renderer_alone_is_not_a_conflict
   - [+] test_refuses_when_the_naa_is_not_running
-  - [+] test_refuses_when_the_two_major_lines_do_not_match (0.01s)
+  - [+] test_refuses_when_the_two_major_lines_do_not_match
   - [+] test_an_unknown_pairing_never_blocks_a_play
   - [+] test_a_dead_naa_does_not_break_local_playback
   - [+] test_roon_is_unaffected_by_a_dead_naa
@@ -4096,25 +4308,25 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_remove_unreachable_is_a_503_not_a_500 (0.17s)
   - [+] test_remove_of_a_non_mpd_source_is_a_400 (0.17s)
   - [+] test_remove_failing_otherwise_is_a_500 (0.17s)
-  - [+] test_move_answers_the_moved_track[body0-neighbours0] (0.18s)
+  - [+] test_move_answers_the_moved_track[body0-neighbours0] (0.17s)
   - [+] test_move_answers_the_moved_track[body1-neighbours1] (0.17s)
-  - [+] test_move_answers_the_moved_track[body2-neighbours2] (0.17s)
-  - [+] test_move_refusal_is_a_503_with_mpds_reason (0.18s)
-  - [+] test_move_unreachable_is_a_503 (0.18s)
+  - [+] test_move_answers_the_moved_track[body2-neighbours2] (0.16s)
+  - [+] test_move_refusal_is_a_503_with_mpds_reason (0.17s)
+  - [+] test_move_unreachable_is_a_503 (0.64s)
   - [+] test_move_beside_itself_is_a_400 (0.17s)
-  - [+] test_move_failing_otherwise_is_a_500 (0.58s)
+  - [+] test_move_failing_otherwise_is_a_500 (0.16s)
   - [+] test_move_wants_exactly_one_neighbour_by_its_song_id[body0] (0.17s)
   - [+] test_move_wants_exactly_one_neighbour_by_its_song_id[body1] (0.17s)
-  - [+] test_move_wants_exactly_one_neighbour_by_its_song_id[body2] (0.16s)
-  - [+] test_move_wants_exactly_one_neighbour_by_its_song_id[body3] (0.18s)
+  - [+] test_move_wants_exactly_one_neighbour_by_its_song_id[body2] (0.18s)
+  - [+] test_move_wants_exactly_one_neighbour_by_its_song_id[body3] (0.16s)
   - [+] test_move_wants_exactly_one_neighbour_by_its_song_id[body4] (0.17s)
   - [+] test_move_wants_exactly_one_neighbour_by_its_song_id[body5] (0.17s)
-  - [+] test_move_needs_the_source (0.18s)
+  - [+] test_move_needs_the_source (0.17s)
   - [+] test_play_starts_the_track (0.17s)
-  - [+] test_play_while_the_music_goes_out_elsewhere_is_a_409_saying_where (0.17s)
-  - [+] test_play_refused_for_where_the_music_goes_asks_mpd_nothing (0.17s)
+  - [+] test_play_while_the_music_goes_out_elsewhere_is_a_409_saying_where (0.19s)
+  - [+] test_play_refused_for_where_the_music_goes_asks_mpd_nothing (0.32s)
   - [+] test_play_of_a_streaming_track_without_pro_is_the_licences_403 (0.17s)
-  - [+] test_play_of_a_track_gone_is_a_503_with_mpds_reason (0.17s)
+  - [+] test_play_of_a_track_gone_is_a_503_with_mpds_reason (0.16s)
 
 **tests.test_library.TestMpdAddOrPlayUrls**
 
@@ -4132,10 +4344,10 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_library.TestStoppedMpdIsNamedByTheRoutes**
 
-  - [+] test_playing_says_MPD_is_not_running (0.17s)
-  - [+] test_searching_says_it_too (0.64s)
-  - [+] test_browsing_says_it_rather_than_showing_an_empty_library (0.16s)
-  - [+] test_the_queue_says_it_too (0.19s)
+  - [+] test_playing_says_MPD_is_not_running (0.22s)
+  - [+] test_searching_says_it_too (0.78s)
+  - [+] test_browsing_says_it_rather_than_showing_an_empty_library (0.17s)
+  - [+] test_the_queue_says_it_too (0.20s)
   - [+] test_another_kind_of_unreachable_still_answers_an_empty_list (0.17s)
   - [+] test_the_status_is_503_not_500 (0.17s)
 
@@ -4154,8 +4366,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_library.TestTheErrorContractIsTheSameOnEveryProviderRoute**
 
   - [+] test_a_slow_hra_answers_504_on_a_shelf_not_only_on_the_search (0.17s)
-  - [+] test_an_unreachable_provider_still_answers_503 (0.16s)
-  - [+] test_an_unexpected_failure_names_the_service (0.18s)
+  - [+] test_an_unreachable_provider_still_answers_503 (0.17s)
+  - [+] test_an_unexpected_failure_names_the_service (0.17s)
   - [+] test_a_deliberate_http_answer_is_not_swallowed (0.17s)
 
 **tests.test_library.TestUpnpProbeAddressesAnIpv6Host**
@@ -4241,22 +4453,22 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_device_unit_is_named_by_systemd_escape
   - [+] test_a_failed_escape_names_no_unit
   - [+] test_a_missing_dropin_is_written
-  - [+] test_a_dropin_as_it_should_be_is_left_alone (0.01s)
-  - [+] test_a_dropin_that_says_something_else_is_rewritten (0.01s)
-  - [+] test_a_refused_folder_writes_nothing (0.02s)
-  - [+] test_the_previous_drives_lose_theirs_and_the_library_keeps_its (0.03s)
-  - [+] test_drop_ins_that_are_not_ags_are_left_alone (0.02s)
-  - [+] test_a_device_folder_sudo_does_not_grant_is_left_alone (0.02s)
-  - [+] test_a_refused_removal_keeps_the_folder_and_goes_on (0.01s)
-  - [+] test_every_removal_refused_calls_for_no_reload (0.02s)
-  - [+] test_no_units_folder_removes_nothing (0.02s)
-  - [+] test_the_uuid_is_read_from_the_unit (0.01s)
-  - [+] test_no_unit_or_no_uuid_reads_none (0.01s)
+  - [+] test_a_dropin_as_it_should_be_is_left_alone
+  - [+] test_a_dropin_that_says_something_else_is_rewritten
+  - [+] test_a_refused_folder_writes_nothing
+  - [+] test_the_previous_drives_lose_theirs_and_the_library_keeps_its
+  - [+] test_drop_ins_that_are_not_ags_are_left_alone (0.01s)
+  - [+] test_a_device_folder_sudo_does_not_grant_is_left_alone (0.01s)
+  - [+] test_a_refused_removal_keeps_the_folder_and_goes_on
+  - [+] test_every_removal_refused_calls_for_no_reload
+  - [+] test_no_units_folder_removes_nothing
+  - [+] test_the_uuid_is_read_from_the_unit
+  - [+] test_no_unit_or_no_uuid_reads_none
   - [+] test_every_command_of_the_bound_is_granted (0.02s)
   - [+] test_the_new_grants_name_ags_file_and_no_other
   - [+] test_an_extra_argument_passes_all_the_same
   - [+] test_the_core_start_bounds_an_existing_library (0.03s)
-  - [+] test_without_audio_hw_there_is_no_library_to_bound (0.02s)
+  - [+] test_without_audio_hw_there_is_no_library_to_bound (0.01s)
   - [+] test_the_uninstaller_takes_the_same_file_back
 
 **tests.test_library_files.TestLocalLibraryRoots**
@@ -4264,7 +4476,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_parses_music_directory_from_mpd_conf
   - [+] test_commented_music_directory_is_skipped
   - [+] test_fallback_when_conf_missing
-  - [+] test_no_roots_when_the_conf_names_no_library (0.01s)
+  - [+] test_no_roots_when_the_conf_names_no_library
   - [+] test_an_empty_root_list_is_refused_by_the_resolver
   - [+] test_returns_list_never_empty
   - [+] test_result_is_cached_by_mtime
@@ -4291,9 +4503,9 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_full_get_returns_all_bytes (0.17s)
   - [+] test_range_returns_206_partial (0.17s)
-  - [+] test_head_returns_headers_no_body (0.17s)
-  - [+] test_bad_signature_rejected (0.17s)
-  - [+] test_missing_signature_rejected (0.61s)
+  - [+] test_head_returns_headers_no_body (0.16s)
+  - [+] test_bad_signature_rejected (0.18s)
+  - [+] test_missing_signature_rejected (0.66s)
   - [+] test_missing_file_returns_404 (0.16s)
 
 **tests.test_library_files.TestSignedUrls**
@@ -4302,26 +4514,39 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_base_computed_for_the_device_is_used_as_is
   - [+] test_renderer_url_keeps_slashes_quotes_the_rest_and_signs_the_raw_path
   - [+] test_hqplayer_url_ends_with_the_extension
+  - [+] test_a_renderer_url_gives_back_its_file[album/track.m4a]
+  - [+] test_a_renderer_url_gives_back_its_file[Ar/Al #1/01 track?.m4a]
+  - [+] test_a_renderer_url_gives_back_its_file[Various/Album #1/100% Hits? (Live).m4a]
+  - [+] test_a_renderer_url_gives_back_its_file[x/50%41.m4a]
+  - [+] test_a_renderer_url_gives_back_its_file[x/100%2F200.m4a]
+  - [+] test_a_renderer_url_gives_back_its_file[Bj\xf6rk/Homogenic/01 Hunter.m4a]
+  - [+] test_behind_a_proxy_prefix_too
+  - [+] test_any_other_address_gives_no_file[http://192.0.2.1:8000/library/flac/abc/a/b.m4a.flac]
+  - [+] test_any_other_address_gives_no_file[http://192.0.2.1:8000/library/signed/abc/a/b.m4a] (0.01s)
+  - [+] test_any_other_address_gives_no_file[http://192.0.2.1:8000/qobuz/stream/123]
+  - [+] test_any_other_address_gives_no_file[http://radio.example/live.aac]
+  - [+] test_any_other_address_gives_no_file[http://192.0.2.1:8000/library/stream/]
+  - [+] test_any_other_address_gives_no_file[http://192.0.2.1:8000/library/signed/abc/library/stream/x.m4a]
   - [+] test_one_signature_opens_every_library_route
   - [+] test_the_route_serves_the_url_it_was_handed[album/track.flac-library_stream_url] (0.17s)
-  - [+] test_the_route_serves_the_url_it_was_handed[album/track.flac-library_signed_path_url] (0.17s)
-  - [+] test_the_route_serves_the_url_it_was_handed[Bj\xf6rk/Homogenic/01 Hunter.dsf-library_stream_url] (0.18s)
+  - [+] test_the_route_serves_the_url_it_was_handed[album/track.flac-library_signed_path_url] (0.21s)
+  - [+] test_the_route_serves_the_url_it_was_handed[Bj\xf6rk/Homogenic/01 Hunter.dsf-library_stream_url] (0.17s)
   - [+] test_the_route_serves_the_url_it_was_handed[Bj\xf6rk/Homogenic/01 Hunter.dsf-library_signed_path_url] (0.16s)
-  - [+] test_the_route_serves_the_url_it_was_handed[Various/Album #1/100% Hits? (Live).wav-library_stream_url] (0.18s)
+  - [+] test_the_route_serves_the_url_it_was_handed[Various/Album #1/100% Hits? (Live).wav-library_stream_url] (0.17s)
   - [+] test_the_route_serves_the_url_it_was_handed[Various/Album #1/100% Hits? (Live).wav-library_signed_path_url] (0.17s)
-  - [+] test_the_route_serves_the_url_it_was_handed[x/50%41.flac-library_stream_url] (0.16s)
+  - [+] test_the_route_serves_the_url_it_was_handed[x/50%41.flac-library_stream_url] (0.17s)
   - [+] test_the_route_serves_the_url_it_was_handed[x/50%41.flac-library_signed_path_url] (0.18s)
   - [+] test_the_route_serves_the_url_it_was_handed[x/100%2F200.flac-library_stream_url] (0.17s)
   - [+] test_the_route_serves_the_url_it_was_handed[x/100%2F200.flac-library_signed_path_url] (0.17s)
-  - [+] test_the_type_follows_the_requested_name_not_the_link_target (0.17s)
+  - [+] test_the_type_follows_the_requested_name_not_the_link_target (0.16s)
   - [+] test_the_file_is_resolved_off_the_event_loop (0.17s)
 
 **tests.test_library_files.TestHqplayerGetsMp3WithoutASize**
 
-  - [+] test_get_streams_the_whole_file_without_a_size (0.17s)
-  - [+] test_head_announces_no_size_either (0.16s)
-  - [+] test_head_does_not_read_the_file (0.66s)
-  - [+] test_other_formats_keep_their_size_for_hqplayer (0.17s)
+  - [+] test_get_streams_the_whole_file_without_a_size (0.18s)
+  - [+] test_head_announces_no_size_either (0.18s)
+  - [+] test_head_does_not_read_the_file (0.19s)
+  - [+] test_other_formats_keep_their_size_for_hqplayer (0.65s)
   - [+] test_renderers_keep_a_sized_mp3 (0.17s)
 
 **tests.test_library_files.TestId3v2Length**
@@ -4333,15 +4558,15 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_library_files.TestHqplayerGetsMp3WithoutItsTag**
 
   - [+] test_hqplayer_gets_the_audio_from_its_first_frame (0.16s)
-  - [+] test_a_file_without_tag_is_sent_whole (0.17s)
+  - [+] test_a_file_without_tag_is_sent_whole (0.18s)
   - [+] test_renderers_still_get_the_file_as_it_is (0.17s)
 
 **tests.test_library_files.TestTheSignedRoutesNeedNoApiKey**
 
   - [+] test_hqplayer_route_refuses_a_wrong_signature[deadbeef] (0.16s)
   - [+] test_hqplayer_route_refuses_a_wrong_signature[another file's signature] (0.17s)
-  - [+] test_every_signed_route_is_covered_by_a_public_prefix (0.09s)
-  - [+] test_a_signed_url_passes_the_real_guard (0.18s)
+  - [+] test_every_signed_route_is_covered_by_a_public_prefix (0.08s)
+  - [+] test_a_signed_url_passes_the_real_guard (0.21s)
 
 **tests.test_library_files.TestServeFileContentType**
 
@@ -4363,7 +4588,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_valid_sig_returns_cover (0.02s)
   - [+] test_bad_sig_rejected_without_resolving (0.02s)
   - [+] test_missing_sig_rejected (0.02s)
-  - [+] test_cover_not_found_returns_404 (0.02s)
+  - [+] test_cover_not_found_returns_404 (0.03s)
 
 **tests.test_library_flac.TestWhichFilesAreConverted**
 
@@ -4421,30 +4646,30 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_library_flac.TestConverting**
 
-  - [+] test_produces_a_flac_and_caches_it (0.46s)
+  - [+] test_produces_a_flac_and_caches_it (0.23s)
   - [+] test_serves_the_cached_conversion_the_second_time (0.23s)
   - [+] test_converts_once_for_two_simultaneous_requests (0.23s)
   - [+] test_reports_a_missing_file
   - [+] test_refuses_a_path_outside_the_library
-  - [+] test_leaves_no_half_written_file_behind_on_failure (0.11s)
-  - [+] test_forgets_the_conversion_once_it_is_done (0.22s)
-  - [+] test_a_probe_that_gives_up_does_not_cancel_the_conversion (0.23s)
+  - [+] test_leaves_no_half_written_file_behind_on_failure (0.12s)
+  - [+] test_forgets_the_conversion_once_it_is_done (0.23s)
+  - [+] test_a_probe_that_gives_up_does_not_cancel_the_conversion (0.24s)
 
 **tests.test_library_flac.TestTheRoute**
 
-  - [+] test_head_announces_a_size_and_byte_ranges (0.41s)
+  - [+] test_head_announces_a_size_and_byte_ranges (0.42s)
   - [+] test_serves_a_byte_range (0.39s)
   - [+] test_refuses_a_bad_signature (0.28s)
   - [+] test_refuses_a_signature_made_for_another_file (0.28s)
   - [+] test_refuses_a_path_that_escapes_the_library (0.17s)
-  - [+] test_reports_a_missing_file (0.65s)
-  - [+] test_reports_a_conversion_that_failed (0.31s)
-  - [+] test_refuses_to_convert_what_it_must_never_convert (0.17s)
+  - [+] test_reports_a_missing_file (0.17s)
+  - [+] test_reports_a_conversion_that_failed (0.28s)
+  - [+] test_refuses_to_convert_what_it_must_never_convert (0.61s)
   - [+] test_is_reachable_without_an_api_key
 
 **tests.test_library_flac.TestWhatIsPushedToHqplayer**
 
-  - [+] test_a_convertible_file_is_addressed_through_the_conversion_route
+  - [+] test_a_convertible_file_is_addressed_through_the_conversion_route (0.01s)
   - [+] test_a_file_hqplayer_reads_is_served_as_it_is
 
 **tests.test_library_flac.TestAMediaServersTrack**
@@ -4504,54 +4729,54 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_library_playlists_router.TestListing**
 
   - [+] test_the_account_playlists_are_listed (0.16s)
-  - [+] test_a_source_not_written_yet_is_a_bad_request_saying_which (0.17s)
+  - [+] test_a_source_not_written_yet_is_a_bad_request_saying_which (0.18s)
   - [+] test_the_source_is_required (0.17s)
 
 **tests.test_library_playlists_router.TestCreation**
 
-  - [+] test_a_playlist_is_created (0.17s)
+  - [+] test_a_playlist_is_created (0.18s)
   - [+] test_a_name_out_of_bounds_is_refused_before_the_service[] (0.16s)
   - [+] test_a_name_out_of_bounds_is_refused_before_the_service[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] (0.17s)
   - [+] test_a_refusal_is_a_bad_request (0.17s)
 
 **tests.test_library_playlists_router.TestAdding**
 
-  - [+] test_the_counts_come_back (0.21s)
-  - [+] test_only_tracks_and_albums_can_be_added (0.17s)
-  - [+] test_a_refused_item_is_a_bad_request (0.17s)
-  - [+] test_a_slow_provider_is_not_blamed_on_the_box (0.61s)
+  - [+] test_the_counts_come_back (0.17s)
+  - [+] test_only_tracks_and_albums_can_be_added (0.19s)
+  - [+] test_a_refused_item_is_a_bad_request (0.18s)
+  - [+] test_a_slow_provider_is_not_blamed_on_the_box (0.17s)
   - [+] test_a_refusal_from_the_provider_says_its_reason (0.17s)
 
 **tests.test_library_playlists_router.TestGuests**
 
   - [+] test_every_write_is_closed_to_guests (0.18s)
-  - [+] test_a_playlist_s_tracks_are_read_like_the_rest_of_the_browse (0.17s)
+  - [+] test_a_playlist_s_tracks_are_read_like_the_rest_of_the_browse (0.63s)
 
 **tests.test_library_playlists_router.TestStep2Routes**
 
   - [+] test_a_track_is_removed (0.17s)
   - [+] test_a_playlist_is_renamed_with_its_description (0.17s)
-  - [+] test_a_rename_that_names_no_description_asks_to_keep_it (0.19s)
-  - [+] test_a_missing_account_playlist_s_tracks_are_a_bad_request (0.18s)
-  - [+] test_a_failed_read_of_the_tracks_is_the_provider_s (0.17s)
+  - [+] test_a_rename_that_names_no_description_asks_to_keep_it (0.17s)
+  - [+] test_a_missing_account_playlist_s_tracks_are_a_bad_request (0.17s)
+  - [+] test_a_failed_read_of_the_tracks_is_the_provider_s (0.22s)
   - [+] test_a_start_the_path_would_drop_is_refused_before_anything_plays (0.17s)
   - [+] test_a_rename_without_a_name_never_reaches_the_service (0.17s)
-  - [+] test_a_playlist_is_deleted (0.18s)
+  - [+] test_a_playlist_is_deleted (0.17s)
   - [+] test_the_tracks_are_listed (0.18s)
   - [+] test_a_refusal_is_a_bad_request_with_its_reason[<lambda>0] (0.17s)
   - [+] test_a_refusal_is_a_bad_request_with_its_reason[<lambda>1] (0.17s)
-  - [+] test_a_refusal_is_a_bad_request_with_its_reason[<lambda>2] (0.66s)
+  - [+] test_a_refusal_is_a_bad_request_with_its_reason[<lambda>2] (0.16s)
   - [+] test_a_refusal_is_a_bad_request_with_its_reason[<lambda>3] (0.17s)
 
 **tests.test_license.TestGetStatus**
 
-  - [+] test_no_license (0.07s)
+  - [+] test_no_license (0.06s)
   - [+] test_valid_lifetime_license (0.02s)
   - [+] test_beta_version_accepts_v1_scope (0.02s)
   - [+] test_release_candidate_follows_its_release[1.0.0-rc.1-lifetime] (0.02s)
   - [+] test_release_candidate_follows_its_release[2.0.0-rc.1-version_expired] (0.02s)
   - [+] test_version_expired (0.02s)
-  - [+] test_tampered_license (0.07s)
+  - [+] test_tampered_license (0.06s)
 
 **tests.test_license.TestTimeLimitedLicenceContract**
 
@@ -4571,13 +4796,13 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_license.TestTimeLimitedLicenceStatus**
 
-  - [+] test_a_running_term_says_when_it_ends (0.06s)
+  - [+] test_a_running_term_says_when_it_ends (0.59s)
   - [+] test_an_ended_term_does_not_accuse_the_customer (0.06s)
   - [+] test_a_lifetime_licence_carries_no_end_date (0.02s)
   - [+] test_a_version_locked_licence_keeps_its_details (0.06s)
-  - [+] test_a_paid_term_is_not_called_a_trial (0.05s)
+  - [+] test_a_paid_term_is_not_called_a_trial (0.06s)
   - [+] test_a_perpetual_licence_is_still_called_lifetime (0.02s)
-  - [+] test_a_genuinely_tampered_file_is_still_called_tampered (0.06s)
+  - [+] test_a_genuinely_tampered_file_is_still_called_tampered (0.05s)
 
 **tests.test_license.TestUploadLicense**
 
@@ -4591,7 +4816,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_license.TestDeleteLicense**
 
-  - [+] test_delete_existing_license (0.08s)
+  - [+] test_delete_existing_license (0.07s)
   - [+] test_delete_wrong_password (0.02s)
   - [+] test_delete_no_license (0.02s)
   - [+] test_no_name_error (0.06s)
@@ -4673,7 +4898,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_license.TestActivateEndpointLicContentValidation**
 
-  - [+] test_non_json_lic_content_returns_502 (0.02s)
+  - [+] test_non_json_lic_content_returns_502 (0.03s)
 
 **tests.test_license.TestAnnouncementModel**
 
@@ -4740,7 +4965,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_two_sources_playing_at_once_are_two_listens
   - [+] test_a_cast_comes_out_of_the_speaker
   - [+] test_roon_and_hqplayer_are_not_counted[src_roon]
-  - [+] test_roon_and_hqplayer_are_not_counted[src_mono-sgen] (0.01s)
+  - [+] test_roon_and_hqplayer_are_not_counted[src_mono-sgen]
   - [+] test_roon_and_hqplayer_are_not_counted[src_hqplayer]
   - [+] test_a_library_track_played_by_hqplayer_is_not_counted_either
 
@@ -4815,7 +5040,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_listening.TestTheStore**
 
   - [+] test_the_file_is_the_cores_own_and_in_wal_mode
-  - [+] test_opening_twice_keeps_what_it_holds (0.01s)
+  - [+] test_opening_twice_keeps_what_it_holds
   - [+] test_beyond_the_cap_the_oldest_rows_go_and_their_totals_stay (0.01s)
   - [+] test_the_all_time_ranking_keeps_the_most_listened (0.01s)
   - [+] test_past_a_year_a_days_shares_are_folded_into_its_month (0.01s)
@@ -4833,9 +5058,9 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_an_empty_history
   - [+] test_days_are_local_and_empty_ones_are_listed
-  - [+] test_a_listen_outside_the_period_is_left_out_of_it_but_not_of_recent
+  - [+] test_a_listen_outside_the_period_is_left_out_of_it_but_not_of_recent (0.01s)
   - [+] test_twelve_months_and_all_go_by_month (0.01s)
-  - [+] test_sources_outputs_quality
+  - [+] test_sources_outputs_quality (0.01s)
   - [+] test_six_genres_then_the_others_then_none (0.01s)
   - [+] test_a_name_is_the_same_whatever_its_case_accents_included (0.01s)
   - [+] test_the_most_played_leave_stations_out[30d] (0.01s)
@@ -4847,17 +5072,17 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_listening.TestTheCovers**
 
   - [+] test_the_most_played_and_the_latest_carry_their_cover[30d] (0.01s)
-  - [+] test_the_most_played_and_the_latest_carry_their_cover[all]
+  - [+] test_the_most_played_and_the_latest_carry_their_cover[all] (0.01s)
   - [+] test_an_artist_shows_its_most_listened_album_that_has_a_cover[30d] (0.01s)
-  - [+] test_an_artist_shows_its_most_listened_album_that_has_a_cover[all]
+  - [+] test_an_artist_shows_its_most_listened_album_that_has_a_cover[all] (0.01s)
   - [+] test_an_album_shows_the_cover_of_its_latest_listen_that_had_one[7d] (0.01s)
-  - [+] test_an_album_shows_the_cover_of_its_latest_listen_that_had_one[all]
-  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue-url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue]
-  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue-mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue]
-  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue-mb:Miles Davis:Kind of Blue-mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue]
-  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[mb:Miles Davis:Kind of Blue-url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-mb:Miles Davis:Kind of Blue]
-  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-mb:Miles Davis:Kind of Blue-mb:Miles Davis:Kind of Blue]
-  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-url:file:///tmp/shairport-sync/.cache/coverart/cover-2.jpg|Miles Davis|Kind of Blue-url:file:///tmp/shairport-sync/.cache/coverart/cover-2.jpg|Miles Davis|Kind of Blue]
+  - [+] test_an_album_shows_the_cover_of_its_latest_listen_that_had_one[all] (0.01s)
+  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue-url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue] (0.01s)
+  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue-mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue] (0.01s)
+  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue-mb:Miles Davis:Kind of Blue-mpd:Miles Davis/Kind of Blue/01 So What.flac|Miles Davis|Kind of Blue] (0.01s)
+  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[mb:Miles Davis:Kind of Blue-url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-mb:Miles Davis:Kind of Blue] (0.01s)
+  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-mb:Miles Davis:Kind of Blue-mb:Miles Davis:Kind of Blue] (0.01s)
+  - [+] test_an_album_keeps_the_surest_cover_its_listens_gave[url:file:///tmp/shairport-sync/.cache/coverart/cover-1.jpg|Miles Davis|Kind of Blue-url:file:///tmp/shairport-sync/.cache/coverart/cover-2.jpg|Miles Davis|Kind of Blue-url:file:///tmp/shairport-sync/.cache/coverart/cover-2.jpg|Miles Davis|Kind of Blue] (0.01s)
   - [+] test_a_latest_listen_without_a_title_shows_its_albums_cover (0.01s)
   - [+] test_an_artists_picture_is_its_most_listened_album_whatever_the_period (0.01s)
   - [+] test_a_track_no_longer_ranked_takes_its_albums_cover (0.01s)
@@ -4871,11 +5096,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_hours_are_the_local_clock_s_even_half_an_hour_off_utc
   - [+] test_a_listen_fills_the_hours_it_played
   - [+] test_a_pause_fills_nothing
-  - [+] test_past_midnight_the_next_day_gets_its_share_and_the_bar_stays_on_the_first
+  - [+] test_past_midnight_the_next_day_gets_its_share_and_the_bar_stays_on_the_first (0.01s)
   - [+] test_a_listen_kept_without_slices_counts_from_its_start
   - [+] test_the_night_the_clocks_go_back_the_hour_that_comes_twice_counts_twice
   - [+] test_the_night_the_clocks_go_forward_the_missing_hour_gets_nothing
-  - [+] test_the_view_gives_the_average_per_week
+  - [+] test_the_view_gives_the_average_per_week (0.01s)
   - [+] test_a_history_younger_than_its_period_is_averaged_over_its_own_weeks (0.01s)
   - [+] test_seven_days_show_each_hour_once
   - [+] test_past_a_year_the_week_hours_are_folded_with_their_weekday (0.01s)
@@ -4885,7 +5110,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_it_hears_the_player_uncounted_and_writes_what_ended (0.02s)
   - [+] test_switched_off_it_records_nothing_and_drops_what_plays (0.01s)
   - [+] test_the_switch_survives_a_restart (0.01s)
-  - [+] test_a_stop_keeps_what_plays_and_the_next_start_takes_it_up (0.01s)
+  - [+] test_a_stop_keeps_what_plays_and_the_next_start_takes_it_up (0.02s)
   - [+] test_a_listen_held_is_written_when_its_grace_is_over (0.31s)
   - [+] test_an_erase_forgets_what_was_kept_at_the_stop (0.01s)
   - [+] test_erase_waits_for_a_write_on_its_way (0.01s)
@@ -4963,7 +5188,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_log_space.TestApply**
 
-  - [+] test_it_mounts_ties_and_points (0.01s)
+  - [+] test_it_mounts_ties_and_points (0.02s)
   - [+] test_the_config_is_written_as_its_owner_next_to_itself_then_renamed (0.01s)
   - [+] test_the_units_are_forced_to_root (0.01s)
   - [+] test_a_second_run_runs_nothing_privileged (0.02s)
@@ -4976,13 +5201,13 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_log_says_it_once (0.01s)
   - [+] test_a_write_cut_short_never_reaches_the_config (0.01s)
   - [+] test_a_config_without_the_element_is_not_touched (0.01s)
-  - [+] test_an_unknown_group_stops_before_anything_is_written
+  - [+] test_an_unknown_group_stops_before_anything_is_written (0.01s)
 
 **tests.test_log_space.TestRemove**
 
-  - [+] test_the_space_and_the_drop_in_go (0.02s)
-  - [+] test_the_services_tab_override_keeps_its_directory (0.02s)
-  - [+] test_nothing_there_means_nothing_done_and_nothing_said_removed (0.01s)
+  - [+] test_the_space_and_the_drop_in_go (0.03s)
+  - [+] test_the_services_tab_override_keeps_its_directory (0.03s)
+  - [+] test_nothing_there_means_nothing_done_and_nothing_said_removed (0.02s)
   - [+] test_a_failure_is_reported_never_raised (0.02s)
   - [+] test_a_unit_name_that_cannot_be_derived_leaves_it_in_place (0.01s)
   - [+] test_even_an_unexpected_error_is_not_raised
@@ -4990,28 +5215,28 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_log_space.TestThroughTheManager**
 
-  - [+] test_one_restart_for_the_log_and_the_credentials (0.04s)
-  - [+] test_a_package_without_credentials_still_gets_its_space (0.04s)
+  - [+] test_one_restart_for_the_log_and_the_credentials (0.05s)
+  - [+] test_a_package_without_credentials_still_gets_its_space (0.05s)
   - [+] test_nothing_changed_means_no_restart (0.04s)
-  - [+] test_a_failed_space_is_a_warning_on_an_installed_package (0.04s)
+  - [+] test_a_failed_space_is_a_warning_on_an_installed_package (0.05s)
   - [+] test_a_full_tmp_leaves_the_install_installed_and_the_rest_done (0.04s)
-  - [+] test_an_unexpected_error_in_a_step_is_that_step_only (0.04s)
+  - [+] test_an_unexpected_error_in_a_step_is_that_step_only (0.05s)
   - [+] test_the_reason_reaches_the_cores_own_log (0.04s)
   - [+] test_an_update_gives_an_older_install_its_space (0.04s)
   - [+] test_an_update_of_an_equipped_box_runs_nothing_privileged (0.08s)
   - [+] test_the_space_goes_after_the_package (0.05s)
-  - [+] test_a_dry_run_touches_nothing
+  - [+] test_a_dry_run_touches_nothing (0.01s)
   - [+] test_an_update_with_a_failed_space_is_a_warning (0.05s)
   - [+] test_a_clean_install_carries_no_warning (0.04s)
 
 **tests.test_log_space.TestTurnedOnAfterAnInstall**
 
-  - [+] test_it_starts_after_the_files_and_needs_no_restart (0.04s)
+  - [+] test_it_starts_after_the_files_and_needs_no_restart (0.05s)
   - [+] test_a_service_already_on_is_restarted_as_before (0.04s)
-  - [+] test_a_service_that_cannot_be_turned_on_is_a_warning (0.04s)
+  - [+] test_a_service_that_cannot_be_turned_on_is_a_warning (0.05s)
   - [+] test_the_stop_is_bounded_before_the_restart (0.04s)
   - [+] test_the_stop_bound_goes_with_the_package (0.05s)
-  - [+] test_an_update_never_turns_it_on (0.04s)
+  - [+] test_an_update_never_turns_it_on (0.05s)
   - [+] test_hqplayer_embedded_declares_it
 
 **tests.test_log_space.TestRegistry**
@@ -5056,7 +5281,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_mpd_s_file_is_found_by_the_core_s_own_table
   - [+] test_a_file_it_cannot_replace_is_a_failure_and_left_whole
   - [+] test_both_migrations_run_in_one_pass
-  - [+] test_it_runs_beside_the_binary_without_the_core (0.13s)
+  - [+] test_it_runs_beside_the_binary_without_the_core (0.14s)
 
 **tests.test_migrate_audio_config.TestWhatTheReviewAsked**
 
@@ -5126,7 +5351,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_migrate_audio_config.TestNamingOnTheCommandLine**
 
   - [+] test_named_and_said_on_lines_of_their_own (0.01s)
-  - [+] test_a_file_it_cannot_name_is_a_failure (0.01s)
+  - [+] test_a_file_it_cannot_name_is_a_failure
 
 **tests.test_migrate_audio_config.TestShippedSpotifyDropped**
 
@@ -5162,12 +5387,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_raspberry_pi_whose_jack_and_hdmi_swapped (0.01s)
   - [+] test_a_block_named_after_a_declared_port_says_its_kind (0.01s)
   - [+] test_a_block_named_after_its_card[layout0-ids0-True] (0.01s)
-  - [+] test_a_block_named_after_its_card[layout1-ids1-False]
-  - [+] test_a_block_whose_name_says_nothing_needs_a_choice[None-False]
-  - [+] test_a_block_whose_name_says_nothing_needs_a_choice[topology1-True]
+  - [+] test_a_block_named_after_its_card[layout1-ids1-False] (0.01s)
+  - [+] test_a_block_whose_name_says_nothing_needs_a_choice[None-False] (0.01s)
+  - [+] test_a_block_whose_name_says_nothing_needs_a_choice[topology1-True] (0.01s)
   - [+] test_a_chosen_card_away_holds_back_only_the_service_that_numbers_it (0.01s)
-  - [+] test_another_usb_dac_at_the_number_of_the_one_chosen_and_away
-  - [+] test_a_block_named_after_another_card_there_now_is_not_overruled
+  - [+] test_another_usb_dac_at_the_number_of_the_one_chosen_and_away (0.01s)
+  - [+] test_a_block_named_after_another_card_there_now_is_not_overruled (0.01s)
   - [+] test_the_reserved_number_alone_vouches_for_the_dac[layout0-ids0] (0.01s)
   - [+] test_the_reserved_number_alone_vouches_for_the_dac[layout1-ids1] (0.01s)
   - [+] test_the_reserved_number_on_a_device_the_dac_has_not (0.01s)
@@ -5225,14 +5450,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_other_commands_are_sent_untouched[status]
   - [+] test_other_commands_are_sent_untouched[playlistinfo]
   - [+] test_other_commands_are_sent_untouched[outputs]
-  - [+] test_other_commands_are_sent_untouched[stop]
+  - [+] test_other_commands_are_sent_untouched[stop] (0.01s)
   - [+] test_prefix_matches_on_the_verb_not_a_substring
   - [+] test_response_is_still_returned_verbatim
 
 **tests.test_mpd_client.TestClearErrorInjectionCommandList**
 
   - [+] test_clear_add_play_gets_a_leading_clearerror
-  - [+] test_read_only_list_is_not_prefixed (0.01s)
+  - [+] test_read_only_list_is_not_prefixed
   - [+] test_fault_tolerant_lists_are_never_prefixed
   - [+] test_only_one_clearerror_for_several_playback_starters
 
@@ -5415,7 +5640,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_missing_dop_line_is_added_before_the_block_closes
   - [+] test_an_added_line_takes_the_block_s_indent_and_line_ending
   - [+] test_the_old_alias_goes_whichever_way_dop_is_set
-  - [+] test_another_output_s_alias_is_not_touched
+  - [+] test_another_output_s_alias_is_not_touched (0.01s)
   - [+] test_bytes_that_are_not_utf_8_come_back_as_they_were
   - [+] test_an_unknown_output_is_refused
 
@@ -5557,7 +5782,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_net_wifi_link.TestReadWifiLink**
 
-  - [+] test_a_pi_answers_without_sudo (0.01s)
+  - [+] test_a_pi_answers_without_sudo
   - [+] test_a_refused_call_is_made_again_through_sudo
   - [+] test_without_the_grant_the_partial_answer_stands
   - [+] test_no_link_starts_nothing
@@ -5595,9 +5820,61 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_wake_touches_only_idle_autofs_mounts_and_runs_once
   - [+] test_wake_survives_unreachable_share
 
+**tests.test_network_speakers.TestSelectedSpeaker**
+
+  - [+] test_the_selected_one_whatever_its_kind
+  - [+] test_none_selected
+  - [+] test_selected_but_not_connected_has_no_service
+  - [+] test_a_name_falls_back_on_the_id
+  - [+] test_an_unreadable_kind_does_not_hide_the_other
+
+**tests.test_network_speakers.TestActiveSpeakerService**
+
+  - [+] test_the_service_of_the_selected_speaker
+  - [+] test_ready_only_when_asked
+  - [+] test_none_without_providers
+  - [+] test_an_unreadable_kind_is_skipped
+
+**tests.test_network_speakers.TestSpeakerOutputs**
+
+  - [+] test_every_known_speaker_of_every_kind
+  - [+] test_an_unreadable_kind_leaves_the_others_listed
+
+**tests.test_network_speakers.TestOneSpeakerAtATime**
+
+  - [+] test_selecting_one_kind_deselects_the_other
+  - [+] test_a_failing_deselect_does_not_stop_the_others
+  - [+] test_back_to_the_box_deselects_every_kind
+
+**tests.test_network_speakers.TestSpeakerHandle**
+
+  - [+] test_a_service_names_its_kind
+  - [+] test_a_service_naming_none_is_a_upnp_renderer[service0]
+  - [+] test_a_service_naming_none_is_a_upnp_renderer[service1]
+  - [+] test_a_service_naming_none_is_a_upnp_renderer[service2]
+  - [+] test_the_upnp_service_names_its_kind
+  - [+] test_kinds
+
+**tests.test_network_speakers.TestUpnpSpeakerProvider**
+
+  - [+] test_known_renderers_carry_their_udn_as_id
+  - [+] test_no_manager_is_no_renderer
+  - [+] test_ready_means_connected
+  - [+] test_the_output_entry_is_the_one_the_selector_always_had
+  - [+] test_deselect_disconnects_the_active_renderer
+  - [+] test_deselect_before_its_service_exists_clears_the_pointer
+
+**tests.test_network_speakers.TestUpnpSelectionDeselectsCast**
+
+  - [+] test_connecting_a_upnp_renderer_deselects_the_cast_speaker
+
+**tests.test_network_speakers.TestTwoSelections**
+
+  - [+] test_the_service_comes_from_the_kind_shown_as_selected
+
 **tests.test_no_lab_addresses**
 
-  - [+] test_no_test_hardcodes_a_host_address (0.23s)
+  - [+] test_no_test_hardcodes_a_host_address (0.21s)
   - [+] test_guard_catches_a_reintroduction[10.0.4.254]
   - [+] test_guard_catches_a_reintroduction[10.0.4.189]
   - [+] test_guard_ignores_a_clean_tree
@@ -5719,7 +5996,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_live_follows_the_one_rule[known station]
   - [+] test_live_follows_the_one_rule[unknown webradio named]
   - [+] test_live_follows_the_one_rule[unknown webradio not named yet]
-  - [+] test_live_follows_the_one_rule[HTTP file, length not known yet]
+  - [+] test_live_follows_the_one_rule[HTTP file, length not known yet] (0.01s)
   - [+] test_live_follows_the_one_rule[HTTP file]
   - [+] test_live_follows_the_one_rule[local file]
   - [+] test_the_radio_module_is_asked_once_per_read
@@ -5733,7 +6010,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_now_playing.TestWhatAnMprisPlayerLetsThePlayerOffer**
 
   - [+] test_a_player_that_cannot_seek_offers_no_seek
-  - [+] test_one_that_can_offers_it
+  - [+] test_one_that_can_offers_it (0.01s)
   - [+] test_one_that_does_not_say_keeps_the_offer_it_had
 
 **tests.test_now_playing.TestHqplayerNaaGate**
@@ -5749,46 +6026,47 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_now_playing.TestRendererAsSource**
 
-  - [+] test_item_for_native_playing_renderer
-  - [+] test_a_cast_highresaudio_track_is_named
+  - [+] test_item_for_native_playing_renderer (0.01s)
+  - [+] test_a_google_cast_speaker_s_item_names_its_kind
+  - [+] test_a_cast_highresaudio_track_is_named (0.01s)
   - [+] test_the_codec_of_a_cast_track_is_read_as_mpds_is[http://10.0.0.42:9791/a3f9/music/Album/01%20Track.flac-FLAC] (0.01s)
-  - [+] test_the_codec_of_a_cast_track_is_read_as_mpds_is[http://192.168.1.20:8000/library/stream/Album/01.dsf?sig=abc-DSD]
+  - [+] test_the_codec_of_a_cast_track_is_read_as_mpds_is[http://192.168.1.20:8000/library/stream/Album/01.dsf?sig=abc-DSD] (0.01s)
   - [+] test_the_codec_of_a_cast_track_is_read_as_mpds_is[http://192.168.1.20:8000/highresaudio/stream/50198d00-cd23-4ea0-82b7-da1b2da89b17_cfe9636e-8d3b-4433-9258-352ddaec4d2c?mode=redirect-None] (0.01s)
-  - [+] test_a_cast_relay_track_has_the_codec_its_service_serves
-  - [+] test_a_cast_mp4_has_the_codec_its_header_names
-  - [+] test_a_cast_files_format_is_its_headers
-  - [+] test_a_cast_relay_tracks_format_is_what_its_registration_says
+  - [+] test_a_cast_relay_track_has_the_codec_its_service_serves (0.01s)
+  - [+] test_a_cast_mp4_has_the_codec_its_header_names (0.01s)
+  - [+] test_a_cast_files_format_is_its_headers (0.01s)
+  - [+] test_a_cast_relay_tracks_format_is_what_its_registration_says (0.02s)
   - [+] test_a_cast_stations_bitrate_is_its_catalogues (0.01s)
-  - [+] test_a_cast_dsd_file_is_named_by_its_rate
-  - [+] test_an_address_naming_no_readable_file_is_not_read[http://srv/stream/live]
+  - [+] test_a_cast_dsd_file_is_named_by_its_rate (0.01s)
+  - [+] test_an_address_naming_no_readable_file_is_not_read[http://srv/stream/live] (0.01s)
   - [+] test_an_address_naming_no_readable_file_is_not_read[http://srv/music/01.mp3] (0.01s)
   - [+] test_a_codec_alone_leaves_the_format_cells_empty (0.01s)
   - [+] test_live_on_a_renderer_is_ags_word_only[radio-None-True] (0.01s)
-  - [+] test_live_on_a_renderer_is_ags_word_only[radio-300.0-True]
+  - [+] test_live_on_a_renderer_is_ags_word_only[radio-300.0-True] (0.01s)
   - [+] test_live_on_a_renderer_is_ags_word_only[qobuz-0.0-False] (0.01s)
-  - [+] test_live_on_a_renderer_is_ags_word_only[None-0.0-None]
+  - [+] test_live_on_a_renderer_is_ags_word_only[None-0.0-None] (0.01s)
   - [+] test_live_on_a_renderer_is_ags_word_only[None-None-None] (0.01s)
-  - [+] test_live_on_a_renderer_is_ags_word_only[None-245.0-None]
-  - [+] test_a_cast_media_server_track_names_no_track (0.01s)
-  - [+] test_a_cast_media_server_track_names_its_server
+  - [+] test_live_on_a_renderer_is_ags_word_only[None-245.0-None] (0.01s)
+  - [+] test_a_cast_media_server_track_names_no_track (0.02s)
+  - [+] test_a_cast_media_server_track_names_its_server (0.01s)
   - [+] test_the_genre_of_a_cast_track_is_the_queues_else_asked (0.01s)
   - [+] test_no_item_when_stopped_or_unreachable (0.01s)
   - [+] test_no_item_when_no_active_renderer
-  - [+] test_paused_maps_to_paused
-  - [+] test_stopped_returns_none_by_default
-  - [+] test_cast_item_is_rebadged_with_content_identity
+  - [+] test_paused_maps_to_paused (0.01s)
+  - [+] test_stopped_returns_none_by_default (0.01s)
+  - [+] test_cast_item_is_rebadged_with_content_identity (0.01s)
   - [+] test_origin_derived_from_uri (0.03s)
-  - [+] test_control_toggle_pauses_when_playing
+  - [+] test_control_toggle_pauses_when_playing (0.01s)
   - [+] test_control_toggle_resumes_when_stopped (0.01s)
   - [+] test_control_play_pause_intents[PLAYING-pause-pause] (0.01s)
   - [+] test_control_play_pause_intents[PLAYING-play-None] (0.01s)
   - [+] test_control_play_pause_intents[STOPPED-play-resume] (0.01s)
-  - [+] test_control_play_pause_intents[STOPPED-pause-None]
-  - [+] test_control_play_pause_intents[PAUSED_PLAYBACK-play-resume]
+  - [+] test_control_play_pause_intents[STOPPED-pause-None] (0.01s)
+  - [+] test_control_play_pause_intents[PAUSED_PLAYBACK-play-resume] (0.01s)
   - [+] test_control_play_pause_intents[PAUSED_PLAYBACK-pause-None] (0.01s)
-  - [+] test_control_play_pause_intents[NO_MEDIA_PRESENT-pause-None]
-  - [+] test_control_play_pause_intents[TRANSITIONING-pause-pause] (0.01s)
-  - [+] test_control_play_pause_intents[None-pause-pause]
+  - [+] test_control_play_pause_intents[NO_MEDIA_PRESENT-pause-None] (0.01s)
+  - [+] test_control_play_pause_intents[TRANSITIONING-pause-pause] (0.02s)
+  - [+] test_control_play_pause_intents[None-pause-pause] (0.01s)
   - [+] test_control_play_pause_intents[PLAYING-toggle-pause] (0.01s)
   - [+] test_control_play_pause_intents[STOPPED-toggle-resume] (0.01s)
   - [+] test_control_next_seek_volume (0.01s)
@@ -5800,10 +6078,10 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_station_pushed_to_hqplayer_is_live_by_ags_word (0.01s)
   - [+] test_a_station_played_alone_offers_neither_next_nor_previous (0.01s)
   - [+] test_pushed_track_badged_with_content_origin
-  - [+] test_a_pushed_highresaudio_track_is_named
+  - [+] test_a_pushed_highresaudio_track_is_named (0.01s)
   - [+] test_a_playback_started_from_hqplayer_itself_names_no_track
-  - [+] test_the_cover_is_the_token_the_source_carries
-  - [+] test_without_a_token_the_art_url_then_a_lookup (0.01s)
+  - [+] test_the_cover_is_the_token_the_source_carries (0.01s)
+  - [+] test_without_a_token_the_art_url_then_a_lookup (0.02s)
   - [+] test_pushed_track_without_origin_defaults_to_library
   - [+] test_external_playback_falls_back_to_processor_active_format
 
@@ -5820,13 +6098,13 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_queue_origin_wins_for_a_media_server_cast
   - [+] test_non_http_uri_is_external_not_library
   - [+] test_unknown_http_uri_stays_external
-  - [+] test_no_uri_is_external (0.01s)
-  - [+] test_ag_proxy_url_is_still_classified_from_the_url
+  - [+] test_no_uri_is_external
+  - [+] test_ag_proxy_url_is_still_classified_from_the_url (0.01s)
 
 **tests.test_now_playing.TestTheErrorAStoppedMpdStoppedOn**
 
   - [+] test_kept_while_mpd_is_stopped_on_it
-  - [+] test_gone_once_mpd_plays_again
+  - [+] test_gone_once_mpd_plays_again (0.01s)
   - [+] test_forgotten_after_a_while
 
 **tests.test_output_queue.TestQueueOutput**
@@ -5872,11 +6150,11 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_output_queue.TestTheQueueRouteFollowsTheOutput**
 
-  - [+] test_the_box_s_queue_when_the_music_plays_on_the_box (0.17s)
-  - [+] test_the_output_s_list_when_the_music_goes_elsewhere (0.17s)
-  - [+] test_hqplayer_s_handle_asks_for_hqplayer_s_list (0.17s)
+  - [+] test_the_box_s_queue_when_the_music_plays_on_the_box (0.18s)
+  - [+] test_the_output_s_list_when_the_music_goes_elsewhere (0.19s)
+  - [+] test_hqplayer_s_handle_asks_for_hqplayer_s_list (0.18s)
   - [+] test_hqplayer_s_handle_without_hqplayer_as_the_output_is_empty (0.17s)
-  - [+] test_an_input_with_no_queue_is_not_asked_where_music_goes (0.17s)
+  - [+] test_an_input_with_no_queue_is_not_asked_where_music_goes (0.18s)
 
 **tests.test_output_queue.TestHQPlayerUpNext**
 
@@ -5921,11 +6199,11 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_output_queue.TestJumpQueue**
 
-  - [+] test_plays_the_entry_tapped_and_pre_loads_the_one_after
+  - [+] test_plays_the_entry_tapped_and_pre_loads_the_one_after (0.01s)
   - [+] test_the_last_entry_has_nothing_to_pre_load
   - [+] test_an_earlier_entry_plays_too
   - [+] test_a_place_outside_the_list_is_refused[-1]
-  - [+] test_a_place_outside_the_list_is_refused[4]
+  - [+] test_a_place_outside_the_list_is_refused[4] (0.02s)
   - [+] test_a_speaker_another_controller_took_is_refused
   - [+] test_refused_during_a_move_between_tracks
   - [+] test_a_track_the_speaker_refuses_leaves_the_list_where_it_was
@@ -5951,12 +6229,12 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_output_queue.TestTheOutputQueueTapRoute**
 
   - [+] test_a_speaker_s_track_plays (0.17s)
-  - [+] test_hqplayer_s_track_plays_and_the_players_read_it_at_once (0.61s)
-  - [+] test_a_list_that_no_longer_plays_is_a_conflict (0.17s)
+  - [+] test_hqplayer_s_track_plays_and_the_players_read_it_at_once (0.17s)
+  - [+] test_a_list_that_no_longer_plays_is_a_conflict (0.18s)
   - [+] test_a_streaming_track_on_a_speaker_needs_pro (0.17s)
-  - [+] test_a_device_that_does_not_take_it_says_why[hqplayer] (0.18s)
-  - [+] test_a_device_that_does_not_take_it_says_why[speaker] (0.17s)
-  - [+] test_an_unknown_output_is_the_caller_s_mistake (0.17s)
+  - [+] test_a_device_that_does_not_take_it_says_why[hqplayer] (0.17s)
+  - [+] test_a_device_that_does_not_take_it_says_why[speaker] (0.18s)
+  - [+] test_an_unknown_output_is_the_caller_s_mistake (0.59s)
 
 **tests.test_output_queue.TestAPlaceholderLengthIsNoLength**
 
@@ -5973,8 +6251,8 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_package_restart_owed.TestTheUnitToRestart**
 
-  - [+] test_a_key_that_is_not_its_unit_gets_its_unit
-  - [+] test_a_bare_unit_name_is_completed_as_the_actions_complete_it
+  - [+] test_a_key_that_is_not_its_unit_gets_its_unit (0.01s)
+  - [+] test_a_bare_unit_name_is_completed_as_the_actions_complete_it (0.01s)
   - [+] test_a_package_with_no_service_has_no_unit
   - [+] test_a_key_the_file_does_not_declare_has_no_unit
   - [+] test_no_services_module_no_unit
@@ -5984,13 +6262,13 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_one_its_package_stopped_is_started_again (0.01s)
   - [+] test_one_left_on_the_previous_program_is_restarted (0.01s)
-  - [+] test_one_its_package_restarted_is_not_restarted_again (0.01s)
+  - [+] test_one_its_package_restarted_is_not_restarted_again (0.02s)
   - [+] test_one_that_was_stopped_stays_stopped (0.01s)
   - [+] test_one_stopped_and_left_alone_is_left_alone (0.01s)
   - [+] test_one_off_at_boot_stays_off (0.01s)
   - [+] test_one_on_at_boot_stays_on (0.01s)
   - [+] test_boot_states_ag_never_sets_are_left_as_the_package_leaves_them[static-enabled] (0.01s)
-  - [+] test_boot_states_ag_never_sets_are_left_as_the_package_leaves_them[enabled-masked] (0.02s)
+  - [+] test_boot_states_ag_never_sets_are_left_as_the_package_leaves_them[enabled-masked] (0.01s)
   - [+] test_nothing_is_restarted_by_an_update_that_changed_nothing (0.01s)
   - [+] test_an_update_that_replaced_it_restarts_it[versions0] (0.01s)
   - [+] test_an_update_that_replaced_it_restarts_it[versions1] (0.01s)
@@ -5998,12 +6276,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_an_install_that_changed_nothing_restarts_nothing (0.01s)
   - [+] test_a_first_install_is_left_to_its_package (0.01s)
   - [+] test_an_install_does_not_turn_on_a_service_that_stood_off (0.01s)
-  - [+] test_nothing_is_done_by_a_simulation (0.01s)
+  - [+] test_nothing_is_done_by_a_simulation (0.02s)
   - [+] test_nothing_is_done_for_a_package_with_no_service (0.01s)
   - [+] test_nothing_is_done_when_systemd_could_not_say_before (0.01s)
   - [+] test_a_start_refused_is_said (0.01s)
   - [+] test_a_start_that_does_not_hold_is_said (0.01s)
-  - [+] test_a_stop_refused_is_said (0.02s)
+  - [+] test_a_stop_refused_is_said (0.01s)
   - [+] test_one_caught_as_it_stopped_counts_as_stopped (0.01s)
   - [+] test_no_version_is_read_for_a_package_with_no_service (0.01s)
 
@@ -6019,7 +6297,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_when_the_restart_was_refused (0.01s)
   - [+] test_not_to_a_service_that_does_not_run[inactive] (0.01s)
   - [+] test_not_to_a_service_that_does_not_run[failed] (0.01s)
-  - [+] test_not_to_a_service_that_does_not_run[activating] (0.01s)
+  - [+] test_not_to_a_service_that_does_not_run[activating] (0.02s)
   - [+] test_not_to_a_service_that_does_not_run[deactivating] (0.01s)
   - [+] test_said_when_systemd_cannot_say (0.01s)
   - [+] test_a_reading_that_raises_is_that_step_not_done (0.01s)
@@ -6027,16 +6305,16 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_package_restart_owed.TestTheBadgeIsTheCores**
 
-  - [+] test_the_package_says_it_after_an_operation_that_left_it (0.02s)
+  - [+] test_the_package_says_it_after_an_operation_that_left_it (0.01s)
   - [+] test_the_list_says_it_too (0.01s)
   - [+] test_it_goes_out_once_the_service_restarted_whatever_restarted_it (0.01s)
   - [+] test_it_goes_out_once_the_service_stopped (0.01s)
   - [+] test_it_is_kept_while_systemd_cannot_say (0.01s)
   - [+] test_shown_once_systemd_can_tell_after_an_operation_it_could_not (0.01s)
   - [+] test_systemd_is_asked_only_while_one_is_owed (0.01s)
-  - [+] test_a_later_update_that_changed_nothing_keeps_it (0.01s)
-  - [+] test_a_later_moment_is_never_relaxed
-  - [+] test_one_owed_while_systemd_was_asked_is_kept (0.01s)
+  - [+] test_a_later_update_that_changed_nothing_keeps_it (0.02s)
+  - [+] test_a_later_moment_is_never_relaxed (0.01s)
+  - [+] test_one_owed_while_systemd_was_asked_is_kept (0.02s)
   - [+] test_forgotten_without_a_unit_to_restart (0.01s)
 
 **tests.test_package_restart_owed.TestTheInstalledVersion**
@@ -6044,11 +6322,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_dpkg_for_an_apt_package (0.01s)
   - [+] test_the_package_name_defaults_to_its_key (0.01s)
   - [+] test_the_version_file_for_a_script_package (0.01s)
-  - [+] test_none_for_a_type_that_keeps_none
+  - [+] test_none_for_a_type_that_keeps_none (0.01s)
 
 **tests.test_packages.TestPackages**
 
-  - [+] test_route_exists (0.04s)
+  - [+] test_route_exists (0.03s)
 
 **tests.test_packages.TestRoonArchUrl**
 
@@ -6080,7 +6358,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_packages.TestOsResolverStandalone**
 
-  - [+] test_runs_standalone_without_package_context (5.28s)
+  - [+] test_runs_standalone_without_package_context (5.52s)
 
 **tests.test_packages.TestArchFallback**
 
@@ -6090,7 +6368,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_packages.TestAptDebBundle**
 
-  - [+] test_bundle_downloads_all_and_single_apt_install (0.01s)
+  - [+] test_bundle_downloads_all_and_single_apt_install
 
 **tests.test_packages.TestAptDebChecksum**
 
@@ -6107,7 +6385,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_packages.TestScriptInstallerDryRun**
 
-  - [+] test_dry_run_supported_arch_no_download
+  - [+] test_dry_run_supported_arch_no_download (0.01s)
   - [+] test_dry_run_unsupported_arch_fails
   - [+] test_dry_run_unreachable_url_returns_false
 
@@ -6115,16 +6393,16 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_the_file_is_installed_by_apt_with_its_dependencies (0.01s)
   - [+] test_its_output_is_relayed_as_it_comes_and_bounded
-  - [+] test_an_older_build_is_allowed (0.01s)
-  - [+] test_the_file_is_made_readable_by_apt
+  - [+] test_an_older_build_is_allowed
+  - [+] test_the_file_is_made_readable_by_apt (0.01s)
   - [+] test_a_failed_install_is_a_failure_with_no_repair_attempt
-  - [+] test_success_is_what_dpkg_says_not_an_exit_code (0.01s)
+  - [+] test_success_is_what_dpkg_says_not_an_exit_code
   - [+] test_dpkg_is_asked_even_when_everything_exited_zero (0.01s)
-  - [+] test_a_normal_install_logs_no_error
+  - [+] test_a_normal_install_logs_no_error (0.01s)
 
 **tests.test_packages.TestScriptInstallerNoShellInjection**
 
-  - [+] test_install_script_args_passed_as_exec_tokens (0.01s)
+  - [+] test_install_script_args_passed_as_exec_tokens (0.02s)
   - [+] test_version_check_url_validated_against_whitelist
   - [+] test_version_check_url_allowed_domain_accepted
 
@@ -6166,7 +6444,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_returns_entries_and_last_seq (0.03s)
   - [+] test_after_seq_returns_only_the_missing_lines (0.03s)
-  - [+] test_success_level_does_not_break_the_route (0.03s)
+  - [+] test_success_level_does_not_break_the_route (0.04s)
   - [+] test_unknown_package_is_404 (0.03s)
 
 **tests.test_packages.TestLogEntryFromWorkerThread**
@@ -6179,11 +6457,11 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_lines_are_relayed_as_they_arrive (0.01s)
   - [+] test_silent_by_default_so_probes_do_not_flood_the_log (0.01s)
-  - [+] test_third_party_failure_wording_is_not_promoted_to_error
+  - [+] test_third_party_failure_wording_is_not_promoted_to_error (0.01s)
   - [+] test_timeout_returns_a_verdict_instead_of_raising (1.01s)
   - [+] test_timeout_holds_when_the_command_forks (1.01s)
   - [+] test_newline_less_output_does_not_grow_without_bound (0.05s)
-  - [+] test_reading_the_log_while_a_worker_appends_never_raises (0.10s)
+  - [+] test_reading_the_log_while_a_worker_appends_never_raises (0.11s)
 
 **tests.test_packages.TestPackagesManagerCleanup**
 
@@ -6289,8 +6567,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_packages.TestASilentSourceKeepsItsLastAnswer**
 
   - [+] test_an_answer_is_recorded_with_its_question
-  - [+] test_a_silence_keeps_the_last_answer
-  - [+] test_on_arm_a_silence_keeps_ag_own_build
+  - [+] test_a_silence_keeps_the_last_answer (0.01s)
+  - [+] test_on_arm_a_silence_keeps_ag_own_build (0.01s)
   - [+] test_on_arm_ag_own_build_outlives_the_five_days
   - [+] test_a_script_package_keeps_its_last_answer
   - [+] test_a_no_is_kept_too
@@ -6331,8 +6609,8 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_only_self_sourced_installers_are_asked
   - [+] test_one_vendor_failing_does_not_sink_the_others
-  - [+] test_the_installers_answer_is_the_one_shown
-  - [+] test_apt_is_asked_only_about_what_a_repository_publishes
+  - [+] test_the_installers_answer_is_the_one_shown (0.01s)
+  - [+] test_apt_is_asked_only_about_what_a_repository_publishes (0.01s)
   - [+] test_the_remembered_offer_is_the_sources_not_apts (0.06s)
   - [+] test_the_daily_check_remembers_no_stand_in
 
@@ -6382,10 +6660,10 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_packages.TestAptListsAreRefreshedBeforeBeingRead**
 
-  - [+] test_fresh_lists_are_left_alone
-  - [+] test_stale_lists_are_refreshed
+  - [+] test_fresh_lists_are_left_alone (0.01s)
+  - [+] test_stale_lists_are_refreshed (0.01s)
   - [+] test_the_invocation_matches_what_sudoers_grants
-  - [+] test_a_box_with_no_lists_at_all_refreshes
+  - [+] test_a_box_with_no_lists_at_all_refreshes (0.02s)
   - [+] test_a_hung_mirror_does_not_hold_the_caller (0.06s)
   - [+] test_one_broken_source_does_not_abandon_the_check
   - [+] test_an_explicit_check_refreshes_first
@@ -6440,7 +6718,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_apt_repo_install_and_update_keep_it (0.01s)
   - [+] test_a_single_deb_keeps_it (0.01s)
-  - [+] test_the_bundle_keeps_it
+  - [+] test_the_bundle_keeps_it (0.01s)
 
 **tests.test_packages.TestOnlyOneAptRefreshAtATime**
 
@@ -6448,7 +6726,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_packages.TestAnUnknownVerdictIsEventuallyRetried**
 
-  - [+] test_a_full_reprobe_is_triggered
+  - [+] test_a_full_reprobe_is_triggered (0.01s)
   - [+] test_a_kept_answer_is_asked_again (0.01s)
   - [+] test_a_clean_box_pays_nothing
 
@@ -6490,7 +6768,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_takes_the_newest_when_nothing_is_installed
   - [+] test_refuses_rather_than_crossing_lines
   - [+] test_the_line_is_held_per_architecture
-  - [+] test_package_name_comes_from_the_config
+  - [+] test_package_name_comes_from_the_config (0.01s)
 
 **tests.test_packages.TestInstalledVersionReader**
 
@@ -6531,7 +6809,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_packages.TestAvailableVersionLookupIsOptional**
 
-  - [+] test_false_asks_neither_apt_nor_the_vendor
+  - [+] test_false_asks_neither_apt_nor_the_vendor (0.01s)
 
 **tests.test_packages.TestPinMajorReachesTheInstaller**
 
@@ -6543,7 +6821,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_pair_outranks_what_is_installed
   - [+] test_falls_back_to_the_installed_line_when_the_pair_is_silent
   - [+] test_a_failing_pair_lookup_does_not_fail_the_check
-  - [+] test_the_pair_is_ignored_when_the_package_is_not_pinned
+  - [+] test_the_pair_is_ignored_when_the_package_is_not_pinned (0.01s)
 
 **tests.test_packages.TestMajorProviderWiring**
 
@@ -6571,7 +6849,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_packages.TestUpdateNotificationsSkipARepairDowngrade**
 
-  - [+] test_a_newer_version_is_announced
+  - [+] test_a_newer_version_is_announced (0.01s)
   - [+] test_an_older_version_is_not (0.01s)
   - [+] test_an_unreadable_pair_wakes_nobody
 
@@ -6632,15 +6910,15 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_plain_uninstall_does_not_purge
   - [+] test_purge_is_asked_for_explicitly
   - [+] test_purging_warns_that_data_goes
-  - [+] test_every_installer_accepts_the_flag
+  - [+] test_every_installer_accepts_the_flag (0.01s)
 
 **tests.test_packages.TestVersionChoice**
 
   - [+] test_it_offers_the_newest_build_of_each_major_line
-  - [+] test_a_line_whose_header_cannot_be_read_is_undecided_not_hidden
-  - [+] test_each_line_carries_its_dependency_verdict (0.01s)
-  - [+] test_every_line_is_judged_in_a_single_apt_pass (0.01s)
-  - [+] test_superseded_builds_are_left_out
+  - [+] test_a_line_whose_header_cannot_be_read_is_undecided_not_hidden (0.01s)
+  - [+] test_each_line_carries_its_dependency_verdict (0.02s)
+  - [+] test_every_line_is_judged_in_a_single_apt_pass (0.02s)
+  - [+] test_superseded_builds_are_left_out (0.01s)
   - [+] test_a_four_component_version_is_understood
   - [+] test_it_offers_only_what_this_architecture_can_run
   - [+] test_a_vendor_it_cannot_reach_offers_nothing_rather_than_raise
@@ -6656,15 +6934,15 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_it_returns_the_licence_the_install_would_skip (0.01s)
   - [+] test_a_body_delivered_in_pieces_is_read_to_the_end (0.01s)
-  - [+] test_a_control_member_past_the_first_slice_is_fetched_in_full (0.11s)
+  - [+] test_a_control_member_past_the_first_slice_is_fetched_in_full (0.12s)
   - [+] test_a_server_that_ignores_the_range_is_unreadable_not_empty (0.01s)
   - [+] test_a_package_with_nothing_to_show_says_so (0.01s)
   - [+] test_an_unreachable_vendor_is_unreadable_not_empty
-  - [+] test_the_header_is_asked_for_once_per_url (0.01s)
+  - [+] test_the_header_is_asked_for_once_per_url (0.02s)
 
 **tests.test_packages.TestVersionChoiceThroughTheManager**
 
-  - [+] test_a_package_that_offers_the_choice_lists_its_lines
+  - [+] test_a_package_that_offers_the_choice_lists_its_lines (0.01s)
   - [+] test_a_line_that_cannot_install_is_not_offered_but_explained
   - [+] test_a_line_that_could_not_be_checked_is_still_offered
   - [+] test_a_package_that_does_not_is_not_even_asked
@@ -6748,24 +7026,24 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_card_gets_back_what_it_showed[through-uninstall-installed-installed] (0.01s)
   - [+] test_the_card_gets_back_what_it_showed[fails-install-not_installed-not_installed] (0.01s)
   - [+] test_the_card_gets_back_what_it_showed[fails-update-installed-installed] (0.01s)
-  - [+] test_the_card_gets_back_what_it_showed[fails-uninstall-installed-installed] (0.01s)
+  - [+] test_the_card_gets_back_what_it_showed[fails-uninstall-installed-installed] (0.02s)
   - [+] test_the_card_gets_back_what_it_showed[raises-install-not_installed-not_installed] (0.01s)
   - [+] test_the_card_gets_back_what_it_showed[raises-update-installed-installed] (0.01s)
   - [+] test_the_card_gets_back_what_it_showed[raises-uninstall-installed-installed] (0.01s)
-  - [+] test_a_repaired_failure_is_not_shown_again_after_a_simulation[True-install] (0.02s)
+  - [+] test_a_repaired_failure_is_not_shown_again_after_a_simulation[True-install] (0.01s)
   - [+] test_a_repaired_failure_is_not_shown_again_after_a_simulation[True-update] (0.01s)
   - [+] test_a_repaired_failure_is_not_shown_again_after_a_simulation[True-uninstall] (0.01s)
   - [+] test_a_repaired_failure_is_not_shown_again_after_a_simulation[False-install] (0.01s)
-  - [+] test_a_repaired_failure_is_not_shown_again_after_a_simulation[False-update] (0.01s)
+  - [+] test_a_repaired_failure_is_not_shown_again_after_a_simulation[False-update] (0.02s)
   - [+] test_a_repaired_failure_is_not_shown_again_after_a_simulation[False-uninstall] (0.01s)
   - [+] test_a_repaired_failure_is_not_shown_again_after_a_refusal[install] (0.01s)
-  - [+] test_a_repaired_failure_is_not_shown_again_after_a_refusal[update] (0.01s)
+  - [+] test_a_repaired_failure_is_not_shown_again_after_a_refusal[update] (0.02s)
   - [+] test_the_answer_says_the_steps_went_through[install] (0.01s)
   - [+] test_the_answer_says_the_steps_went_through[update] (0.01s)
   - [+] test_the_answer_says_the_steps_went_through[uninstall] (0.01s)
   - [+] test_the_answer_says_a_step_failed (0.01s)
   - [+] test_a_simulated_purge_says_what_it_would_delete[True] (0.01s)
-  - [+] test_a_simulated_purge_says_what_it_would_delete[False] (0.02s)
+  - [+] test_a_simulated_purge_says_what_it_would_delete[False] (0.01s)
   - [+] test_the_log_ends_on_the_answer[True] (0.01s)
   - [+] test_the_log_ends_on_the_answer[False] (0.01s)
   - [+] test_every_installer_type_is_simulated_below
@@ -6813,7 +7091,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_performance.TestSetCpuGovernorReview**
 
   - [+] test_unknown_cpu_id_returns_error_not_raise
-  - [+] test_write_cpu_file_uses_async_sudo_tee
+  - [+] test_write_cpu_file_uses_async_sudo_tee (0.01s)
 
 **tests.test_performance.TestLatencyPercentilesAreMeasured**
 
@@ -6830,7 +7108,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_performance.TestIperf3ServerTakesAPort**
 
   - [+] test_the_port_typed_goes_in_its_own_option
-  - [+] test_an_address_alone_leaves_the_port_to_iperf3
+  - [+] test_an_address_alone_leaves_the_port_to_iperf3 (0.01s)
   - [+] test_an_ipv6_address_with_its_port
   - [+] test_what_names_no_server_is_refused_before_the_test[]
   - [+] test_what_names_no_server_is_refused_before_the_test[   ]
@@ -6843,7 +7121,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_what_names_no_server_is_refused_before_the_test[[::1]
   - [+] test_what_names_no_server_is_refused_before_the_test[[]]
   - [+] test_a_bare_ipv6_address_is_accepted
-  - [+] test_the_route_answers_422_for_a_port_that_is_not_one (0.03s)
+  - [+] test_the_route_answers_422_for_a_port_that_is_not_one (0.04s)
 
 **tests.test_performance.TestAnEndedTestIsForgotten**
 
@@ -6866,7 +7144,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_thread_that_ends_while_read_is_skipped
   - [+] test_reset_on_fork_is_not_taken_for_another_policy
   - [+] test_this_process_is_read_for_real
-  - [+] test_the_monitor_says_which_threads_it_read (0.01s)
+  - [+] test_the_monitor_says_which_threads_it_read
 
 **tests.test_pipeline_broadcast.TestContentHash**
 
@@ -6886,7 +7164,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_nothing_published_meanwhile_is_lost
   - [+] test_a_subscriber_that_does_not_ask_gets_none (0.06s)
   - [+] test_forget_drops_it (0.06s)
-  - [+] test_the_monitor_retains_what_it_publishes_and_forgets_it_when_it_stops (0.01s)
+  - [+] test_the_monitor_retains_what_it_publishes_and_forgets_it_when_it_stops
 
 **tests.test_pipeline_broadcast.TestTheDashboardStream**
 
@@ -6912,15 +7190,15 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_pipeline_controllers.TestOneQuestionPerPlay**
 
   - [+] test_asked_once_while_the_play_lasts (0.01s)
-  - [+] test_asked_again_for_a_new_play_of_the_same_track
-  - [+] test_asked_again_while_the_answer_is_unknown
+  - [+] test_asked_again_for_a_new_play_of_the_same_track (0.01s)
+  - [+] test_asked_again_while_the_answer_is_unknown (0.01s)
   - [+] test_the_app_keeps_its_state_while_the_question_runs (0.01s)
   - [+] test_dark_while_asked_with_nothing_before
 
 **tests.test_pipeline_controllers.TestTheOtherApps**
 
   - [+] test_an_app_commanding_mpd_itself_is_lit_as_before
-  - [+] test_a_renderer_no_app_commands_is_never_asked (0.01s)
+  - [+] test_a_renderer_no_app_commands_is_never_asked
 
 **tests.test_pipeline_controllers.TestTheChainRule**
 
@@ -6961,24 +7239,48 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_pipeline_network_interfaces.TestTheBuilder**
 
   - [+] test_it_uses_what_the_pass_read_even_once_expired (0.16s)
-  - [+] test_every_call_hands_it_the_reading (0.04s)
+  - [+] test_every_call_hands_it_the_reading (0.03s)
 
 **tests.test_pipeline_network_interfaces.TestABuildOfThePipeline**
 
   - [+] test_the_wifi_link_is_read_once_and_reaches_the_node (0.07s)
   - [+] test_builds_at_the_same_moment_start_one_iw (0.07s)
 
+**tests.test_pipeline_network_speaker.TestTheSpeakerInTheChain**
+
+  - [+] test_nothing_without_a_selected_speaker
+  - [+] test_nothing_without_a_streamer_to_draw_it_from
+  - [+] test_a_track_the_box_serves_flows_from_the_streamer
+  - [+] test_a_station_the_speaker_fetches_itself_bypasses_the_box
+  - [+] test_paused_it_shows_what_it_holds_and_nothing_flows
+  - [+] test_selected_and_silent_it_is_drawn_inactive[kw0]
+  - [+] test_selected_and_silent_it_is_drawn_inactive[kw1]
+  - [+] test_selected_and_silent_it_is_drawn_inactive[kw2]
+  - [+] test_a_upnp_renderer_is_drawn_the_same_way_under_its_own_name
+
+**tests.test_pipeline_network_speaker.TestFetchesFromBox**
+
+  - [+] test_the_box_serves_its_relays_and_its_library[status0-True]
+  - [+] test_the_box_serves_its_relays_and_its_library[status1-True]
+  - [+] test_the_box_serves_its_relays_and_its_library[status2-False]
+  - [+] test_the_box_serves_its_relays_and_its_library[status3-False]
+  - [+] test_the_box_serves_its_relays_and_its_library[None-False]
+
+**tests.test_pipeline_network_speaker.TestTheChainFollowsTheSpeaker**
+
+  - [+] test_a_change_rebuilds_a_heartbeat_does_not (0.06s)
+
 **tests.test_pipeline_remote_probes.TestRoonServerAddress**
 
   - [+] test_probed_once_per_period
   - [+] test_a_server_that_does_not_answer_is_kept_too
   - [+] test_probed_again_once_the_period_is_over (0.31s)
-  - [+] test_no_address_is_not_probed
+  - [+] test_no_address_is_not_probed (0.01s)
 
 **tests.test_pipeline_remote_probes.TestRoonServerThroughTheClient**
 
   - [+] test_asked_at_every_build
-  - [+] test_a_core_coming_back_is_seen_at_the_next_build
+  - [+] test_a_core_coming_back_is_seen_at_the_next_build (0.01s)
   - [+] test_a_core_stopping_is_seen_at_the_next_build
   - [+] test_the_address_kept_from_before_the_client_answered_is_not_served
 
@@ -7011,7 +7313,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_installed_says_whether_it_runs_missing_says_nothing_more
   - [+] test_installed_and_stopped_reads_not_running
-  - [+] test_a_masked_unit_is_installed (0.01s)
+  - [+] test_a_masked_unit_is_installed
   - [+] test_the_units_asked_by_their_full_name_in_one_call_each
   - [+] test_nothing_is_asked_about_running_what_is_not_installed
   - [+] test_a_reading_that_failed_is_not_a_missing_package
@@ -7034,7 +7336,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_pipeline_systemd_reads.TestABuildOfThePipeline**
 
-  - [+] test_asks_systemd_only_about_the_units_the_topology_declares
+  - [+] test_asks_systemd_only_about_the_units_the_topology_declares (0.01s)
 
 **tests.test_pipeline_systemd_reads.TestTheBoxPlayersAsked**
 
@@ -7062,9 +7364,9 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_stream_is_http_1_0_with_no_length_and_ends_with_the_connection[asyncio]
   - [+] test_a_stream_is_http_1_0_with_no_length_and_ends_with_the_connection[uvloop]
   - [+] test_it_carries_the_headers_of_the_program_that_held[asyncio]
-  - [+] test_it_carries_the_headers_of_the_program_that_held[uvloop]
-  - [+] test_head_answers_the_shape_and_no_body[asyncio]
-  - [+] test_head_answers_the_shape_and_no_body[uvloop]
+  - [+] test_it_carries_the_headers_of_the_program_that_held[uvloop] (0.01s)
+  - [+] test_head_answers_the_shape_and_no_body[asyncio] (0.01s)
+  - [+] test_head_answers_the_shape_and_no_body[uvloop] (0.01s)
   - [+] test_a_body_handed_with_a_head_is_closed_unread[asyncio]
   - [+] test_a_body_handed_with_a_head_is_closed_unread[uvloop]
   - [+] test_an_error_says_why_with_its_length[asyncio]
@@ -7076,7 +7378,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_the_body_goes_out_in_whole_blocks_after_its_first_piece[asyncio]
   - [+] test_the_body_goes_out_in_whole_blocks_after_its_first_piece[uvloop]
-  - [+] test_the_first_piece_does_not_wait_for_a_block[asyncio]
+  - [+] test_the_first_piece_does_not_wait_for_a_block[asyncio] (0.01s)
   - [+] test_the_first_piece_does_not_wait_for_a_block[uvloop]
 
 **tests.test_plain_stream_server.TestWhatItRefuses**
@@ -7085,7 +7387,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_only_get_and_head[uvloop]
   - [+] test_a_request_it_cannot_read[asyncio]
   - [+] test_a_request_it_cannot_read[uvloop]
-  - [+] test_a_request_too_large[asyncio]
+  - [+] test_a_request_too_large[asyncio] (0.01s)
   - [+] test_a_request_too_large[uvloop]
   - [+] test_a_connection_that_says_nothing_is_closed[asyncio] (0.21s)
   - [+] test_a_connection_that_says_nothing_is_closed[uvloop] (0.21s)
@@ -7098,7 +7400,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_client_that_stops_reading_is_let_go[uvloop] (0.32s)
   - [+] test_a_client_that_leaves_ends_its_stream[asyncio] (0.13s)
   - [+] test_a_client_that_leaves_ends_its_stream[uvloop] (0.16s)
-  - [+] test_a_failing_source_ends_its_stream_with_what_it_sent[asyncio] (0.01s)
+  - [+] test_a_failing_source_ends_its_stream_with_what_it_sent[asyncio] (0.02s)
   - [+] test_a_failing_source_ends_its_stream_with_what_it_sent[uvloop]
   - [+] test_a_handler_that_fails_costs_its_connection_only[asyncio] (0.01s)
   - [+] test_a_handler_that_fails_costs_its_connection_only[uvloop] (0.01s)
@@ -7107,8 +7409,8 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_stop_ends_every_stream_and_stops_listening[asyncio] (0.01s)
   - [+] test_stop_ends_every_stream_and_stops_listening[uvloop] (0.01s)
-  - [+] test_a_port_taken_gives_way_to_a_free_one[asyncio] (0.01s)
-  - [+] test_a_port_taken_gives_way_to_a_free_one[uvloop]
+  - [+] test_a_port_taken_gives_way_to_a_free_one[asyncio] (0.02s)
+  - [+] test_a_port_taken_gives_way_to_a_free_one[uvloop] (0.01s)
   - [+] test_a_stop_before_any_start_does_nothing[asyncio]
   - [+] test_a_stop_before_any_start_does_nothing[uvloop]
 
@@ -7136,7 +7438,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_player.TestBuildStateSignalPathEnrichment**
 
   - [+] test_connector_inserted_before_dac (0.01s)
-  - [+] test_no_renderer_step_when_no_active_service (0.01s)
+  - [+] test_no_renderer_step_when_no_active_service (0.02s)
   - [+] test_source_prepended_from_origin (0.01s)
   - [+] test_full_chain_no_renderer (0.01s)
   - [+] test_radio_shows_canonical_label_not_station_name (0.01s)
@@ -7149,18 +7451,18 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_player.TestTheSpeakerIsReachedOverTheNetwork**
 
-  - [+] test_a_streaming_service_goes_through_the_box[qobuz-/qobuz/stream/391691853-Qobuz] (0.01s)
+  - [+] test_a_streaming_service_goes_through_the_box[qobuz-/qobuz/stream/391691853-Qobuz] (0.02s)
   - [+] test_a_streaming_service_goes_through_the_box[tidal-/tidal/stream/77646168-Tidal] (0.01s)
   - [+] test_a_streaming_service_goes_through_the_box[highresaudio-/highresaudio/stream/abc-123-HIGHRESAUDIO] (0.01s)
   - [+] test_a_file_of_the_library_goes_through_the_box (0.01s)
-  - [+] test_a_media_server_reaches_the_speaker_straight (0.02s)
+  - [+] test_a_media_server_reaches_the_speaker_straight (0.01s)
   - [+] test_a_station_reaches_the_speaker_straight (0.01s)
   - [+] test_a_service_address_the_box_does_not_relay_puts_no_box (0.01s)
   - [+] test_what_ag_did_not_send_puts_no_box[NOT_IMPLEMENTED] (0.01s)
   - [+] test_what_ag_did_not_send_puts_no_box[http://192.0.2.20:8001/qobuz/stream/391691853] (0.01s)
   - [+] test_what_ag_did_not_send_puts_no_box[http://192.0.2.10:8001/library/stream/Miles%20Davis/01.flac?sig=0a1b&amp;x=1] (0.01s)
   - [+] test_the_box_is_named_as_the_topology_names_it (0.01s)
-  - [+] test_a_box_the_topology_does_not_single_out_is_this_box[None] (0.01s)
+  - [+] test_a_box_the_topology_does_not_single_out_is_this_box[None] (0.02s)
   - [+] test_a_box_the_topology_does_not_single_out_is_this_box[devices1] (0.01s)
   - [+] test_a_box_the_topology_does_not_single_out_is_this_box[devices2] (0.01s)
   - [+] test_a_box_the_topology_does_not_single_out_is_this_box[devices3] (0.01s)
@@ -7203,10 +7505,10 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_player.TestInputsListed**
 
-  - [+] test_only_the_inputs_are_asked_about
+  - [+] test_only_the_inputs_are_asked_about (0.02s)
   - [+] test_a_missing_input_is_left_out_an_installed_one_says_if_it_runs
   - [+] test_a_running_input_says_so
-  - [+] test_a_reading_that_failed_hides_no_input
+  - [+] test_a_reading_that_failed_hides_no_input (0.01s)
   - [+] test_an_input_that_plays_is_kept_whatever_an_old_reading_says
   - [+] test_only_an_input_is_ever_left_out
   - [+] test_the_published_state_carries_it[False] (0.01s)
@@ -7221,7 +7523,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_each_source_carries_what_its_item_says[True]
   - [+] test_each_source_carries_what_its_item_says[False]
-  - [+] test_each_source_carries_what_its_item_says[None] (0.01s)
+  - [+] test_each_source_carries_what_its_item_says[None]
   - [+] test_a_source_that_plays_nothing_says_nothing_of_it
   - [+] test_a_player_without_a_rule_leaves_it_unknown (0.01s)
   - [+] test_the_state_carries_what_plays (0.01s)
@@ -7267,11 +7569,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_stopped_mpd_takes_the_intents[pause] (0.16s)
   - [+] test_stopped_mpd_is_not_reached_while_hqplayer_is_the_output (0.01s)
   - [+] test_a_stopped_player_that_is_no_mpd_is_not_reached (0.01s)
-  - [+] test_stopped_mpd_takes_nothing_else[set_volume-40]
-  - [+] test_stopped_mpd_takes_nothing_else[next-None] (0.01s)
-  - [+] test_stopped_mpd_takes_nothing_else[prev-None]
+  - [+] test_stopped_mpd_takes_nothing_else[set_volume-40] (0.01s)
+  - [+] test_stopped_mpd_takes_nothing_else[next-None] (0.02s)
+  - [+] test_stopped_mpd_takes_nothing_else[prev-None] (0.01s)
   - [+] test_stopped_mpd_takes_nothing_else[seek-30] (0.01s)
-  - [+] test_unknown_source_returns_false
+  - [+] test_unknown_source_returns_false (0.01s)
   - [+] test_no_source_resolves_active (0.16s)
 
 **tests.test_player.TestPlayer**
@@ -7282,7 +7584,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_change_of_content_source_alone_is_published
   - [+] test_the_source_fingerprint_follows_the_content_source
   - [+] test_a_change_of_track_alone_is_published
-  - [+] test_origins_returns_all_known_keys (0.03s)
+  - [+] test_origins_returns_all_known_keys (0.02s)
   - [+] test_sleep_timer_get (0.02s)
 
 **tests.test_player.TestGetOutputs**
@@ -7303,18 +7605,19 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_player.TestControlIdRouting**
 
   - [+] test_control_id_wins_over_source_id (0.01s)
-  - [+] test_rebadged_item_found_by_control_id
-  - [+] test_source_id_fallback_dispatches_driver_handle
-  - [+] test_stopped_renderer_still_controllable_by_handle
+  - [+] test_rebadged_item_found_by_control_id (0.01s)
+  - [+] test_source_id_fallback_dispatches_driver_handle (0.01s)
+  - [+] test_stopped_renderer_still_controllable_by_handle (0.01s)
 
 **tests.test_player.TestBuildOutputs**
 
-  - [+] test_local_only_when_no_renderer_selected
+  - [+] test_local_only_when_no_renderer_selected (0.01s)
   - [+] test_selected_renderer_carries_state_and_wins_active (0.01s)
-  - [+] test_the_error_a_stopped_mpd_stopped_on_reaches_the_local_output
+  - [+] test_a_selected_cast_speaker_is_an_output_of_its_kind (0.01s)
+  - [+] test_the_error_a_stopped_mpd_stopped_on_reaches_the_local_output (0.02s)
   - [+] test_a_playing_output_does_not_take_a_stopped_mpds_error (0.01s)
   - [+] test_stopped_selected_renderer_visible_in_outputs (0.01s)
-  - [+] test_unreachable_renderer_kept_with_unknown_state_local_active
+  - [+] test_unreachable_renderer_kept_with_unknown_state_local_active (0.01s)
   - [+] test_playing_local_wins_over_an_idle_renderer (0.01s)
   - [+] test_a_local_error_stays_visible_when_the_renderer_is_idle
   - [+] test_a_playing_renderer_still_wins_over_local (0.01s)
@@ -7325,13 +7628,13 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_player.TestDsdRekeyOnDriver**
 
-  - [+] test_dsd_start_on_cast_skips_software_forcing
+  - [+] test_dsd_start_on_cast_skips_software_forcing (0.01s)
 
 **tests.test_player.TestOutputErrorSurfacing**
 
   - [+] test_busy_dac_error_lands_on_the_local_output
   - [+] test_no_error_in_the_normal_case (0.01s)
-  - [+] test_error_from_a_non_local_item_is_ignored
+  - [+] test_error_from_a_non_local_item_is_ignored (0.01s)
   - [+] test_a_failed_hqplayer_push_is_explained_with_no_item_left (0.01s)
   - [+] test_an_engine_error_still_wins_over_the_hqplayer_verdict
   - [+] test_an_unreachable_speaker_says_so_instead_of_going_quiet (0.01s)
@@ -7343,12 +7646,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_handle_is_derived_from_outputs_after_a_core_restart
   - [+] test_handle_is_derived_after_another_source_played
   - [+] test_the_local_output_points_play_at_the_box_mpd
-  - [+] test_the_last_source_decides[src_mpd-src_mpd]
+  - [+] test_the_last_source_decides[src_mpd-src_mpd] (0.01s)
   - [+] test_the_last_source_decides[src_shairport-sync-None]
-  - [+] test_the_last_source_decides[src_mono-sgen-None] (0.01s)
-  - [+] test_no_handle_while_hqplayer_is_the_output
-  - [+] test_no_handle_without_an_mpd (0.01s)
-  - [+] test_the_selected_output_still_shows_its_name_while_idle
+  - [+] test_the_last_source_decides[src_mono-sgen-None]
+  - [+] test_no_handle_while_hqplayer_is_the_output (0.01s)
+  - [+] test_no_handle_without_an_mpd
+  - [+] test_the_selected_output_still_shows_its_name_while_idle (0.01s)
 
 **tests.test_player.TestControlPublishesTruth**
 
@@ -7377,7 +7680,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_an_empty_reading_asks_mpd
   - [+] test_mpd_still_on_a_dsd_file_is_not_over
   - [+] test_an_unreachable_mpd_is_unknown_not_over
-  - [+] test_no_mpd_at_all_does_not_strand_the_levels (0.01s)
+  - [+] test_no_mpd_at_all_does_not_strand_the_levels
   - [+] test_without_proof_nothing_is_written_and_nothing_is_forgotten
 
 **tests.test_player.TestBuildStateVolumeOnDsd**
@@ -7406,7 +7709,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_dsd_of_the_48_khz_family[768000:dsd:2-768000]
   - [+] test_mpd_s_long_name_of_a_44_1_khz_dsd_is_the_same_format
   - [+] test_a_mono_stream
-  - [+] test_what_the_meter_cannot_read[None]
+  - [+] test_what_the_meter_cannot_read[None] (0.01s)
   - [+] test_what_the_meter_cannot_read[]
   - [+] test_what_the_meter_cannot_read[44100:12:2]
   - [+] test_what_the_meter_cannot_read[44100:16]
@@ -7442,7 +7745,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_player_levels.TestWindows**
 
-  - [+] test_pcm
+  - [+] test_pcm (0.01s)
   - [+] test_dsd_groups_read_near_the_sampled_rate
 
 **tests.test_player_levels.TestPcmLevels**
@@ -7451,9 +7754,9 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_sine_of_known_level[96000:24:2] (0.01s)
   - [+] test_a_sine_of_known_level[192000:24:2] (0.01s)
   - [+] test_a_sine_of_known_level[384000:32:2] (0.02s)
-  - [+] test_a_sine_of_known_level[48000:f:2]
+  - [+] test_a_sine_of_known_level[48000:f:2] (0.01s)
   - [+] test_silence_is_none
-  - [+] test_mono_gives_its_level_twice (0.01s)
+  - [+] test_mono_gives_its_level_twice
   - [+] test_channels_after_the_second_are_left_out
   - [+] test_full_scale_is_zero
 
@@ -7505,7 +7808,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_mpd_out_of_reach
   - [+] test_a_pipe_mpd_has_not_made (0.01s)
   - [+] test_mpd_gone_closes_the_pipe (0.01s)
-  - [+] test_bytes_before_the_format_wait_for_it (0.01s)
+  - [+] test_bytes_before_the_format_wait_for_it (0.02s)
   - [+] test_the_copy_left_on_by_a_stopped_core_is_turned_off (0.01s)
   - [+] test_not_while_a_session_runs
   - [+] test_a_screen_that_reads_slowly_loses_its_oldest
@@ -7517,7 +7820,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_another_mpd_s_events_are_not_the_meter_s
   - [+] test_a_format_mpd_does_not_say_is_not_asked_at_every_tick (0.02s)
   - [+] test_dsd_of_the_48_khz_family (0.01s)
-  - [+] test_under_ag_s_dsd_to_pcm_the_copy_is_read_in_32_bits (0.01s)
+  - [+] test_under_ag_s_dsd_to_pcm_the_copy_is_read_in_32_bits (0.02s)
   - [+] test_turned_on_during_playback_the_card_is_looked_at_at_once (0.01s)
   - [+] test_the_card_is_found_before_the_copy_is_turned_on (0.01s)
   - [+] test_a_stop_mpd_did_not_hear_is_made_when_mpd_is_back (0.01s)
@@ -7570,18 +7873,18 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_player_watch.TestWhatTheWatchReads**
 
-  - [+] test_for_a_screen_it_reads_the_diagram_too_and_asks_nothing_else
+  - [+] test_for_a_screen_it_reads_the_diagram_too_and_asks_nothing_else (0.01s)
   - [+] test_a_subscriber_of_the_player_channel_is_followed_like_a_screen (0.01s)
-  - [+] test_an_uncounted_subscriber_of_the_player_channel_is_not
-  - [+] test_a_subscriber_of_another_channel_is_not (0.01s)
-  - [+] test_with_no_screen_and_nothing_to_protect_it_reads_nothing
+  - [+] test_an_uncounted_subscriber_of_the_player_channel_is_not (0.01s)
+  - [+] test_a_subscriber_of_another_channel_is_not
+  - [+] test_with_no_screen_and_nothing_to_protect_it_reads_nothing (0.01s)
   - [+] test_while_dsd_plays_it_reads_every_second_without_the_diagram (0.01s)
   - [+] test_hqplayer_playing_here_keeps_it_reading (0.01s)
   - [+] test_a_roon_endpoint_running_here_keeps_it_reading[roonbridge.service] (0.01s)
-  - [+] test_a_roon_endpoint_running_here_keeps_it_reading[roonserver.service]
+  - [+] test_a_roon_endpoint_running_here_keeps_it_reading[roonserver.service] (0.01s)
   - [+] test_a_roon_endpoint_that_failed_does_not
   - [+] test_a_bus_that_cannot_answer_keeps_it_reading (0.01s)
-  - [+] test_no_bus_at_all_keeps_it_reading
+  - [+] test_no_bus_at_all_keeps_it_reading (0.01s)
 
 **tests.test_player_watch.TestTheLastScreenLeaving**
 
@@ -7595,7 +7898,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_pause_nothing_wakes_lasts_its_time (0.06s)
   - [+] test_a_screen_joining_wakes_it_and_makes_sure_it_runs
   - [+] test_a_dsd_start_the_watch_finds_itself_does_not_wake_it (0.01s)
-  - [+] test_mpd_starting_a_dsd_file_wakes_it[dsd-starts] (0.01s)
+  - [+] test_mpd_starting_a_dsd_file_wakes_it[dsd-starts] (0.02s)
   - [+] test_mpd_starting_a_dsd_file_wakes_it[pcm] (0.01s)
   - [+] test_mpd_starting_a_dsd_file_wakes_it[dsd-goes-on] (0.01s)
   - [+] test_its_listeners_learn_what_it_sees (0.01s)
@@ -7619,7 +7922,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_player_watch.TestAGenreArrivingLate**
 
-  - [+] test_the_sources_are_read_again_and_the_state_published
+  - [+] test_the_sources_are_read_again_and_the_state_published (0.01s)
   - [+] test_a_read_that_fails_is_dropped_quietly
   - [+] test_a_read_older_than_the_last_publish_is_not_published
   - [+] test_the_module_wires_the_player_to_the_genres_and_the_codecs (0.02s)
@@ -7632,19 +7935,21 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_player_watch.TestAPackageChange**
 
-  - [+] test_an_install_or_a_removal_refreshes_the_inputs_at_once (0.01s)
-  - [+] test_another_dashboard_event_forgets_nothing (0.51s)
+  - [+] test_an_install_or_a_removal_refreshes_the_inputs_at_once
+  - [+] test_another_dashboard_event_forgets_nothing (0.52s)
+  - [+] test_a_network_speaker_s_change_refreshes_the_player[renderer_status] (0.05s)
+  - [+] test_a_network_speaker_s_change_refreshes_the_player[cast_renderer_status] (0.04s)
 
 **tests.test_player_watch.TestTheSleepTimer**
 
-  - [+] test_it_reads_the_state_now_not_the_last_one_published
-  - [+] test_it_pauses_never_toggles
+  - [+] test_it_reads_the_state_now_not_the_last_one_published (0.02s)
+  - [+] test_it_pauses_never_toggles (0.04s)
   - [+] test_a_read_that_fails_leaves_the_last_state_to_decide (0.01s)
 
 **tests.test_player_watch.TestThePipelineWithoutItsDiagram**
 
-  - [+] test_a_build_without_topology_does_not_lay_the_diagram_out
-  - [+] test_now_playing_hands_the_choice_down
+  - [+] test_a_build_without_topology_does_not_lay_the_diagram_out (0.01s)
+  - [+] test_now_playing_hands_the_choice_down (0.01s)
   - [+] test_without_the_diagram_the_last_connector_stands (0.01s)
 
 **tests.test_post_install.TestDeclaration**
@@ -7663,7 +7968,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_post_install.TestRunnerForReal**
 
-  - [+] test_it_returns_the_exit_code_and_the_output
+  - [+] test_it_returns_the_exit_code_and_the_output (0.01s)
   - [+] test_input_reaches_the_command
   - [+] test_without_input_stdin_is_closed
   - [+] test_a_command_that_hangs_is_given_up (0.21s)
@@ -7703,7 +8008,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_an_account_is_saved_readable_by_the_core_only[tidal]
   - [+] test_an_account_is_saved_readable_by_the_core_only[highresaudio]
   - [+] test_an_account_saved_over_one_readable_by_everyone_becomes_private[qobuz]
-  - [+] test_an_account_saved_over_one_readable_by_everyone_becomes_private[tidal]
+  - [+] test_an_account_saved_over_one_readable_by_everyone_becomes_private[tidal] (0.01s)
   - [+] test_an_account_saved_over_one_readable_by_everyone_becomes_private[highresaudio]
 
 **tests.test_private_state_files.TestRoonToken**
@@ -7717,7 +8022,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_an_uploaded_licence_is_readable_by_the_core_only (0.02s)
   - [+] test_an_uploaded_licence_replaces_the_previous_one_whole (0.02s)
   - [+] test_an_activated_licence_is_readable_by_the_core_only (0.02s)
-  - [+] test_a_licence_activated_in_a_relative_config_dir_is_written (0.02s)
+  - [+] test_a_licence_activated_in_a_relative_config_dir_is_written (0.03s)
 
 **tests.test_private_state_files.TestNarrowedAtEachStart**
 
@@ -7735,15 +8040,15 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_proc.TestRunBounded**
 
-  - [+] test_exit_code_and_both_streams
-  - [+] test_merged_streams_keep_their_order
-  - [+] test_input_reaches_the_command
-  - [+] test_without_input_stdin_is_closed
+  - [+] test_exit_code_and_both_streams (0.01s)
+  - [+] test_merged_streams_keep_their_order (0.01s)
+  - [+] test_input_reaches_the_command (0.01s)
+  - [+] test_without_input_stdin_is_closed (0.01s)
   - [+] test_a_command_that_cannot_start_is_an_answer
-  - [+] test_the_environment_is_passed
+  - [+] test_the_environment_is_passed (0.01s)
   - [+] test_a_command_past_its_deadline_is_stopped (0.31s)
   - [+] test_a_child_holding_the_pipe_does_not_hold_the_caller (0.51s)
-  - [+] test_a_command_run_through_sudo_is_stopped_through_it (0.42s)
+  - [+] test_a_command_run_through_sudo_is_stopped_through_it (0.43s)
 
 **tests.test_proc.TestCLocale**
 
@@ -7753,7 +8058,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_profiles.TestActivateProfile**
 
   - [+] test_activate (0.03s)
-  - [+] test_deactivate (0.02s)
+  - [+] test_deactivate (0.03s)
 
 **tests.test_profiles.TestTheProfileNotification**
 
@@ -7764,9 +8069,9 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_profiles.TestTheActivationSaysWhichDeviceAsked**
 
-  - [+] test_the_endpoint_reaches_the_manager (0.02s)
-  - [+] test_without_it_every_device_is_told[no body] (0.03s)
-  - [+] test_without_it_every_device_is_told[empty body] (0.44s)
+  - [+] test_the_endpoint_reaches_the_manager (0.03s)
+  - [+] test_without_it_every_device_is_told[no body] (0.02s)
+  - [+] test_without_it_every_device_is_told[empty body] (0.02s)
   - [+] test_an_endpoint_past_any_real_length_is_refused (0.02s)
 
 **tests.test_profiles.TestTheFileBelongsToAudiogravity**
@@ -7791,8 +8096,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_dead_mpd_fails_only_the_profile_in_use
   - [+] test_a_profile_whose_only_service_died_is_failed
   - [+] test_a_dead_service_it_stops_counts_as_stopped
-  - [+] test_a_service_it_stops_restarting_in_a_loop_fails_it (0.01s)
-  - [+] test_a_profile_not_in_effect_keeps_its_reading
+  - [+] test_a_service_it_stops_restarting_in_a_loop_fails_it (0.02s)
+  - [+] test_a_profile_not_in_effect_keeps_its_reading (0.01s)
 
 **tests.test_profiles.TestStopListServiceNotInstalled**
 
@@ -7803,7 +8108,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_the_profiles_naming_it_are_not_left_pending
   - [+] test_stop_all_stops_it (0.01s)
-  - [+] test_a_service_starting_is_stopped_too
+  - [+] test_a_service_starting_is_stopped_too (0.01s)
   - [+] test_a_service_already_stopped_is_left_alone (0.01s)
 
 **tests.test_provisioning**
@@ -7817,7 +8122,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_provision_mpd_without_library_is_allowed (0.01s)
   - [+] test_regenerate_mpd_reuses_existing_library (0.01s)
   - [+] test_regenerate_mpd_without_existing_config_generates_libraryless (0.01s)
-  - [+] test_provision_airplay_only_without_library_ok
+  - [+] test_provision_airplay_only_without_library_ok (0.01s)
   - [+] test_unresolved_device_raises
   - [+] test_persists_stable_id_not_hw (0.01s)
   - [+] test_persist_preserves_existing_topology (0.01s)
@@ -7831,7 +8136,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_drive_that_cannot_be_named_is_still_set_up (0.01s)
   - [+] test_start_bounds_the_wait_of_a_library_chosen_before (0.01s)
   - [+] test_start_leaves_a_bound_in_place_alone (0.01s)
-  - [+] test_start_without_a_usb_library_asks_nothing_of_root
+  - [+] test_start_without_a_usb_library_asks_nothing_of_root (0.01s)
   - [+] test_start_goes_on_when_the_bound_cannot_be_set (0.01s)
   - [+] test_another_drive_mounted_is_unmounted_before_the_new_one (0.01s)
   - [+] test_mpd_playing_from_it_is_stopped_then_started_on_the_new_drive (0.01s)
@@ -7841,7 +8146,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_chosen_drive_already_mounted_is_left_alone (0.01s)
   - [+] test_the_chosen_drive_mounted_from_a_device_gone_is_unmounted (0.01s)
   - [+] test_nothing_mounted_touches_nothing (0.01s)
-  - [+] test_the_previous_drive_mounted_again_before_the_reload_is_unmounted_again (0.01s)
+  - [+] test_the_previous_drive_mounted_again_before_the_reload_is_unmounted_again (0.02s)
   - [+] test_mounted_again_and_held_refuses_with_the_new_unit_written (0.01s)
   - [+] test_guided_full_apply_refused_pins_no_output (0.01s)
   - [+] test_a_mount_table_that_cannot_be_read_writes_nothing (0.01s)
@@ -7864,12 +8169,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_patch_output_raises_when_output_absent (0.01s)
   - [+] test_patch_library_changes_music_directory_only (0.01s)
   - [+] test_patch_library_with_usb_uuid_mounts (0.01s)
-  - [+] test_patch_library_with_no_path_detaches_the_library (0.01s)
+  - [+] test_patch_library_with_no_path_detaches_the_library
   - [+] test_patch_library_adds_the_directive_when_there_is_none (0.01s)
-  - [+] test_detaching_does_not_ask_mpd_to_rescan (0.01s)
+  - [+] test_detaching_does_not_ask_mpd_to_rescan
   - [+] test_provision_rejects_music_dir_with_quote
   - [+] test_patch_library_rejects_music_dir_with_quote (0.01s)
-  - [+] test_patch_output_mpd_uses_native_enable (0.02s)
+  - [+] test_patch_output_mpd_uses_native_enable (0.01s)
   - [+] test_patch_output_mpd_enables_the_block_on_the_chosen_card (0.01s)
   - [+] test_patch_output_mpd_falls_back_on_the_output_id (0.01s)
   - [+] test_patch_output_mpd_falls_back_to_restart (0.01s)
@@ -7886,7 +8191,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_library_scan_status_reports_scanning (0.01s)
   - [+] test_library_scan_status_reports_idle (0.01s)
   - [+] test_library_scan_status_tolerates_mpd_down
-  - [+] test_library_scan_status_targets_the_configured_port (0.01s)
+  - [+] test_library_scan_status_targets_the_configured_port
   - [+] test_rescan_detaches_retry_when_mpd_not_ready
   - [+] test_a_topology_edited_by_hand_is_read_and_written_back_whole
   - [+] test_an_empty_pin_stays_no_choice
@@ -7901,7 +8206,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_provisioning.TestAWrongLibraryIsRefused**
 
-  - [+] test_a_bad_path_is_refused_with_a_readable_reason[relative/path-must be absolute] (0.01s)
+  - [+] test_a_bad_path_is_refused_with_a_readable_reason[relative/path-must be absolute]
   - [+] test_a_bad_path_is_refused_with_a_readable_reason[/does/not/exist/anywhere-does not exist] (0.01s)
   - [+] test_a_bad_path_is_refused_with_a_readable_reason[/tmp/with"quote-double-quote]
   - [+] test_a_file_is_not_a_library (0.01s)
@@ -7920,7 +8225,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_choosing_no_library_removes_the_one_already_there (0.01s)
   - [+] test_saying_nothing_still_keeps_the_library (0.01s)
-  - [+] test_a_reused_library_is_not_re_checked (0.01s)
+  - [+] test_a_reused_library_is_not_re_checked (0.02s)
   - [+] test_a_padded_path_is_stripped_before_both_checks (0.01s)
   - [+] test_the_path_is_ignored_when_a_usb_drive_is_named (0.01s)
   - [+] test_the_filesystem_probes_do_not_block_the_event_loop (0.31s)
@@ -7994,7 +8299,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_push.TestOneBoundForAnEndpoint**
 
   - [+] test_subscribing_is_bounded (0.01s)
-  - [+] test_the_longest_endpoint_subscribed_is_named_everywhere (0.03s)
+  - [+] test_the_longest_endpoint_subscribed_is_named_everywhere (0.04s)
 
 **tests.test_push.TestUnsubscribe**
 
@@ -8022,14 +8327,14 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_push.TestPushUnsubscribeQueryParam**
 
-  - [+] test_endpoint_is_query_param (0.01s)
+  - [+] test_endpoint_is_query_param (0.02s)
 
 **tests.test_push.TestPushGonePruning**
 
   - [+] test_gone_subscriptions_are_forgotten_at_once[404] (0.01s)
   - [+] test_gone_subscriptions_are_forgotten_at_once[410] (0.01s)
   - [+] test_other_refusals_keep_the_subscription[400] (0.01s)
-  - [+] test_other_refusals_keep_the_subscription[403] (0.01s)
+  - [+] test_other_refusals_keep_the_subscription[403] (0.02s)
   - [+] test_other_refusals_keep_the_subscription[413] (0.01s)
   - [+] test_other_refusals_keep_the_subscription[429] (0.01s)
   - [+] test_other_refusals_keep_the_subscription[500] (0.01s)
@@ -8095,10 +8400,10 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_push.TestTheTestRoute**
 
-  - [+] test_sent (0.01s)
+  - [+] test_sent (0.02s)
   - [+] test_a_refusal_keeps_its_status_and_its_words[404] (0.02s)
-  - [+] test_a_refusal_keeps_its_status_and_its_words[502] (0.02s)
-  - [+] test_a_refusal_keeps_its_status_and_its_words[503] (0.01s)
+  - [+] test_a_refusal_keeps_its_status_and_its_words[502] (0.01s)
+  - [+] test_a_refusal_keeps_its_status_and_its_words[503] (0.02s)
   - [+] test_an_endpoint_is_required (0.02s)
   - [+] test_it_requires_the_api_key
 
@@ -8130,7 +8435,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_value_without_its_time_is_still_the_value
   - [+] test_an_unreadable_file_starts_afresh
   - [+] test_a_file_that_is_not_a_record_starts_afresh
-  - [+] test_an_entry_that_is_not_one_is_left_out
+  - [+] test_an_entry_that_is_not_one_is_left_out (0.01s)
   - [+] test_written_readable_not_private
 
 **tests.test_qobuz.TestBundleExtractAppId**
@@ -8153,7 +8458,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_text_in_any_script_around_the_credentials_changes_nothing
   - [+] test_the_credentials_come_from_the_bytes_downloaded
-  - [+] test_a_download_that_does_not_arrive_in_time_says_why[error0-login_response-its sign-in page]
+  - [+] test_a_download_that_does_not_arrive_in_time_says_why[error0-login_response-its sign-in page] (0.01s)
   - [+] test_a_download_that_does_not_arrive_in_time_says_why[error0-bundle_response-its web player]
   - [+] test_a_download_that_does_not_arrive_in_time_says_why[error1-login_response-its sign-in page]
   - [+] test_a_download_that_does_not_arrive_in_time_says_why[error1-bundle_response-its web player]
@@ -8173,7 +8478,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_qobuz.TestQobuzOAuthFlow**
 
-  - [+] test_start_oauth_builds_url (0.01s)
+  - [+] test_start_oauth_builds_url
 
 **tests.test_qobuz.TestQobuzModels**
 
@@ -8187,17 +8492,17 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_delete_connection (0.02s)
   - [+] test_get_connection_after_disconnect (0.02s)
   - [+] test_oauth_callback_no_code (0.02s)
-  - [+] test_oauth_callback_with_code (0.02s)
+  - [+] test_oauth_callback_with_code (0.03s)
   - [+] test_oauth_callback_failure (0.02s)
-  - [+] test_post_connection_starts_oauth (0.02s)
+  - [+] test_post_connection_starts_oauth (0.03s)
 
 **tests.test_qobuz.TestQobuzRotation**
 
-  - [+] test_persistent_401_raises_rotated (0.01s)
+  - [+] test_persistent_401_raises_rotated (0.02s)
   - [+] test_persistent_403_raises_rotated (0.01s)
-  - [+] test_rotation_error_message_mentions_rotated
+  - [+] test_rotation_error_message_mentions_rotated (0.01s)
   - [+] test_rotation_logs_error (0.01s)
-  - [+] test_first_401_triggers_retry_not_rotation
+  - [+] test_first_401_triggers_retry_not_rotation (0.01s)
 
 **tests.test_qobuz.TestQobuzOAuthEdgeCases**
 
@@ -8223,7 +8528,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_qobuz.TestQobuzCallbackErrorHandling**
 
   - [+] test_callback_exception_returns_502_error_page (0.02s)
-  - [+] test_start_connection_exception_returns_502 (0.03s)
+  - [+] test_start_connection_exception_returns_502 (0.02s)
   - [+] test_an_exception_without_words_is_named_rather_than_left_blank (0.02s)
 
 **tests.test_qobuz.TestQobuzBundleSingleFlight**
@@ -8259,14 +8564,14 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_parses_albums
   - [+] test_skips_items_without_id
-  - [+] test_handles_missing_release_date
+  - [+] test_handles_missing_release_date (0.01s)
   - [+] test_empty_response
 
 **tests.test_qobuz_library.TestQobuzFeaturedPlaylists**
 
   - [+] test_parses_playlists_as_albums
   - [+] test_falls_back_to_image_large
-  - [+] test_skips_playlists_without_id
+  - [+] test_skips_playlists_without_id (0.01s)
 
 **tests.test_qobuz_library.TestQobuzPlaylistTracks**
 
@@ -8282,35 +8587,35 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_qobuz_library.TestQobuzLibraryRouter**
 
   - [+] test_shelves (0.18s)
-  - [+] test_genres (0.17s)
-  - [+] test_genre_grid (0.18s)
-  - [+] test_genre_requires_a_path (0.18s)
+  - [+] test_genres (0.18s)
+  - [+] test_genre_grid (0.19s)
+  - [+] test_genre_requires_a_path (0.17s)
   - [+] test_purchases (0.17s)
   - [+] test_playlists_default_to_the_editorial_tree (0.18s)
-  - [+] test_playlists_can_ask_for_the_account_tree (0.17s)
-  - [+] test_playlists_refuse_an_unknown_tree (0.18s)
-  - [+] test_playlists_default_to_no_category (0.18s)
+  - [+] test_playlists_can_ask_for_the_account_tree (0.62s)
+  - [+] test_playlists_refuse_an_unknown_tree (0.17s)
+  - [+] test_playlists_default_to_no_category (0.17s)
   - [+] test_playlists_pass_the_category_through (0.18s)
-  - [+] test_playlists_refuse_an_oversized_category (0.17s)
-  - [+] test_playlists_default_to_no_genre (0.18s)
+  - [+] test_playlists_refuse_an_oversized_category (0.18s)
+  - [+] test_playlists_default_to_no_genre (0.17s)
   - [+] test_playlists_pass_the_genre_through (0.18s)
   - [+] test_playlists_refuse_an_oversized_genre (0.17s)
   - [+] test_playlist_tags (0.18s)
-  - [+] test_playlist_tags_when_qobuz_is_down (0.65s)
+  - [+] test_playlist_tags_when_qobuz_is_down (0.18s)
   - [+] test_featured_albums (0.18s)
   - [+] test_featured_albums_default_type (0.17s)
-  - [+] test_playlists (0.18s)
-  - [+] test_featured_service_error (0.17s)
+  - [+] test_playlists (0.20s)
+  - [+] test_featured_service_error (0.18s)
 
 **tests.test_qobuz_library.TestQobuzQueueHelper**
 
-  - [+] test_adds_tracks_as_stable_redirect_proxy_urls
+  - [+] test_adds_tracks_as_stable_redirect_proxy_urls (0.01s)
   - [+] test_play_action_triggers_playid
   - [+] test_persists_metadata_as_durable_mpd_tags
 
 **tests.test_qobuz_library.TestQobuzQueueSingleTrack**
 
-  - [+] test_single_track_persists_durable_tags
+  - [+] test_single_track_persists_durable_tags (0.01s)
 
 **tests.test_qobuz_library.TestQobuzGetRetry**
 
@@ -8334,8 +8639,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_qobuz_library.TestQobuzPlaylistTrees**
 
   - [+] test_editorial_asks_the_featured_endpoint
-  - [+] test_mine_asks_the_user_endpoint
-  - [+] test_unknown_kind_reads_as_editorial (0.02s)
+  - [+] test_mine_asks_the_user_endpoint (0.01s)
+  - [+] test_unknown_kind_reads_as_editorial
   - [+] test_a_category_narrows_the_editorial_tree
   - [+] test_a_category_is_ignored_for_the_account_tree
   - [+] test_a_genre_narrows_the_editorial_tree
@@ -8358,7 +8663,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_qobuz_library.TestQobuzPlaylistTags**
 
-  - [+] test_lists_the_categories_in_qobuz_order
+  - [+] test_lists_the_categories_in_qobuz_order (0.01s)
   - [+] test_the_title_is_the_slug_and_the_label_the_english_name
   - [+] test_names_given_as_an_object_are_read_too
   - [+] test_a_category_without_an_english_name_is_labelled_by_its_slug[None]
@@ -8371,8 +8676,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_category_without_a_usable_slug_is_dropped
   - [+] test_a_repeated_slug_is_listed_once
   - [+] test_of_a_repeated_slug_the_one_qobuz_ranks_higher_is_kept
-  - [+] test_an_unranked_category_goes_last_in_the_order_received
-  - [+] test_an_empty_or_malformed_answer_is_an_empty_list[answer0]
+  - [+] test_an_unranked_category_goes_last_in_the_order_received (0.01s)
+  - [+] test_an_empty_or_malformed_answer_is_an_empty_list[answer0] (0.01s)
   - [+] test_an_empty_or_malformed_answer_is_an_empty_list[answer1]
   - [+] test_an_empty_or_malformed_answer_is_an_empty_list[answer2]
   - [+] test_an_empty_or_malformed_answer_is_an_empty_list[answer3]
@@ -8384,7 +8689,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_qobuz_library.TestQobuzPurchases**
 
-  - [+] test_lists_bought_albums_only
+  - [+] test_lists_bought_albums_only (0.01s)
   - [+] test_id_carries_no_marker
   - [+] test_no_purchases_is_an_empty_list
 
@@ -8393,15 +8698,15 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_builds_a_two_level_tree
   - [+] test_path_is_the_opaque_id_not_a_title_path
   - [+] test_sub_genres_are_alphabetical
-  - [+] test_a_genre_without_sub_genres_is_kept (0.01s)
-  - [+] test_one_request_per_genre_plus_one (0.01s)
-  - [+] test_tree_is_memoised (0.01s)
-  - [+] test_empty_top_level_is_not_memoised (0.01s)
-  - [+] test_a_failed_child_request_keeps_its_genre (0.01s)
+  - [+] test_a_genre_without_sub_genres_is_kept
+  - [+] test_one_request_per_genre_plus_one
+  - [+] test_tree_is_memoised
+  - [+] test_empty_top_level_is_not_memoised
+  - [+] test_a_failed_child_request_keeps_its_genre
 
 **tests.test_qobuz_library.TestQobuzGenreGrid**
 
-  - [+] test_browses_the_selection_shelf_narrowed_to_the_genre (0.01s)
+  - [+] test_browses_the_selection_shelf_narrowed_to_the_genre
   - [+] test_unknown_path_yields_an_empty_list
 
 **tests.test_qobuz_library.TestQobuzAlbumMapper**
@@ -8428,12 +8733,12 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_an_unlisted_shelf_is_refused_before_the_request
   - [+] test_the_genre_shelf_is_one_of_the_published_shelves
-  - [+] test_the_route_answers_400_not_503 (0.18s)
-  - [+] test_shelves_report_a_disconnected_account_like_every_sibling (0.17s)
+  - [+] test_the_route_answers_400_not_503 (0.17s)
+  - [+] test_shelves_report_a_disconnected_account_like_every_sibling (0.70s)
 
 **tests.test_qobuz_library.TestTitleSortKey**
 
-  - [+] test_accented_titles_sort_where_a_reader_looks_for_them (0.01s)
+  - [+] test_accented_titles_sort_where_a_reader_looks_for_them
   - [+] test_an_accent_no_longer_lands_after_every_plain_letter
   - [+] test_it_still_ignores_case_as_it_did
   - [+] test_letters_unicode_will_not_decompose_are_mapped_by_hand
@@ -8451,21 +8756,21 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_qobuz_playlists.TestListing**
 
   - [+] test_the_mine_tree_marks_what_the_account_owns
-  - [+] test_nothing_is_marked_when_the_service_names_no_user
-  - [+] test_the_picker_offers_only_the_playlists_the_account_owns
-  - [+] test_the_picker_reads_every_page (0.02s)
-  - [+] test_the_picker_goes_on_past_a_page_of_other_people_s_playlists (0.01s)
+  - [+] test_nothing_is_marked_when_the_service_names_no_user (0.01s)
+  - [+] test_the_picker_offers_only_the_playlists_the_account_owns (0.01s)
+  - [+] test_the_picker_reads_every_page (0.01s)
+  - [+] test_the_picker_goes_on_past_a_page_of_other_people_s_playlists (0.02s)
 
 **tests.test_qobuz_playlists.TestTheListLagsBehindTheWrites**
 
-  - [+] test_a_new_playlist_is_offered_before_qobuz_serves_it_then_once
-  - [+] test_a_count_ahead_of_the_rows_asks_no_second_page
-  - [+] test_the_browse_grid_leads_with_it_on_its_first_page_only
-  - [+] test_a_renamed_playlist_wears_its_new_name_before_qobuz_lists_it
-  - [+] test_a_deleted_playlist_is_gone_even_while_qobuz_still_lists_it
-  - [+] test_a_playlist_handed_out_on_two_pages_is_offered_once (0.01s)
-  - [+] test_two_new_playlists_lead_newest_first
-  - [+] test_renaming_a_playlist_just_created_keeps_it_listed
+  - [+] test_a_new_playlist_is_offered_before_qobuz_serves_it_then_once (0.01s)
+  - [+] test_a_count_ahead_of_the_rows_asks_no_second_page (0.01s)
+  - [+] test_the_browse_grid_leads_with_it_on_its_first_page_only (0.01s)
+  - [+] test_a_renamed_playlist_wears_its_new_name_before_qobuz_lists_it (0.01s)
+  - [+] test_a_deleted_playlist_is_gone_even_while_qobuz_still_lists_it (0.01s)
+  - [+] test_a_playlist_handed_out_on_two_pages_is_offered_once (0.02s)
+  - [+] test_two_new_playlists_lead_newest_first (0.01s)
+  - [+] test_renaming_a_playlist_just_created_keeps_it_listed (0.01s)
   - [+] test_a_playlist_deleted_just_after_its_creation_is_not_offered
 
 **tests.test_qobuz_playlists.TestReading**
@@ -8506,9 +8811,9 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_only_the_account_s_own_playlists_take_additions[mine:]
   - [+] test_only_the_account_s_own_playlists_take_additions[mine:1,2]
   - [+] test_only_the_account_s_own_playlists_take_additions[mine:1abc] (0.01s)
-  - [+] test_only_the_account_s_own_playlists_take_additions[] (0.01s)
-  - [+] test_items_that_cannot_go_in_are_refused_before_asking[55635245,1-track] (0.01s)
-  - [+] test_items_that_cannot_go_in_are_refused_before_asking[a6w83poc2ia4a-track] (0.01s)
+  - [+] test_only_the_account_s_own_playlists_take_additions[]
+  - [+] test_items_that_cannot_go_in_are_refused_before_asking[55635245,1-track]
+  - [+] test_items_that_cannot_go_in_are_refused_before_asking[a6w83poc2ia4a-track]
   - [+] test_items_that_cannot_go_in_are_refused_before_asking[abc,def-album]
   - [+] test_items_that_cannot_go_in_are_refused_before_asking[-album]
   - [+] test_items_that_cannot_go_in_are_refused_before_asking[\uff11\uff12\uff13-track]
@@ -8518,7 +8823,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_every_copy_goes_in_one_request
   - [+] test_a_track_the_playlist_does_not_hold_is_answered_as_such
-  - [+] test_a_line_qobuz_did_not_name_stops_the_removal
+  - [+] test_a_line_qobuz_did_not_name_stops_the_removal (0.01s)
   - [+] test_not_the_account_s_playlist_is_refused
 
 **tests.test_qobuz_playlists.TestRename**
@@ -8526,18 +8831,18 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_name_alone_keeps_the_description_and_the_visibility
   - [+] test_an_empty_description_clears_it
   - [+] test_the_visibility_is_never_sent
-  - [+] test_the_read_before_the_write_skips_the_tracks
-  - [+] test_a_nameless_rename_and_someone_else_s_playlist_are_refused
+  - [+] test_the_read_before_the_write_skips_the_tracks (0.01s)
+  - [+] test_a_nameless_rename_and_someone_else_s_playlist_are_refused (0.01s)
 
 **tests.test_qobuz_playlists.TestDelete**
 
   - [+] test_a_playlist_is_deleted
-  - [+] test_a_playlist_already_gone_or_not_the_account_s_is_refused
+  - [+] test_a_playlist_already_gone_or_not_the_account_s_is_refused (0.01s)
 
 **tests.test_qobuz_playlists.TestPlayFromATrack**
 
-  - [+] test_the_tracks_before_the_start_are_left_out
-  - [+] test_the_track_tapped_starts_the_queue_even_after_it_moved
+  - [+] test_the_tracks_before_the_start_are_left_out (0.01s)
+  - [+] test_the_track_tapped_starts_the_queue_even_after_it_moved (0.01s)
   - [+] test_a_track_that_left_is_refused
   - [+] test_an_album_plays_from_a_track_too
   - [+] test_mpd_plays_the_track_asked_for_first (0.01s)
@@ -8572,8 +8877,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_radio.TestRadioResolveRobustness**
 
   - [+] test_resolve_falls_back_to_saved_on_rbi_failure (0.01s)
-  - [+] test_resolve_returns_none_when_the_catalogue_does_not_know_it (0.01s)
-  - [+] test_resolve_reports_an_unreachable_catalogue_instead_of_not_found (0.01s)
+  - [+] test_resolve_returns_none_when_the_catalogue_does_not_know_it
+  - [+] test_resolve_reports_an_unreachable_catalogue_instead_of_not_found
   - [+] test_a_saved_station_still_wins_over_an_unreachable_catalogue (0.01s)
 
 **tests.test_radio.TestRadioApplyEntryUpdate**
@@ -8586,7 +8891,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_radio.TestRadioPlayRendererRouting**
 
-  - [+] test_play_routes_to_renderer_when_active (0.02s)
+  - [+] test_play_routes_to_renderer_when_active (0.01s)
   - [+] test_play_cover_token_none_when_no_favicon (0.01s)
   - [+] test_play_uses_mpd_when_the_routing_says_local (0.01s)
   - [+] test_play_relays_mpds_refusal (0.01s)
@@ -8600,7 +8905,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_radio.TestRadioSearchHiRes**
 
-  - [+] test_hi_res_overfetches_and_truncates
+  - [+] test_hi_res_overfetches_and_truncates (0.01s)
   - [+] test_no_criteria_returns_empty_without_rbi_call
 
 **tests.test_radio.TestRadioSetFlagResolve**
@@ -8616,7 +8921,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_radio.TestRadioHonoursOutputSelection**
 
   - [+] test_station_is_pushed_to_hqplayer_when_it_is_the_output (0.01s)
-  - [+] test_hqplayer_push_carries_the_radio_identity (0.01s)
+  - [+] test_hqplayer_push_carries_the_radio_identity (0.02s)
   - [+] test_hqplayer_push_never_touches_mpd (0.01s)
   - [+] test_local_output_still_goes_to_mpd (0.01s)
   - [+] test_routing_refusal_propagates (0.01s)
@@ -8668,17 +8973,17 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_radio.TestRadioPlayReporting**
 
   - [+] test_reports_a_catalogue_station
-  - [+] test_never_reports_a_hand_entered_station (0.01s)
-  - [+] test_setting_off_keeps_every_play_on_the_box
-  - [+] test_a_failing_report_never_reaches_the_caller
+  - [+] test_never_reports_a_hand_entered_station
+  - [+] test_setting_off_keeps_every_play_on_the_box (0.01s)
+  - [+] test_a_failing_report_never_reaches_the_caller (0.01s)
 
 **tests.test_radio.TestRadioReviewFixes**
 
-  - [+] test_a_rate_limited_play_report_never_silences_search
-  - [+] test_a_cooldown_still_stops_the_optional_call_too
+  - [+] test_a_rate_limited_play_report_never_silences_search (0.01s)
+  - [+] test_a_cooldown_still_stops_the_optional_call_too (0.01s)
   - [+] test_a_refusal_from_the_only_server_is_asked_once (0.01s)
   - [+] test_a_silent_failure_from_the_only_server_is_asked_again (0.01s)
-  - [+] test_a_reverse_lookup_outside_the_catalogue_domain_is_refused
+  - [+] test_a_reverse_lookup_outside_the_catalogue_domain_is_refused (0.01s)
   - [+] test_a_wrong_reverse_lookup_leaves_the_working_server_in_place (0.01s)
   - [+] test_discovery_gives_up_rather_than_hanging_startup (5.01s)
   - [+] test_shutdown_cancels_the_play_reports_still_in_flight
@@ -8688,8 +8993,8 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_radio.TestStaleSearchStaysPlayable**
 
-  - [+] test_a_station_from_a_stale_result_can_still_be_resolved
-  - [+] test_a_station_never_seen_still_reports_the_outage
+  - [+] test_a_station_from_a_stale_result_can_still_be_resolved (0.01s)
+  - [+] test_a_station_never_seen_still_reports_the_outage (0.01s)
 
 **tests.test_radio.TestReportBackoff**
 
@@ -8706,12 +9011,12 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_radio.TestTheStationLookupReachesThePipeline**
 
-  - [+] test_register_binds_it (0.03s)
+  - [+] test_register_binds_it (0.04s)
 
 **tests.test_radio.TestTheStationIndexByAddress**
 
   - [+] test_the_station_playing_is_never_evicted (0.05s)
-  - [+] test_a_station_resolved_again_counts_as_the_newest (0.05s)
+  - [+] test_a_station_resolved_again_counts_as_the_newest (0.04s)
 
 **tests.test_radio.TestEditingAStationsAddress**
 
@@ -8725,11 +9030,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_its_former_name_is_the_same_filter
   - [+] test_the_readings_run_a_few_at_a_time (0.05s)
   - [+] test_a_station_past_the_budget_is_left_out_unread
-  - [+] test_another_search_shows_what_is_known_and_reads_nothing
+  - [+] test_another_search_shows_what_is_known_and_reads_nothing (0.01s)
 
 **tests.test_radio.TestTheLosslessSearchReadsNoMoreThanItNeeds**
 
-  - [+] test_the_reading_stops_once_the_page_is_full
+  - [+] test_the_reading_stops_once_the_page_is_full (0.01s)
   - [+] test_a_complete_answer_is_kept_and_a_cut_short_one_is_not
   - [+] test_a_station_found_by_the_filter_is_kept_without_its_streams_format
 
@@ -8754,20 +9059,20 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_radio_relay.TestWhatTheRelayRefuses**
 
-  - [+] test_a_path_that_is_not_a_relays
+  - [+] test_a_path_that_is_not_a_relays (0.01s)
   - [+] test_a_bad_signature (0.01s)
   - [+] test_a_signature_made_for_another_station
-  - [+] test_an_ending_it_does_not_relay_as_sent
-  - [+] test_an_unknown_station (0.01s)
+  - [+] test_an_ending_it_does_not_relay_as_sent (0.01s)
+  - [+] test_an_unknown_station
   - [+] test_a_station_with_no_stream
   - [+] test_a_catalogue_out_of_reach_says_so
-  - [+] test_an_id_quoted_into_the_path_is_read_back
+  - [+] test_an_id_quoted_into_the_path_is_read_back (0.01s)
 
 **tests.test_radio_relay.TestTheProbe**
 
-  - [+] test_as_sent_it_answers_the_format_and_dials_nothing (0.01s)
+  - [+] test_as_sent_it_answers_the_format_and_dials_nothing
   - [+] test_converted_it_answers_flac_and_starts_no_ffmpeg
-  - [+] test_a_flac_station_as_sent_answers_flac
+  - [+] test_a_flac_station_as_sent_answers_flac (0.01s)
 
 **tests.test_radio_relay.TestAsItIsSent**
 
@@ -8781,8 +9086,8 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_radio_relay.TestConverted**
 
-  - [+] test_an_aac_station_is_served_as_flac (0.32s)
-  - [+] test_a_station_it_cannot_reach_is_a_502 (0.11s)
+  - [+] test_an_aac_station_is_served_as_flac (0.27s)
+  - [+] test_a_station_it_cannot_reach_is_a_502 (0.12s)
 
 **tests.test_radio_relay.TestTheRelayServer**
 
@@ -8829,12 +9134,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_migration_from_legacy_config
   - [+] test_migration_skipped_when_new_config_exists
   - [+] test_migrate_drops_local_renderer_and_clears_active
-  - [+] test_migrate_keeps_remote_renderers
+  - [+] test_migrate_keeps_remote_renderers (0.01s)
 
 **tests.test_renderer_manager.TestGetKnown**
 
-  - [+] test_no_service_reachable_false
-  - [+] test_live_reachable_from_service
+  - [+] test_no_service_reachable_false (0.01s)
+  - [+] test_live_reachable_from_service (0.01s)
 
 **tests.test_renderer_manager.TestGetService**
 
@@ -8842,7 +9147,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_get_service_returns_registered_service
   - [+] test_get_active_service_none_when_no_active_udn
   - [+] test_get_active_service_none_when_service_not_instantiated
-  - [+] test_get_active_service_returns_active
+  - [+] test_get_active_service_returns_active (0.01s)
 
 **tests.test_renderer_manager.TestNotifyUrl**
 
@@ -8855,11 +9160,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_connect_calls_svc_connect (0.01s)
   - [+] test_connect_stops_previous_active (0.01s)
   - [+] test_connect_upserts_known_list (0.01s)
-  - [+] test_connect_rejects_local_renderer
+  - [+] test_connect_rejects_local_renderer (0.01s)
 
 **tests.test_renderer_manager.TestDisconnect**
 
-  - [+] test_disconnect_raises_for_unknown_udn
+  - [+] test_disconnect_raises_for_unknown_udn (0.01s)
   - [+] test_disconnect_clears_active_udn (0.01s)
   - [+] test_disconnect_keeps_renderer_in_known (0.01s)
 
@@ -8868,7 +9173,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_stops_mpd_under_the_interactive_write_deadline
   - [+] test_is_a_no_op_when_the_pipeline_module_is_disabled
   - [+] test_a_box_with_no_mpd_declared_asks_nothing
-  - [+] test_an_mpd_stopped_on_purpose_is_not_reported_as_a_failure
+  - [+] test_an_mpd_stopped_on_purpose_is_not_reported_as_a_failure (0.01s)
   - [+] test_an_unreachable_mpd_never_sinks_the_cast (0.01s)
   - [+] test_a_refusal_in_the_reply_is_noticed (0.01s)
   - [+] test_a_truncated_reply_is_noticed_too (0.01s)
@@ -8912,13 +9217,13 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_roon_client.TestWhenRoonEngagesAtAll**
 
   - [+] test_no_endpoint_no_connection[stopped]
-  - [+] test_no_endpoint_no_connection[not-installed]
+  - [+] test_no_endpoint_no_connection[not-installed] (0.01s)
   - [+] test_the_retired_keys_stay_retired[roon_enabled]
   - [+] test_the_retired_keys_stay_retired[roon_core_port]
   - [+] test_the_retired_keys_stay_retired[roon_app_name]
   - [+] test_the_extension_name_is_fixed
   - [+] test_either_endpoint_opens_the_door[bridge]
-  - [+] test_either_endpoint_opens_the_door[server]
+  - [+] test_either_endpoint_opens_the_door[server] (0.01s)
   - [+] test_the_endpoints_are_read_in_one_call
   - [+] test_a_bus_that_cannot_answer_is_no_answer
   - [+] test_the_client_weighs_no_answer_as_no_endpoint
@@ -8959,7 +9264,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_roon_client.TestAStateIsAlwaysSet**
 
   - [+] test_an_unexpected_failure_clears_the_previous_state
-  - [+] test_disconnecting_stops_claiming_a_session
+  - [+] test_disconnecting_stops_claiming_a_session (0.01s)
   - [+] test_disconnecting_cancels_the_attempt_in_flight
 
 **tests.test_roon_client.TestTheJournalDoesNotRepeatItself**
@@ -8979,8 +9284,8 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_route_guards**
 
-  - [+] test_no_write_route_is_left_unguarded (0.11s)
-  - [+] test_open_by_design_is_not_stale (0.11s)
+  - [+] test_no_write_route_is_left_unguarded (0.12s)
+  - [+] test_open_by_design_is_not_stale (0.12s)
   - [+] test_scan_sees_every_kind_of_guard[router = APIRouter()\n@router.post("/x")\nasync def x(): ...-expected0]
   - [+] test_scan_sees_every_kind_of_guard[router = APIRouter()\n@router.post("/x")\nasync def x(_=Depends(restrict_guest_access)): ...-expected1]
   - [+] test_scan_sees_every_kind_of_guard[router = APIRouter()\n@router.put("/x", dependencies=[Depends(require_admin)])\nasync def x(): ...-expected2]
@@ -9020,7 +9325,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_self_update.TestLaunchTokenFallback**
 
   - [+] test_falls_back_to_configured_token (0.01s)
-  - [+] test_explicit_token_wins_over_configured
+  - [+] test_explicit_token_wins_over_configured (0.01s)
   - [+] test_launcher_failure_marks_state_failed (0.01s)
   - [+] test_a_silent_launcher_failure_still_reads_as_a_sentence (0.01s)
   - [+] test_a_launcher_message_on_several_lines_stays_on_one (0.01s)
@@ -9030,74 +9335,74 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_update_rejects_bad_password (0.03s)
   - [+] test_update_conflict_when_in_progress (0.03s)
-  - [+] test_update_happy_path_launches (0.03s)
-  - [+] test_update_status_reflects_state (0.03s)
+  - [+] test_update_happy_path_launches (0.04s)
+  - [+] test_update_status_reflects_state (0.04s)
 
 **tests.test_self_update.TestNoStopWhileDpkgWorks**
 
   - [+] test_a_restart_is_refused (0.04s)
-  - [+] test_a_reboot_is_refused (0.04s)
+  - [+] test_a_reboot_is_refused (0.05s)
   - [+] test_an_update_is_refused (0.04s)
   - [+] test_a_download_does_not_hold_a_restart (0.01s)
-  - [+] test_an_install_run_from_outside_holds_a_reboot_not_a_restart (0.01s)
+  - [+] test_an_install_run_from_outside_holds_a_reboot_not_a_restart
   - [+] test_nothing_installing_lets_them_through
 
 **tests.test_service_failure_alert.TestWhatIsAFailure**
 
   - [+] test_a_running_service_that_crashes_is_announced_by_its_unit_name (0.01s)
-  - [+] test_a_restart_after_a_crash_is_a_failure
+  - [+] test_a_restart_after_a_crash_is_a_failure (0.01s)
   - [+] test_a_restart_after_a_clean_exit_is_not
   - [+] test_a_service_stopped_on_purpose_is_not
   - [+] test_a_crash_first_seen_while_systemd_starts_it_again_is_announced (0.01s)
   - [+] test_a_failure_seen_after_it_was_stopping_is_announced (0.01s)
   - [+] test_stopped_on_purpose_then_failing_to_start_is_not_news (0.01s)
   - [+] test_a_service_failed_before_anyone_watched_is_not_news
-  - [+] test_the_core_s_own_services_are_watched_too
+  - [+] test_the_core_s_own_services_are_watched_too (0.01s)
   - [+] test_a_unit_named_without_its_suffix_is_watched_as_elsewhere (0.01s)
 
 **tests.test_service_failure_alert.TestHeardBetweenTwoPasses**
 
   - [+] test_a_crash_systemd_restarts_within_a_second_is_announced (0.01s)
   - [+] test_it_is_announced_as_soon_as_it_is_heard (0.01s)
-  - [+] test_two_crashes_between_two_passes_are_one_alert
-  - [+] test_a_clean_exit_restarted_at_once_is_not_a_failure
-  - [+] test_a_start_whose_result_is_not_known_yet_is_not_judged
+  - [+] test_two_crashes_between_two_passes_are_one_alert (0.01s)
+  - [+] test_a_clean_exit_restarted_at_once_is_not_a_failure (0.01s)
+  - [+] test_a_start_whose_result_is_not_known_yet_is_not_judged (0.01s)
 
 **tests.test_service_failure_alert.TestWhenTheMachineStops**
 
   - [+] test_services_ending_in_error_while_it_shuts_down_are_no_news (0.01s)
-  - [+] test_a_degraded_machine_still_reports
+  - [+] test_a_degraded_machine_still_reports (0.01s)
 
 **tests.test_service_failure_alert.TestWhatIsAsked**
 
-  - [+] test_a_pass_with_nothing_to_announce_reads_nothing_from_systemd
-  - [+] test_the_machine_s_state_is_read_when_an_alert_is_due
-  - [+] test_the_watch_listens_to_the_watched_units_but_the_core_s_own
+  - [+] test_a_pass_with_nothing_to_announce_reads_nothing_from_systemd (0.01s)
+  - [+] test_the_machine_s_state_is_read_when_an_alert_is_due (0.01s)
+  - [+] test_the_watch_listens_to_the_watched_units_but_the_core_s_own (0.01s)
   - [+] test_a_failure_while_the_watch_could_not_listen_is_told_when_it_can (0.01s)
-  - [+] test_without_a_client_to_ask_whether_the_machine_stops_it_goes_out
+  - [+] test_without_a_client_to_ask_whether_the_machine_stops_it_goes_out (0.01s)
 
 **tests.test_service_failure_alert.TestAfterAPause**
 
-  - [+] test_nobody_to_tell_lets_go_of_the_watch_and_of_what_it_knew
-  - [+] test_states_known_before_a_pause_are_not_compared_with
-  - [+] test_a_failure_heard_just_before_the_core_stops_is_not_lost
-  - [+] test_an_id_that_now_names_another_unit_is_not_compared_with
+  - [+] test_nobody_to_tell_lets_go_of_the_watch_and_of_what_it_knew (0.01s)
+  - [+] test_states_known_before_a_pause_are_not_compared_with (0.01s)
+  - [+] test_a_failure_heard_just_before_the_core_stops_is_not_lost (0.01s)
+  - [+] test_an_id_that_now_names_another_unit_is_not_compared_with (0.01s)
 
 **tests.test_service_failure_alert.TestWhatIsWatched**
 
-  - [+] test_a_service_dropped_from_the_config_is_forgotten
-  - [+] test_an_id_renamed_keeps_what_its_unit_was_seen_doing
+  - [+] test_a_service_dropped_from_the_config_is_forgotten (0.01s)
+  - [+] test_an_id_renamed_keeps_what_its_unit_was_seen_doing (0.01s)
 
 **tests.test_service_failure_alert.TestOneAlertPerCooldown**
 
-  - [+] test_a_service_crashing_again_and_again_alerts_once_per_cooldown
+  - [+] test_a_service_crashing_again_and_again_alerts_once_per_cooldown (0.01s)
   - [+] test_a_service_that_stays_failed_is_announced_once (0.01s)
   - [+] test_the_cooldown_is_per_service (0.01s)
   - [+] test_a_failed_send_is_not_retried_before_the_cooldown (0.01s)
 
 **tests.test_service_failure_alert.TestTheDashboardLoopNoLongerSendsIt**
 
-  - [+] test_a_failure_seen_by_the_loop_is_left_to_the_check
+  - [+] test_a_failure_seen_by_the_loop_is_left_to_the_check (0.01s)
 
 **tests.test_services.TestServiceInfo**
 
@@ -9111,7 +9416,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_services.TestServiceNameValidation**
 
-  - [+] test_valid_name_accepted (0.04s)
+  - [+] test_valid_name_accepted (0.05s)
   - [+] test_semicolon_rejected (0.04s)
   - [+] test_slash_rejected (0.04s)
   - [+] test_ampersand_rejected (0.04s)
@@ -9138,7 +9443,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_returns_true_when_active (0.01s)
   - [+] test_returns_false_when_inactive (0.01s)
   - [+] test_appends_service_suffix (0.01s)
-  - [+] test_returns_false_on_dbus_error (0.02s)
+  - [+] test_returns_false_on_dbus_error (0.01s)
   - [+] test_returns_false_when_the_bus_cannot_answer (0.01s)
   - [+] test_returns_false_when_dbus_unavailable
 
@@ -9179,20 +9484,20 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_services.TestWhatAStoppedServiceReports**
 
-  - [+] test_a_stopped_service_reports_zero (0.01s)
+  - [+] test_a_stopped_service_reports_zero
   - [+] test_a_running_service_with_no_measurement_reports_nothing
   - [+] test_a_running_service_that_is_measured_reports_its_figures
 
 **tests.test_services.TestTheCoreIsNotStoppedMidInstall**
 
-  - [+] test_the_core_is_refused[restart] (0.04s)
+  - [+] test_the_core_is_refused[restart] (0.05s)
   - [+] test_the_core_is_refused[stop] (0.04s)
   - [+] test_through_the_generic_action_too[restart] (0.04s)
   - [+] test_through_the_generic_action_too[stop] (0.04s)
   - [+] test_through_the_generic_action_too[reload] (0.04s)
   - [+] test_properties_applied_at_once_too (0.05s)
   - [+] test_settings_put_back_too[delete-properties/override-remove_service_override] (0.04s)
-  - [+] test_settings_put_back_too[post-properties/restore-restore_service_backup] (0.04s)
+  - [+] test_settings_put_back_too[post-properties/restore-restore_service_backup] (0.06s)
   - [+] test_another_service_goes_ahead (0.04s)
   - [+] test_the_core_goes_ahead_when_nothing_installs (0.04s)
 
@@ -9269,8 +9574,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_an_open_file_limit_of_1024_or_more_passes[524288]
   - [+] test_an_open_file_limit_of_1024_or_more_passes[infinity]
   - [+] test_every_problem_is_named_at_once
-  - [+] test_the_validation_says_so (0.01s)
-  - [+] test_a_save_is_refused_before_anything_is_touched
+  - [+] test_the_validation_says_so
+  - [+] test_a_save_is_refused_before_anything_is_touched (0.01s)
 
 **tests.test_services.TestARestartLoopIsAFailure**
 
@@ -9287,13 +9592,13 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_services.TestTheStartIsReadOverDBus**
 
-  - [+] test_d_bus_first
-  - [+] test_systemctl_when_the_bus_does_not_answer (0.01s)
+  - [+] test_d_bus_first (0.01s)
+  - [+] test_systemctl_when_the_bus_does_not_answer (0.02s)
 
 **tests.test_services.TestStartedBefore**
 
   - [+] test_a_running_unit_is_judged_on_its_start[999999999-True] (0.01s)
-  - [+] test_a_running_unit_is_judged_on_its_start[1000000000-False] (0.01s)
+  - [+] test_a_running_unit_is_judged_on_its_start[1000000000-False] (0.02s)
   - [+] test_a_running_unit_is_judged_on_its_start[1003000000-False] (0.01s)
   - [+] test_a_unit_reloading_its_settings_still_runs (0.01s)
   - [+] test_a_unit_that_does_not_run_starts_on_what_is_on_disk[inactive] (0.01s)
@@ -9301,7 +9606,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_unit_that_does_not_run_starts_on_what_is_on_disk[activating] (0.01s)
   - [+] test_a_unit_that_does_not_run_starts_on_what_is_on_disk[deactivating] (0.01s)
   - [+] test_through_systemctl_when_the_bus_does_not_answer (0.01s)
-  - [+] test_none_when_systemd_cannot_say[answer0] (0.02s)
+  - [+] test_none_when_systemd_cannot_say[answer0] (0.01s)
   - [+] test_none_when_systemd_cannot_say[answer1] (0.01s)
   - [+] test_none_when_systemd_cannot_say[answer2] (0.01s)
   - [+] test_none_when_systemd_cannot_say[answer3] (0.01s)
@@ -9311,7 +9616,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_unit_of_a_key_that_is_not_its_name
   - [+] test_none_when_the_file_declares_none[services0]
   - [+] test_none_when_the_file_declares_none[services1]
-  - [+] test_none_when_the_file_declares_none[services2]
+  - [+] test_none_when_the_file_declares_none[services2] (0.01s)
   - [+] test_none_when_the_file_declares_none[services3]
   - [+] test_none_when_the_file_declares_none[services4]
 
@@ -9320,7 +9625,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_running_it_gets_its_previous_settings_back_and_runs_again (0.01s)
   - [+] test_running_without_previous_settings_the_new_ones_are_removed (0.01s)
   - [+] test_running_it_fails_once_without_restarts_and_is_caught_too (0.01s)
-  - [+] test_running_it_fails_on_the_old_settings_too_and_is_stopped (0.01s)
+  - [+] test_running_it_fails_on_the_old_settings_too_and_is_stopped (0.02s)
   - [+] test_running_and_the_old_settings_cannot_come_back_it_is_stopped (0.01s)
   - [+] test_running_and_systemd_does_not_reload_it_is_stopped (0.01s)
   - [+] test_running_and_it_cannot_be_restarted_on_the_old_settings_it_is_stopped (0.01s)
@@ -9333,10 +9638,10 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_looping_it_is_repaired_by_the_new_settings (0.01s)
   - [+] test_dead_after_a_failure_it_is_left_as_it_is (0.01s)
   - [+] test_nothing_is_read_when_the_service_is_not_to_be_restarted (0.01s)
-  - [+] test_an_old_restart_count_is_no_failure
+  - [+] test_an_old_restart_count_is_no_failure (0.01s)
   - [+] test_an_undone_save_leaves_the_restore_point_alone (0.01s)
   - [+] test_a_refused_save_leaves_the_restore_point_alone (0.01s)
-  - [+] test_kept_settings_are_restorable_and_said (0.01s)
+  - [+] test_kept_settings_are_restorable_and_said (0.02s)
   - [+] test_systemd_gets_the_time_it_takes_to_restart_and_stop (0.01s)
   - [+] test_the_backup_is_written_the_way_the_installed_package_may (0.01s)
   - [+] test_settings_that_cannot_be_read_are_not_replaced (0.01s)
@@ -9389,14 +9694,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_metrics_read_a_loop_as_failed[bus] (0.01s)
   - [+] test_the_metrics_read_a_loop_as_failed[systemctl] (0.01s)
   - [+] test_the_metrics_ask_systemctl_for_the_result (0.01s)
-  - [+] test_the_detail_reads_a_loop_as_failed (0.02s)
+  - [+] test_the_detail_reads_a_loop_as_failed (0.03s)
   - [+] test_the_detail_keeps_a_restart_after_a_clean_exit_as_starting (0.01s)
   - [+] test_the_states_the_profiles_read_say_failed_too
   - [+] test_the_state_is_not_replaced_by_the_unit_file_state (0.01s)
 
 **tests.test_services_states.TestTheStatesTheProfilesRead**
 
-  - [+] test_two_calls_and_no_process
+  - [+] test_two_calls_and_no_process (0.01s)
   - [+] test_names_with_or_without_their_suffix
   - [+] test_a_restart_loop_reads_failed
   - [+] test_a_restart_after_a_clean_exit_stays_starting
@@ -9416,9 +9721,9 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_services_states.TestTheControlGroupAlreadyRead**
 
   - [+] test_a_stopped_service_has_none_and_nothing_is_started[] (0.01s)
-  - [+] test_a_stopped_service_has_none_and_nothing_is_started[[not set]]
+  - [+] test_a_stopped_service_has_none_and_nothing_is_started[[not set]] (0.01s)
   - [+] test_a_running_service_s_group_is_used
-  - [+] test_a_group_read_empty_forgets_the_path_kept
+  - [+] test_a_group_read_empty_forgets_the_path_kept (0.01s)
   - [+] test_a_group_not_read_is_still_asked
   - [+] test_the_metrics_start_one_systemctl_for_all_services (0.01s)
 
@@ -9433,28 +9738,28 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_session_revocation.TestChangesThatEndSessions**
 
-  - [+] test_new_password (0.75s)
-  - [+] test_new_role (0.38s)
+  - [+] test_new_password (0.76s)
+  - [+] test_new_role (0.41s)
   - [+] test_same_role_again_keeps_sessions (0.39s)
-  - [+] test_disabled_then_enabled_again (0.39s)
-  - [+] test_deleted_account (0.38s)
-  - [+] test_persistence_change_keeps_sessions (0.38s)
+  - [+] test_disabled_then_enabled_again (0.40s)
+  - [+] test_deleted_account (0.39s)
+  - [+] test_persistence_change_keeps_sessions (0.40s)
 
 **tests.test_session_revocation.TestTokensFromBeforeTheUpgrade**
 
-  - [+] test_token_without_version_or_key (0.75s)
+  - [+] test_token_without_version_or_key (0.77s)
 
 **tests.test_session_revocation.TestTheAccountBehindTheName**
 
-  - [+] test_every_account_gets_its_own_key (0.73s)
-  - [+] test_account_created_again_under_the_same_name (0.75s)
-  - [+] test_account_from_before_the_upgrade_created_again (0.74s)
+  - [+] test_every_account_gets_its_own_key (0.74s)
+  - [+] test_account_created_again_under_the_same_name (0.76s)
+  - [+] test_account_from_before_the_upgrade_created_again (0.76s)
   - [+] test_token_for_another_role (0.39s)
 
 **tests.test_session_revocation.TestSelfServiceChange**
 
-  - [+] test_own_password_returns_a_replacement (0.39s)
-  - [+] test_someone_elses_password_returns_none (0.75s)
+  - [+] test_own_password_returns_a_replacement (0.40s)
+  - [+] test_someone_elses_password_returns_none (0.77s)
   - [+] test_own_persistence_returns_none (0.03s)
 
 **tests.test_session_revocation.TestOptionalUser**
@@ -9465,23 +9770,23 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_refuses_a_non_admin (0.40s)
   - [+] test_refuses_an_ended_session (0.39s)
-  - [+] test_stays_open_while_the_session_stands (0.34s)
-  - [+] test_a_running_command_ends_with_the_terminal (0.45s)
-  - [+] test_a_command_ignoring_the_hang_up_ends_with_the_terminal (0.45s)
+  - [+] test_stays_open_while_the_session_stands (0.35s)
+  - [+] test_a_running_command_ends_with_the_terminal (0.46s)
+  - [+] test_a_command_ignoring_the_hang_up_ends_with_the_terminal (0.51s)
   - [+] test_closes_once_the_session_ends (0.44s)
   - [+] test_an_idle_terminal_sends_nothing (0.34s)
 
 **tests.test_session_revocation.TestOneCheckPerRequest**
 
   - [+] test_one_check (0.01s)
-  - [+] test_an_ended_session_is_still_refused (0.37s)
+  - [+] test_an_ended_session_is_still_refused (0.38s)
 
 **tests.test_session_revocation.TestEverySentTokenIsChecked**
 
-  - [+] test_an_ended_session_is_refused_on_a_route_that_does_not_ask (0.38s)
+  - [+] test_an_ended_session_is_refused_on_a_route_that_does_not_ask (0.39s)
   - [+] test_no_token_is_left_to_the_route (0.01s)
-  - [+] test_signing_in_and_public_paths_ignore_a_leftover_token (0.73s)
-  - [+] test_without_jwt_nothing_is_checked (0.37s)
+  - [+] test_signing_in_and_public_paths_ignore_a_leftover_token (0.74s)
+  - [+] test_without_jwt_nothing_is_checked (0.38s)
   - [+] test_the_core_app_checks_them (0.02s)
 
 **tests.test_shairport_parser.TestWhatIsRead**
@@ -9505,7 +9810,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_setting_named_twice[in a group]
   - [+] test_a_setting_named_twice[in a nested group]
   - [+] test_the_same_name_in_two_groups_is_no_duplicate
-  - [+] test_an_include_line_is_refused_before_libconf_reads_anything[first line]
+  - [+] test_an_include_line_is_refused_before_libconf_reads_anything[first line] (0.01s)
   - [+] test_an_include_line_is_refused_before_libconf_reads_anything[indented]
   - [+] test_an_include_line_is_refused_before_libconf_reads_anything[after a setting]
   - [+] test_the_word_include_elsewhere_is_no_include
@@ -9513,7 +9818,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_shairport_parser.TestWrittenBack**
 
   - [+] test_the_sample_reads_back_the_same
-  - [+] test_every_kind_of_value_reads_back_the_same
+  - [+] test_every_kind_of_value_reads_back_the_same (0.01s)
   - [+] test_each_value_is_written_in_libconfig_syntax[quote]
   - [+] test_each_value_is_written_in_libconfig_syntax[backslash]
   - [+] test_each_value_is_written_in_libconfig_syntax[line break]
@@ -9563,7 +9868,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_ssdp.TestMsearch**
 
   - [+] test_collects_location_headers_without_duplicates (0.06s)
-  - [+] test_sends_one_datagram_per_unicast_host_plus_the_multicast_one (0.47s)
+  - [+] test_sends_one_datagram_per_unicast_host_plus_the_multicast_one (0.06s)
   - [+] test_a_refused_unicast_host_does_not_stop_the_search (0.06s)
   - [+] test_a_socket_error_yields_an_empty_list_rather_than_raising (0.01s)
   - [+] test_a_silent_network_is_not_an_error (0.06s)
@@ -9580,8 +9885,8 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_sse_channels**
 
-  - [+] test_allowlist_covers_every_published_channel (0.03s)
-  - [+] test_unknown_channel_is_refused (0.02s)
+  - [+] test_allowlist_covers_every_published_channel (0.04s)
+  - [+] test_unknown_channel_is_refused (0.03s)
   - [+] test_refusal_names_the_valid_channels (0.02s)
   - [+] test_sysinfo_is_refused_because_it_is_an_event_not_a_channel (0.02s)
   - [+] test_every_known_channel_passes_the_guard (0.03s)
@@ -9608,7 +9913,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_service_s_steering_id[roonbridge-roonbridge]
   - [+] test_a_service_s_steering_id[mpd-mpd]
   - [+] test_a_service_s_steering_id[airplay-airplay]
-  - [+] test_the_upnp_renderer_plays_where_mpd_plays
+  - [+] test_the_upnp_renderer_plays_where_mpd_plays (0.01s)
   - [+] test_the_naa_is_not_steered_from_here
   - [+] test_roon_is_declared_without_a_configuration_file (0.01s)
 
@@ -9637,8 +9942,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_join_by_connector_uses_topology_port_id_and_live_hw (0.01s)
   - [+] test_hardware_without_topology_match_falls_back_to_type (0.01s)
   - [+] test_active_flag_reflects_running_pcm (0.01s)
-  - [+] test_an_output_that_names_its_card_is_lit_by_the_kernel_s_numbers (0.02s)
-  - [+] test_a_service_s_device_is_given_as_the_output_list_names_it (0.01s)
+  - [+] test_an_output_that_names_its_card_is_lit_by_the_kernel_s_numbers (0.01s)
+  - [+] test_a_service_s_device_is_given_as_the_output_list_names_it (0.02s)
   - [+] test_mpd_is_read_once_for_itself_and_the_upnp_renderer (0.01s)
   - [+] test_switch_resolves_live_hw_and_targets_output_by_name (0.01s)
   - [+] test_switch_not_applied_reports_failure (0.01s)
@@ -9648,7 +9953,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_enables_target_and_disables_others_atomically (0.01s)
   - [+] test_unknown_output_name_falls_back (0.01s)
   - [+] test_mpd_ack_is_a_real_error (0.01s)
-  - [+] test_no_outputs_falls_back
+  - [+] test_no_outputs_falls_back (0.01s)
 
 **tests.test_steering.TestConfirmAudioFlow**
 
@@ -9674,12 +9979,12 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_steering.TestCurrentDeviceIsTheOnePlaying**
 
   - [+] test_it_is_the_block_mpd_has_enabled (0.01s)
-  - [+] test_an_unknown_service_has_none
+  - [+] test_an_unknown_service_has_none (0.01s)
 
 **tests.test_steering.TestOneReadingOfMpdPerSwitch**
 
-  - [+] test_two_connections_for_a_switch (0.01s)
-  - [+] test_mpd_stopped_is_waited_for_once (0.02s)
+  - [+] test_two_connections_for_a_switch (0.02s)
+  - [+] test_mpd_stopped_is_waited_for_once (0.01s)
 
 **tests.test_steering.TestAnOutputRewrittenInPlace**
 
@@ -9690,37 +9995,37 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_stream_genres.TestWhatIsAsked**
 
-  - [+] test_anything_but_a_streaming_track_of_the_box_is_not[None]
-  - [+] test_anything_but_a_streaming_track_of_the_box_is_not[]
+  - [+] test_anything_but_a_streaming_track_of_the_box_is_not[None] (0.01s)
+  - [+] test_anything_but_a_streaming_track_of_the_box_is_not[] (0.01s)
   - [+] test_anything_but_a_streaming_track_of_the_box_is_not[Music/Artist/Album/01.flac]
-  - [+] test_anything_but_a_streaming_track_of_the_box_is_not[http://radio.example/stream.mp3]
+  - [+] test_anything_but_a_streaming_track_of_the_box_is_not[http://radio.example/stream.mp3] (0.01s)
   - [+] test_anything_but_a_streaming_track_of_the_box_is_not[https://streaming.qobuz.com/file.flac?eid=98765]
   - [+] test_anything_but_a_streaming_track_of_the_box_is_not[http://10.0.0.5:8001/library/stream/A/b.flac?sig=x] (0.01s)
-  - [+] test_the_service_is_asked_with_the_track_id_its_proxy_names (0.01s)
+  - [+] test_the_service_is_asked_with_the_track_id_its_proxy_names
   - [+] test_without_a_resolver_nothing_is_asked
   - [+] test_outside_an_event_loop_nothing_is_asked
 
 **tests.test_stream_genres.TestOneQuestion**
 
-  - [+] test_reads_meanwhile_do_not_ask_again
+  - [+] test_reads_meanwhile_do_not_ask_again (0.01s)
 
 **tests.test_stream_genres.TestTheAnswerIsKept**
 
-  - [+] test_into_the_registry_beside_what_the_queue_registered
-  - [+] test_a_queue_registering_the_track_again_does_not_lose_it
-  - [+] test_a_track_the_registry_lost_gets_no_entry_of_its_own
-  - [+] test_the_answers_kept_are_bounded
+  - [+] test_into_the_registry_beside_what_the_queue_registered (0.01s)
+  - [+] test_a_queue_registering_the_track_again_does_not_lose_it (0.01s)
+  - [+] test_a_track_the_registry_lost_gets_no_entry_of_its_own (0.01s)
+  - [+] test_the_answers_kept_are_bounded (0.01s)
 
 **tests.test_stream_genres.TestFailures**
 
-  - [+] test_a_failed_question_is_asked_again_only_after_a_while
-  - [+] test_a_service_naming_no_genre_is_not_asked_again
+  - [+] test_a_failed_question_is_asked_again_only_after_a_while (0.01s)
+  - [+] test_a_service_naming_no_genre_is_not_asked_again (0.01s)
 
 **tests.test_stream_genres.TestListeners**
 
   - [+] test_they_hear_of_a_genre_once
-  - [+] test_they_hear_nothing_of_no_genre_or_a_failure (0.01s)
-  - [+] test_a_failing_listener_does_not_silence_the_next
+  - [+] test_they_hear_nothing_of_no_genre_or_a_failure
+  - [+] test_a_failing_listener_does_not_silence_the_next (0.01s)
 
 **tests.test_stream_hqplayer.TestStreamQueueHqplayer**
 
@@ -9751,13 +10056,13 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_an_unreadable_manifest_falls_back_to_the_tier (0.01s)
   - [+] test_an_unreadable_manifest_on_a_lossy_tier_still_refuses (0.01s)
   - [+] test_a_playlist_is_not_judged_on_its_first_track (0.01s)
-  - [+] test_a_lossy_tier_still_refuses_a_playlist (0.01s)
+  - [+] test_a_lossy_tier_still_refuses_a_playlist (0.02s)
   - [+] test_rotated_credentials_are_not_reported_as_a_format_problem (0.01s)
 
 **tests.test_stream_hqplayer.TestQueueRouteDispatch**
 
   - [+] test_a_qobuz_item_goes_to_its_own_service (0.17s)
-  - [+] test_a_media_server_item_goes_to_the_upnp_path (0.19s)
+  - [+] test_a_media_server_item_goes_to_the_upnp_path (0.18s)
   - [+] test_the_local_library_still_resolves_through_mpd (0.18s)
 
 **tests.test_stream_hqplayer.TestLocalLibraryToHqplayer**
@@ -9769,7 +10074,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_track_mpd_does_not_know_is_refused_before_any_push (0.01s)
   - [+] test_a_file_hqplayer_cannot_decode_is_converted_rather_than_refused (0.01s)
   - [+] test_an_album_with_a_conversion_is_handed_over_whole (0.01s)
-  - [+] test_the_pushed_url_is_served_by_the_signed_route (0.18s)
+  - [+] test_the_pushed_url_is_served_by_the_signed_route (0.69s)
 
 **tests.test_stream_meta.TestBuildStreamMeta**
 
@@ -9800,27 +10105,27 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_title_of_separators_alone_names_nothing[ \u2013 ]
   - [+] test_a_title_of_separators_alone_names_nothing[\u2014]
   - [+] test_a_title_of_separators_alone_names_nothing[   ]
-  - [+] test_a_title_with_a_dash_in_it_is_a_title
-  - [+] test_the_name_the_stream_announces_comes_last
+  - [+] test_a_title_with_a_dash_in_it_is_a_title (0.01s)
+  - [+] test_the_name_the_stream_announces_comes_last (0.01s)
 
 **tests.test_stream_meta.TestTheStationAtAnAddress**
 
   - [+] test_a_web_address_is_asked_of_the_radio_module
   - [+] test_what_is_not_a_web_address_is_no_station[jazz/so-what.flac]
-  - [+] test_what_is_not_a_web_address_is_no_station[cdda:///3]
+  - [+] test_what_is_not_a_web_address_is_no_station[cdda:///3] (0.01s)
   - [+] test_what_is_not_a_web_address_is_no_station[]
-  - [+] test_what_is_not_a_web_address_is_no_station[None]
+  - [+] test_what_is_not_a_web_address_is_no_station[None] (0.01s)
   - [+] test_no_radio_module_is_no_station
 
 **tests.test_stream_meta.TestPersistence**
 
   - [+] test_round_trip_survives_a_simulated_restart
-  - [+] test_first_write_after_restart_does_not_discard_prior_entries
+  - [+] test_first_write_after_restart_does_not_discard_prior_entries (0.01s)
   - [+] test_corrupt_file_starts_empty_without_crashing
   - [+] test_valid_json_that_is_not_a_dict_starts_empty[[]]
   - [+] test_valid_json_that_is_not_a_dict_starts_empty[null]
   - [+] test_valid_json_that_is_not_a_dict_starts_empty["x"]
-  - [+] test_valid_json_that_is_not_a_dict_starts_empty[3]
+  - [+] test_valid_json_that_is_not_a_dict_starts_empty[3] (0.01s)
   - [+] test_unknown_version_is_ignored
   - [+] test_loaded_values_are_sanitized_not_trusted
   - [+] test_load_caps_at_the_registry_bound_keeping_newest (0.01s)
@@ -9846,7 +10151,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_station_without_length_is_live
   - [+] test_remote_file_with_a_length_is_not_live
   - [+] test_local_path_is_not_live
-  - [+] test_ag_on_demand_streams_are_not_live_even_without_a_length
+  - [+] test_ag_on_demand_streams_are_not_live_even_without_a_length (0.01s)
   - [+] test_surrounding_spaces_do_not_hide_a_station
   - [+] test_a_media_server_track_ag_registered_is_not_live
   - [+] test_a_stream_ag_knows_the_length_of_is_not_live
@@ -9858,11 +10163,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_webradio_the_radio_module_does_not_know_is_live_once_named
   - [+] test_a_file_is_never_live_even_before_its_length_is_known[None]
   - [+] test_a_file_is_never_live_even_before_its_length_is_known[]
-  - [+] test_a_file_is_never_live_even_before_its_length_is_known[0_0]
-  - [+] test_a_file_is_never_live_even_before_its_length_is_known[0_1]
+  - [+] test_a_file_is_never_live_even_before_its_length_is_known[0_0] (0.01s)
+  - [+] test_a_file_is_never_live_even_before_its_length_is_known[0_1] (0.01s)
   - [+] test_a_named_stream_with_a_length_is_a_track[60.0]
   - [+] test_a_named_stream_with_a_length_is_a_track[245.3]
-  - [+] test_a_length_of_unknown_shape_is_not_taken_for_a_broadcast
+  - [+] test_a_length_of_unknown_shape_is_not_taken_for_a_broadcast (0.01s)
   - [+] test_an_ag_on_demand_stream_is_not_live_whatever_it_announces
   - [+] test_a_station_the_caller_already_found_is_not_looked_up_again
   - [+] test_a_renderer_station_ag_cast_is_live_whatever_its_length
@@ -9906,7 +10211,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_pushes_entries_and_returns_count (0.01s)
   - [+] test_an_add_joins_the_end_of_the_speaker_s_list (0.01s)
-  - [+] test_empty_entries_raises_and_does_not_play
+  - [+] test_empty_entries_raises_and_does_not_play (0.01s)
 
 **tests.test_stream_renderer.TestStreamTrackEntry**
 
@@ -9920,7 +10225,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_stream_renderer.TestLocalLibraryRendererCast**
 
   - [+] test_local_library_tracks_album_uses_find_album (0.01s)
-  - [+] test_local_library_tracks_rejects_bad_item_type
+  - [+] test_local_library_tracks_rejects_bad_item_type (0.01s)
   - [+] test_build_renderer_entries_signs_and_registers (0.01s)
   - [+] test_mpd_queue_routes_to_remote_renderer (0.01s)
   - [+] test_mpd_queue_no_renderer_stays_direct (0.01s)
@@ -9937,7 +10242,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_unknown_is_empty
   - [+] test_none_names_the_state_itself
   - [+] test_active_keeps_the_service_wording
-  - [+] test_active_without_a_name
+  - [+] test_active_without_a_name (0.01s)
 
 **tests.test_streaming_provider.TestSubscriptionFields**
 
@@ -9951,14 +10256,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_failed_read_is_not_re_probed_immediately
   - [+] test_a_failed_read_is_retried_soon
   - [+] test_a_plan_that_ended_is_picked_up
-  - [+] test_a_provider_without_a_reader_never_calls_anything
+  - [+] test_a_provider_without_a_reader_never_calls_anything (0.01s)
   - [+] test_apply_reports_whether_anything_changed
   - [+] test_apply_ignores_an_unknown
   - [+] test_unknown_reads_as_subscribed_before_anything_is_known
   - [+] test_invalidate_forgets_and_forces_a_re_read
   - [+] test_default_ttl_is_hours_not_minutes
-  - [+] test_concurrent_callers_share_one_read
-  - [+] test_it_survives_a_second_event_loop
+  - [+] test_concurrent_callers_share_one_read (0.01s)
+  - [+] test_it_survives_a_second_event_loop (0.01s)
 
 **tests.test_support_report**
 
@@ -9971,21 +10276,21 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_harmless_values_are_not_redacted[a device with a trailing comment]
   - [+] test_harmless_values_are_not_redacted[a mixer type]
   - [+] test_xml_tag_stays_a_tag_when_its_attribute_is_redacted
-  - [+] test_secret_never_reaches_the_report[mpd password directive]
+  - [+] test_secret_never_reaches_the_report[mpd password directive] (0.01s)
   - [+] test_secret_never_reaches_the_report[mpd proxy password]
   - [+] test_secret_never_reaches_the_report[upmpdcli qobuz password]
-  - [+] test_secret_never_reaches_the_report[upmpdcli hra password]
+  - [+] test_secret_never_reaches_the_report[upmpdcli hra password] (0.01s)
   - [+] test_secret_never_reaches_the_report[upmpdcli mpd password] (0.01s)
-  - [+] test_secret_never_reaches_the_report[upmpdcli qobuz account (an email, not a password-looking key)]
-  - [+] test_secret_never_reaches_the_report[shairport-sync password inside a block]
-  - [+] test_secret_never_reaches_the_report[credentials embedded in a URL]
-  - [+] test_secret_never_reaches_the_report[an unknown directive carrying a token]
-  - [+] test_secret_never_reaches_the_report[a commented-out credential left behind by hand]
-  - [+] test_secret_never_reaches_the_report[an XML attribute (HQPlayer networkaudiod)]
-  - [+] test_secret_never_reaches_the_report[an XML attribute in single quotes]
-  - [+] test_secret_never_reaches_the_report[an email inside an XML attribute]
-  - [+] test_secret_never_reaches_the_report[a credential inside a multi-line XML comment]
-  - [+] test_secret_never_reaches_the_report[a secret in a trailing comment on an innocent directive] (0.01s)
+  - [+] test_secret_never_reaches_the_report[upmpdcli qobuz account (an email, not a password-looking key)] (0.01s)
+  - [+] test_secret_never_reaches_the_report[shairport-sync password inside a block] (0.01s)
+  - [+] test_secret_never_reaches_the_report[credentials embedded in a URL] (0.01s)
+  - [+] test_secret_never_reaches_the_report[an unknown directive carrying a token] (0.01s)
+  - [+] test_secret_never_reaches_the_report[a commented-out credential left behind by hand] (0.01s)
+  - [+] test_secret_never_reaches_the_report[an XML attribute (HQPlayer networkaudiod)] (0.01s)
+  - [+] test_secret_never_reaches_the_report[an XML attribute in single quotes] (0.01s)
+  - [+] test_secret_never_reaches_the_report[an email inside an XML attribute] (0.01s)
+  - [+] test_secret_never_reaches_the_report[a credential inside a multi-line XML comment] (0.01s)
+  - [+] test_secret_never_reaches_the_report[a secret in a trailing comment on an innocent directive]
   - [+] test_secret_never_reaches_the_report[api_key as an XML attribute (redacted as a directive, published as an attribute)]
   - [+] test_secret_never_reaches_the_report[a bare key attribute]
   - [+] test_secret_never_reaches_the_report[an unquoted attribute value]
@@ -9999,7 +10304,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_secret_never_reaches_the_serialized_report[shairport-sync password inside a block]
   - [+] test_secret_never_reaches_the_serialized_report[credentials embedded in a URL]
   - [+] test_secret_never_reaches_the_serialized_report[an unknown directive carrying a token]
-  - [+] test_secret_never_reaches_the_serialized_report[a commented-out credential left behind by hand]
+  - [+] test_secret_never_reaches_the_serialized_report[a commented-out credential left behind by hand] (0.01s)
   - [+] test_secret_never_reaches_the_serialized_report[an XML attribute (HQPlayer networkaudiod)]
   - [+] test_secret_never_reaches_the_serialized_report[an XML attribute in single quotes]
   - [+] test_secret_never_reaches_the_serialized_report[an email inside an XML attribute]
@@ -10026,12 +10331,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_every_section_is_named_with_its_own_collector
   - [+] test_report_carries_every_declared_section
   - [+] test_a_failing_section_does_not_sink_the_report
-  - [+] test_a_failing_section_leaves_the_others_intact
+  - [+] test_a_failing_section_leaves_the_others_intact (0.01s)
   - [+] test_every_section_keeps_its_own_name
   - [+] test_sections_are_collected_concurrently (0.06s)
-  - [+] test_a_section_returning_nothing_is_still_reported
+  - [+] test_a_section_returning_nothing_is_still_reported (0.01s)
   - [+] test_report_version_is_2
-  - [+] test_web_ui_probe_reads_the_served_certificate (0.05s)
+  - [+] test_web_ui_probe_reads_the_served_certificate (0.06s)
   - [+] test_journal_lines_are_redacted (0.01s)
   - [+] test_journal_lines_come_out_ordered_and_folded (0.01s)
   - [+] test_packages_say_why_one_cannot_be_installed (0.01s)
@@ -10043,15 +10348,15 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_support_report.TestUiServerPorts**
 
   - [+] test_ports_are_read_from_the_effective_command_line (0.01s)
-  - [+] test_equals_spelling_matches_too
+  - [+] test_equals_spelling_matches_too (0.01s)
   - [+] test_defaults_when_systemd_cannot_answer (0.01s)
 
 **tests.test_support_report.TestCertificateSummary**
 
-  - [+] test_identity_validity_and_san_coverage (0.09s)
-  - [+] test_the_issue_date_travels_with_the_summary (0.09s)
-  - [+] test_a_box_that_changed_address_is_flagged (0.05s)
-  - [+] test_unknown_lan_ip_reports_null_not_false (0.10s)
+  - [+] test_identity_validity_and_san_coverage (0.04s)
+  - [+] test_the_issue_date_travels_with_the_summary (0.10s)
+  - [+] test_a_box_that_changed_address_is_flagged (0.04s)
+  - [+] test_unknown_lan_ip_reports_null_not_false (0.04s)
 
 **tests.test_support_report.TestTcpProbe**
 
@@ -10068,7 +10373,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_peers_are_collected_and_shaped (0.01s)
   - [+] test_a_failed_scan_degrades_inside_the_section (0.01s)
-  - [+] test_media_server_search_target_is_the_shared_constant
+  - [+] test_media_server_search_target_is_the_shared_constant (0.01s)
 
 **tests.test_support_report.TestCpuRanges**
 
@@ -10089,7 +10394,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_configured_values_named_and_sentinels_dropped (0.01s)
   - [+] test_a_unit_that_does_not_exist_reports_no_tuning (0.01s)
   - [+] test_a_loaded_unit_is_reported_in_full (0.01s)
-  - [+] test_named_policies_pass_through_on_newer_systemd
+  - [+] test_named_policies_pass_through_on_newer_systemd (0.01s)
 
 **tests.test_support_report.TestCollectNetwork**
 
@@ -10099,12 +10404,12 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_accessible_repo_carries_the_latest_version (0.01s)
   - [+] test_404_is_no_access_but_403_stays_inconclusive (0.01s)
-  - [+] test_the_address_shown_is_the_one_the_updater_carries
+  - [+] test_the_address_shown_is_the_one_the_updater_carries (0.01s)
 
 **tests.test_support_report.TestMpdStats**
 
-  - [+] test_stats_are_parsed_and_calls_are_bounded
-  - [+] test_mpds_error_is_masked
+  - [+] test_stats_are_parsed_and_calls_are_bounded (0.01s)
+  - [+] test_mpds_error_is_masked (0.01s)
 
 **tests.test_support_report.TestUsbLinkForBus**
 
@@ -10122,7 +10427,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_a_connected_account_is_reported_as_connected (0.01s)
   - [+] test_a_disconnected_account_is_reported_as_disconnected (0.01s)
-  - [+] test_a_disabled_module_is_unknown_not_disconnected
+  - [+] test_a_disabled_module_is_unknown_not_disconnected (0.01s)
   - [+] test_a_raising_probe_is_unknown_and_names_its_error (0.01s)
   - [+] test_roon_reads_its_token_file (0.01s)
   - [+] test_probes_are_declared_for_every_streaming_service (0.01s)
@@ -10154,8 +10459,8 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_support_report.TestAuthoritySummary**
 
-  - [+] test_the_authority_carries_its_creation_date_and_fingerprint (0.04s)
-  - [+] test_two_authorities_never_share_a_fingerprint (0.21s)
+  - [+] test_the_authority_carries_its_creation_date_and_fingerprint (0.08s)
+  - [+] test_two_authorities_never_share_a_fingerprint (0.25s)
 
 **tests.test_support_report.TestProbeDeadlines**
 
@@ -10184,9 +10489,9 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_sysinfo.TestDetectCpuModel**
 
   - [+] test_x86_uses_model_name (0.01s)
-  - [+] test_arm_falls_back_to_lscpu
-  - [+] test_unknown_when_nothing_found
-  - [+] test_never_raises_on_error
+  - [+] test_arm_falls_back_to_lscpu (0.01s)
+  - [+] test_unknown_when_nothing_found (0.01s)
+  - [+] test_never_raises_on_error (0.01s)
 
 **tests.test_sysinfo.TestSysinfoSmartctlSafe**
 
@@ -10195,7 +10500,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_sysinfo.TestSysinfoGrepPatternValidation**
 
   - [+] test_invalid_regex_returns_400 (0.03s)
-  - [+] test_valid_regex_accepted (0.05s)
+  - [+] test_valid_regex_accepted (0.07s)
 
 **tests.test_sysinfo.TestSysinfoSyslogIdentifierFormat**
 
@@ -10204,8 +10509,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_systemd_watch.TestUnitObjectPath**
 
   - [+] test_systemd_s_rule[mpd.service-mpd_2eservice]
-  - [+] test_systemd_s_rule[shairport-sync.service-shairport_2dsync_2eservice]
-  - [+] test_systemd_s_rule[roonbridge.service-roonbridge_2eservice]
+  - [+] test_systemd_s_rule[shairport-sync.service-shairport_2dsync_2eservice] (0.01s)
+  - [+] test_systemd_s_rule[roonbridge.service-roonbridge_2eservice] (0.01s)
   - [+] test_systemd_s_rule[a_b.service-a_5fb_2eservice]
   - [+] test_systemd_s_rule[1password.service-_31password_2eservice]
   - [+] test_systemd_s_rule[ip6tables.service-ip6tables_2eservice]
@@ -10215,16 +10520,16 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_systemd_watch.TestWhatIsHeard**
 
   - [+] test_a_unit_s_state_is_told_once_whole
-  - [+] test_the_doubled_signals_are_told_once (0.01s)
+  - [+] test_the_doubled_signals_are_told_once
   - [+] test_each_step_of_a_crash_restarted_is_told
   - [+] test_a_signal_not_from_systemd_is_ignored
-  - [+] test_a_unit_not_listened_to_is_ignored
+  - [+] test_a_unit_not_listened_to_is_ignored (0.01s)
   - [+] test_other_interfaces_and_messages_are_ignored
   - [+] test_a_watcher_that_fails_does_not_keep_the_others_from_hearing
 
 **tests.test_systemd_watch.TestSystemdSName**
 
-  - [+] test_a_systemd_back_under_a_new_name_is_followed
+  - [+] test_a_systemd_back_under_a_new_name_is_followed (0.01s)
   - [+] test_its_old_name_is_no_longer_believed (0.01s)
   - [+] test_it_is_subscribed_to_again_and_its_units_looked_at_anew (0.01s)
   - [+] test_a_new_systemd_that_refuses_the_subscription_drops_the_connection (0.01s)
@@ -10245,9 +10550,9 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_systemd_watch.TestOnTheRealBus**
 
-  - [+] test_it_listens_and_tells_what_it_finds_loading_nothing (0.32s)
+  - [+] test_it_listens_and_tells_what_it_finds_loading_nothing (0.33s)
   - [+] test_the_last_watcher_to_go_closes_the_connection (0.02s)
-  - [+] test_a_lost_connection_is_opened_again_and_the_units_looked_at_anew (0.02s)
+  - [+] test_a_lost_connection_is_opened_again_and_the_units_looked_at_anew (0.03s)
   - [+] test_a_unit_dropped_from_the_list_is_no_longer_listened_to (0.02s)
   - [+] test_a_pass_with_the_same_units_makes_no_call (0.02s)
   - [+] test_a_unit_whose_first_look_failed_is_looked_at_again (0.02s)
@@ -10258,8 +10563,8 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_systemd_watch.TestUnitsComingAndGoing**
 
   - [+] test_a_unit_loaded_then_let_go_of_is_told_both_ways
-  - [+] test_every_unit_is_told_the_watcher_keeps_what_it_needs
-  - [+] test_a_signal_not_systemd_s_own_is_ignored[forged0]
+  - [+] test_every_unit_is_told_the_watcher_keeps_what_it_needs (0.01s)
+  - [+] test_a_signal_not_systemd_s_own_is_ignored[forged0] (0.01s)
   - [+] test_a_signal_not_systemd_s_own_is_ignored[forged1]
   - [+] test_a_signal_not_systemd_s_own_is_ignored[forged2]
   - [+] test_a_malformed_body_is_ignored
@@ -10329,9 +10634,9 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_tidal.TestTidalPKCE**
 
-  - [+] test_start_pkce_builds_authorize_url (0.01s)
-  - [+] test_extract_code_from_redirect_url (0.01s)
-  - [+] test_extract_code_bare (0.01s)
+  - [+] test_start_pkce_builds_authorize_url
+  - [+] test_extract_code_from_redirect_url
+  - [+] test_extract_code_bare
   - [+] test_extract_code_rejects_login_url
   - [+] test_extract_code_empty
   - [+] test_apply_token_sets_state
@@ -10346,7 +10651,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_get_connection_connected (0.02s)
   - [+] test_post_connection_starts_pkce (0.02s)
-  - [+] test_submit_connection (0.02s)
+  - [+] test_submit_connection (0.03s)
   - [+] test_delete_connection (0.02s)
 
 **tests.test_tidal.TestTidalRotation**
@@ -10360,10 +10665,10 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_tidal.TestParseDashFormat**
 
-  - [+] test_flac_hires_bandwidth_kbps
-  - [+] test_flac_cd_bandwidth_kbps
-  - [+] test_flac_sample_rate_extracted
-  - [+] test_flac_codec_identified
+  - [+] test_flac_hires_bandwidth_kbps (0.01s)
+  - [+] test_flac_cd_bandwidth_kbps (0.01s)
+  - [+] test_flac_sample_rate_extracted (0.01s)
+  - [+] test_flac_codec_identified (0.01s)
   - [+] test_aac_codec_identified
   - [+] test_aac_bandwidth_kbps
   - [+] test_manifest_without_namespace
@@ -10395,7 +10700,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_reports_a_subscribed_account (0.01s)
   - [+] test_an_unreachable_tidal_is_unknown_never_lapsed (0.01s)
   - [+] test_a_disconnected_service_asks_nothing (0.01s)
-  - [+] test_disconnect_forgets_the_plan
+  - [+] test_disconnect_forgets_the_plan (0.01s)
   - [+] test_connection_endpoint_carries_the_plan (0.02s)
   - [+] test_connection_endpoint_reports_an_ended_plan (0.02s)
   - [+] test_disconnected_endpoint_reports_unknown (0.02s)
@@ -10417,14 +10722,14 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_tidal_library.TestExtStreamKey**
 
-  - [+] test_tidal_proxy_url_keys_on_track_id
+  - [+] test_tidal_proxy_url_keys_on_track_id (0.01s)
 
 **tests.test_tidal_library.TestTidalStreamProxy**
 
   - [+] test_fetch_manifest_none_when_not_connected (0.01s)
-  - [+] test_promotion_happens_at_ffmpeg_exit_not_at_client_pace (0.01s)
+  - [+] test_promotion_happens_at_ffmpeg_exit_not_at_client_pace (0.02s)
   - [+] test_stream_track_remuxes_to_seekable_file_and_caches (0.01s)
-  - [+] test_early_disconnect_after_ffmpeg_exit_keeps_the_promoted_file (0.01s)
+  - [+] test_early_disconnect_after_ffmpeg_exit_keeps_the_promoted_file (0.02s)
   - [+] test_promote_failure_is_logged_not_swallowed (0.01s)
   - [+] test_stream_track_discards_incomplete_on_ffmpeg_failure (0.01s)
   - [+] test_cache_keeps_only_most_recent (0.01s)
@@ -10445,10 +10750,10 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_tidal_library.TestTidalCoverGuard**
 
-  - [+] test_returns_none_for_dict_uuid
-  - [+] test_returns_none_for_none
-  - [+] test_returns_none_for_empty_string
-  - [+] test_returns_url_for_valid_uuid
+  - [+] test_returns_none_for_dict_uuid (0.01s)
+  - [+] test_returns_none_for_none (0.01s)
+  - [+] test_returns_none_for_empty_string (0.01s)
+  - [+] test_returns_url_for_valid_uuid (0.01s)
 
 **tests.test_tidal_library.TestTidalArtistAlbums**
 
@@ -10475,7 +10780,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_at_most_three_probes_run_together (0.01s)
   - [+] test_editorial_survives_a_dead_charts_page (0.01s)
   - [+] test_editorial_still_fails_when_its_own_page_does (0.01s)
-  - [+] test_the_http_error_stays_a_runtime_error
+  - [+] test_the_http_error_stays_a_runtime_error (0.01s)
 
 **tests.test_tidal_library.TestTidalExplore**
 
@@ -10503,31 +10808,31 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_transcode.TestSpawn**
 
   - [+] test_runs_ffmpeg_at_a_lowered_priority (0.01s)
-  - [+] test_lowers_and_never_raises_the_priority
+  - [+] test_lowers_and_never_raises_the_priority (0.01s)
 
 **tests.test_transcode.TestToFlacFile**
 
-  - [+] test_converts_alac_to_a_complete_flac (0.33s)
-  - [+] test_drops_a_cover_art_stream (0.34s)
+  - [+] test_converts_alac_to_a_complete_flac (0.35s)
+  - [+] test_drops_a_cover_art_stream (0.35s)
   - [+] test_reports_a_missing_source_with_ffmpegs_own_words (0.11s)
   - [+] test_gives_up_on_a_source_that_never_answers (0.12s)
   - [+] test_reports_a_missing_ffmpeg_rather_than_crashing (0.01s)
 
 **tests.test_transcode.TestFlacRelay**
 
-  - [+] test_yields_flac_bytes (0.23s)
-  - [+] test_kills_ffmpeg_when_the_listener_leaves (0.22s)
+  - [+] test_yields_flac_bytes (0.25s)
+  - [+] test_kills_ffmpeg_when_the_listener_leaves (0.23s)
   - [+] test_kills_ffmpeg_when_the_listener_is_cancelled (0.33s)
   - [+] test_reports_a_missing_ffmpeg_rather_than_crashing (0.01s)
   - [+] test_sends_the_http_options_only_to_an_http_source[http://radio.example/s.aac-True] (0.01s)
-  - [+] test_sends_the_http_options_only_to_an_http_source[HTTPS://radio.example/s.aac-True] (0.01s)
+  - [+] test_sends_the_http_options_only_to_an_http_source[HTTPS://radio.example/s.aac-True] (0.02s)
   - [+] test_sends_the_http_options_only_to_an_http_source[/mnt/musics/track.m4a-False] (0.01s)
   - [+] test_sends_the_http_options_only_to_an_http_source[rtsp://box.local/stream-False] (0.01s)
 
 **tests.test_transcode.TestCopyRelay**
 
-  - [+] test_an_mp3_stays_mp3_frames_with_nothing_added (0.23s)
-  - [+] test_a_flac_stays_flac (0.22s)
+  - [+] test_an_mp3_stays_mp3_frames_with_nothing_added (0.24s)
+  - [+] test_a_flac_stays_flac (0.23s)
   - [+] test_a_format_it_copies_no_relay_of_is_refused_at_the_call
   - [+] test_it_copies_every_format_the_radio_relays_as_sent
 
@@ -10552,6 +10857,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_failed_seek_still_invalidates (0.01s)
   - [+] test_hqplayer_virtual_source_routes_to_control_hqplayer (0.01s)
   - [+] test_renderer_virtual_source_routes_to_control_renderer (0.01s)
+  - [+] test_a_cast_speaker_s_handle_routes_there_too (0.01s)
+
+**tests.test_transport_control.TestControlRendererKind**
+
+  - [+] test_the_command_s_kind_matches_the_speaker (0.01s)
+  - [+] test_a_command_for_the_other_kind_is_refused (0.01s)
   - [+] test_mpris_protocol_routes_with_mpris_name (0.01s)
 
 **tests.test_transport_control.TestControlHqplayerRefreshesCache**
@@ -10605,7 +10916,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_ag_on_demand_streams_are_not_live_even_named_without_a_length
   - [+] test_zero_length_counts_as_none
   - [+] test_unparsable_length_is_not_live
-  - [+] test_no_file_is_not_live (0.01s)
+  - [+] test_no_file_is_not_live
 
 **tests.test_transport_control.TestHqplayerSeek**
 
@@ -10630,8 +10941,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_hqplayer[playing-toggle-<Pause/>] (0.01s)
   - [+] test_hqplayer[paused-toggle-<Play/>] (0.01s)
   - [+] test_a_station_is_reopened_never_resumed[paused-play] (0.01s)
-  - [+] test_a_station_is_reopened_never_resumed[paused-toggle] (0.01s)
-  - [+] test_a_station_is_reopened_never_resumed[stopped-play] (0.02s)
+  - [+] test_a_station_is_reopened_never_resumed[paused-toggle] (0.03s)
+  - [+] test_a_station_is_reopened_never_resumed[stopped-play] (0.01s)
   - [+] test_a_station_playing_is_paused_like_anything (0.01s)
   - [+] test_hqplayer_reads_its_state_now (0.01s)
   - [+] test_hqplayer_out_of_reach_is_refused[play] (0.01s)
@@ -10670,21 +10981,21 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_override_below_floor_is_ignored (0.01s)
   - [+] test_forged_value_fails_signature (0.01s)
   - [+] test_wrong_signer_is_rejected (0.01s)
-  - [+] test_none_key_returns_floor
-  - [+] test_days_remaining_honours_effective_duration
+  - [+] test_none_key_returns_floor (0.01s)
+  - [+] test_days_remaining_honours_effective_duration (0.01s)
 
 **tests.test_trial_override.TestRefreshTrialConfig**
 
-  - [+] test_online_loop_fetches_and_caches_the_blob (0.01s)
+  - [+] test_online_loop_fetches_and_caches_the_blob (0.02s)
 
 **tests.test_trial_override.TestEffectiveTrialAnchor**
 
-  - [+] test_no_cache_returns_none
+  - [+] test_no_cache_returns_none (0.01s)
   - [+] test_valid_signed_anchor_returned (0.01s)
   - [+] test_wrong_device_id_ignored (0.01s)
   - [+] test_forged_value_fails_signature (0.01s)
   - [+] test_wrong_signer_rejected (0.01s)
-  - [+] test_none_key_returns_none
+  - [+] test_none_key_returns_none (0.01s)
 
 **tests.test_trial_override.TestPingAnchor**
 
@@ -10711,7 +11022,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_ttl_cache.TestTTLDictCacheOrder**
 
-  - [+] test_values_come_in_the_order_their_keys_were_added
+  - [+] test_values_come_in_the_order_their_keys_were_added (0.01s)
   - [+] test_a_key_removed_and_set_again_goes_last
   - [+] test_pruning_keeps_the_order_of_what_remains (0.02s)
 
@@ -10833,8 +11144,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_same_address_differently_escaped_is_the_same_track (0.01s)
   - [+] test_no_renderer_tells_nothing (0.01s)
   - [+] test_a_failed_question_tells_nothing_and_never_raises (0.01s)
-  - [+] test_one_question_serves_the_art_and_the_answer (0.01s)
-  - [+] test_an_answer_about_another_track_is_asked_again_soon_then_less_often (0.02s)
+  - [+] test_one_question_serves_the_art_and_the_answer (0.02s)
+  - [+] test_an_answer_about_another_track_is_asked_again_soon_then_less_often (0.01s)
   - [+] test_the_count_of_such_answers_stops (0.02s)
   - [+] test_the_wait_never_exceeds_the_usual_one
   - [+] test_an_answer_about_the_track_holds_the_usual_time (0.01s)
@@ -10890,7 +11201,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_upmpdcli_parser.TestMarkerPreservation**
 
-  - [+] test_marker_is_preserved_on_structured_save (0.01s)
+  - [+] test_marker_is_preserved_on_structured_save (0.02s)
   - [+] test_marker_is_never_added_to_an_unmarked_config (0.01s)
   - [+] test_raw_save_is_untouched (0.01s)
 
@@ -10904,7 +11215,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_upnp_renderer.TestRendererServiceConfig**
 
   - [+] test_load_config_missing_file
-  - [+] test_load_config_valid
+  - [+] test_load_config_valid (0.01s)
   - [+] test_load_config_invalid_json (0.01s)
   - [+] test_disconnect_clears_state_and_config (0.01s)
   - [+] test_disconnect_calls_async_stop_before_unsubscribe (0.01s)
@@ -10928,7 +11239,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_paused_ag_on_demand_stream_resumes_where_it_was (0.01s)
   - [+] test_stopped_station_is_played_not_reloaded (0.01s)
   - [+] test_pause_sends_action_without_stale_publish (0.01s)
-  - [+] test_pause_noop_when_no_avtransport_action (0.02s)
+  - [+] test_pause_noop_when_no_avtransport_action (0.03s)
   - [+] test_seek_abs_time (0.01s)
   - [+] test_seek_refreshes_position_after_success (0.01s)
   - [+] test_seek_raises_when_not_supported (0.01s)
@@ -10944,12 +11255,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_status_with_dmr_returns_state (0.01s)
   - [+] test_status_exposes_queue_next_track (0.01s)
   - [+] test_status_marks_a_streaming_next_track[qobuz] (0.01s)
-  - [+] test_status_marks_a_streaming_next_track[tidal] (0.01s)
-  - [+] test_status_marks_a_streaming_next_track[hra] (0.01s)
+  - [+] test_status_marks_a_streaming_next_track[tidal] (0.02s)
+  - [+] test_status_marks_a_streaming_next_track[hra] (0.02s)
   - [+] test_status_marks_a_streaming_next_track[a file of the box] (0.01s)
-  - [+] test_status_marks_a_streaming_next_track[a station] (0.01s)
-  - [+] test_status_marks_a_streaming_next_track[a media server's track] (0.01s)
-  - [+] test_remaining_uris_start_at_the_track_it_is_on
+  - [+] test_status_marks_a_streaming_next_track[a station] (0.03s)
+  - [+] test_status_marks_a_streaming_next_track[a media server's track] (0.02s)
+  - [+] test_remaining_uris_start_at_the_track_it_is_on (0.01s)
   - [+] test_status_queue_next_is_none_at_end (0.01s)
   - [+] test_status_cover_token_from_active_queue_entry (0.01s)
   - [+] test_status_cover_token_none_when_no_queue (0.01s)
@@ -10961,7 +11272,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_upnp_renderer.TestMinimalDidl**
 
-  - [+] test_builds_valid_xml
+  - [+] test_builds_valid_xml (0.01s)
   - [+] test_escapes_special_chars
   - [+] test_empty_title_falls_back_to_uri (0.01s)
 
@@ -10978,12 +11289,12 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_upnp_renderer.TestSsdpTargetsRenderer**
 
-  - [+] test_ssdp_message_targets_media_renderer
+  - [+] test_ssdp_message_targets_media_renderer (0.01s)
 
 **tests.test_upnp_renderer.TestNotifySenderAllowed**
 
-  - [+] test_matching_ipv4_allowed
-  - [+] test_mismatched_ipv4_rejected
+  - [+] test_matching_ipv4_allowed (0.01s)
+  - [+] test_mismatched_ipv4_rejected (0.01s)
   - [+] test_ipv6_canonical_variants_match
   - [+] test_hostname_location_fails_open
   - [+] test_unknown_side_fails_open
@@ -10994,7 +11305,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_discover_route_exists (0.03s)
   - [+] test_known_route_exists (0.03s)
   - [+] test_connection_route_exists (0.03s)
-  - [+] test_status_route_exists (0.03s)
+  - [+] test_status_route_exists (0.04s)
   - [+] test_notify_route_exists (0.03s)
   - [+] test_bypass_route_removed (0.03s)
   - [+] test_remove_renderer_route_exists (0.03s)
@@ -11010,7 +11321,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_upnp_renderer.TestPlayQueue**
 
   - [+] test_play_queue_single_entry_calls_play (0.01s)
-  - [+] test_play_queue_empty_is_noop (0.02s)
+  - [+] test_play_queue_empty_is_noop (0.03s)
   - [+] test_play_queue_preloads_second_track_via_set_next (0.01s)
   - [+] test_play_queue_no_set_next_when_not_supported (0.01s)
   - [+] test_play_queue_lazy_resolver_called_at_play_time (0.01s)
@@ -11050,7 +11361,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_retreat_queue_plays_previous_track (0.01s)
   - [+] test_retreat_queue_raises_at_first_track (0.01s)
   - [+] test_retreat_queue_raises_when_no_queue (0.01s)
-  - [+] test_retreat_queue_anchors_prev_track_uri (0.01s)
+  - [+] test_retreat_queue_anchors_prev_track_uri (0.02s)
 
 **tests.test_upnp_renderer.TestSidMismatchRecovery**
 
@@ -11090,10 +11401,10 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_returns_the_origin_of_the_entry_being_played
   - [+] test_returns_none_when_the_device_plays_something_else
   - [+] test_returns_none_on_an_empty_queue
-  - [+] test_returns_none_without_a_current_uri
-  - [+] test_returns_none_when_the_entry_carries_no_origin
-  - [+] test_reads_the_entry_at_the_current_index
-  - [+] test_out_of_range_index_is_survivable
+  - [+] test_returns_none_without_a_current_uri (0.01s)
+  - [+] test_returns_none_when_the_entry_carries_no_origin (0.01s)
+  - [+] test_reads_the_entry_at_the_current_index (0.01s)
+  - [+] test_out_of_range_index_is_survivable (0.01s)
 
 **tests.test_upnp_renderer.TestManagerDiscoverBuildsNoService**
 
@@ -11102,12 +11413,12 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_usb_drives.TestTheUnitsOfADisk**
 
-  - [+] test_a_disk_and_its_partitions[dev-sdb.device-sdb]
-  - [+] test_a_disk_and_its_partitions[dev-sdb1.device-sdb]
-  - [+] test_a_disk_and_its_partitions[dev-sdb12.device-sdb]
-  - [+] test_a_disk_and_its_partitions[dev-sdaa.device-sdaa]
+  - [+] test_a_disk_and_its_partitions[dev-sdb.device-sdb] (0.01s)
+  - [+] test_a_disk_and_its_partitions[dev-sdb1.device-sdb] (0.01s)
+  - [+] test_a_disk_and_its_partitions[dev-sdb12.device-sdb] (0.01s)
+  - [+] test_a_disk_and_its_partitions[dev-sdaa.device-sdaa] (0.01s)
   - [+] test_nothing_else[dev-disk-by\\x2duuid-b3e6d63e\\x2df00e\\x2d499e\\x2d8fc8\\x2db9200ac7c6d2.device]
-  - [+] test_nothing_else[sys-devices-pci0000:00-0000:00:14.0-usb2-2\\x2d3-2\\x2d3:1.0-host1-target1:0:0-1:0:0:0-block-sdb.device]
+  - [+] test_nothing_else[sys-devices-pci0000:00-0000:00:14.0-usb2-2\\x2d3-2\\x2d3:1.0-host1-target1:0:0-1:0:0:0-block-sdb.device] (0.01s)
   - [+] test_nothing_else[dev-loop0.device]
   - [+] test_nothing_else[dev-mmcblk0.device]
   - [+] test_nothing_else[dev-nvme0n1.device]
@@ -11120,34 +11431,34 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_uuid_it_mounts
   - [+] test_none_when_it_mounts_no_filesystem_by_uuid[[Mount]\nWhat=//10.0.0.42/musics\nWhere=/mnt/nas-musics\nType=cifs\n]
   - [+] test_none_when_it_mounts_no_filesystem_by_uuid[]
-  - [+] test_none_when_it_mounts_no_filesystem_by_uuid[None]
+  - [+] test_none_when_it_mounts_no_filesystem_by_uuid[None] (0.01s)
 
 **tests.test_usb_drives.TestTheMountSComplaint**
 
-  - [+] test_the_mount_program_s_own_words
-  - [+] test_the_last_one
+  - [+] test_the_mount_program_s_own_words (0.01s)
+  - [+] test_the_last_one (0.01s)
   - [+] test_none_without_one[]
   - [+] test_none_without_one[None]
-  - [+] test_none_without_one[Mounted mnt-aglibrary.mount.] (0.01s)
+  - [+] test_none_without_one[Mounted mnt-aglibrary.mount.]
 
 **tests.test_usb_drives.TestDescribingDrives**
 
   - [+] test_the_real_drive_holding_the_library
-  - [+] test_the_same_drive_when_the_library_is_elsewhere
-  - [+] test_a_disk_not_on_usb_is_left_out
+  - [+] test_the_same_drive_when_the_library_is_elsewhere (0.01s)
+  - [+] test_a_disk_not_on_usb_is_left_out (0.01s)
   - [+] test_an_ntfs_stick (0.01s)
-  - [+] test_a_filesystem_on_the_whole_disk
+  - [+] test_a_filesystem_on_the_whole_disk (0.01s)
   - [+] test_a_drive_with_no_filesystem
   - [+] test_a_card_reader_with_no_card_is_no_drive
-  - [+] test_what_a_drive_is_called[Micron  -CT2000X6SSD9-None-Micron CT2000X6SSD9]
-  - [+] test_what_a_drive_is_called[Samsung -Samsung Portable SSD T7-None-Samsung Portable SSD T7]
-  - [+] test_what_a_drive_is_called[-Flash Disk-None-Flash Disk]
-  - [+] test_what_a_drive_is_called[Generic --None-Generic]
-  - [+] test_what_a_drive_is_called[None-None-MUSIC-MUSIC]
-  - [+] test_what_a_drive_is_called[None-None-None-USB drive]
+  - [+] test_what_a_drive_is_called[Micron  -CT2000X6SSD9-None-Micron CT2000X6SSD9] (0.01s)
+  - [+] test_what_a_drive_is_called[Samsung -Samsung Portable SSD T7-None-Samsung Portable SSD T7] (0.01s)
+  - [+] test_what_a_drive_is_called[-Flash Disk-None-Flash Disk] (0.01s)
+  - [+] test_what_a_drive_is_called[Generic --None-Generic] (0.01s)
+  - [+] test_what_a_drive_is_called[None-None-MUSIC-MUSIC] (0.01s)
+  - [+] test_what_a_drive_is_called[None-None-None-USB drive] (0.01s)
   - [+] test_unreadable_output[]
   - [+] test_unreadable_output[not json]
-  - [+] test_unreadable_output[None]
+  - [+] test_unreadable_output[None] (0.01s)
 
 **tests.test_usb_drives.TestWhatIsSaid**
 
@@ -11155,12 +11466,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_library_s_drive_mounted_while_mpd_reads_elsewhere
   - [+] test_the_library_s_drive_not_mounted_with_the_reason
   - [+] test_the_library_s_drive_not_mounted_without_one
-  - [+] test_another_drive_ag_can_mount
-  - [+] test_a_drive_in_a_format_ag_does_not_mount[fstypes0-formatted NTFS,]
-  - [+] test_a_drive_in_a_format_ag_does_not_mount[fstypes1-formatted FAT and NTFS,]
+  - [+] test_another_drive_ag_can_mount (0.01s)
+  - [+] test_a_drive_in_a_format_ag_does_not_mount[fstypes0-formatted NTFS,] (0.01s)
+  - [+] test_a_drive_in_a_format_ag_does_not_mount[fstypes1-formatted FAT and NTFS,] (0.01s)
   - [+] test_a_drive_in_a_format_ag_does_not_mount[fstypes2-formatted HFS+, APFS and FAT,]
   - [+] test_a_drive_in_a_format_ag_does_not_mount[fstypes3-formatted zfs_member,]
-  - [+] test_a_drive_with_no_filesystem
+  - [+] test_a_drive_with_no_filesystem (0.01s)
   - [+] test_the_library_s_drive_pulled_out_while_read
   - [+] test_any_other_drive_pulled_out[drive0-False]
   - [+] test_any_other_drive_pulled_out[drive1-False]
@@ -11172,7 +11483,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_letting_go_of_a_reason_it_did_not_have_changes_nothing (0.01s)
   - [+] test_the_alert_watch_and_the_dashboard_stream_hooks (0.01s)
   - [+] test_drives_already_plugged_in_are_not_told (0.06s)
-  - [+] test_a_drive_heard_while_nobody_listens_is_not_told (0.06s)
+  - [+] test_a_drive_heard_while_nobody_listens_is_not_told (0.07s)
   - [+] test_a_drive_waiting_to_be_told_is_dropped_when_nobody_listens (0.01s)
   - [+] test_an_app_left_open_calls_the_watch_again (0.12s)
   - [+] test_the_devices_subscribed_alone_leave_it_to_the_alert_watch (0.06s)
@@ -11181,9 +11492,9 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_usb_drives.TestADrivePluggedIn**
 
   - [+] test_the_library_s_drive_is_mounted_and_told (0.04s)
-  - [+] test_the_library_s_drive_that_does_not_mount_says_why (0.04s)
-  - [+] test_the_reason_the_folder_gave_when_the_journal_has_none (0.04s)
-  - [+] test_a_mount_left_behind_on_a_device_gone_is_not_mounted (0.04s)
+  - [+] test_the_library_s_drive_that_does_not_mount_says_why (0.05s)
+  - [+] test_the_reason_the_folder_gave_when_the_journal_has_none (0.05s)
+  - [+] test_a_mount_left_behind_on_a_device_gone_is_not_mounted (0.05s)
   - [+] test_a_mount_left_behind_is_taken_away_and_the_drive_mounted (0.04s)
   - [+] test_a_mount_left_behind_that_stays_is_never_called_mounted (0.04s)
   - [+] test_a_mount_table_that_cannot_be_read_is_never_said_empty (0.04s)
@@ -11195,13 +11506,13 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_another_drive_is_not_mounted (0.04s)
   - [+] test_a_drive_ag_cannot_read (0.04s)
   - [+] test_a_disk_not_on_usb_is_not_told (0.04s)
-  - [+] test_its_partitions_and_itself_make_one_notice (0.04s)
-  - [+] test_the_toast_goes_out_when_no_device_can_be_notified (0.05s)
+  - [+] test_its_partitions_and_itself_make_one_notice (0.05s)
+  - [+] test_the_toast_goes_out_when_no_device_can_be_notified (0.04s)
   - [+] test_a_card_pushed_into_a_reader_already_plugged_in (0.08s)
 
 **tests.test_usb_drives.TestADrivePulledOut**
 
-  - [+] test_the_library_s_drive_while_mpd_reads_it (0.04s)
+  - [+] test_the_library_s_drive_while_mpd_reads_it (0.05s)
   - [+] test_another_drive (0.04s)
   - [+] test_the_former_library_s_drive_after_guided_chose_another (0.05s)
   - [+] test_a_drive_guided_made_the_library_since_it_was_plugged_in (0.04s)
@@ -11212,7 +11523,7 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_usb_drives.TestTheNotification**
 
   - [+] test_the_push_service_says_the_toast_s_words (0.01s)
-  - [+] test_a_notice_is_frozen
+  - [+] test_a_notice_is_frozen (0.01s)
 
 **tests.test_utils_atomic_write_json.TestWhoMayReadTheFile**
 
@@ -11240,42 +11551,42 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_utils_config_path.TestResolveConfigPath**
 
-  - [+] test_declared_path_kept_when_it_exists
+  - [+] test_declared_path_kept_when_it_exists (0.01s)
   - [+] test_falls_back_when_declared_missing (0.01s)
   - [+] test_subdirectory_below_the_prefix_is_preserved (0.01s)
   - [+] test_unchanged_when_nothing_found (0.01s)
-  - [+] test_empty_path_passthrough
+  - [+] test_empty_path_passthrough (0.01s)
   - [+] test_etc_is_searched_before_usr_local
   - [+] test_its_callers_still_find_it_where_they_import_it
 
 **tests.test_utils_config_path.TestConfigBackupName**
 
-  - [+] test_the_name_carries_the_file_the_time_and_the_kind
-  - [+] test_names_sort_by_time
+  - [+] test_the_name_carries_the_file_the_time_and_the_kind (0.02s)
+  - [+] test_names_sort_by_time (0.01s)
   - [+] test_the_editor_uses_it_and_its_folder (0.01s)
 
 **tests.test_utils_fingerprint**
 
-  - [+] test_the_order_of_the_keys_does_not_count
-  - [+] test_a_value_that_differs_changes_it
+  - [+] test_the_order_of_the_keys_does_not_count (0.02s)
+  - [+] test_a_value_that_differs_changes_it (0.01s)
   - [+] test_a_datetime_is_read_as_text (0.01s)
 
 **tests.test_utils_mounts.TestUnescape**
 
-  - [+] test_the_four_escapes_the_kernel_writes
-  - [+] test_utf8_is_left_as_it_is
-  - [+] test_a_field_without_escapes_is_unchanged
+  - [+] test_the_four_escapes_the_kernel_writes (0.01s)
+  - [+] test_utf8_is_left_as_it_is (0.02s)
+  - [+] test_a_field_without_escapes_is_unchanged (0.02s)
 
 **tests.test_utils_mounts.TestParse**
 
-  - [+] test_the_fields_are_decoded
-  - [+] test_the_order_is_the_tables
-  - [+] test_malformed_lines_are_skipped
+  - [+] test_the_fields_are_decoded (0.01s)
+  - [+] test_the_order_is_the_tables (0.01s)
+  - [+] test_malformed_lines_are_skipped (0.01s)
 
 **tests.test_utils_mounts.TestRead**
 
   - [+] test_the_real_table_has_a_root (0.01s)
-  - [+] test_a_table_that_cannot_be_read_is_none_not_empty
+  - [+] test_a_table_that_cannot_be_read_is_none_not_empty (0.01s)
   - [+] test_a_file_is_read_as_utf8 (0.01s)
 
 **tests.test_utils_owned_file.TestSetAttributeAroundComments**
@@ -11288,10 +11599,10 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_utils_owned_file.TestGetAttribute**
 
-  - [+] test_the_real_element_s_value
+  - [+] test_the_real_element_s_value (0.01s)
   - [+] test_a_commented_mention_is_refused_by_default
   - [+] test_an_attribute_the_tag_does_not_carry (0.01s)
-  - [+] test_the_value_comes_back_unescaped
+  - [+] test_the_value_comes_back_unescaped (0.01s)
 
 **tests.test_utils_owned_file.TestWriteFileAs**
 
@@ -11300,7 +11611,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_refused_rename_leaves_the_file_as_it_was (0.01s)
   - [+] test_a_copy_that_does_not_read_back_is_not_renamed (0.01s)
   - [+] test_windows_line_endings_are_written_and_read_back (0.01s)
-  - [+] test_the_default_runner_is_core_s_one
+  - [+] test_the_default_runner_is_core_s_one (0.01s)
 
 **tests.test_utils_read_json_config.TestReadJsonConfig**
 
@@ -11324,8 +11635,8 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_utils_systemd.TestParseShowOutput**
 
-  - [+] test_keeps_values_verbatim_sentinels_included
-  - [+] test_splits_on_first_equal_only_and_skips_noise
+  - [+] test_keeps_values_verbatim_sentinels_included (0.01s)
+  - [+] test_splits_on_first_equal_only_and_skips_noise (0.01s)
   - [+] test_empty_output
 
 **tests.test_utils_systemd.TestParseShowUnits**
@@ -11337,9 +11648,9 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_utils_systemd.TestIsUnset**
 
-  - [+] test_every_spelling_of_no_value[None]
-  - [+] test_every_spelling_of_no_value[]
-  - [+] test_every_spelling_of_no_value[[not set]]
+  - [+] test_every_spelling_of_no_value[None] (0.01s)
+  - [+] test_every_spelling_of_no_value[] (0.01s)
+  - [+] test_every_spelling_of_no_value[[not set]] (0.01s)
   - [+] test_every_spelling_of_no_value[[no data]]
   - [+] test_every_spelling_of_no_value[18446744073709551615_0]
   - [+] test_every_spelling_of_no_value[18446744073709551615_1]
@@ -11354,20 +11665,20 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_both_channels_spell_unlimited
   - [+] test_finite_or_absent_is_not_infinity[None] (0.01s)
-  - [+] test_finite_or_absent_is_not_infinity[]
-  - [+] test_finite_or_absent_is_not_infinity[[not set]]
+  - [+] test_finite_or_absent_is_not_infinity[] (0.01s)
+  - [+] test_finite_or_absent_is_not_infinity[[not set]] (0.01s)
   - [+] test_finite_or_absent_is_not_infinity[4110]
-  - [+] test_finite_or_absent_is_not_infinity[0]
+  - [+] test_finite_or_absent_is_not_infinity[0] (0.01s)
 
 **tests.test_utils_systemd.TestIntOrNone**
 
   - [+] test_reads_numbers
   - [+] test_sentinels_and_garbage_are_none[None]
-  - [+] test_sentinels_and_garbage_are_none[]
+  - [+] test_sentinels_and_garbage_are_none[] (0.01s)
   - [+] test_sentinels_and_garbage_are_none[[not set]]
   - [+] test_sentinels_and_garbage_are_none[[no data]]
-  - [+] test_sentinels_and_garbage_are_none[18446744073709551615]
-  - [+] test_sentinels_and_garbage_are_none[abc]
+  - [+] test_sentinels_and_garbage_are_none[18446744073709551615] (0.01s)
+  - [+] test_sentinels_and_garbage_are_none[abc] (0.01s)
 
 **tests.test_utils_systemd.TestNamed**
 
@@ -11376,19 +11687,19 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_unknown_number_is_kept_not_dropped
   - [+] test_no_value[None]
   - [+] test_no_value[]
-  - [+] test_no_value[[not set]] (0.01s)
+  - [+] test_no_value[[not set]]
 
 **tests.test_utils_systemd.TestAsShown**
 
-  - [+] test_values_as_text_and_not_set_read_as_systemctl_reads_it
-  - [+] test_nothing_read_nothing_shown
+  - [+] test_values_as_text_and_not_set_read_as_systemctl_reads_it (0.01s)
+  - [+] test_nothing_read_nothing_shown (0.01s)
 
 **tests.test_utils_systemd.TestServicePropertiesBothChannels**
 
-  - [+] test_dbus_unlimited_reads_infinity
-  - [+] test_systemctl_unlimited_reads_infinity
-  - [+] test_nice_is_read_from_the_property_systemd_publishes
-  - [+] test_systemd_defaults_read_as_not_configured
+  - [+] test_dbus_unlimited_reads_infinity (0.01s)
+  - [+] test_systemctl_unlimited_reads_infinity (0.01s)
+  - [+] test_nice_is_read_from_the_property_systemd_publishes (0.01s)
+  - [+] test_systemd_defaults_read_as_not_configured (0.01s)
   - [+] test_scheduling_policy_reported_as_a_number_is_read
   - [+] test_finite_and_absent_limits
 
@@ -11398,10 +11709,10 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_an_instance_is_installed_by_its_template_in_the_same_call (0.01s)
   - [+] test_a_bus_that_cannot_answer_says_nothing (0.01s)
   - [+] test_nothing_asked_asks_nothing (0.01s)
-  - [+] test_the_template_of_an_instance[getty@tty1.service-getty@.service]
-  - [+] test_the_template_of_an_instance[getty@.service-None]
-  - [+] test_the_template_of_an_instance[mpd.service-None]
-  - [+] test_the_template_of_an_instance[weird@x-None]
+  - [+] test_the_template_of_an_instance[getty@tty1.service-getty@.service] (0.01s)
+  - [+] test_the_template_of_an_instance[getty@.service-None] (0.01s)
+  - [+] test_the_template_of_an_instance[mpd.service-None] (0.01s)
+  - [+] test_the_template_of_an_instance[weird@x-None] (0.01s)
 
 **tests.test_utils_topology.TestTheRealTopologies**
 
@@ -11411,27 +11722,27 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_utils_topology.TestWhatIsSetAside**
 
   - [+] test_a_device_that_is_no_object (0.01s)
-  - [+] test_a_field_of_another_type_and_only_it
+  - [+] test_a_field_of_another_type_and_only_it (0.01s)
   - [+] test_an_entry_of_a_map_that_is_no_object
   - [+] test_controls_a_text_or_a_list_of_texts[box.mpd-box.mpd-None] (0.01s)
   - [+] test_controls_a_text_or_a_list_of_texts[controls1-kept1-None] (0.01s)
   - [+] test_controls_a_text_or_a_list_of_texts[controls2-kept2-controls[1]: a whole number where a text is expected] (0.01s)
   - [+] test_controls_a_text_or_a_list_of_texts[5-None-controls: a whole number where a text or a list is expected] (0.01s)
   - [+] test_a_dac_setting_of_another_type
-  - [+] test_a_pinned_output_of_another_type
+  - [+] test_a_pinned_output_of_another_type (0.01s)
   - [+] test_a_file_that_is_no_object[raw0-a list] (0.01s)
-  - [+] test_a_file_that_is_no_object[topology-a text]
-  - [+] test_a_file_that_is_no_object[3-a whole number]
+  - [+] test_a_file_that_is_no_object[topology-a text] (0.01s)
+  - [+] test_a_file_that_is_no_object[3-a whole number] (0.01s)
 
 **tests.test_utils_topology.TestNumbersAndYesNo**
 
   - [+] test_converted_as_the_editor_converts_them
-  - [+] test_a_yes_or_no_where_a_number_is_expected_is_converted_too
+  - [+] test_a_yes_or_no_where_a_number_is_expected_is_converted_too (0.01s)
   - [+] test_what_the_editor_refuses_is_set_aside (0.01s)
 
 **tests.test_utils_topology.TestEmptyValues**
 
-  - [+] test_where_the_model_allows_one_it_reads_as_absent
+  - [+] test_where_the_model_allows_one_it_reads_as_absent (0.01s)
   - [+] test_where_the_model_allows_none_it_is_set_aside
 
 **tests.test_utils_topology.TestWhatIsKept**
@@ -11442,22 +11753,22 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_utils_topology.TestTheEditorsModel**
 
-  - [+] test_every_field_of_the_model_is_checked[AudioDevice]
-  - [+] test_every_field_of_the_model_is_checked[AudioService]
-  - [+] test_every_field_of_the_model_is_checked[Connection]
-  - [+] test_every_field_of_the_model_is_checked[NetworkInterface]
-  - [+] test_every_field_of_the_model_is_checked[AudioTopology]
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment0]
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment1]
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment2]
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment3]
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment4]
+  - [+] test_every_field_of_the_model_is_checked[AudioDevice] (0.01s)
+  - [+] test_every_field_of_the_model_is_checked[AudioService] (0.01s)
+  - [+] test_every_field_of_the_model_is_checked[Connection] (0.01s)
+  - [+] test_every_field_of_the_model_is_checked[NetworkInterface] (0.01s)
+  - [+] test_every_field_of_the_model_is_checked[AudioTopology] (0.01s)
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment0] (0.01s)
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment1] (0.01s)
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment2] (0.01s)
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment3] (0.01s)
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment4] (0.01s)
   - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment5] (0.01s)
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment6]
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment7]
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment8]
-  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment9]
-  - [+] test_what_the_editor_accepts_the_load_keeps
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment6] (0.01s)
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment7] (0.01s)
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment8] (0.01s)
+  - [+] test_what_the_load_sets_aside_the_editor_refuses[fragment9] (0.01s)
+  - [+] test_what_the_editor_accepts_the_load_keeps (0.01s)
 
 **tests.test_utils_topology.TestTheLoad**
 
@@ -11468,8 +11779,8 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_said_once_for_a_content_however_many_readers (0.01s)
   - [+] test_said_again_when_the_content_changes (0.01s)
-  - [+] test_a_clean_file_says_nothing
-  - [+] test_a_long_list_is_cut
+  - [+] test_a_clean_file_says_nothing (0.01s)
+  - [+] test_a_long_list_is_cut (0.01s)
 
 **tests.test_utils_topology.TestTheSharedCopy**
 
@@ -11481,7 +11792,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_a_file_that_cannot_be_parsed_keeps_the_last_good_copy (0.01s)
   - [+] test_a_missing_file_reads_empty_and_is_read_once_it_appears (0.01s)
   - [+] test_reload_loads_now (0.01s)
-  - [+] test_one_copy_per_file_for_every_reader
+  - [+] test_one_copy_per_file_for_every_reader (0.01s)
   - [+] test_the_copies_kept_are_bounded (0.01s)
 
 **tests.test_utils_write_private_file**
@@ -11497,12 +11808,12 @@ Generated: **2026-11-23 10:40 UTC**
 **tests.test_version**
 
   - [+] test_product_version_is_semver (0.01s)
-  - [+] test_backend_version_matches_product_version (0.01s)
+  - [+] test_backend_version_matches_product_version
 
 **tests.test_web_credentials.TestPasswordRules**
 
   - [+] test_a_generated_password_is_accepted (0.01s)
-  - [+] test_punctuation_is_accepted (0.01s)
+  - [+] test_punctuation_is_accepted
   - [+] test_an_unusable_password_is_explained[short-at least 8] (0.01s)
   - [+] test_an_unusable_password_is_explained[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-at most 64] (0.01s)
   - [+] test_an_unusable_password_is_explained[has a space-no spaces] (0.01s)
@@ -11514,12 +11825,12 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_web_credentials.TestDeclaration**
 
-  - [+] test_a_complete_declaration_is_used (0.01s)
+  - [+] test_a_complete_declaration_is_used
   - [+] test_an_incomplete_one_is_ignored[None] (0.01s)
-  - [+] test_an_incomplete_one_is_ignored[yes]
+  - [+] test_an_incomplete_one_is_ignored[yes] (0.01s)
   - [+] test_an_incomplete_one_is_ignored[block2] (0.01s)
-  - [+] test_an_incomplete_one_is_ignored[block3] (0.01s)
-  - [+] test_an_incomplete_one_is_ignored[block4] (0.01s)
+  - [+] test_an_incomplete_one_is_ignored[block3]
+  - [+] test_an_incomplete_one_is_ignored[block4]
   - [+] test_the_view_never_carries_the_command
   - [+] test_the_view_says_when_credentials_exist (0.01s)
 
@@ -11529,7 +11840,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_password_is_never_logged_nor_returned (0.01s)
   - [+] test_a_failure_says_how_to_do_it_by_hand_without_the_password (0.01s)
   - [+] test_a_command_that_writes_nothing_is_a_failure (0.01s)
-  - [+] test_the_command_run_and_the_one_told_are_built_alike
+  - [+] test_the_command_run_and_the_one_told_are_built_alike (0.01s)
 
 **tests.test_web_credentials.TestThroughTheManager**
 
@@ -11540,8 +11851,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] test_the_password_reaches_no_log_and_no_result (0.04s)
   - [+] test_a_password_for_credentials_already_there_is_refused_before_installing (0.01s)
   - [+] test_existing_credentials_need_no_password (0.04s)
-  - [+] test_a_failure_to_set_them_is_a_warning_on_an_installed_package (0.04s)
-  - [+] test_a_failed_restart_reads_as_one_sentence (0.04s)
+  - [+] test_a_failure_to_set_them_is_a_warning_on_an_installed_package (0.05s)
+  - [+] test_a_failed_restart_reads_as_one_sentence (0.05s)
   - [+] test_a_restart_that_worked_is_not_asked_again (0.04s)
   - [+] test_a_dry_run_asks_for_nothing_and_sets_nothing (0.01s)
   - [+] test_the_package_info_carries_the_view (0.01s)
@@ -11562,8 +11873,8 @@ Generated: **2026-11-23 10:40 UTC**
 
 **tests.test_web_credentials.TestRoute**
 
-  - [+] test_the_password_travels_in_the_body (0.03s)
-  - [+] test_an_empty_body_sends_none (0.03s)
+  - [+] test_the_password_travels_in_the_body (0.04s)
+  - [+] test_an_empty_body_sends_none (0.04s)
   - [+] test_no_body_at_all_still_installs (0.03s)
   - [+] test_a_password_in_the_query_string_is_not_read (0.03s)
   - [+] test_a_password_for_an_installed_package_travels_in_the_body (0.03s)
@@ -11573,7 +11884,7 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] test_hqplayer_embedded_declares_its_credentials (0.01s)
   - [+] test_the_resolver_keeps_the_declaration (0.01s)
-  - [+] test_the_command_is_what_sudoers_grants (0.17s)
+  - [+] test_the_command_is_what_sudoers_grants (0.18s)
 
 ### ui
 
@@ -11608,7 +11919,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/api-licence-refusal.test.js**
 
-  - [+] a refusal for want of Pro > asks for the licence again: Full license required. Activate your trial or purchase a license. (0.02s)
+  - [+] a refusal for want of Pro > asks for the licence again: Full license required. Activate your trial or purchase a license. (0.04s)
   - [+] a refusal for want of Pro > asks for the licence again: This license ended on 2026-10-01. Renew it to use this feature.
   - [+] a refusal for want of Pro > asks for the licence again: This license has ended. Renew it to use this feature.
   - [+] a refusal for want of Pro > leaves the licence alone for a 403 "Guests are not allowed to modify this resource"
@@ -11736,11 +12047,11 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] a badge that is not a button > has no frame
   - [+] a badge that is not a button > takes the tint of its variant, the neutral one without
-  - [+] a badge you can press > is a <button> or carries .clickable, so it keeps its frame (0.04s)
-  - [+] a tag of any family > draws no frame, whatever rule draws it (0.95s)
+  - [+] a badge you can press > is a <button> or carries .clickable, so it keeps its frame (0.05s)
+  - [+] a tag of any family > draws no frame, whatever rule draws it (0.97s)
   - [+] a tag of any family > keeps a box of its own where its frame used to draw one
   - [+] a tag of any family > draws the network test's verdict as a state tag: a tint, and the word in its colour
-  - [+] a tag of any family > keeps one only when it is pressed — read in the templates (0.06s)
+  - [+] a tag of any family > keeps one only when it is pressed — read in the templates (0.07s)
   - [+] a badge in a tab title > takes the look of its kind: the title gives it a shape, no colour
   - [+] a badge that can be pressed > keeps the frame of its variant — Set pwd and Restart required are buttons
   - [+] a pulse > fades no word of a badge: a tag's tint breathes, or a button's frame
@@ -11789,8 +12100,10 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] a dialog's buttons > declare the filled one once, in components/button.css (0.02s)
   - [+] a radio station's Edit and Remove > keep the compact padding: no rule of the Radio view widens it again
   - [+] Library › Sources' Scan renderers and Scan network > keep the width of their label: their column stretched them across the card, 327px on a phone
-  - [+] Library › Sources' Scan renderers and Scan network > — Scan renderers — is the first child of that column, which the rule reaches
   - [+] Library › Sources' Scan renderers and Scan network > — Scan network — is the first child of that column, which the rule reaches
+  - [+] Library › Sources' Scan renderers and Scan network > — Scan renderers — opens that column with the shared scan button
+  - [+] Library › Sources' Scan renderers and Scan network > — Scan Cast speakers — opens that column with the shared scan button
+  - [+] Library › Sources' Scan renderers and Scan network > the shared scan button is the first tag of its template, a compact action button
   - [+] the queue's Refresh and Clear > are framed as the source filters below them: they were words in a line of text
   - [+] the queue's Refresh and Clear > stand beside the track count with no dot between them
   - [+] the selectors that act as filters > — the log's levels — are squares as tall as a compact button, in its type
@@ -11933,11 +12246,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the controls' border > — the log's refresh and Live — draw their outline with it
   - [+] the controls' border > — the log's levels — draw their outline with it
   - [+] the controls' border > — the audio diagram's buttons — draw their outline with it (0.01s)
-  - [+] the controls' border > — the audio diagram's switches — draw their outline with it
+  - [+] the controls' border > — the audio diagram's switches — draw their outline with it (0.01s)
   - [+] the controls' border > — the switches — draw their outline with it
   - [+] the controls' border > — Radio's country and genre lists — draw their outline with it
   - [+] the controls' border > — a UPnP server row's Play, Add to queue and Add to playlist — draw their outline with it
-  - [+] the controls' border > outline no other control in the cards' colour (0.04s)
+  - [+] the controls' border > outline no other control in the cards' colour (0.03s)
   - [+] the controls' border > outline no control of a template in the cards' colour through a style attribute
   - [+] the controls' border > reads the classes the templates put on their controls
   - [+] the controls' border > names only rules that exist and still draw an outline, so an exception cannot outlive its reason
@@ -11989,7 +12302,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] fonts — served from disk, everywhere > redistributes the OFL text inside the deployed artifact
   - [+] typography — the theme layer owns the family, and always wins > defaults to Inter on :root
   - [+] typography — the theme layer owns the family, and always wins > names, in both tokens, families the stylesheet actually declares
-  - [+] typography — the theme layer owns the family, and always wins > keeps the family out of the components, stylesheet or script (0.03s)
+  - [+] typography — the theme layer owns the family, and always wins > keeps the family out of the components, stylesheet or script (0.04s)
   - [+] typography — the theme layer owns the family, and always wins > never sets an uppercase label in the monospace face (0.02s)
   - [+] typography — the theme layer owns the family, and always wins > never lets waiting for a face swallow what arrived meanwhile
   - [+] typography — the theme layer owns the family, and always wins > resolves the token in one place for the consumers that cannot read CSS
@@ -12026,7 +12339,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the splash screen > login.html carries the spider and the day's line, and the name as everywhere
   - [+] the splash screen > shows them on that day only, and the everyday line every other day
   - [+] the splash screen > keeps them under the screen's exemption from the app's Animations setting
-  - [+] the empty pages a ghost haunts > a history with nothing in it (0.04s)
+  - [+] the empty pages a ghost haunts > a history with nothing in it (0.05s)
   - [+] the empty pages a ghost haunts > ag-system-page.js: <div class="history-empty ag-hw-haunt">No events recorded</div>
   - [+] the empty pages a ghost haunts > ag-library-queue.js: <div class="lib-empty ag-hw-haunt">Queue is empty</div>
   - [+] the empty pages a ghost haunts > ag-library-queue.js: <div class="lib-empty ag-hw-haunt">No upcoming ${originLabel(activeFilter)} tracks</div>
@@ -12084,7 +12397,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] every hover rule waits for a pointer that can hover > in the stylesheets (0.11s)
   - [+] every hover rule waits for a pointer that can hover > in the CSS written by components (0.02s)
   - [+] every hover rule waits for a pointer that can hover > in the pages
-  - [+] every hover rule waits for a pointer that can hover > sees the hover rules it guards (0.06s)
+  - [+] every hover rule waits for a pointer that can hover > sees the hover rules it guards (0.07s)
   - [+] a touch screen shows the press instead > fades a button under the finger
   - [+] a touch screen shows the press instead > multiplies a button's own opacity rather than replacing it
   - [+] a touch screen shows the press instead > leaves a busy button still
@@ -12141,7 +12454,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] upnpPlay > routes to /library/upnp-play by default
   - [+] upnpPlay > always posts to /library/upnp-play — HQPlayer routing is the backend's call
   - [+] queueWithFeedback > calls queueFn and shows success toast on success
-  - [+] queueWithFeedback > shows error toast when queueFn throws (0.03s)
+  - [+] queueWithFeedback > shows error toast when queueFn throws (0.02s)
   - [+] queueWithFeedback > uses fallback label when label is empty
   - [+] playWithFeedback > returns true and stays silent when the play is accepted
   - [+] playWithFeedback > relays the server message verbatim rather than a generic one
@@ -12403,12 +12716,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the review page > says how each figure compares
   - [+] the review page > escapes an attribute's quotes on top of the app's own escaping
   - [+] the review page > embeds both images, and lists what failed with its reason
-  - [+] capture.js, run as a command > prints its usage (0.08s)
-  - [+] capture.js, run as a command > lists every figure it can take (0.07s)
-  - [+] capture.js, run as a command > refuses a figure it has no recipe for (0.07s)
-  - [+] capture.js, run as a command > refuses a figure taken from what plays now unless the lab is staged for it (0.07s)
+  - [+] capture.js, run as a command > prints its usage (0.19s)
+  - [+] capture.js, run as a command > lists every figure it can take (0.12s)
+  - [+] capture.js, run as a command > refuses a figure it has no recipe for (0.08s)
+  - [+] capture.js, run as a command > refuses a figure taken from what plays now unless the lab is staged for it (0.08s)
   - [+] capture.js, run as a command > refuses an option it does not know (0.07s)
-  - [+] capture.js, run as a command > never takes the next option for the output folder (0.07s)
+  - [+] capture.js, run as a command > never takes the next option for the output folder (0.08s)
   - [+] the DEV badge > is found by the id the app gives it
 
 **js/modal-paragraph-reset.test.js**
@@ -12420,14 +12733,14 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] every module comes from this server > finds the sources
   - [+] every module comes from this server > imports nothing over http (0.05s)
-  - [+] every module comes from this server > mocks the specifier the code actually imports (0.02s)
-  - [+] every module comes from this server > keeps one copy of @lit/context, at the declared version (0.03s)
+  - [+] every module comes from this server > mocks the specifier the code actually imports (0.03s)
+  - [+] every module comes from this server > keeps one copy of @lit/context, at the declared version (0.12s)
   - [+] nothing else comes from another host either > finds the pages
   - [+] nothing else comes from another host either > no page loads a script or a stylesheet from another host
-  - [+] nothing else comes from another host either > the policy of each page allows no other host to run code or style it
-  - [+] nothing else comes from another host either > no code builds a script element (0.02s)
+  - [+] nothing else comes from another host either > the policy of each page allows no other host to run code or style it (0.02s)
+  - [+] nothing else comes from another host either > no code builds a script element (0.05s)
   - [+] nothing else comes from another host either > the service worker precaches nothing from another host
-  - [+] the libraries stay off the startup > js/main.js reaches none of them statically (0.04s)
+  - [+] the libraries stay off the startup > js/main.js reaches none of them statically (0.07s)
   - [+] the libraries stay off the startup > js/login.js reaches none of them statically
   - [+] the libraries stay off the startup > the precache keeps them, with the screens that need them
   - [+] the libraries stay off the startup > the screens that need them do import them
@@ -12523,8 +12836,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] each file is checked against its own platform, not against every platform > gives the build config Node and not the DOM
   - [+] each file is checked against its own platform, not against every platform > gives the application the DOM and not Node
   - [+] each file is checked against its own platform, not against every platform > knows the Storybook preview runs in a browser, unlike Storybook's own config
-  - [+] each file is checked against its own platform, not against every platform > knows the Storybook setup file runs in Chromium, despite looking like a test helper
-  - [+] each file is checked against its own platform, not against every platform > accepts the names the compatibility layer publishes, and still catches a typo (0.01s)
+  - [+] each file is checked against its own platform, not against every platform > knows the Storybook setup file runs in Chromium, despite looking like a test helper (0.02s)
+  - [+] each file is checked against its own platform, not against every platform > accepts the names the compatibility layer publishes, and still catches a typo
   - [+] each file is checked against its own platform, not against every platform > no longer accepts Chart or CodeMirror as globals
 
 **js/offline-banner.test.js**
@@ -12631,10 +12944,17 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] showsVolumeControl and showsDsdLock — the slider or the padlock > a DSD track MPD turns into PCM before its volume keeps the slider
   - [+] showsVolumeControl and showsDsdLock — the slider or the padlock > the full-screen player passes its format object
   - [+] showsVolumeControl and showsDsdLock — the slider or the padlock > a player that cannot set a volume shows no slider, and still the lock on DSD
+  - [+] isNetworkSpeakerOutput > { type: 'upnp_renderer' } → true
+  - [+] isNetworkSpeakerOutput > { type: 'cast_renderer' } → true
+  - [+] isNetworkSpeakerOutput > { type: 'local' } → false
+  - [+] isNetworkSpeakerOutput > { type: 'mpd_output' } → false
+  - [+] isNetworkSpeakerOutput > null → false
+  - [+] isNetworkSpeakerOutput > undefined → false
+  - [+] isNetworkSpeakerOutput > a Cast speaker manages DSD and volume in its own chain, as a UPnP renderer does
 
 **js/private-members.test.js**
 
-  - [+] private members — each one a script uses is defined > in every script of the app (0.23s)
+  - [+] private members — each one a script uses is defined > in every script of the app (0.25s)
   - [+] private members — each one a script uses is defined > reads a call, a bound method and a listener whose method is missing — and nothing in a comment
   - [+] private members — each one a script uses is defined > counts what a class inherits from a module of the app, and its fields
 
@@ -12781,9 +13101,9 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] once per opening of the app > a page about to leave for the other one marks the next as skipped, with the time
   - [+] once per opening of the app > a sign-out, on the way to the sign-in page
   - [+] once per opening of the app > a sign-in, on the way to the app
-  - [+] iOS's launch images > — index.html — one per declared screen, at that screen's size (0.02s)
+  - [+] iOS's launch images > — index.html — one per declared screen, at that screen's size
   - [+] iOS's launch images > — login.html — one per declared screen, at that screen's size
-  - [+] iOS's launch images > are the plain ground the entrance starts from — the default theme's dark ground, nothing on it (0.08s)
+  - [+] iOS's launch images > are the plain ground the entrance starts from — the default theme's dark ground, nothing on it (0.07s)
   - [+] iOS's launch images > the script reads a screen's size from its media query, landscape included
   - [+] iOS's launch images > the script writes one colour, in one grey channel when it is a grey
   - [+] iOS's launch images > the script reads the default theme's dark ground
@@ -12960,7 +13280,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/sync-manual.test.js**
 
-  - [+] syncManual > copies the chapters and their figures, and leaves the website's pages out
+  - [+] syncManual > copies the chapters and their figures, and leaves the website's pages out (0.01s)
   - [+] syncManual > replaces what the app held, so a chapter taken out of the manual leaves the app
   - [+] syncManual > updates the copy in place, as a running dev server needs
   - [+] syncManual > takes a figure out of the copy when the manual drops it
@@ -12969,7 +13289,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] syncManual > refuses a folder with no table of contents, and touches nothing
   - [+] syncManual > looks for the manual in the site repository beside this one
   - [+] syncManual > reads the manual from AG_MANUAL_SRC when it is set, as an absolute path
-  - [+] sync-manual, run as a command > stops a build that would ship without the manual (0.06s)
+  - [+] sync-manual, run as a command > stops a build that would ship without the manual (0.07s)
   - [+] sync-manual, run as a command > stops a build whose README lost the trademark notice, before copying anything (0.06s)
   - [+] sync-manual, run as a command > stops the build too when started through a symbolic link (0.06s)
   - [+] sync-manual, run as a command > only warns in development, where the window then says it cannot load (0.06s)
@@ -13020,7 +13340,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] theme layer — no theme depends on another > slate resolves every token without help from a sibling theme (0.02s)
   - [+] theme layer — no theme depends on another > gravity resolves every token without help from a sibling theme (0.02s)
   - [+] theme layer — a token a script reads exists in every theme > finds the tokens scripts read
-  - [+] theme layer — a token a script reads exists in every theme > minimal declares every one of them, light and dark (0.03s)
+  - [+] theme layer — a token a script reads exists in every theme > minimal declares every one of them, light and dark (0.02s)
   - [+] theme layer — a token a script reads exists in every theme > slate declares every one of them, light and dark
   - [+] theme layer — a token a script reads exists in every theme > gravity declares every one of them, light and dark
 
@@ -13075,7 +13395,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] showToast — three at most, no twin, said once, a handle for the result > gives each of two calls that share a notice its own outcome
   - [+] showToast — three at most, no twin, said once, a handle for the result > lets a handle follow the toast its update had to show anew
   - [+] showToast — three at most, no twin, said once, a handle for the result > returns a handle that shows nothing on a page without a toast container
-  - [+] showPasswordConfirm — field styling contract > styles the field through .form-control, never an inline font-size (0.01s)
+  - [+] showPasswordConfirm — field styling contract > styles the field through .form-control, never an inline font-size (0.02s)
   - [+] showPasswordConfirm — field styling contract > keeps the password affordances the browser needs
   - [+] a confirmation that deletes — the option reaches the dialog > showConfirm: destructive only when asked
   - [+] a confirmation that deletes — the option reaches the dialog > showPasswordConfirm: destructive only when asked
@@ -13108,11 +13428,11 @@ Generated: **2026-11-23 10:40 UTC**
 
   - [+] validation.js > validateTopologyConfig > posts the topology to the topology validation route
   - [+] validation.js > validateTopologyConfig > returns the validation response verbatim (errors + warnings)
-  - [+] validation.js > validateTopologyConfig > rethrows when the API call fails (0.01s)
+  - [+] validation.js > validateTopologyConfig > rethrows when the API call fails
 
 **js/version.test.js**
 
-  - [+] version propagation (single source: audiogravity.ops/VERSION) > VERSION is a valid semver (1.0.3)
+  - [+] version propagation (single source: audiogravity.ops/VERSION) > VERSION is a valid semver (1.1.0)
   - [+] version propagation (single source: audiogravity.ops/VERSION) > js/core/config.js UI_VERSION matches VERSION (UI display)
   - [+] version propagation (single source: audiogravity.ops/VERSION) > sw.js CACHE_NAME matches VERSION (PWA cache busting)
 
@@ -13145,7 +13465,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/component-imports.test.js**
 
-  - [+] component import graph > every <ag-*> tag used in a component template is imported by that component (0.23s)
+  - [+] component import graph > every <ag-*> tag used in a component template is imported by that component (0.22s)
 
 **js/components/library-constants.test.js**
 
@@ -13362,13 +13682,13 @@ Generated: **2026-11-23 10:40 UTC**
 **js/core/DragToReorderController.test.js**
 
   - [+] DragToReorderController > registers itself with the host
-  - [+] DragToReorderController > lifts the held row and readies the others to slide (0.17s)
+  - [+] DragToReorderController > lifts the held row and readies the others to slide (0.16s)
   - [+] DragToReorderController > drops a row moved down past the next one's middle one place lower, that one sliding up (0.01s)
   - [+] DragToReorderController > passes no row a little short of half a row, either way
   - [+] DragToReorderController > drops the last row moved up to the top at index 0, the others sliding down
   - [+] DragToReorderController > commits nothing for a row dropped where it was, and puts it back (0.01s)
   - [+] DragToReorderController > keeps the lift of a row taken while the one let go before still slides back (0.02s)
-  - [+] DragToReorderController > puts the rows sliding back at rest at once when the list leaves the page
+  - [+] DragToReorderController > puts the rows sliding back at rest at once when the list leaves the page (0.01s)
   - [+] DragToReorderController > commits nothing when the system takes the touch (pointercancel)
   - [+] DragToReorderController > holds one row at a time, and only the finger that took it moves it
   - [+] DragToReorderController > takes no secondary button, and no handle outside a row
@@ -13639,7 +13959,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] keepInView > is a no-op without an element or without a designed scroller
   - [+] scrollParent — the container that really scrolls > skips a wrapper that grows with its content, and finds the one that scrolls
   - [+] scrollParent — the container that really scrolls > answers null while nothing overflows (0.01s)
-  - [+] scrollParent — the container that really scrolls > never answers a clipping container (0.02s)
+  - [+] scrollParent — the container that really scrolls > never answers a clipping container
 
 **js/core/latest-throttle.test.js**
 
@@ -13702,7 +14022,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/core/pipeline-state.test.js**
 
-  - [+] the newer of two pipelines > is the one the core computed later (0.01s)
+  - [+] the newer of two pipelines > is the one the core computed later
   - [+] the newer of two pipelines > is not the same pipeline come again
   - [+] the newer of two pipelines > orders a time whose fraction the core left out, at zero, as its value
   - [+] the newer of two pipelines > is any pipeline when none is held, or when one has no time to order by
@@ -14034,8 +14354,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the latency a link writes > — 350 µs — takes the text colour of its band, average
   - [+] the latency a link writes > — 720 µs — takes the text colour of its band, critical
   - [+] the latency a link writes > is never written in a bar colour (0.03s)
-  - [+] the buffer fill a link writes > — 45 % healthy — takes the text colour of its band, undefined (0.02s)
-  - [+] the buffer fill a link writes > — 85 % warning — takes the text colour of its band, undefined
+  - [+] the buffer fill a link writes > — 45 % healthy — takes the text colour of its band, undefined (0.01s)
+  - [+] the buffer fill a link writes > — 85 % warning — takes the text colour of its band, undefined (0.01s)
   - [+] the buffer fill a link writes > — 95 % critical — takes the text colour of its band, undefined
 
 **js/components/atoms/ag-pipeline-node.test.js**
@@ -14072,24 +14392,24 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] 'bars' variant > marks no bar as current when the newest slot is empty
   - [+] 'bars' variant > places its bars from the right of the window
   - [+] 'bars' variant > prints its captions above the bars
-  - [+] 'line' variant — unchanged for the charts that use it > keeps its 2px stroke and its gradient fill by default (0.12s)
+  - [+] 'line' variant — unchanged for the charts that use it > keeps its 2px stroke and its gradient fill by default (0.13s)
   - [+] 'line' variant — unchanged for the charts that use it > still honours an explicit width
   - [+] 'line' variant — unchanged for the charts that use it > is what a sparkline without a variant draws
 
 **js/components/atoms/ag-stat-box.test.js**
 
   - [+] a stat box > writes its unit after the value, not in the label (0.04s)
-  - [+] the stat boxes of the app > never put "µ" in a label, which capitals turn into an M (0.04s)
+  - [+] the stat boxes of the app > never put "µ" in a label, which capitals turn into an M (0.03s)
 
 **js/components/atoms/ag-switch-filter-bar.test.js**
 
-  - [+] ag-switch > names its checkbox with its label (0.03s)
+  - [+] ag-switch > names its checkbox with its label (0.04s)
   - [+] ag-switch > adds no name when it has no label
   - [+] ag-filter-bar > says which option is chosen (0.02s)
 
 **js/components/atoms/ag-theme-toggle.test.js**
 
-  - [+] ag-theme-toggle > takes its initial state from the document, not from a default (0.05s)
+  - [+] ag-theme-toggle > takes its initial state from the document, not from a default (0.04s)
   - [+] ag-theme-toggle > offers the appearance you are not in
   - [+] ag-theme-toggle > hands the click to the shared switch (0.01s)
   - [+] ag-theme-toggle > follows the page when Automatic turns it dark under the form
@@ -14129,6 +14449,30 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-back-to-top stylesheet > sits in its pane, held to the corner, and lets the pointer through while hidden
   - [+] ag-back-to-top stylesheet > stays round under the app's focus ring, which squares focused buttons
   - [+] ag-back-to-top stylesheet > keeps the pane's padding as its only offset, which the Manual pane gives the home bar
+
+**js/components/molecules/ag-cast-renderer-card.test.js**
+
+  - [+] AgCastRendererCard._load > keeps the Cast speakers and the box outputs, and reads the selected one
+  - [+] AgCastRendererCard._load > forgets a stale status when no speaker is selected
+  - [+] AgCastRendererCard._load > a failed load leaves empty lists
+  - [+] AgCastRendererCard selection > selecting sends what the core connects with, and announces the change
+  - [+] AgCastRendererCard selection > selecting the selected speaker sends nothing
+  - [+] AgCastRendererCard selection > a failed selection announces nothing
+  - [+] AgCastRendererCard selection > disconnect sends the music back to the box first output
+  - [+] AgCastRendererCard selection > without a box output, disconnect deselects the speaker alone
+  - [+] AgCastRendererCard selection > skips its own announcement, never the other card's
+  - [+] AgCastRendererCard removal > a swipe removes nothing unless confirmed
+  - [+] AgCastRendererCard removal > confirmed, the speaker is forgotten
+  - [+] AgCastRendererCard._onStatusEvent > keeps the state and the volume, and the reachability in the list
+  - [+] AgCastRendererCard._onStatusEvent > a speaker selected from another phone becomes the selected one here
+  - [+] AgCastRendererCard._onStatusEvent > a speaker it does not know yet reloads the list
+  - [+] AgCastRendererCard._onStatusEvent > no speaker any more while one is shown selected reloads the list
+  - [+] AgCastRendererCard._onStatusEvent > the volume slider sends the selected speaker its volume
+  - [+] AgCastRendererCard render > nothing before the first load ends
+  - [+] AgCastRendererCard render > a reload keeps the rows and the search button in place
+  - [+] AgCastRendererCard render > the selected speaker shows Disconnect, the others are swipeable
+  - [+] AgCastRendererCard render > a search lists only the speakers not known yet
+  - [+] AgCastRendererCard render > a search that found nothing new says so
 
 **js/components/molecules/ag-config-card.test.js**
 
@@ -14173,11 +14517,11 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/molecules/ag-governor-card.test.js**
 
-  - [+] the THROTTLED badge > shows when the core says the core was throttled (0.05s)
-  - [+] the THROTTLED badge > stays away otherwise, whatever the count (0.01s)
+  - [+] the THROTTLED badge > shows when the core says the core was throttled (0.06s)
+  - [+] the THROTTLED badge > stays away otherwise, whatever the count (0.02s)
   - [+] the frequency > gives the speed the box reported
   - [+] the frequency > says "Slowed down" on a Raspberry Pi short of power, not the speed Linux asked for
-  - [+] the frequency > keeps an Intel core's measured speed while it is throttled for heat
+  - [+] the frequency > keeps an Intel core's measured speed while it is throttled for heat (0.01s)
   - [+] the header > holds the CPU number and its socket and core on one line, the badge after the number
   - [+] the load chart > draws bars on a 0–100 % scale shared by every core, over the page window
   - [+] the load chart > writes the time the bars cover beside "Load"
@@ -14303,7 +14647,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-hra-search-filters > reads as empty until something is set
   - [+] ag-hra-search-filters > does not count a field holding only spaces
   - [+] ag-hra-search-filters > says nothing while the form is being filled in
-  - [+] ag-hra-search-filters > announces the whole form when it is applied (0.01s)
+  - [+] ag-hra-search-filters > announces the whole form when it is applied
   - [+] ag-hra-search-filters > counts what was applied, not what is typed
   - [+] ag-hra-search-filters > clearing announces itself too, so the results stop being narrowed
   - [+] ag-hra-search-filters > keeps Clear reachable once fields are emptied by hand after a search
@@ -14320,38 +14664,38 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/molecules/ag-lib-tabbar.test.js**
 
-  - [+] ag-lib-tabbar — a source is only offered what it can serve > shows the six tabs when no restriction is given (0.07s)
-  - [+] ag-lib-tabbar — a source is only offered what it can serve > drops the tabs a radio cannot answer
+  - [+] ag-lib-tabbar — a source is only offered what it can serve > shows the six tabs when no restriction is given (0.08s)
+  - [+] ag-lib-tabbar — a source is only offered what it can serve > drops the tabs a radio cannot answer (0.01s)
   - [+] ag-lib-tabbar — a source is only offered what it can serve > keeps the declared order, not the order it was asked in
   - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > marks the bar when its last tab sits below its first
   - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > leaves a bar that fits on one line unmarked, and unmarks one that fits again (0.01s)
   - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > only the copy in the tab menu watches its size: the page's bars never wrap (0.02s)
   - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > looks again when its tabs change — the radio offers four (0.02s)
   - [+] ag-lib-tabbar > renders one labelled tab per destination, radio and the history included
-  - [+] ag-lib-tabbar > names the sources view Sources — Library is the tab it lives in
+  - [+] ag-lib-tabbar > names the sources view Sources — Library is the tab it lives in (0.01s)
   - [+] ag-lib-tabbar > sizes its icons by attributes, which a stylesheet can override (0.01s)
-  - [+] ag-lib-tabbar > tells a screen reader which view is shown, and only that one (0.01s)
+  - [+] ag-lib-tabbar > tells a screen reader which view is shown, and only that one (0.03s)
   - [+] ag-lib-tabbar > marks only the active tab
   - [+] ag-lib-tabbar > announces every tap, including one on the tab already highlighted (0.01s)
-  - [+] ag-lib-tabbar > keeps the newly active tab in view, animated after the first render (0.02s)
-  - [+] ag-lib-tabbar > does not scroll when a re-render is not a tab change (0.01s)
-  - [+] ag-lib-tabbar > syncScroll repositions instantly — for a bar that just became visible (0.02s)
+  - [+] ag-lib-tabbar > keeps the newly active tab in view, animated after the first render (0.01s)
+  - [+] ag-lib-tabbar > does not scroll when a re-render is not a tab change
+  - [+] ag-lib-tabbar > syncScroll repositions instantly — for a bar that just became visible (0.01s)
   - [+] ag-lib-tabbar > is wired: the page resyncs the visible bar on every view switch
   - [+] ag-lib-tabbar > gives the custom element itself the flex properties, not just .lib-nav
 
 **js/components/molecules/ag-library-list-row.test.js**
 
-  - [+] ag-library-list-row — the cover cell > keeps the row height and doubles the width for a banner (0.05s)
+  - [+] ag-library-list-row — the cover cell > keeps the row height and doubles the width for a banner (0.04s)
   - [+] ag-library-list-row — the cover cell > is a square cell of the usual size otherwise
   - [+] ag-library-list-row — the cover cell > gives the cover column no width of its own, so the cell decides
-  - [+] ag-library-list-row — the trailing controls > puts the star and the + in one cell, so the row stays on three items (0.02s)
+  - [+] ag-library-list-row — the trailing controls > puts the star and the + in one cell, so the row stays on three items (0.03s)
   - [+] ag-library-list-row — the trailing controls > adds no empty cell to a row that carries neither
   - [+] ag-library-list-row — the trailing controls > keeps the grid at three columns
   - [+] ag-library-list-row — "Add to playlist" > sits between the ★ and the "+ add" when asked for (0.02s)
   - [+] ag-library-list-row — "Add to playlist" > is absent unless asked for
   - [+] ag-library-list-row — "Add to playlist" > opens the action cell on its own, for a row with nothing else to offer
   - [+] ag-library-list-row — "Add to playlist" > reports playlist-add to the row's owner, and never plays the row
-  - [+] ag-library-list-row — a playlist's buttons > opens a playlist from its row, ahead of the "+ add"
+  - [+] ag-library-list-row — a playlist's buttons > opens a playlist from its row, ahead of the "+ add" (0.01s)
   - [+] ag-library-list-row — a playlist's buttons > reports playlist-open to the row's owner, and never plays the row
   - [+] ag-library-list-row — a playlist's buttons > takes a track out of a playlist, without playing it (0.01s)
   - [+] ag-library-list-row — a playlist's buttons > offers neither unless asked for
@@ -14416,21 +14760,21 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] _priceDisplay — price formatting > hands back a non-numeric price verbatim — it does not sanitise
   - [+] _priceDisplay — price formatting > hands back null unchanged
   - [+] the purchase sentence — price as text node > embeds a valid price string correctly
-  - [+] the purchase sentence when the licence server gives no price > keeps a whole sentence — no dangling comma (0.09s)
-  - [+] the purchase sentence when the licence server gives no price > states the price when there is one (0.02s)
+  - [+] the purchase sentence when the licence server gives no price > keeps a whole sentence — no dangling comma (0.10s)
+  - [+] the purchase sentence when the licence server gives no price > states the price when there is one (0.01s)
   - [+] the purchase sentence when the licence server gives no price > states the price once, not again in the steps (0.02s)
-  - [+] the purchase sentence when the licence server gives no price > renders a hostile price as inert text (0.02s)
-  - [+] the purchase sentence when the licence server gives no price > states the price in the steps once the trial has ended (0.03s)
+  - [+] the purchase sentence when the licence server gives no price > renders a hostile price as inert text (0.03s)
+  - [+] the purchase sentence when the licence server gives no price > states the price in the steps once the trial has ended (0.02s)
   - [+] the purchase sentence on a Starter box > says a licence brings the Pro features back, not that the box stops (0.01s)
   - [+] the panel's header > offers the licence key alone on a running trial (0.02s)
-  - [+] the panel's header > offers the licence key alone on Starter (0.01s)
-  - [+] the panel's header > offers the licence key alone on a lifetime licence (0.02s)
+  - [+] the panel's header > offers the licence key alone on Starter (0.02s)
+  - [+] the panel's header > offers the licence key alone on a lifetime licence (0.04s)
   - [+] the button that deletes the licence > is orange on a lifetime licence (0.02s)
   - [+] the button that deletes the licence > is orange on a licence that has ended (0.04s)
-  - [+] the trial tile says the day count once > keeps the badge and the bar caption, drops the relayed sentence
-  - [+] the trial tile says the day count once > still relays the message for a state the tile does not otherwise explain (0.01s)
-  - [+] the portal link > is offered for an https address (0.02s)
-  - [+] the portal link > is dropped for a javascript: address
+  - [+] the trial tile says the day count once > keeps the badge and the bar caption, drops the relayed sentence (0.01s)
+  - [+] the trial tile says the day count once > still relays the message for a state the tile does not otherwise explain (0.02s)
+  - [+] the portal link > is offered for an https address (0.01s)
+  - [+] the portal link > is dropped for a javascript: address (0.01s)
   - [+] importing a licence file > tells the app the licence changed, so the padlocks follow without a reload
   - [+] importing a licence file > says nothing when the file is refused
 
@@ -14451,7 +14795,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/molecules/ag-network-mount-form.test.js**
 
-  - [+] ag-network-mount-form > validates required fields and credential pairing (0.03s)
+  - [+] ag-network-mount-form > validates required fields and credential pairing (0.04s)
   - [+] ag-network-mount-form > asks for the admin password transiently and submits a trimmed payload
   - [+] ag-network-mount-form > does nothing when the password prompt is cancelled
   - [+] ag-network-mount-form > surfaces the core mount error and keeps the form
@@ -14479,27 +14823,27 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-package-card — availability > does not blame the vendor for a local conflict with no reason attached (0.01s)
   - [+] ag-package-card — availability > stays neutral for a state it does not know yet
   - [+] ag-package-card — availability > keeps a compact signal on an installed package the box cannot install (0.02s)
-  - [+] ag-package-card — availability > says nothing on an installed package, whatever the verdict (0.02s)
-  - [+] ag-package-card — availability > never calls a source that could not be asked "Not Supported" (0.04s)
-  - [+] ag-package-card — availability > lists no architecture as Unknown rather than as nothing (0.02s)
-  - [+] ag-package-card — availability > lists the architectures it knows (0.01s)
+  - [+] ag-package-card — availability > says nothing on an installed package, whatever the verdict (0.05s)
+  - [+] ag-package-card — availability > never calls a source that could not be asked "Not Supported" (0.03s)
+  - [+] ag-package-card — availability > lists no architecture as Unknown rather than as nothing
+  - [+] ag-package-card — availability > lists the architectures it knows
   - [+] ag-package-card — actions > offers a disabled INSTALL for something unavailable and not installed
   - [+] ag-package-card — actions > offers no UNINSTALL on a package the box cannot work without
   - [+] ag-package-card — actions > offers REPAIR when a required package failed while installed
   - [+] ag-package-card — actions > offers no REPAIR on a required package that is simply installed
   - [+] ag-package-card — actions > still offers UNINSTALL on everything else
-  - [+] ag-package-card — actions > keeps UPDATE and UNINSTALL on an installed package the core marks unavailable
-  - [+] ag-package-card — actions > offers a retry after a failed install, not actions on absent software
-  - [+] ag-package-card — actions > leaves a way out after a failed operation
+  - [+] ag-package-card — actions > keeps UPDATE and UNINSTALL on an installed package the core marks unavailable (0.01s)
+  - [+] ag-package-card — actions > offers a retry after a failed install, not actions on absent software (0.01s)
+  - [+] ag-package-card — actions > leaves a way out after a failed operation (0.02s)
   - [+] ag-package-card — actions > still offers INSTALL normally when everything is fine
-  - [+] ag-package-card — UPDATE only when it would do something > is not offered on a package already at the version available
-  - [+] ag-package-card — UPDATE only when it would do something > is offered when a newer version exists
+  - [+] ag-package-card — UPDATE only when it would do something > is not offered on a package already at the version available (0.01s)
+  - [+] ag-package-card — UPDATE only when it would do something > is offered when a newer version exists (0.01s)
   - [+] ag-package-card — UPDATE only when it would do something > is offered for the older version the core proposes, to bring a held package back in line
-  - [+] ag-package-card — UPDATE only when it would do something > waits for a check when the version available is not known yet (0.01s)
+  - [+] ag-package-card — UPDATE only when it would do something > waits for a check when the version available is not known yet (0.02s)
   - [+] ag-package-card — UPDATE only when it would do something > stays for a vendor that publishes no version — its installer is run again
-  - [+] ag-package-card — UPDATE only when it would do something > leaves a required package that is up to date with no action at all (0.03s)
-  - [+] ag-package-card — configuration state > says so when AG has not written the configuration (0.01s)
-  - [+] ag-package-card — configuration state > says it as a tint, unlike the badges beside it that are buttons (0.02s)
+  - [+] ag-package-card — UPDATE only when it would do something > leaves a required package that is up to date with no action at all
+  - [+] ag-package-card — configuration state > says so when AG has not written the configuration
+  - [+] ag-package-card — configuration state > says it as a tint, unlike the badges beside it that are buttons (0.01s)
   - [+] ag-package-card — configuration state > says nothing once it is configured
   - [+] ag-package-card — configuration state > says nothing when the state could not be read
   - [+] ag-package-card — configuration state > says nothing about a package that is not installed
@@ -14508,7 +14852,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-package-card — Restart required > is not offered without a unit to restart
   - [+] ag-package-card — Restart required > is not offered while no restart is owed
   - [+] ag-package-card — which way the offered version goes > calls a newer version an update
-  - [+] ag-package-card — which way the offered version goes > does not call an older version an update (0.01s)
+  - [+] ag-package-card — which way the offered version goes > does not call an older version an update
   - [+] ag-package-card — which way the offered version goes > says nothing at all when the two versions match
   - [+] ag-package-card — which way the offered version goes > falls back to "update" for a core that does not send the field yet
   - [+] ag-package-card — a failed operation that left the software in place > installed with version 1.0: on the box = true
@@ -14523,7 +14867,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-package-card — a web interface with no password > offers nothing before the package is installed
   - [+] ag-package-card — a web interface with no password > offers nothing for a package without a web interface
   - [+] ag-package-card — a web interface with no password > offers nothing to a guest
-  - [+] ag-package-card — a vendor trial limit > says what the vendor limits, once it is installed
+  - [+] ag-package-card — a vendor trial limit > says what the vendor limits, once it is installed (0.01s)
   - [+] ag-package-card — a vendor trial limit > carries no badge asserting a trial
   - [+] ag-package-card — a vendor trial limit > keeps saying it while the package is updating
   - [+] ag-package-card — a vendor trial limit > leaves it to the install dialog before then
@@ -14532,7 +14876,7 @@ Generated: **2026-11-23 10:40 UTC**
 **js/components/molecules/ag-package-install-dialog.test.js**
 
   - [+] ag-package-install-dialog > what it asks the core for > reads the notices of any package (0.05s)
-  - [+] ag-package-install-dialog > what it asks the core for > does not ask for versions when the package offers no choice (0.01s)
+  - [+] ag-package-install-dialog > what it asks the core for > does not ask for versions when the package offers no choice
   - [+] ag-package-install-dialog > what it asks the core for > asks for versions when the package offers the choice (0.02s)
   - [+] ag-package-install-dialog > accepting the licence > keeps Install out of reach until the terms are accepted (0.02s)
   - [+] ag-package-install-dialog > accepting the licence > allows Install once they are (0.02s)
@@ -14545,23 +14889,23 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-package-install-dialog > choosing a version > falls back to the newest when the installed line is gone
   - [+] ag-package-install-dialog > choosing a version > sends the version that is selected (0.02s)
   - [+] ag-package-install-dialog > choosing a version > sends no version for a package that offers no choice
-  - [+] ag-package-install-dialog > choosing a version > names the chosen version on the button (0.01s)
-  - [+] ag-package-install-dialog > when the terms cannot be read > says the terms could not be read (0.03s)
-  - [+] ag-package-install-dialog > when the terms cannot be read > still asks for acceptance before Install (0.03s)
+  - [+] ag-package-install-dialog > choosing a version > names the chosen version on the button
+  - [+] ag-package-install-dialog > when the terms cannot be read > says the terms could not be read
+  - [+] ag-package-install-dialog > when the terms cannot be read > still asks for acceptance before Install (0.02s)
   - [+] ag-package-install-dialog > when the terms cannot be read > treats a request that failed outright the same way (0.01s)
-  - [+] ag-package-install-dialog > when the terms cannot be read > points at where the vendor publishes them (0.02s)
+  - [+] ag-package-install-dialog > when the terms cannot be read > points at where the vendor publishes them (0.01s)
   - [+] ag-package-install-dialog > lines this box cannot install > names them with what they lack (0.02s)
-  - [+] ag-package-install-dialog > lines this box cannot install > does not offer them as a choice (0.01s)
+  - [+] ag-package-install-dialog > lines this box cannot install > does not offer them as a choice
   - [+] ag-package-install-dialog > lines this box cannot install > sits in the version section, under the choices
   - [+] ag-package-install-dialog > lines this box cannot install > keeps a section of its own when no line can be installed
-  - [+] ag-package-install-dialog > when the version list cannot be fetched > says so
+  - [+] ag-package-install-dialog > when the version list cannot be fetched > says so (0.01s)
   - [+] ag-package-install-dialog > dismisses without installing
   - [+] ag-package-install-dialog > the web interface password > comes prefilled with a random password, shown in clear (0.02s)
-  - [+] ag-package-install-dialog > the web interface password > names the user and where to sign in (0.01s)
+  - [+] ag-package-install-dialog > the web interface password > names the user and where to sign in
   - [+] ag-package-install-dialog > the web interface password > sends the password that is in the field (0.01s)
   - [+] ag-package-install-dialog > the web interface password > keeps Install out of reach while the password is unusable, and says why (0.01s)
   - [+] ag-package-install-dialog > the web interface password > asks for nothing when the box already has credentials
-  - [+] ag-package-install-dialog > the web interface password > draws a new one each time it opens (0.02s)
+  - [+] ag-package-install-dialog > the web interface password > draws a new one each time it opens (0.04s)
   - [+] ag-package-install-dialog > the web interface password > is not asked for a package without a web interface
   - [+] ag-package-install-dialog > keeps its buttons in the footer, out of the part that scrolls
   - [+] ag-package-install-dialog — a vendor trial limit > says it before anything is installed
@@ -14573,11 +14917,11 @@ Generated: **2026-11-23 10:40 UTC**
 **js/components/molecules/ag-package-uninstall-dialog.test.js**
 
   - [+] ag-package-uninstall-dialog > asks the question and says what the uninstall interrupts (0.05s)
-  - [+] ag-package-uninstall-dialog > offers to delete the settings, unticked, and says they are kept otherwise (0.03s)
-  - [+] ag-package-uninstall-dialog > makes Uninstall orange, as the tile's UNINSTALL and every confirmation that deletes (0.04s)
-  - [+] ag-package-uninstall-dialog > a plain confirmation keeps the settings (0.03s)
-  - [+] ag-package-uninstall-dialog > ticked, it asks for the deletion and says what it costs (0.03s)
-  - [+] ag-package-uninstall-dialog > never carries the choice over to the next package (0.02s)
+  - [+] ag-package-uninstall-dialog > offers to delete the settings, unticked, and says they are kept otherwise (0.02s)
+  - [+] ag-package-uninstall-dialog > makes Uninstall orange, as the tile's UNINSTALL and every confirmation that deletes
+  - [+] ag-package-uninstall-dialog > a plain confirmation keeps the settings (0.01s)
+  - [+] ag-package-uninstall-dialog > ticked, it asks for the deletion and says what it costs (0.01s)
+  - [+] ag-package-uninstall-dialog > never carries the choice over to the next package (0.01s)
   - [+] ag-package-uninstall-dialog > offers nothing for a package whose uninstall already deletes everything
   - [+] ag-package-uninstall-dialog > cancelling asks to close and confirms nothing
   - [+] ag-package-uninstall-dialog > shows a label as text, never as markup
@@ -14595,12 +14939,12 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/molecules/ag-passkey-manager.test.js**
 
-  - [+] removing a passkey > shows the device name as text in the question (0.02s)
+  - [+] removing a passkey > shows the device name as text in the question (0.03s)
   - [+] removing a passkey > removes nothing when the question is declined
 
 **js/components/molecules/ag-playback-controls.test.js**
 
-  - [+] a track > offers the five buttons (0.05s)
+  - [+] a track > offers the five buttons (0.06s)
   - [+] a track > greys Previous and Next when unavailable, and only them
   - [+] a live broadcast > played alone, greys everything but Play / Pause
   - [+] a live broadcast > played alone, keeps a mode left on live, so it can be turned off (0.02s)
@@ -14612,7 +14956,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the row never changes, whatever plays > a station alone: the same five buttons, in the same order
   - [+] the row never changes, whatever plays > a station with tracks behind: the same five buttons, in the same order
   - [+] the row never changes, whatever plays > draws a greyed button as inert, its hover included
-  - [+] what the buttons send > emits the action of the button pressed (0.02s)
+  - [+] what the buttons send > emits the action of the button pressed (0.03s)
   - [+] what the buttons send > sends the mode to set from Repeat and Shuffle
   - [+] what the buttons send > sends nothing from a greyed button
 
@@ -14627,39 +14971,39 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-playlist-details — renaming > sends the description back with the new name, since the service replaces both (0.02s)
   - [+] ag-playlist-details — renaming > says "saved" when only the description changed (0.02s)
   - [+] ag-playlist-details — renaming > writes nothing when nothing changed (0.02s)
-  - [+] ag-playlist-details — renaming > forgets what was typed and cancelled: it reopens on the playlist (0.02s)
-  - [+] ag-playlist-details — renaming > never gives two dialogs on one screen the same field ids (0.04s)
+  - [+] ag-playlist-details — renaming > forgets what was typed and cancelled: it reopens on the playlist (0.03s)
+  - [+] ag-playlist-details — renaming > never gives two dialogs on one screen the same field ids (0.03s)
 
 **js/components/molecules/ag-playlist-page.test.js**
 
   - [+] describeTracks / describeDeletion > counts the tracks and sums their minutes
   - [+] describeTracks / describeDeletion > leaves the duration out when no track carries one, and never says 0 min
   - [+] describeTracks / describeDeletion > says what a deletion takes and what it leaves
-  - [+] ag-playlist-page — what it shows > reads the tracks of its playlist and numbers them, with their durations (0.16s)
+  - [+] ag-playlist-page — what it shows > reads the tracks of its playlist and numbers them, with their durations (0.15s)
   - [+] ag-playlist-page — what it shows > draws the music note at its head when the playlist has no artwork (0.05s)
-  - [+] ag-playlist-page — what it shows > heads the page with the playlist, counted from its tracks (0.07s)
-  - [+] ag-playlist-page — what it shows > names a track's album, unless it is only the playlist's own name (0.04s)
-  - [+] ag-playlist-page — what it shows > says the playlist is being read, then why it could not be, with a retry (0.06s)
-  - [+] ag-playlist-page — what it shows > says an empty playlist is empty, and offers nothing to play (0.03s)
-  - [+] ag-playlist-page — what it shows > goes back when asked (0.03s)
-  - [+] ag-playlist-page — playing > plays the playlist from the track tapped, and opens the player (0.05s)
+  - [+] ag-playlist-page — what it shows > heads the page with the playlist, counted from its tracks (0.05s)
+  - [+] ag-playlist-page — what it shows > names a track's album, unless it is only the playlist's own name (0.05s)
+  - [+] ag-playlist-page — what it shows > says the playlist is being read, then why it could not be, with a retry (0.07s)
+  - [+] ag-playlist-page — what it shows > says an empty playlist is empty, and offers nothing to play (0.02s)
+  - [+] ag-playlist-page — what it shows > goes back when asked (0.05s)
+  - [+] ag-playlist-page — playing > plays the playlist from the track tapped, and opens the player (0.06s)
   - [+] ag-playlist-page — playing > plays the whole of it from Play, and queues the whole of it from Queue (0.12s)
-  - [+] ag-playlist-page — playing > does not open the player when the play was refused (0.05s)
-  - [+] ag-playlist-page — the account's own playlist > renders its dialogs on <body>, where the tab's stacking cannot bury them (0.03s)
+  - [+] ag-playlist-page — playing > does not open the player when the play was refused (0.07s)
+  - [+] ag-playlist-page — the account's own playlist > renders its dialogs on <body>, where the tab's stacking cannot bury them (0.04s)
   - [+] ag-playlist-page — the account's own playlist > offers Rename, Delete, and a removal on every track (0.04s)
   - [+] ag-playlist-page — the account's own playlist > takes a track out at once — every copy of it, as the service does (0.05s)
-  - [+] ag-playlist-page — the account's own playlist > says so when the track had already gone, and takes it off the page all the same (0.05s)
+  - [+] ag-playlist-page — the account's own playlist > says so when the track had already gone, and takes it off the page all the same (0.03s)
   - [+] ag-playlist-page — the account's own playlist > keeps the track when the removal failed, and says why (0.04s)
-  - [+] ag-playlist-page — the account's own playlist > sends one removal for a track tapped twice while the first is on its way (0.05s)
-  - [+] ag-playlist-page — the account's own playlist > opens the rename dialog on the playlist, and shows the new name once saved (0.04s)
-  - [+] ag-playlist-page — the account's own playlist > asks with an orange Delete, like every button that deletes (0.04s)
+  - [+] ag-playlist-page — the account's own playlist > sends one removal for a track tapped twice while the first is on its way (0.04s)
+  - [+] ag-playlist-page — the account's own playlist > opens the rename dialog on the playlist, and shows the new name once saved (0.05s)
+  - [+] ag-playlist-page — the account's own playlist > asks with an orange Delete, like every button that deletes (0.03s)
   - [+] ag-playlist-page — the account's own playlist > deletes it once confirmed, never retried, and goes back (0.05s)
-  - [+] ag-playlist-page — the account's own playlist > stays on the page when the deletion failed, with the reason (0.05s)
+  - [+] ag-playlist-page — the account's own playlist > stays on the page when the deletion failed, with the reason (0.04s)
   - [+] ag-playlist-page — the service's own selection > offers no writes of its own, and each track to one of the account's playlists (0.03s)
-  - [+] ag-playlist-page — the service's own selection > hands a track to the picker, with what it shows (0.02s)
-  - [+] ag-playlist-page — changes made elsewhere > reads its tracks again, without blanking them, after a change to its playlist (0.04s)
-  - [+] ag-playlist-page — changes made elsewhere > ignores a change to another playlist, or on another source (0.03s)
-  - [+] ag-playlist-page — changes made elsewhere > stops listening once it is gone (0.03s)
+  - [+] ag-playlist-page — the service's own selection > hands a track to the picker, with what it shows (0.03s)
+  - [+] ag-playlist-page — changes made elsewhere > reads its tracks again, without blanking them, after a change to its playlist (0.03s)
+  - [+] ag-playlist-page — changes made elsewhere > ignores a change to another playlist, or on another source (0.04s)
+  - [+] ag-playlist-page — changes made elsewhere > stops listening once it is gone (0.04s)
 
 **js/components/molecules/ag-playlist-picker.test.js**
 
@@ -14668,14 +15012,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-playlist-picker — the list > says when the account has no playlist yet (0.01s)
   - [+] ag-playlist-picker — the list > says why the list could not be read, and reads it again on Retry (0.03s)
   - [+] ag-playlist-picker — the list > never shows the list answered for a previous item (0.03s)
-  - [+] ag-playlist-picker — adding > adds to the playlist picked, never retried behind the person's back, and says so (0.02s)
+  - [+] ag-playlist-picker — adding > adds to the playlist picked, never retried behind the person's back, and says so (0.03s)
   - [+] ag-playlist-picker — adding > says when the track was already there (0.02s)
-  - [+] ag-playlist-picker — adding > announces an add that changed the playlist, and only that one (0.03s)
+  - [+] ag-playlist-picker — adding > announces an add that changed the playlist, and only that one (0.04s)
   - [+] ag-playlist-picker — adding > keeps the dialog open on a failure, with the core's reason (0.02s)
   - [+] ag-playlist-picker — adding > belongs to its item until the service has answered (0.03s)
   - [+] ag-playlist-picker — a new playlist > offers "Create and add" only once a name is typed (0.03s)
-  - [+] ag-playlist-picker — a new playlist > creates the playlist, then adds the item to it — neither retried automatically (0.04s)
-  - [+] ag-playlist-picker — a new playlist > shows the core's list as it is, in its order — no copy of its own (0.02s)
+  - [+] ag-playlist-picker — a new playlist > creates the playlist, then adds the item to it — neither retried automatically (0.03s)
+  - [+] ag-playlist-picker — a new playlist > shows the core's list as it is, in its order — no copy of its own (0.03s)
   - [+] ag-playlist-picker — a new playlist > writes nothing else when the creation fails (0.02s)
   - [+] ag-playlist-picker — a new playlist > lists the new playlist when the add after it fails, so one tap retries (0.04s)
   - [+] describeAdd — the words for what the core answered > track { added: 1, already: +0 } → success
@@ -14803,19 +15147,19 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the actions a row shows > a search result not saved yet: plus and star, nothing to fold
   - [+] the actions a row shows > a search result already in My Live Radio: more offers only the removal (0.02s)
   - [+] the actions a row shows > a favourite outside My Live Radio: plus, and more offers only Edit (0.02s)
-  - [+] the unfolded actions > say whether they are open, and point at them only while they exist (0.02s)
+  - [+] the unfolded actions > say whether they are open, and point at them only while they exist (0.01s)
   - [+] the unfolded actions > can be shown open from the first render
   - [+] the unfolded actions > fold when "more" has nothing left to offer, and do not unfold on their own (0.01s)
   - [+] the unfolded actions > fold back on a second tap on "more"
   - [+] the unfolded actions > Edit asks to edit the station, folds the actions, and plays nothing (0.01s)
   - [+] the unfolded actions > Remove is orange, like every button that deletes
-  - [+] the unfolded actions > Edit and Remove are compact buttons, as a tile's actions: at 44px they were the view's only large buttons (0.02s)
-  - [+] the unfolded actions > Remove takes the station out of My Live Radio, folds the actions, and plays nothing
+  - [+] the unfolded actions > Edit and Remove are compact buttons, as a tile's actions: at 44px they were the view's only large buttons
+  - [+] the unfolded actions > Remove takes the station out of My Live Radio, folds the actions, and plays nothing (0.01s)
   - [+] the unfolded actions > fold when the row starts showing another station
   - [+] the unfolded actions > stay open when the same station is handed again
   - [+] what a row says of the stream > gives the catalogue codec and bitrate when nothing was read in the stream
   - [+] what a row says of the stream > gives what the stream says where the catalogue lists FLAC as OGG, and its resolution
-  - [+] what a row says of the stream > keeps the catalogue bitrate for a lossy stream found in an Ogg wrapper
+  - [+] what a row says of the stream > keeps the catalogue bitrate for a lossy stream found in an Ogg wrapper (0.01s)
 
 **js/components/molecules/ag-roon-status.test.js**
 
@@ -14895,12 +15239,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-stats-bars > the keyboard reads a bar as a tap does (0.02s)
   - [+] ag-stats-bars > another period picks nothing (0.02s)
   - [+] ag-stats-bars > draws nothing without bars
-  - [+] ag-stats-shares > writes each row's time and share, its bar against the largest (0.02s)
+  - [+] ag-stats-shares > writes each row's time and share, its bar against the largest (0.03s)
   - [+] ag-stats-shares > greys a row said to name nothing
   - [+] ag-stats-quality > cuts the bar in the classes heard, best first, and names them all in the legend (0.02s)
   - [+] ag-stats-quality > draws nothing when nothing was heard
   - [+] ag-stats-headline > leads with the time, then the listens, albums and days with music (0.01s)
-  - [+] ag-stats-top > ranks the artists first, and switches to albums and tracks (0.02s)
+  - [+] ag-stats-top > ranks the artists first, and switches to albums and tracks (0.03s)
   - [+] ag-stats-top > the selector is the system's filter bar
   - [+] ag-stats-top > says when there is nothing to rank
   - [+] ag-stats-top > reads each kind's lines
@@ -14911,12 +15255,12 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-stats-recent > a track shows its cover, a station its logo, else the note or the radio (0.02s)
   - [+] ag-stats-recent > marks a listen still going where the others say when they started (0.02s)
   - [+] ag-stats-hours > draws seven rows of 24 squares, each a button saying its day, hour and time (0.10s)
-  - [+] ag-stats-hours > the busiest hour is the strongest step, any time at all at least the first, nothing the pale tint (0.09s)
-  - [+] ag-stats-hours > a tap puts the square in the readout, a new week clears it (0.07s)
+  - [+] ag-stats-hours > the busiest hour is the strongest step, any time at all at least the first, nothing the pale tint (0.06s)
+  - [+] ag-stats-hours > a tap puts the square in the readout, a new week clears it (0.10s)
   - [+] ag-stats-hours > the keyboard reaches a square as a tap does (0.05s)
   - [+] ag-stats-hours > a week of nothing, or none at all, draws nothing
   - [+] ag-stats-hours > a short or damaged week reads its missing hours as nothing (0.05s)
-  - [+] ag-stats-hours > its legend runs from nothing to the strongest step (0.05s)
+  - [+] ag-stats-hours > its legend runs from nothing to the strongest step (0.06s)
 
 **js/components/molecules/ag-system-actions.test.js**
 
@@ -14955,45 +15299,45 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-tabs — the layout the screen gives > counts a screen whose short side is 768 px as a phone (0.01s)
   - [+] ag-tabs — the layout the screen gives > ends the bar on Manual, so its automatic margin pushes Manual alone to the right (0.01s)
   - [+] ag-tabs — the layout the screen gives > offers no Switch button, on a computer or a phone (0.04s)
-  - [+] ag-tabs — the layout follows the screen > goes to the column on a small screen, and back to the bar on a large one (0.01s)
-  - [+] ag-tabs — the layout follows the screen > shows the bar it comes back to, though the column had been closed (0.01s)
-  - [+] ag-tabs — the layout follows the screen > stops following once gone (0.01s)
+  - [+] ag-tabs — the layout follows the screen > goes to the column on a small screen, and back to the bar on a large one (0.02s)
+  - [+] ag-tabs — the layout follows the screen > shows the bar it comes back to, though the column had been closed (0.02s)
+  - [+] ag-tabs — the layout follows the screen > stops following once gone (0.03s)
   - [+] ag-tabs — the layout follows the screen > brings the column back as it was left: closed (0.01s)
-  - [+] ag-tabs — the layout follows the screen > brings the column back as it was left: open, when it was left open
+  - [+] ag-tabs — the layout follows the screen > brings the column back as it was left: open, when it was left open (0.01s)
   - [+] ag-tabs — the layout follows the screen > keeps an open column open through a resize that keeps the screen a phone
-  - [+] ag-tabs — the layout follows the screen > keeps a column set on a computer through a resize that keeps the screen a computer
-  - [+] ag-tabs — the layout follows the screen > drops an auto-close pending when the layout changes: the bar is not marked hidden (0.04s)
+  - [+] ag-tabs — the layout follows the screen > keeps a column set on a computer through a resize that keeps the screen a computer (0.02s)
+  - [+] ag-tabs — the layout follows the screen > drops an auto-close pending when the layout changes: the bar is not marked hidden (0.02s)
 
 **js/components/molecules/ag-tabs-library-row.test.js**
 
-  - [+] ag-tabs — the library's tab bar in the column > sits right under the Library entry, once a tap has unfolded it (0.13s)
+  - [+] ag-tabs — the library's tab bar in the column > sits right under the Library entry, once a tap has unfolded it (0.12s)
   - [+] ag-tabs — the library's tab bar in the column > is folded until Library is tapped — even with Library shown (0.02s)
   - [+] ag-tabs — the library's tab bar in the column > a tap on Library unfolds it, without opening the page nor closing the column (0.04s)
-  - [+] ag-tabs — the library's tab bar in the column > a second tap folds it (0.03s)
-  - [+] ag-tabs — the library's tab bar in the column > folds whenever the column closes, so the column opens on Library folded (0.04s)
-  - [+] ag-tabs — the library's tab bar in the column > folds by every path that closes the column: a tab chosen, the toggle, the pointer leaving (0.09s)
-  - [+] ag-tabs — the library's tab bar in the column > folds when the tabs change layout, and comes back folded (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > folds while Library cannot unfold, and does not come back unfolded with no tap (0.03s)
-  - [+] ag-tabs — the library's tab bar in the column > keeps a state set before its first render: that render is no change of layout (0.01s)
-  - [+] ag-tabs — the library's tab bar in the column > brings the unfolded views into view: Library is the last tab, on a short screen they land below (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > a second tap folds it (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > folds whenever the column closes, so the column opens on Library folded (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > folds by every path that closes the column: a tab chosen, the toggle, the pointer leaving (0.10s)
+  - [+] ag-tabs — the library's tab bar in the column > folds when the tabs change layout, and comes back folded (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > folds while Library cannot unfold, and does not come back unfolded with no tap (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > keeps a state set before its first render: that render is no change of layout (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > brings the unfolded views into view: Library is the last tab, on a short screen they land below (0.03s)
   - [+] ag-tabs — the library's tab bar in the column > says what it unfolds to a screen reader (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > from another tab, the view the page was left on brings the page back as it was left (0.03s)
-  - [+] ag-tabs — the library's tab bar in the column > another view from another tab, or the same view with Library shown, goes to the page as a tab (0.06s)
-  - [+] ag-tabs — the library's tab bar in the column > offers the six tabs before the page has said anything (0.04s)
-  - [+] ag-tabs — the library's tab bar in the column > leaves the horizontal bar alone — the page's own bar sits under the Library tab there (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > from another tab, the view the page was left on brings the page back as it was left (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > another view from another tab, or the same view with Library shown, goes to the page as a tab (0.08s)
+  - [+] ag-tabs — the library's tab bar in the column > offers the six tabs before the page has said anything (0.05s)
+  - [+] ag-tabs — the library's tab bar in the column > leaves the horizontal bar alone — the page's own bar sits under the Library tab there (0.01s)
   - [+] ag-tabs — the library's tab bar in the column > is offered on a Starter box: Library is open on every edition (0.02s)
   - [+] ag-tabs — the library's tab bar in the column > nor when the Library tab is hidden, even left unfolded
   - [+] ag-tabs — the library's tab bar in the column > shows what the page's bar shows: four tabs for the radio (0.03s)
   - [+] ag-tabs — the library's tab bar in the column > highlights nothing while another tab is shown (0.02s)
   - [+] ag-tabs — the library's tab bar in the column > reads the page's bar on connecting, when the page was there first (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > a tap hands the page a tab, not a view (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > and closes the column, even with Library already shown — folded for next time (0.04s)
-  - [+] ag-tabs — the library's tab bar in the column > an arrow key moves the app nowhere, wherever it is pressed (0.03s)
-  - [+] ag-tabs — the library's tab bar in the column > stops listening to the page once removed
+  - [+] ag-tabs — the library's tab bar in the column > a tap hands the page a tab, not a view (0.01s)
+  - [+] ag-tabs — the library's tab bar in the column > and closes the column, even with Library already shown — folded for next time (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > an arrow key moves the app nowhere, wherever it is pressed (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > stops listening to the page once removed (0.02s)
   - [+] ag-tabs — what a screen reader is told > is a navigation named Main navigation, with no tablist nor tab inside — the column, Library unfolded (0.02s)
   - [+] ag-tabs — what a screen reader is told > is a navigation named Main navigation, with no tablist nor tab inside — the horizontal bar
-  - [+] ag-tabs — what a screen reader is told > marks the page shown, and only it
-  - [+] ag-tabs — what a screen reader is told > lets Tab reach every entry, not the page shown alone (0.02s)
+  - [+] ag-tabs — what a screen reader is told > marks the page shown, and only it (0.02s)
+  - [+] ag-tabs — what a screen reader is told > lets Tab reach every entry, not the page shown alone
 
 **js/components/molecules/ag-tabs.test.js**
 
@@ -15030,7 +15374,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] what the terminal says when the core closes it > code 4003, open false
   - [+] what the terminal says when the core closes it > code 4003, open true
   - [+] what the terminal says when the core closes it > code 1000, open true
-  - [+] where the terminal library comes from > loads xterm.js and the fit addon from the npm packages (0.17s)
+  - [+] where the terminal library comes from > loads xterm.js and the fit addon from the npm packages (0.24s)
   - [+] where the terminal library comes from > gives every terminal the same classes
   - [+] a library that could not be loaded > sends the user to a reload, and opens no connection
   - [+] a terminal left while its library loads > opens no connection once the panel is gone
@@ -15105,11 +15449,11 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/molecules/ag-toast-notification.test.js**
 
-  - [+] the close button > is a real button, named for a screen reader (0.05s)
+  - [+] the close button > is a real button, named for a screen reader (0.06s)
   - [+] the close button > closes the toast once, and takes it off the page after its animation (0.01s)
   - [+] the time a toast stays > — success — leaves after its duration
   - [+] the time a toast stays > — info — leaves after its duration
-  - [+] the time a toast stays > — error — stays until it is closed, whatever duration it was given (0.01s)
+  - [+] the time a toast stays > — error — stays until it is closed, whatever duration it was given
   - [+] the time a toast stays > — warning — stays until it is closed, whatever duration it was given
   - [+] the time a toast stays > — an info of duration 0, an operation in progress — stays until it is updated or closed
   - [+] a pointer, a finger or the focus on the toast > holds it past its time, and leaving gives it its full time again
@@ -15148,25 +15492,25 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is downloading (0.01s)
   - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is installing (0.01s)
   - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is verifying (0.03s)
-  - [+] ag-update-banner — mounted > the progress polling > stops at rolled_back and offers the update again (0.02s)
+  - [+] ag-update-banner — mounted > the progress polling > stops at rolled_back and offers the update again (0.04s)
   - [+] ag-update-banner — mounted > the progress polling > stops at failed and offers the update again (0.02s)
-  - [+] ag-update-banner — mounted > the progress polling > stops at done and says so before reloading (0.01s)
-  - [+] ag-update-banner — mounted > an update that does not go through says why > says nothing before an attempt
-  - [+] ag-update-banner — mounted > an update that does not go through says why > leaves the reason under the banner, which still offers the update (0.02s)
-  - [+] ag-update-banner — mounted > an update that does not go through says why > sets the brand in the reason as the interface sets it (0.03s)
-  - [+] ag-update-banner — mounted > an update that does not go through says why > says only what happened when the box gave no reason (0.02s)
+  - [+] ag-update-banner — mounted > the progress polling > stops at done and says so before reloading (0.02s)
+  - [+] ag-update-banner — mounted > an update that does not go through says why > says nothing before an attempt (0.01s)
+  - [+] ag-update-banner — mounted > an update that does not go through says why > leaves the reason under the banner, which still offers the update (0.03s)
+  - [+] ag-update-banner — mounted > an update that does not go through says why > sets the brand in the reason as the interface sets it (0.04s)
+  - [+] ag-update-banner — mounted > an update that does not go through says why > says only what happened when the box gave no reason (0.03s)
   - [+] ag-update-banner — mounted > an update that does not go through says why > gives the next failure its own words, not the previous reason (0.03s)
-  - [+] ag-update-banner — mounted > an update that does not go through says why > does not show the previous reason after an attempt that never ended (0.02s)
-  - [+] ag-update-banner — mounted > opened after an attempt > reads back why the last attempt at this version did not go through
+  - [+] ag-update-banner — mounted > an update that does not go through says why > does not show the previous reason after an attempt that never ended (0.04s)
+  - [+] ag-update-banner — mounted > opened after an attempt > reads back why the last attempt at this version did not go through (0.01s)
   - [+] ag-update-banner — mounted > opened after an attempt > takes "v0.9.65" on offer and "0.9.65" attempted for the same version
   - [+] ag-update-banner — mounted > opened after an attempt > takes "0.9.65" on offer and "v0.9.65-dev" attempted for the same version
   - [+] ag-update-banner — mounted > opened after an attempt > takes "0.9.65" on offer and "0.9.65+build.7" attempted for the same version
   - [+] ag-update-banner — mounted > opened after an attempt > neither asks the box nor shows a reason to a user who is not an admin
-  - [+] ag-update-banner — mounted > opened after an attempt > says nothing of an attempt at another version
+  - [+] ag-update-banner — mounted > opened after an attempt > says nothing of an attempt at another version (0.01s)
   - [+] ag-update-banner — mounted > opened after an attempt > says nothing of a release candidate attempted when "1.0.0" is on offer
   - [+] ag-update-banner — mounted > opened after an attempt > says nothing of a release candidate attempted when "1.0.0-rc.2" is on offer
   - [+] ag-update-banner — mounted > opened after an attempt > reads back a failed attempt at the release candidate on offer
-  - [+] ag-update-banner — mounted > opened after an attempt > says nothing after {"phase":"done","to":"0.9.65"}
+  - [+] ag-update-banner — mounted > opened after an attempt > says nothing after {"phase":"done","to":"0.9.65"} (0.01s)
   - [+] ag-update-banner — mounted > opened after an attempt > says nothing after {"phase":"idle"}
   - [+] ag-update-banner — mounted > opened after an attempt > says nothing after null
   - [+] ag-update-banner — mounted > opened after an attempt > does not ask when no update is on offer
@@ -15183,9 +15527,9 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] upnpFallback — the kind of entry named to the cover > keeps the folder for what is opened rather than played
   - [+] upnpFallback — the kind of entry named to the cover > keeps the folder for a container whose class the server left out
   - [+] upnpFallback — the kind of entry named to the cover > goes by the hint first: an entry that is not a container is a track
-  - [+] ag-upnp-item — a row on screen > draws the music note behind a track sent without artwork (0.06s)
+  - [+] ag-upnp-item — a row on screen > draws the music note behind a track sent without artwork (0.05s)
   - [+] ag-upnp-item — a row on screen > draws the music note behind an album sent without artwork
-  - [+] ag-upnp-item — a row on screen > offers Play, then Add to queue drawn as the library's "+" (0.01s)
+  - [+] ag-upnp-item — a row on screen > offers Play, then Add to queue drawn as the library's "+" (0.02s)
   - [+] isPlayableContainer — what plays whole from its row > is an album or a playlist of the server
   - [+] isPlayableContainer — what plays whole from its row > is never a folder, an artist, a genre, a photo album, nor a track
   - [+] ag-upnp-item — an album or a playlist of the server > carries Play and "+" instead of the chevron
@@ -15197,9 +15541,9 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/molecules/ag-upnp-renderer-card.test.js**
 
-  - [+] AgUpnpRendererCard._activeUdn > returns null when no renderer is active
-  - [+] AgUpnpRendererCard._activeUdn > returns the UDN of the active renderer
-  - [+] AgUpnpRendererCard._activeUdn > returns null when _known is empty
+  - [+] AgUpnpRendererCard._activeId > returns null when no renderer is active
+  - [+] AgUpnpRendererCard._activeId > returns the UDN of the active renderer
+  - [+] AgUpnpRendererCard._activeId > returns null when _known is empty
   - [+] AgUpnpRendererCard._onStatusEvent() > updates _status from SSE event
   - [+] AgUpnpRendererCard._onStatusEvent() > does not update _volume when volume is null in event
   - [+] AgUpnpRendererCard._onStatusEvent() > ignores null payload
@@ -15261,7 +15605,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-volume-popover live-value release > falls back to the prop after the hold — a refused volume snaps back (0.01s)
   - [+] ag-volume-popover live-value release > is invisible when the change was confirmed before the release
   - [+] ag-volume-popover live-value release > rearms on every interaction — no snap-back mid-drag
-  - [+] ag-volume-popover live-value release > step buttons hold and release the same way
+  - [+] ag-volume-popover live-value release > step buttons hold and release the same way (0.02s)
   - [+] ag-volume-popover live-value release > closing releases immediately and cancels the timer
   - [+] ag-volume-popover volume-change damping > sends the first value of a drag at once
   - [+] ag-volume-popover volume-change damping > sends one value per interval while the slider moves — the latest (0.02s)
@@ -15270,11 +15614,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-volume-popover volume-change damping > a touch the browser takes back sends the value reached
   - [+] ag-volume-popover volume-change damping > a touch cancelled sends the value reached (0.01s)
   - [+] ag-volume-popover volume-change damping > a tap on the track sends its value once
-  - [+] ag-volume-popover volume-change damping > a drag down to 0 ends on 0 (0.01s)
+  - [+] ag-volume-popover volume-change damping > a drag down to 0 ends on 0 (0.02s)
   - [+] ag-volume-popover volume-change damping > the keyboard sends each step at once, as before
   - [+] ag-volume-popover volume-change damping > a pointer pressed without a release leaves nothing held — a right click
   - [+] ag-volume-popover volume-change damping > step buttons send each tap at once
-  - [+] ag-volume-popover volume-change damping > nothing is sent once a gesture has ended — it could reach another source
+  - [+] ag-volume-popover volume-change damping > nothing is sent once a gesture has ended — it could reach another source (0.01s)
   - [+] ag-volume-popover volume-change damping > closing the popover mid-drag sends the value reached at once
   - [+] ag-volume-popover volume-change damping > listens on the window only while open
   - [+] ag-volume-popover volume-change damping > a value still waiting when the popover goes away is dropped, not sent later
@@ -15288,14 +15632,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-vu-meter > draws a left and a right dial (0.07s)
   - [+] ag-vu-meter > says its layout to the stylesheet (0.01s)
   - [+] ag-vu-meter > says when its dials must fit the box it is given (0.03s)
-  - [+] ag-vu-meter > hands the stylesheet its drawing's proportions, from the drawing itself (0.03s)
-  - [+] ag-vu-meter > follows the stream while it is in the page, and leaves it when it goes (0.01s)
-  - [+] ag-vu-meter > leaves the stream while the page is hidden: the box turns the copy off (0.01s)
-  - [+] ag-vu-meter > fed by hand, follows nothing (0.01s)
-  - [+] ag-vu-meter > turns its needles with the levels, without rendering (0.03s)
+  - [+] ag-vu-meter > hands the stylesheet its drawing's proportions, from the drawing itself (0.04s)
+  - [+] ag-vu-meter > follows the stream while it is in the page, and leaves it when it goes (0.02s)
+  - [+] ag-vu-meter > leaves the stream while the page is hidden: the box turns the copy off (0.02s)
+  - [+] ag-vu-meter > fed by hand, follows nothing (0.03s)
+  - [+] ag-vu-meter > turns its needles with the levels, without rendering (0.02s)
   - [+] ag-vu-meter > turns its needles without looking for them in the page at each frame (0.01s)
-  - [+] ag-vu-meter > draws nothing through digital silence once its needles rest (0.02s)
-  - [+] ag-vu-meter > lets its needles fall when the levels stop, then asks for no more frames (0.02s)
+  - [+] ag-vu-meter > draws nothing through digital silence once its needles rest (0.03s)
+  - [+] ag-vu-meter > lets its needles fall when the levels stop, then asks for no more frames (0.03s)
   - [+] ag-vu-meter > lights its peak lamp when a level goes into the red (0.01s)
   - [+] ag-vu-meter > says why when the box cannot measure (0.03s)
   - [+] ag-vu-meter — the dials' layout > gives a dial no flex basis of its own: stacked, it takes its drawing's height
@@ -15321,6 +15665,20 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] webPasswordProblem > accepts "xxxxxxxx"
   - [+] webPasswordProblem > accepts "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
   - [+] webPasswordProblem > accepts "a!b#c$d%e&f*g"
+
+**js/components/molecules/network-speaker-rows.test.js**
+
+  - [+] speakerRowState > { active: true, reachable: true, transportState: 'PAUSED_PLAYBACK' } reads as { desc: 'paused playback', state: 'up', label: 'Active' }
+  - [+] speakerRowState > { active: true, reachable: true, transportState: null } reads as { desc: 'idle', state: 'up', label: 'Active' }
+  - [+] speakerRowState > { active: true, reachable: false, transportState: 'PLAYING' } reads as { desc: 'reconnecting…', state: 'pending', label: 'Reconnecting' }
+  - [+] speakerRowState > { active: false, reachable: true, transportState: null } reads as { desc: 'available', state: 'down', label: 'Idle' }
+  - [+] speakerRowState > { active: false, reachable: false, transportState: null } reads as { desc: 'offline', state: 'down', label: 'Idle' }
+  - [+] the rows > a header names the speaker, or says it is switching
+  - [+] the rows > the volume shows only for a reachable speaker that has one
+  - [+] the rows > Disconnect does not reach the card under it
+  - [+] the rows > the search button says what it searches, or that it is searching
+  - [+] the rows > nothing found is one line
+  - [+] announceOutputChange > dispatches the event both cards listen to
 
 **js/components/organisms/ag-admin-page.test.js**
 
@@ -15373,6 +15731,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the node detail panel renders > for a node with no manufacturer or model
   - [+] the press on a touch screen reaches the diagram's buttons > carries css/components/press.css as is
   - [+] the small buttons' box reaches the diagram's buttons > carries css/components/compact-box.css as is, before its own rules, so its corners win
+  - [+] a network speaker in the diagram > is told apart by the mark the core puts on it
+  - [+] a network speaker in the diagram > sits under the converters, apart from the chain you described
 
 **js/components/organisms/ag-audio-software-logs.test.js**
 
@@ -15411,8 +15771,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the uninstall dialog of the audio software page > lives on <body>, outside the content area
   - [+] the uninstall dialog of the audio software page > opens on the package, told what the uninstall interrupts
   - [+] the uninstall dialog of the audio software page > uninstalls what the dialog confirmed, deleting the settings when ticked
-  - [+] the uninstall dialog of the audio software page > closes when the dialog is dismissed
-  - [+] the uninstall dialog of the audio software page > takes the dialog away with the page, and never leaves two (0.01s)
+  - [+] the uninstall dialog of the audio software page > closes when the dialog is dismissed (0.01s)
+  - [+] the uninstall dialog of the audio software page > takes the dialog away with the page, and never leaves two
 
 **js/components/organisms/ag-audio-software-page.install.test.js**
 
@@ -15571,10 +15931,10 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgConfigEditor — originals capture on parent reload (guided-apply safety) > re-captures originals when the parent reloads the config (both props change)
   - [+] AgConfigEditor — originals capture on parent reload (guided-apply safety) > does not re-capture originals on a single-mode edit (only one prop changes)
   - [+] AgConfigEditor — a service with no form (HQPlayer Embedded) > offers Guided and Expert, not Structured (0.06s)
-  - [+] AgConfigEditor — a service with no form (HQPlayer Embedded) > leaves Structured to a service that has a form (0.01s)
+  - [+] AgConfigEditor — a service with no form (HQPlayer Embedded) > leaves Structured to a service that has a form
   - [+] AgConfigEditor — a service with no form (HQPlayer Embedded) > without a guided view, opens in the raw editor with nothing to switch to (0.03s)
   - [+] AgConfigEditor — a service with no form (HQPlayer Embedded) > tells the guided view whether to offer Reset to default (0.01s)
-  - [+] AgConfigEditor — the Expert editor is loaded on demand > builds the editor on the textarea, in the file's mode, once the library has loaded (0.02s)
+  - [+] AgConfigEditor — the Expert editor is loaded on demand > builds the editor on the textarea, in the file's mode, once the library has loaded (0.01s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > refuses to save when the library could not be loaded (0.02s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > says the editor is loading while it loads (0.02s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > refuses to save while the library is still loading (0.01s)
@@ -15584,8 +15944,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgConfigEditor — the Expert editor is loaded on demand > shows the file read-only until the editor takes over (0.01s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > says a retry is loading, not that the previous attempt failed (0.02s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > tries again when Expert is opened again after a failure in another view (0.02s)
-  - [+] AgConfigEditor — the Expert editor is loaded on demand > builds the editor again when it comes back to the page in Expert mode (0.01s)
-  - [+] AgConfigEditor — the Expert editor is loaded on demand > says so when the editor fails to build, rather than loading for ever (0.02s)
+  - [+] AgConfigEditor — the Expert editor is loaded on demand > builds the editor again when it comes back to the page in Expert mode (0.02s)
+  - [+] AgConfigEditor — the Expert editor is loaded on demand > says so when the editor fails to build, rather than loading for ever
   - [+] AgConfigEditor — the backup name in the restore question > puts the file name raw
   - [+] AgConfigEditor — whether MPD's volume acts on DSD > is handed to the guided view
 
@@ -15639,12 +15999,12 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/organisms/ag-config-panel.push.test.js**
 
-  - [+] Settings — Notifications > turned on, says a test notification is on its way (0.09s)
+  - [+] Settings — Notifications > turned on, says a test notification is on its way (0.10s)
   - [+] Settings — Notifications > on a core too old to send a test, says so — and stays on (0.02s)
   - [+] Settings — Notifications > a failure says why, and the switch goes back off (0.03s)
   - [+] Settings — Notifications > a failure to turn them off leaves the switch on (0.03s)
   - [+] Settings — Notifications > a second turn while the first is on its way is not acted on (0.02s)
-  - [+] Settings — Notifications > an error with no words of its own still says something (0.01s)
+  - [+] Settings — Notifications > an error with no words of its own still says something (0.02s)
 
 **js/components/organisms/ag-config-panel.test.js**
 
@@ -15660,7 +16020,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the confirm dialog's buttons > are the dialogs' buttons: Cancel outlined, OK filled (0.06s)
   - [+] the confirm dialog's buttons > make OK orange when the action deletes or removes
   - [+] the confirm dialog's buttons > show OK alone in an information dialog
-  - [+] the confirm dialog's buttons > no longer wear .btn-action (0.01s)
+  - [+] the confirm dialog's buttons > no longer wear .btn-action
   - [+] what the confirm dialog focuses once shown > OK, so that Enter confirms (0.02s)
   - [+] what the confirm dialog focuses once shown > Cancel when OK deletes, so that Enter does not
   - [+] what the confirm dialog focuses once shown > OK in an information dialog, destructive or not: there is no Cancel
@@ -15685,7 +16045,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-docs-modal — the frame > comes with the document the window is opened on (0.07s)
   - [+] ag-docs-modal — the frame > stays while the window fades out, then goes with the address (0.02s)
   - [+] ag-docs-modal — the frame > loads the document afresh at the next opening (0.04s)
-  - [+] ag-docs-modal — the frame > closes on Escape (0.04s)
+  - [+] ag-docs-modal — the frame > closes on Escape (0.03s)
 
 **js/components/organisms/ag-event-detail-modal.test.js**
 
@@ -16049,7 +16409,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-library-browse — Refresh has MPD read the music folder first > says when it starts and when it ends, even when the scan fails
   - [+] ag-library-browse — Refresh has MPD read the music folder first > stops waiting, and reloads nothing, once the reader moves to another source
   - [+] ag-library-browse — Refresh has MPD read the music folder first > a source switch frees the new source at once, before the old request returns
-  - [+] ag-library-browse — Refresh has MPD read the music folder first > gives up waiting after ten minutes, reloads, and stops turning
+  - [+] ag-library-browse — Refresh has MPD read the music folder first > gives up waiting after ten minutes, reloads, and stops turning (0.01s)
   - [+] ag-library-browse — Refresh has MPD read the music folder first > the section title's Refresh says when it is at work
   - [+] ag-library-browse — Refresh has MPD read the music folder first > the section title's Refresh goes through refresh(), not a bare reload
   - [+] ag-library-browse — the next page, as the reader nears the end > watches its sentinel while more albums remain
@@ -16239,7 +16599,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-library-queue — moving a track by its handle > moves the track at once, before the box answers, then reads the queue
   - [+] ag-library-queue — moving a track by its handle > does nothing when dropped where it was
   - [+] ag-library-queue — moving a track by its handle > a refused move puts the track back, with the box's reason
-  - [+] ag-library-queue — moving a track by its handle > when the queue repeats > moves a track that plays again after the last to the top: it plays next (0.01s)
+  - [+] ag-library-queue — moving a track by its handle > when the queue repeats > moves a track that plays again after the last to the top: it plays next
   - [+] ag-library-queue — moving a track by its handle > when the queue repeats > moves a track to the end: it plays last, once the queue has started over
   - [+] ag-library-queue — moving a track by its handle > holds a reading back while a row is held, asks the box nothing, and reads once it is let go (0.05s)
   - [+] ag-library-queue — moving a track by its handle > holds back the answer of a reading that left before a row was taken
@@ -16307,7 +16667,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] leaving the Search tab > guards the search result write by view, as the sibling loaders do
   - [+] catalogue failures on membership actions > surfaces the catalogue reason when an add fails
   - [+] catalogue failures on membership actions > does not blame MPD when a station will not start
-  - [+] ag-library-radio — announcing a station that actually started > stays quiet when the station does not start (0.04s)
+  - [+] ag-library-radio — announcing a station that actually started > stays quiet when the station does not start (0.06s)
   - [+] ag-library-radio — announcing a station that actually started > shows the core's words when the start is refused for want of Pro: the box's own HQPlayer holding the DAC
   - [+] ag-library-radio — announcing a station that actually started > shows the core's words when the start is refused for want of Pro: a station that plays a streaming service's relay
   - [+] ag-library-radio — announcing a station that actually started > keeps an output failure in HQPlayer's own words neutral
@@ -16428,22 +16788,22 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/organisms/ag-library-stats.test.js**
 
-  - [+] ag-library-stats — with Pro > reads the summary of 30 days when shown, and draws its sections (0.32s)
-  - [+] ag-library-stats — with Pro > the week is drawn from the summary, and left out when it brings none (0.21s)
-  - [+] ag-library-stats — with Pro > asks the routes of the history, and nothing else (0.12s)
+  - [+] ag-library-stats — with Pro > reads the summary of 30 days when shown, and draws its sections (0.28s)
+  - [+] ag-library-stats — with Pro > the week is drawn from the summary, and left out when it brings none (0.23s)
+  - [+] ag-library-stats — with Pro > asks the routes of the history, and nothing else (0.13s)
   - [+] ag-library-stats — with Pro > reads nothing while hidden, its settings included (0.01s)
   - [+] ag-library-stats — with Pro > while shown, reads again when what plays changes, and stops following once hidden (0.10s)
   - [+] ag-library-stats — with Pro > another period reads its own summary (0.08s)
   - [+] ag-library-stats — with Pro > an older answer never replaces a newer one (0.07s)
-  - [+] ag-library-stats — with Pro > a period with nothing says so, and keeps the switch
-  - [+] ag-library-stats — with Pro > a refused read is said, not drawn as an empty history
+  - [+] ag-library-stats — with Pro > a period with nothing says so, and keeps the switch (0.02s)
+  - [+] ag-library-stats — with Pro > a refused read is said, not drawn as an empty history (0.02s)
   - [+] ag-library-stats — with Pro > the switch or the erase reads the summary again (0.07s)
   - [+] ag-library-stats — with Pro > says at the top when the recording is off, and leads to the switch (0.07s)
   - [+] ag-library-stats — with Pro > says nothing while the box records (0.07s)
   - [+] ag-library-stats — with Pro > the genres that name nothing are named and greyed
-  - [+] ag-library-stats — on a Starter box > reads no summary, shows the padlock, and keeps the recording (0.01s)
-  - [+] ag-library-stats — on a Starter box > reads the summary as soon as a licence opens Pro, and follows the player from then (0.08s)
-  - [+] ag-library-stats — before the licence is read > reads nothing and shows no padlock
+  - [+] ag-library-stats — on a Starter box > reads no summary, shows the padlock, and keeps the recording (0.04s)
+  - [+] ag-library-stats — on a Starter box > reads the summary as soon as a licence opens Pro, and follows the player from then (0.09s)
+  - [+] ag-library-stats — before the licence is read > reads nothing and shows no padlock (0.01s)
   - [+] ag-stats-recording > shows the switch as the core has it, with what the history holds
   - [+] ag-stats-recording > switching writes, and announces it
   - [+] ag-stats-recording > a refused switch goes back, and says why — tapped for real
@@ -16454,22 +16814,22 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/organisms/ag-library-upnp-browser.test.js**
 
-  - [+] ag-library-upnp-browser — an album or a playlist, whole > plays an album whole from its row, and opens the player (0.13s)
+  - [+] ag-library-upnp-browser — an album or a playlist, whole > plays an album whole from its row, and opens the player (0.12s)
   - [+] ag-library-upnp-browser — an album or a playlist, whole > queues an album whole with "+", and says so, without leaving the list (0.04s)
   - [+] ag-library-upnp-browser — an album or a playlist, whole > names a playlist of the server a playlist (0.03s)
   - [+] ag-library-upnp-browser — an album or a playlist, whole > still opens the album on a tap of its row, playing nothing (0.06s)
-  - [+] ag-library-upnp-browser — a track inside an album > plays the album from the track tapped: the ones after it follow (0.06s)
+  - [+] ag-library-upnp-browser — a track inside an album > plays the album from the track tapped: the ones after it follow (0.07s)
   - [+] ag-library-upnp-browser — a track inside an album > does the same from the track's Play button (0.09s)
   - [+] ag-library-upnp-browser — a track inside an album > adds that track alone with "+" (0.05s)
   - [+] ag-library-upnp-browser — a track inside an album > starts at the copy tapped when a playlist holds a track twice under one id (0.05s)
-  - [+] ag-library-upnp-browser — a track inside an album > plays a track alone where the level is not an album — "[untagged]", a folder (0.04s)
-  - [+] ag-library-upnp-browser — a level longer than a page > lists the rest as the reader nears the end, page after page (1.39s)
-  - [+] ag-library-upnp-browser — a level longer than a page > lists the next pages on a tap of "Show more" past the rows that load on their own (5.19s)
+  - [+] ag-library-upnp-browser — a track inside an album > plays a track alone where the level is not an album — "[untagged]", a folder (0.05s)
+  - [+] ag-library-upnp-browser — a level longer than a page > lists the rest as the reader nears the end, page after page (1.41s)
+  - [+] ag-library-upnp-browser — a level longer than a page > lists the next pages on a tap of "Show more" past the rows that load on their own (5.29s)
   - [+] ag-library-upnp-browser — a level longer than a page > shows no sentinel for a level that fits in one page (0.05s)
   - [+] ag-library-upnp-browser — a level longer than a page > reads on while a server that gives no count hands out full pages (0.50s)
-  - [+] ag-library-upnp-browser — a level longer than a page > drops a page that lands once the reader has opened something else (0.38s)
-  - [+] ag-library-upnp-browser — a level longer than a page > asks a failing server again only when the reader scrolls, not in a loop (0.45s)
-  - [+] ag-library-upnp-browser — two levels asked for in quick succession > keeps the level opened last when the one opened before answers after it (0.07s)
+  - [+] ag-library-upnp-browser — a level longer than a page > drops a page that lands once the reader has opened something else (0.78s)
+  - [+] ag-library-upnp-browser — a level longer than a page > asks a failing server again only when the reader scrolls, not in a loop (0.43s)
+  - [+] ag-library-upnp-browser — two levels asked for in quick succession > keeps the level opened last when the one opened before answers after it (0.04s)
 
 **js/components/organisms/ag-logs-escaping.test.js**
 
@@ -16493,16 +16853,16 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-manual-modal > fallback chapters are structurally sound (unique ids, NN-prefix order, labels) (0.03s)
   - [+] ag-manual-modal > parseToc (live TOC from README.md) > parses numbered contents entries, including chapter 0, stripping label markup
   - [+] ag-manual-modal > parseToc (live TOC from README.md) > returns empty for markdown with no contents list
-  - [+] ag-manual-modal > the trademark notice, once under each chapter > shows it under the chapter on screen (0.11s)
-  - [+] ag-manual-modal > the trademark notice, once under each chapter > shows nothing when a chapter could not load (0.02s)
+  - [+] ag-manual-modal > the trademark notice, once under each chapter > shows it under the chapter on screen (0.13s)
+  - [+] ag-manual-modal > the trademark notice, once under each chapter > shows nothing when a chapter could not load (0.03s)
   - [+] ag-manual-modal > _loadToc (sidebar derived from the published README) > replaces the fallback with the parsed live TOC
   - [+] ag-manual-modal > _loadToc (sidebar derived from the published README) > keeps the fallback (and allows a retry) when the fetch fails
   - [+] ag-manual-modal > _loadToc (sidebar derived from the published README) > keeps the fallback when the README has no parsable contents list
   - [+] ag-manual-modal > starts closed
-  - [+] ag-manual-modal > open() shows the modal and loads the default (first) chapter (0.01s)
+  - [+] ag-manual-modal > open() shows the modal and loads the default (first) chapter (0.02s)
   - [+] ag-manual-modal > open(id) loads the requested chapter (0.03s)
   - [+] ag-manual-modal > auto-loads a chapter when opened via the is-open property (not open()) (0.02s)
-  - [+] ag-manual-modal > does not double-load: open() sets _loading so updated() skips the auto-load (0.01s)
+  - [+] ag-manual-modal > does not double-load: open() sets _loading so updated() skips the auto-load (0.02s)
   - [+] ag-manual-modal > fetches the right URL, renders via marked, and caches (no refetch)
   - [+] ag-manual-modal > de-duplicates concurrent loads of the same uncached chapter (single fetch)
   - [+] ag-manual-modal > shows an error state on a non-OK response and logs it (not swallowed)
@@ -16510,7 +16870,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-manual-modal > the manual comes from the box, not from the internet > reads its chapters from the copy the box serves
   - [+] ag-manual-modal > the manual comes from the box, not from the internet > fetches a chapter and its figures from the box (0.01s)
   - [+] ag-manual-modal > the manual comes from the box, not from the internet > takes a page of the app served instead of a chapter for what it is
-  - [+] ag-manual-modal > the manual comes from the box, not from the internet > offers the chapter on the website when the box cannot serve it (0.02s)
+  - [+] ag-manual-modal > the manual comes from the box, not from the internet > offers the chapter on the website when the box cannot serve it (0.01s)
   - [+] ag-manual-modal > close() hides the modal
   - [+] ag-manual-modal > Escape closes an open modal but is ignored when closed
   - [+] ag-manual-modal > renders one TOC item per fallback chapter and the rendered chapter body (0.02s)
@@ -16528,7 +16888,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-manual-modal > link rewriting (_rewriteLink / _enhanceHtml) > absolutises a manual-relative image against the manual base, lazily
   - [+] ag-manual-modal > link rewriting (_rewriteLink / _enhanceHtml) > keeps absolute and data: image sources as authored (still lazy)
   - [+] ag-manual-modal > link rewriting (_rewriteLink / _enhanceHtml) > is idempotent — a second pass leaves an already-absolutised image unchanged
-  - [+] ag-manual-modal > link rewriting (_rewriteLink / _enhanceHtml) > gives every table its own scroll container, keeping the <table> element (0.01s)
+  - [+] ag-manual-modal > link rewriting (_rewriteLink / _enhanceHtml) > gives every table its own scroll container, keeping the <table> element
   - [+] ag-manual-modal > link rewriting (_rewriteLink / _enhanceHtml) > wraps each of several tables exactly once
   - [+] ag-manual-modal > link rewriting (_rewriteLink / _enhanceHtml) > is idempotent — re-enhancing does not nest a second wrapper
   - [+] ag-manual-modal > link rewriting (_rewriteLink / _enhanceHtml) > stamps GitHub-style slug ids (punctuation, duplicate dedup, unicode)
@@ -16565,6 +16925,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] a card names where the audio comes from, not just what carries it > reads the provider from the player state, which the pipeline does not carry
   - [+] a card names where the audio comes from, not just what carries it > prefers the server or station name over the generic word
   - [+] a card names where the audio comes from, not just what carries it > joins HQPlayer across the two ids the sides use for it
+  - [+] a card names where the audio comes from, not just what carries it > joins a network speaker across its two ids too (src_cast_renderer)
+  - [+] a card names where the audio comes from, not just what carries it > joins a network speaker across its two ids too (src_upnp_renderer)
   - [+] a card names where the audio comes from, not just what carries it > stays quiet when the provider would only repeat the transport
   - [+] a card names where the audio comes from, not just what carries it > stays quiet when the two pills merely word the same thing differently
   - [+] a card names where the audio comes from, not just what carries it > stays quiet for an origin that names no provider at all
@@ -16592,7 +16954,7 @@ Generated: **2026-11-23 10:40 UTC**
 
 **js/components/organisms/ag-network-test.test.js**
 
-  - [+] AgNetworkTest.disconnectedCallback — jitterChart destroy (Fix P2) > destroys _jitterChart when component is disconnected (0.09s)
+  - [+] AgNetworkTest.disconnectedCallback — jitterChart destroy (Fix P2) > destroys _jitterChart when component is disconnected (0.08s)
   - [+] AgNetworkTest.disconnectedCallback — jitterChart destroy (Fix P2) > does not throw when _jitterChart is null
   - [+] the jitter chart > draws itself again in the colours of the mode a switch puts in force (0.15s)
   - [+] the jitter chart > redraws on a theme change and on a light/dark switch alike (0.04s)
@@ -16663,14 +17025,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgNowPlayingFullscreen — volume in flight (real _control) > shows the level asked for at once, and remembers what to hold
   - [+] AgNowPlayingFullscreen — volume in flight (real _control) > ignores a level the finger already left, then releases on the target
   - [+] AgNowPlayingFullscreen — volume in flight (real _control) > restores the previous level when the output REFUSES it
-  - [+] AgNowPlayingFullscreen — volume in flight (real _control) > does NOT roll back on a network error — the level may well have taken (0.03s)
+  - [+] AgNowPlayingFullscreen — volume in flight (real _control) > does NOT roll back on a network error — the level may well have taken (0.04s)
   - [+] AgNowPlayingFullscreen — volume in flight (real _control) > an older command failing does not undo a newer one
   - [+] the badge agrees with the mini player it is opened from > never resolves a badge with the name thrown away
   - [+] the badge agrees with the mini player it is opened from > uses the shared resolver, so both screens answer from one rule
-  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is offered for a HIGHRESAUDIO track the box can name (0.03s)
-  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is offered for a Qobuz track the box can name
+  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is offered for a HIGHRESAUDIO track the box can name (0.18s)
+  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is offered for a Qobuz track the box can name (0.03s)
   - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for a purchase
-  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for a track the box cannot name
+  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for a track the box cannot name (0.02s)
   - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for another service
   - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for the music on the box
   - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > keeps the title lines stacked beside the button
@@ -16690,18 +17052,18 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgNowPlayingFullscreen — two columns on a wide screen > puts everything else in one block in the right column, the format strip included
   - [+] AgNowPlayingFullscreen — two columns on a wide screen > centres that column on the cover whatever it holds — no count of rows
   - [+] AgNowPlayingFullscreen — two columns on a wide screen > leaves a phone held upright as it was: the block is no box
-  - [+] AgNowPlayingFullscreen — two columns on a wide screen > holds every part beside the cover in that block, and not the cover (0.08s)
+  - [+] AgNowPlayingFullscreen — two columns on a wide screen > holds every part beside the cover in that block, and not the cover (0.10s)
   - [+] AgNowPlayingFullscreen — a live station has no progress to show > turns the bar into a Live marker for a radio station
   - [+] AgNowPlayingFullscreen — a live station has no progress to show > keeps the bar for a track
   - [+] AgNowPlayingFullscreen — a live station has no progress to show > tells the transport controls a station plays live (0.02s)
-  - [+] AgNowPlayingFullscreen — a live station has no progress to show > leaves the transport controls as they were for a track (0.03s)
+  - [+] AgNowPlayingFullscreen — a live station has no progress to show > leaves the transport controls as they were for a track (0.01s)
   - [+] AgNowPlayingFullscreen — a live station has no progress to show > does not tell them a stopped station is live (0.02s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > starts the next track at 0:00 when it starts at 0 (0.07s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > keeps counting through a 0 on the same track (0.03s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > starts the next track at 0:00 when it starts at 0 (0.06s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > keeps counting through a 0 on the same track (0.04s)
   - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, picks the track up where its bar left it (0.04s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, sees the track restarted while it was closed (0.14s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, does not hand its bar the position it kept from its close (0.05s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > tells its bar the source, and no position as none (0.01s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, sees the track restarted while it was closed (0.06s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, does not hand its bar the position it kept from its close (0.06s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > tells its bar the source, and no position as none (0.02s)
   - [+] AgNowPlayingFullscreen — a play/pause tap sends the intent (real _control) > the screen showing playing=true sends pause, then flips
   - [+] AgNowPlayingFullscreen — a play/pause tap sends the intent (real _control) > the screen showing playing=false sends play, then flips
   - [+] AgNowPlayingFullscreen — a play/pause tap sends the intent (real _control) > sends play when nothing is shown at all
@@ -16714,8 +17076,8 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgNowPlayingFullscreen — on each edition > leads to the licence panel for HQPlayer on a Starter box, and sends nothing
   - [+] AgNowPlayingFullscreen — on each edition > controls HQPlayer with Pro
   - [+] AgNowPlayingFullscreen — on each edition > does not ask a Roon zone's queue of a Starter box
-  - [+] AgNowPlayingFullscreen — "Add to playlist" on a Starter box > carries the padlock and leads to the licence panel, not to the picker
-  - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > shows its words for a queue of streaming tracks alone, and the button returns to Play
+  - [+] AgNowPlayingFullscreen — "Add to playlist" on a Starter box > carries the padlock and leads to the licence panel, not to the picker (0.03s)
+  - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > shows its words for a queue of streaming tracks alone, and the button returns to Play (0.03s)
   - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > shows its words for the box's own HQPlayer holding the DAC, and the button returns to Play
   - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > says nothing of a refusal met by another control than Play
   - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > keeps a device that declined silent
@@ -16729,9 +17091,9 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgNowPlayingFullscreen — follows the box's licence > starts from the licence already read, and takes each new reading
   - [+] AgNowPlayingFullscreen — the panel stays in place once open > does not play the entry slide-in again when the inset cover swaps the covers (0.02s)
   - [+] AgNowPlayingFullscreen — the panel stays in place once open > does not either when a new track brings another cover after a touch (0.02s)
-  - [+] AgNowPlayingFullscreen — the panel stays in place once open > still tints the panel from its cover, and drops the tint for another source (0.02s)
-  - [+] AgNowPlayingFullscreen — the panel stays in place once open > drops the entry slide-in once played, and a new render does not bring it back (0.01s)
-  - [+] AgNowPlayingFullscreen — the panel stays in place once open > keeps it at another animation's end: one inside the panel, or another name (0.01s)
+  - [+] AgNowPlayingFullscreen — the panel stays in place once open > still tints the panel from its cover, and drops the tint for another source (0.03s)
+  - [+] AgNowPlayingFullscreen — the panel stays in place once open > drops the entry slide-in once played, and a new render does not bring it back (0.02s)
+  - [+] AgNowPlayingFullscreen — the panel stays in place once open > keeps it at another animation's end: one inside the panel, or another name (0.02s)
   - [+] AgNowPlayingFullscreen — the panel stays in place once open > puts the panel back when the system cancels a drag, and closes nothing (0.02s)
   - [+] the slider or the DSD padlock comes from the shared helpers > shows them as showsVolumeControl and showsDsdLock say
   - [+] the slider or the DSD padlock comes from the shared helpers > decides nothing of its own about DSD and the volume
@@ -16754,11 +17116,11 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgNowPlayingFullscreen — HQPlayer's "Up next" (real _applyState) > leaves the box's own player reading its queue
   - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws the network before a speaker the box relays to (0.01s)
   - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws it straight after a media server the speaker reads itself
-  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws it between another computer's HQPlayer and the box's NAA
-  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > says what the drawing means to a screen reader, once, and shows no tooltip (0.02s)
+  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws it between another computer's HQPlayer and the box's NAA (0.02s)
+  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > says what the drawing means to a screen reader, once, and shows no tooltip
   - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws nothing before a first step, even one reached over the network
   - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > keeps the arrows of a path with no network in it
-  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > centres the drawing on the line, sized by the arrow it replaces (0.02s)
+  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > centres the drawing on the line, sized by the arrow it replaces
 
 **js/components/organisms/ag-now-playing.test.js**
 
@@ -16804,7 +17166,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgNowPlaying — a play/pause tap sends the intent (real _sendControl) > an item shown Playing sends pause, then flips
   - [+] AgNowPlaying — a play/pause tap sends the intent (real _sendControl) > an item shown Paused sends play, then flips
   - [+] AgNowPlaying — a play/pause tap sends the intent (real _sendControl) > still undoes the flip when the core refuses
-  - [+] the bar greys Previous / Next rather than dropping them > keeps both where they can go (0.07s)
+  - [+] the bar greys Previous / Next rather than dropping them > keeps both where they can go (0.08s)
   - [+] the bar greys Previous / Next rather than dropping them > greys Next on the last track of an album, in its place
   - [+] the bar greys Previous / Next rather than dropping them > greys both on a station played alone, each in its place
   - [+] the bar greys Previous / Next rather than dropping them > lights Next on a station another entry follows (0.01s)
@@ -16813,7 +17175,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a station played alone (0.01s)
   - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a station another entry follows (0.01s)
   - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a station after another one (0.01s)
-  - [+] the bar greys Previous / Next rather than dropping them > draws a progress bar for a track only when it is no broadcast
+  - [+] the bar greys Previous / Next rather than dropping them > draws a progress bar for a track only when it is no broadcast (0.01s)
   - [+] the bar greys Previous / Next rather than dropping them > draws a progress bar for a broadcast whose player reports a length only when it is no broadcast
   - [+] the bar greys Previous / Next rather than dropping them > draws a progress bar for a broadcast with no length only when it is no broadcast
   - [+] the bar greys Previous / Next rather than dropping them > tells its bar the source, and no position as none
@@ -16821,13 +17183,13 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] AgNowPlaying — the buttons on each edition > plays the box's music on a Starter box
   - [+] AgNowPlaying — the buttons on each edition > leads to the licence panel for Roon on a Starter box, and sends nothing
   - [+] AgNowPlaying — the buttons on each edition > controls Roon with Pro
-  - [+] AgNowPlaying — the buttons on each edition > fades the buttons of a locked source only (0.01s)
+  - [+] AgNowPlaying — the buttons on each edition > fades the buttons of a locked source only
   - [+] AgNowPlaying — follows the box's licence > starts from the licence already read, and takes each new reading
   - [+] the slider or the DSD padlock comes from the shared helpers > shows them as showsVolumeControl and showsDsdLock say
   - [+] the slider or the DSD padlock comes from the shared helpers > decides nothing of its own about DSD and the volume
   - [+] the bar shows the position, and moving in the track is the full player's > gives its bar no seek, even on a source that can seek
-  - [+] the bar shows the position, and moving in the track is the full player's > moves nothing when a finger presses and drags along its bar (0.03s)
-  - [+] the bar shows the position, and moving in the track is the full player's > does nothing on a tap of its bar (0.01s)
+  - [+] the bar shows the position, and moving in the track is the full player's > moves nothing when a finger presses and drags along its bar (0.02s)
+  - [+] the bar shows the position, and moving in the track is the full player's > does nothing on a tap of its bar
   - [+] the bar shows the position, and moving in the track is the full player's > lets a swipe start on its bar, and keeps the buttons and the cover for a tap
   - [+] the bar stays at the bottom while it is swiped up to open the full player > never moves the bar during an upward swipe, and opens the full player on release
   - [+] the bar stays at the bottom while it is swiped up to open the full player > hands the bar its stylesheet back once the full player opens
@@ -16839,14 +17201,14 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] a swipe the system cancels puts the bar back and does nothing > opens nothing from a cancelled upward swipe
   - [+] a swipe the system cancels puts the bar back and does nothing > listens for the cancel as long as it listens for the touch
   - [+] the cover opens the album details, and only the cover takes the press > makes the cover a button that says whether the details are open (0.01s)
-  - [+] the cover opens the album details, and only the cover takes the press > hangs the bubble beside the cover button, inside nothing that takes the press (0.02s)
+  - [+] the cover opens the album details, and only the cover takes the press > hangs the bubble beside the cover button, inside nothing that takes the press (0.01s)
   - [+] the cover opens the album details, and only the cover takes the press > puts no block inside the button when there is no cover to show
 
 **js/components/organisms/ag-orientation-gate.test.js**
 
-  - [+] ag-orientation-gate > tags itself with the .orientation-gate CSS hook on connect (0.17s)
+  - [+] ag-orientation-gate > tags itself with the .orientation-gate CSS hook on connect (0.18s)
   - [+] ag-orientation-gate > renders the rotate prompt and a landscape escape hatch (0.01s)
-  - [+] ag-orientation-gate > _dismiss turns the lock off (state + persisted) and applies it
+  - [+] ag-orientation-gate > _dismiss turns the lock off (state + persisted) and applies it (0.01s)
   - [+] ag-orientation-gate > _setBackgroundInert inerts sibling top-level elements but never itself
 
 **js/components/organisms/ag-perf-monitor.test.js**
@@ -16866,7 +17228,7 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] Apply All > offers the governor just chosen on a card
   - [+] Apply All > offers the first core's governor when none was chosen
   - [+] Apply All > falls back to performance when nothing is known
-  - [+] Apply All > does not offer a choice the box refused (0.01s)
+  - [+] Apply All > does not offer a choice the box refused
   - [+] Apply All > puts the governor the box reports raw
   - [+] the load of each core > keeps the newest samples of the window, per core
   - [+] the load of each core > opens a gap in every core after a pause in the stream
@@ -17042,18 +17404,18 @@ Generated: **2026-11-23 10:40 UTC**
   - [+] ag-top-bar — how the figures read (layout.css) > keeps on a phone the three figures that can call for attention
   - [+] ag-top-bar — the connection state, as an attribute > carries the state on the indicator's attribute, and follows the stream (0.01s)
   - [+] ag-top-bar — the "Top Bar Metrics" setting > shows nothing on a device where it is off, and handles no reading
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the middle of the bar, so its buttons stay at the right-hand end (0.01s)
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the middle of the bar, so its buttons stay at the right-hand end
   - [+] ag-top-bar — the "Top Bar Metrics" setting > hides the figures and stops handling readings when switched off
   - [+] ag-top-bar — the "Top Bar Metrics" setting > shows the last reading of the stream at once when switched back on, and asks the core nothing (0.01s)
   - [+] ag-top-bar — the "Top Bar Metrics" setting > never shows a figure from before it was switched off
   - [+] ag-top-bar — the "Top Bar Metrics" setting > shows dashes, not old figures, when the stream closed in between
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps nothing of the core's own answer, only the stream's readings
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the reading as sent, whatever a view does to the one it is handed
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps nothing of the core's own answer, only the stream's readings (0.02s)
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the reading as sent, whatever a view does to the one it is handed (0.01s)
   - [+] ag-top-bar — the "Top Bar Metrics" setting > does the same when the property itself is switched, not only the setting (0.01s)
   - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the figures it is given before its first render
   - [+] ag-top-bar — the "Top Bar Metrics" setting > takes no order from an attribute: a Boolean attribute is true whatever it says
   - [+] ag-top-bar — the "Top Bar Metrics" setting > hands the other views nothing extra when switched back on
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > follows the readings again once switched back on
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > follows the readings again once switched back on (0.02s)
   - [+] ag-top-bar — the "Top Bar Metrics" setting > listens once, however often the same value is applied
   - [+] ag-top-bar — the "Top Bar Metrics" setting > leaves nothing listening once removed
 

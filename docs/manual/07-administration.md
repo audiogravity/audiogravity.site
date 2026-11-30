@@ -233,8 +233,8 @@ update: the services and profiles on your box are those of the version you run.
   bridge, and *Stop All* stops everything.
 - **A profile that starts HQPlayer's NAA or HQPlayer Embedded is critical**: its tile has a
   stripe down its left edge, and the confirmation of a switch is titled *Critical Profile*.
-- **The services and profiles of software you have not installed stay listed**, greyed out,
-  until you install it from [Audio Software](#audio-software).
+- **The services and profiles of software you have not installed stay listed**, greyed out
+  and without the critical stripe, until you install it from [Audio Software](#audio-software).
 - **Those of software that cannot run on your box are not shown**: Roon Server on a
   Raspberry Pi, which Roon makes no version of; and Roon Bridge and Roon Server, which cannot
   share a box — once one is installed, the other is no longer shown.

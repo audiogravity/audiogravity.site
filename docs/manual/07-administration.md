@@ -235,6 +235,10 @@ update: the services and profiles on your box are those of the version you run.
   stripe down its left edge, and the confirmation of a switch is titled *Critical Profile*.
 - **The services and profiles of software you have not installed stay listed**, greyed out,
   until you install it from [Audio Software](#audio-software).
+- **Those of software that cannot run on your box are not shown**: Roon Server on a
+  Raspberry Pi, which Roon makes no version of; and Roon Bridge and Roon Server, which cannot
+  share a box — once one is installed, the other is no longer shown.
+  [Audio Software](#audio-software) names the one in the way.
 
 A change made to the file by hand lasts until the installer runs again — at the next update,
 or a reinstall — which puts the shipped file back and keeps the one it replaces beside it as

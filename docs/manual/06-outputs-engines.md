@@ -422,10 +422,10 @@ so that HQPlayer has your DAC to itself:
 - **HQPlayer Embedded** stops MPD too: streaming services, internet radio and media servers
   play through it, but not your own library.
 
-Any other profile switches back, except AirPlay's, which starts AirPlay alongside whatever
-is playing. The NAA and HQPlayer Embedded can both be installed: the profile you choose
+Any other profile switches back, except AirPlay's and Roon Server's, which start their own
+service alongside whatever is playing. The NAA and HQPlayer Embedded can both be installed: the profile you choose
 decides which one plays. On a box without HQPlayer Embedded, both profiles show as
-**UNAVAILABLE**.
+**UNAVAILABLE** until you install it — or not at all on a box it cannot run on.
 
 **Playing music.** While HQPlayer Embedded runs, Audiogravi<sup>ty</sup> plays through it:
 what you start from the **Library** goes to HQPlayer Embedded, and from it straight to your

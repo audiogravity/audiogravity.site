@@ -36,6 +36,11 @@ tab now shows it — running or not, with start, stop and restart — and the Pr
 **Roon Server** profile. Like AirPlay, it keeps running whatever profile you choose, since it
 is Roon's core for every room of the house; **Stop All** stops it.
 
+**Only what your box can run.** The Services, Systemd and Profiles tabs no longer show,
+greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which
+Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already
+contains it. Software you could still install stays listed, greyed out, until you do.
+
 ---
 
 ## 1.0.3 — 2026-11-29

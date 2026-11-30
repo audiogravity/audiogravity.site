@@ -29,6 +29,13 @@ Cast speaker plays, the Pipeline tab no longer stays blank: the chain ends with 
 reached from the box over the network, and its card shows what it plays — as it starts,
 pauses or goes on to the next track.
 
+### Services
+
+**Roon Server gets its tile and its profile.** On a box where Roon Server runs, the Services
+tab now shows it — running or not, with start, stop and restart — and the Profiles tab has a
+**Roon Server** profile. Like AirPlay, it keeps running whatever profile you choose, since it
+is Roon's core for every room of the house; **Stop All** stops it.
+
 ---
 
 ## 1.0.3 — 2026-11-29

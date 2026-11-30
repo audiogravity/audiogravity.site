@@ -29,6 +29,12 @@ Cast speaker plays, the Pipeline tab no longer stays blank: the chain ends with 
 reached from the box over the network, and its card shows what it plays — as it starts,
 pauses or goes on to the next track.
 
+**HQPlayer Embedded tells you when it has no output.** Freshly installed, HQPlayer Embedded
+plays nothing until you choose its output in the Config tab — and the music seemed to play
+all the same. Its card in **Library › Sources** now reads **No output** and tells you where
+to choose one, and an album or a station started meanwhile is refused with the same advice.
+A station that will not start, for any reason, now says why.
+
 ### Services
 
 **Roon Server gets its tile and its profile.** On a box where Roon Server runs, the Services

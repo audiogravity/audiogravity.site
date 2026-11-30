@@ -373,8 +373,9 @@ run it, the card says why.
 <img src="images/ios-hqplayer-embedded-install.webp" alt="The install window of HQPlayer Embedded: the version to install, the 30-minute limit without a licence key, the password for its web page, and Signalyst's licence" width="360">
 
 **Choosing its output.** HQPlayer Embedded has no output after installation and plays
-nothing until you give it one. Choose it in Audiogravi<sup>ty</sup>, as for any player on the
-box:
+nothing until you give it one. Until then, Audiogravi<sup>ty</sup> sends it nothing to play and
+tells you so when you start an album or a station, and its card in **Library › Sources** reads
+**No output**. Choose it in Audiogravi<sup>ty</sup>, as for any player on the box:
 
 1. Open **Config** and click **EDIT CONFIG** on the **HQPlayer Embedded** tile.
 2. In **Guided**, under **Audio output**, pick the output your DAC is connected to, then

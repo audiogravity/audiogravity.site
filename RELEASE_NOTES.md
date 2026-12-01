@@ -40,7 +40,8 @@ A station that will not start, for any reason, now says why.
 **Roon Server gets its tile and its profile.** On a box where Roon Server runs, the Services
 tab now shows it — running or not, with start, stop and restart — and the Profiles tab has a
 **Roon Server** profile. Like AirPlay, it keeps running whatever profile you choose, since it
-is Roon's core for every room of the house; **Stop All** stops it.
+is Roon's core for every room of the house; **Stop All** stops it. And what it plays on the box
+now shows in the player — title, artist and cover.
 
 **Only what your box can run.** The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which

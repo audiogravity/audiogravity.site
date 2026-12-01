@@ -60,6 +60,11 @@ the screen and the tab list as it closed. Only the page slides now; everything a
 sharp. Over the full-screen player, a window or the settings on a phone, the tab simply
 changes, without the slide.
 
+**The mini-player keeps up with the music.** After half a minute without change — music
+paused, or a track playing from Roon — it could stay on the previous track until the page was
+reloaded, while the full-screen player showed the right one. It now follows every change, and
+so do the figures of the top bar.
+
 ---
 
 ## 1.0.3 — 2026-11-29

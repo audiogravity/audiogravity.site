@@ -47,6 +47,14 @@ greyed out for good, software your box can never run: Roon Server on a Raspberry
 Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already
 contains it. Software you could still install stays listed, greyed out, until you do.
 
+### Interface
+
+**Changing tab leaves the mini-player in place.** On a phone, sliding to the next tab used to
+wash out the mini-player for a moment, along with the top bar, the small tabs at the edges of
+the screen and the tab list as it closed. Only the page slides now; everything around it stays
+sharp. Over the full-screen player, a window or the settings on a phone, the tab simply
+changes, without the slide.
+
 ---
 
 ## 1.0.3 — 2026-11-29

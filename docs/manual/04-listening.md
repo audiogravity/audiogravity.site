@@ -168,7 +168,8 @@ native resolution.
 padlock: the player's volume has no effect on DSD, so keep your listening level on the
 amplifier. Your DAC's own volume is set to maximum too, and put back when the DSD ends —
 some DACs play nothing, or noise, otherwise. This happens with the app closed too, and
-for a DSD track started from another app. To leave the volume of a DAC that lowers DSD
+for a DSD track started from another app — from Roon, when it sends DSD as DSD and not as
+DoP. To leave the volume of a DAC that lowers DSD
 properly as you set it, see
 [6. Outputs & engines → DSD](06-outputs-engines.md#dsd-as-dsd-as-dop-or-converted-to-pcm).
 Through HQPlayer, or on a network speaker, the volume stays yours to set.

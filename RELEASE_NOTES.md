@@ -51,6 +51,13 @@ address. It used to find it only the first time.
 from Roon now follows the music second by second — it used to stand still from the start of
 the track — and a tap or a drag on it moves the track to that point, wherever Roon allows it.
 
+**Roon in the player, at once and through a pause.** A track started from Roon now shows in the
+player as soon as it plays — it could take up to 40 seconds. On a box running Roon Server, a
+paused track no longer vanishes a few seconds later: it stays, with its format, until Roon
+stops it. Played as DSD, it now reads as DSD — *DSD64*, *DSD128* —, and your DAC's volume is
+set to maximum for it, as for DSD from the box's own player — DSD that Roon sends as DoP is not
+recognised. And a word in a track's title is no longer taken for its format.
+
 **Only what your box can run.** The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which
 Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already

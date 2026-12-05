@@ -73,11 +73,16 @@ Turning on **Send DSD as DoP**, or choosing a DAC that takes DSD as the output, 
 restarts MPD: the music stops for a moment.
 
 **Your DAC's volume during DSD.** Some DACs play nothing, or noise, when their own volume
-is lowered while they receive DSD. So while your DAC receives DSD — as DSD or as DoP, from
-any player, HQPlayer included — Audiogravi<sup>ty</sup> sets your DAC's own volume to
-maximum, and puts it back when the DSD ends. When MPD converts the DSD to PCM, your DAC's
-volume is put back as soon as the player shows **Converted to PCM**: what your DAC
-receives is PCM.
+is lowered while they receive DSD. So while your DAC receives DSD — as DSD or as DoP from
+the box's own player or from HQPlayer, and as DSD from Roon — Audiogravi<sup>ty</sup> sets
+your DAC's own volume to maximum, and puts it back when the DSD ends. When MPD converts the
+DSD to PCM, your DAC's volume is put back as soon as the player shows **Converted to PCM**:
+what your DAC receives is PCM.
+
+DSD that Roon sends as **DoP** is not recognised: it reaches your DAC the way PCM does, and
+your DAC's volume stays as you set it. If your DAC needs its volume at maximum for DSD, set
+Roon to send it DSD as DSD rather than DoP, or turn the DAC's volume up yourself while you
+play DSD.
 
 If your DAC lowers DSD properly and you set your listening level with its volume, turn
 this off:

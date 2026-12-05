@@ -47,6 +47,10 @@ now shows in the player — title, artist and cover.
 extensions, the box finds your Roon Core again each time it restarts, without you typing its
 address. It used to find it only the first time.
 
+**Move within a Roon track.** In the full-screen player, the progress bar of a track playing
+from Roon now follows the music second by second — it used to stand still from the start of
+the track — and a tap or a drag on it moves the track to that point, wherever Roon allows it.
+
 **Only what your box can run.** The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which
 Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already

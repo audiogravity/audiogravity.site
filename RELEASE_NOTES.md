@@ -86,6 +86,12 @@ paused, or a track playing from Roon — it could stay on the previous track unt
 reloaded, while the full-screen player showed the right one. It now follows every change, and
 so do the figures of the top bar.
 
+### Licence
+
+**Your licence holds from one start to the next.** On some machines — a Mac mini under Debian,
+say — a restart could have the box's licence refused; it no longer can. And once a licence file
+is uploaded, the online check shows it at once.
+
 ---
 
 ## 1.0.3 — 2026-11-29

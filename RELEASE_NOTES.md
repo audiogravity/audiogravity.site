@@ -51,12 +51,22 @@ address. It used to find it only the first time.
 from Roon now follows the music second by second — it used to stand still from the start of
 the track — and a tap or a drag on it moves the track to that point, wherever Roon allows it.
 
-**Roon in the player, at once and through a pause.** A track started from Roon now shows in the
-player as soon as it plays — it could take up to 40 seconds. On a box running Roon Server, a
-paused track no longer vanishes a few seconds later: it stays, with its format, until Roon
-stops it. Played as DSD, it now reads as DSD — *DSD64*, *DSD128* —, and your DAC's volume is
-set to maximum for it, as for DSD from the box's own player — DSD that Roon sends as DoP is not
-recognised. And a word in a track's title is no longer taken for its format.
+**Roon in the player: your box's zone, at once and through a pause.** The player now shows the
+Roon zone that plays on your box — recognised by the name Roon gives your converter, even once
+you have renamed the zone — and no longer another room's, which it could show because Roon
+listed it first. A zone in another room shows only if you pick it in **Library › Sources**, and
+the player then names that room rather than your converter. A track started from Roon shows as
+soon as it plays — it could take up to 40 seconds. A paused track is there right after
+Audiogravi<sup>ty</sup> restarts, and on a box running Roon Server it no longer vanishes a few
+seconds into the pause: it stays, with its format, until Roon stops it. Played as DSD, it now
+reads as DSD — *DSD64*, *DSD128* —, and your DAC's volume is set to maximum for it, as for DSD
+from the box's own player — DSD that Roon sends as DoP is not recognised. And a word in a
+track's title is no longer taken for its format.
+
+**The signal path says what really plays.** On a box running Roon Server, it now names Roon
+Server, not Roon Bridge. With a network speaker chosen as the output, Roon playing through your
+box's converter is no longer drawn going to the speaker. And the UPnP bridge has its own place
+in it, where it was taken for MPD.
 
 **Only what your box can run.** The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which

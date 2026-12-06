@@ -490,6 +490,12 @@ ROON_CORE_HOST=192.168.1.50    # the IP of the machine running Roon Core
 An address that answers is used straight away; one that does not is not a dead end, the
 search still runs.
 
+**Which zone the player shows.** The zone on this box's converter. When the box has none,
+or has paused its own while the zone you picked under **Library → Sources** plays, the
+player shows the zone you picked — even one in another room: it then names that room's
+device rather than your converter. A zone you have not picked is never shown, whatever its
+place in Roon's list.
+
 **Moving within a track.** In the full-screen player, the progress bar follows a Roon track
 second by second, and a tap or a drag on it moves the track to that point. Roon decides it
 zone by zone: where it does not allow it, the bar follows the track but cannot be dragged.

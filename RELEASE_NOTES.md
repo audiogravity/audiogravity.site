@@ -56,7 +56,9 @@ Roon zone that plays on your box — recognised by the name Roon gives your conv
 you have renamed the zone — and no longer another room's, which it could show because Roon
 listed it first. A zone in another room shows only if you pick it in **Library › Sources**, and
 the player then names that room rather than your converter. A track started from Roon shows as
-soon as it plays — it could take up to 40 seconds. A paused track is there right after
+soon as it plays — it could take up to 40 seconds —, and when your Roon Core comes up after the
+box, the box finds it as soon as Roon plays on it, where it could wait up to fifteen minutes,
+showing *Roon* without a title. A paused track is there right after
 Audiogravi<sup>ty</sup> restarts, and on a box running Roon Server it no longer vanishes a few
 seconds into the pause: it stays, with its format, until Roon stops it. Played as DSD, it now
 reads as DSD — *DSD64*, *DSD128* —, and your DAC's volume is set to maximum for it, as for DSD
@@ -66,7 +68,14 @@ track's title is no longer taken for its format.
 **The signal path says what really plays.** On a box running Roon Server, it now names Roon
 Server, not Roon Bridge. With a network speaker chosen as the output, Roon playing through your
 box's converter is no longer drawn going to the speaker. And the UPnP bridge has its own place
-in it, where it was taken for MPD.
+in it, where it was taken for MPD. Roon's format reads the same there as in the player — the
+rate, *44.1kHz*, or the DSD — where it showed a FLAC at 16 bits, guessed, beside the player's
+*32bit*: Roon does not say what format the music is in.
+
+**Library › Roon on the right zone.** Opened while Roon plays on your box, the library now goes
+through the zone that plays — no longer the first one Roon lists, or an error asking for a
+zone —, keeps a zone you picked, and reloads the albums and the search on screen when you pick
+another one. With no zone at all, it says to pick one.
 
 **Only what your box can run.** The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which

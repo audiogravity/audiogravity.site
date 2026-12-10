@@ -101,6 +101,12 @@ so do the figures of the top bar.
 say — a restart could have the box's licence refused; it no longer can. And once a licence file
 is uploaded, the online check shows it at once.
 
+### On audiogravity.app
+
+**The third-party notices name every open-source package in the box's core.** The page listed
+fewer than half of them. It now gives each one at the version the box runs, with the license
+and notice texts that version comes with.
+
 ---
 
 ## 1.0.3 — 2026-11-29

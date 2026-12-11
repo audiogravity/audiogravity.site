@@ -279,12 +279,29 @@ address. It used to find it only the first time.</p>
 <p><strong>Move within a Roon track.</strong> In the full-screen player, the progress bar of a track playing
 from Roon now follows the music second by second — it used to stand still from the start of
 the track — and a tap or a drag on it moves the track to that point, wherever Roon allows it.</p>
-<p><strong>Roon in the player, at once and through a pause.</strong> A track started from Roon now shows in the
-player as soon as it plays — it could take up to 40 seconds. On a box running Roon Server, a
-paused track no longer vanishes a few seconds later: it stays, with its format, until Roon
-stops it. Played as DSD, it now reads as DSD — <em>DSD64</em>, <em>DSD128</em> —, and your DAC's volume is
-set to maximum for it, as for DSD from the box's own player — DSD that Roon sends as DoP is not
-recognised. And a word in a track's title is no longer taken for its format.</p>
+<p><strong>Roon in the player: your box's zone, at once and through a pause.</strong> The player now shows the
+Roon zone that plays on your box — recognised by the name Roon gives your converter, even once
+you have renamed the zone — and no longer another room's, which it could show because Roon
+listed it first. A zone in another room shows only if you pick it in <strong>Library › Sources</strong>, and
+the player then names that room rather than your converter. A track started from Roon shows as
+soon as it plays — it could take up to 40 seconds —, and when your Roon Core comes up after the
+box, the box finds it as soon as Roon plays on it, where it could wait up to fifteen minutes,
+showing <em>Roon</em> without a title. A paused track is there right after
+Audiogravi<sup>ty</sup> restarts, and on a box running Roon Server it no longer vanishes a few
+seconds into the pause: it stays, with its format, until Roon stops it. Played as DSD, it now
+reads as DSD — <em>DSD64</em>, <em>DSD128</em> —, and your DAC's volume is set to maximum for it, as for DSD
+from the box's own player — DSD that Roon sends as DoP is not recognised. And a word in a
+track's title is no longer taken for its format.</p>
+<p><strong>The signal path says what really plays.</strong> On a box running Roon Server, it now names Roon
+Server, not Roon Bridge. With a network speaker chosen as the output, Roon playing through your
+box's converter is no longer drawn going to the speaker. And the UPnP bridge has its own place
+in it, where it was taken for MPD. Roon's format reads the same there as in the player — the
+rate, <em>44.1kHz</em>, or the DSD — where it showed a FLAC at 16 bits, guessed, beside the player's
+<em>32bit</em>: Roon does not say what format the music is in.</p>
+<p><strong>Library › Roon on the right zone.</strong> Opened while Roon plays on your box, the library now goes
+through the zone that plays — no longer the first one Roon lists, or an error asking for a
+zone —, keeps a zone you picked, and reloads the albums and the search on screen when you pick
+another one. With no zone at all, it says to pick one.</p>
 <p><strong>Only what your box can run.</strong> The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which
 Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already
@@ -299,6 +316,20 @@ changes, without the slide.</p>
 paused, or a track playing from Roon — it could stay on the previous track until the page was
 reloaded, while the full-screen player showed the right one. It now follows every change, and
 so do the figures of the top bar.</p>
+<h3 id="security-and-updates">Security and updates</h3>
+<p><strong>Signing in is what protects your box.</strong> Everything you do on the box needs your signed-in
+session. A session lasts 12 hours, and a screen left open past it asks you to sign in again.</p>
+<p><strong>A failed update puts your box back as it was.</strong> When an update cannot finish, the box returns
+to the version it had. That return could leave a box without its core, the settings written by
+the new version not suiting the old one; they no longer stop it.</p>
+<h3 id="licence">Licence</h3>
+<p><strong>Your licence holds from one start to the next.</strong> On some machines — a Mac mini under Debian,
+say — a restart could have the box's licence refused; it no longer can. And once a licence file
+is uploaded, the online check shows it at once.</p>
+<h3 id="on-audiogravityapp">On audiogravity.app</h3>
+<p><strong>The third-party notices name every open-source package in the box's core.</strong> The page listed
+fewer than half of them. It now gives each one at the version the box runs, with the license
+and notice texts that version comes with.</p>
 <hr />
 <h2 id="103--2026-11-29">1.0.3 — 2026-11-29</h2>
 <h3 id="listening">Listening</h3>
@@ -326,7 +357,7 @@ radio station goes to the speaker straight from where it is.</p>
 come as one long list: a strip offers Qobuz's own categories — Hi-Res, New Releases, Focus,
 Moods, Artists and the others —, a second the main genres, and the two combine: the Hi-Res jazz
 selections, for instance. Each selection shows the wide picture Qobuz made for it.</p>
-<h3 id="on-audiogravityapp">On audiogravity.app</h3>
+<h3 id="on-audiogravityapp-1">On audiogravity.app</h3>
 <p><strong>The license, the editions and the release notes, on the site.</strong> The editions and plans, the
 end-user license agreement, the third-party notices, these release notes and the changelog each
 have their page on audiogravity.app, laid out as the manual is, their parts listed beside them —
@@ -439,7 +470,7 @@ the app does not change.</p>
 <p><strong>One picture for a missing cover.</strong> A track, an album or a playlist without artwork shows a
 music note, everywhere in the app; on a media server's lists, <em>Play</em> and <em>+</em> no longer touch.
 The full-screen player's <em>Queue</em> button now looks like the <em>Queue</em> tab.</p>
-<h3 id="on-audiogravityapp-1">On audiogravity.app</h3>
+<h3 id="on-audiogravityapp-2">On audiogravity.app</h3>
 <p><strong>The landing shows the app as it is today.</strong> Six screens of its carousel are captured anew —
 the players, Stats, Tuning —, a new one shows the VU meters in place of the cover, and a new
 card shows the player on a phone held sideways, with its meters, and the showcase.</p>
@@ -497,7 +528,7 @@ sends — CD quality, here. A station started straight after another track, Fran
 them, could count as <em>Unknown</em> for its whole listen: its format came a moment after it started,
 and reached Stats only while the app was open. Listens already recorded keep their category, and
 the manual now says what <em>Unknown</em> means under <em>Sound quality</em>.</p>
-<h3 id="on-audiogravityapp-2">On audiogravity.app</h3>
+<h3 id="on-audiogravityapp-3">On audiogravity.app</h3>
 <p><strong>The blog, rewritten around how the equipment sounds.</strong> The posts on the Naim NAIT 2, the BBC
 LS3/5A and the Quad 33 and 303 now open on why each became a reference, and give most of their
 room to how it sounds — as Stereophile, The Absolute Sound, Hi-Fi News and Hi-Fi World heard it,
@@ -527,7 +558,7 @@ another of the same name. A track played again with Previous starts from its beg
 <p><strong>AirPlay: the right cover, and no seek it cannot make.</strong> Each AirPlay track shows its own cover;
 on a change of track, the previous one could stay in its place. And the bar of an AirPlay track
 no longer offers to move within it: AirPlay cannot, and the box refused every move.</p>
-<h3 id="on-audiogravityapp-3">On audiogravity.app</h3>
+<h3 id="on-audiogravityapp-4">On audiogravity.app</h3>
 <p><strong>A place to talk with other owners.</strong> The site now has a community, on GitHub Discussions: ask
 a question and mark the reply that solves it, suggest what Audiogravi<sup>ty</sup> should do
 next, show your system, and follow the announcement of each release. The landing links it as
@@ -578,7 +609,7 @@ now shows how many notifications the box has sent since you last opened the app 
 clears the number. A notification that arrives while the app is open does not count, and each
 device keeps its own number. Rather do without? Turn <strong>Badges</strong> off for Audiogravi<sup>ty</sup>
 in your device's notification settings.</p>
-<h3 id="on-audiogravityapp-4">On audiogravity.app</h3>
+<h3 id="on-audiogravityapp-5">On audiogravity.app</h3>
 <p><strong>A blog.</strong> Beside the manual and the guides, the site has a <em>Blog</em> tab: dated articles on hi-fi
 equipment, and on using it with a streamer today. The first ones tell the story of Naim's NAIT 2
 and the amplifiers that followed it, how to tell the year a Naim was made from its serial number,
@@ -895,7 +926,7 @@ other buttons.</p>
 <p><strong>Charts easier to read in Slate and Gravity.</strong> In the light themes, the bars of the System,
 Performance and Services charts take a deeper shade of their colour, and older bars are less
 faded, so every bar stands out clearly from its background, in light and in dark.</p>
-<h3 id="on-audiogravityapp-5">On audiogravity.app</h3>
+<h3 id="on-audiogravityapp-6">On audiogravity.app</h3>
 <p><strong>Light or dark, in the manual too.</strong> Every page of the online manual now ends its top bar with
 the landing's light / dark button, and your choice holds across the whole site.</p>
 <p><strong>No more half-updated pages.</strong> After an update of the site, a page could show with a stylesheet
@@ -1004,7 +1035,7 @@ loads. It shows once per opening — not again after signing out or in — on a 
 whatever your theme, so the phone's own launch screen leads into it without a jump. With
 <em>Reduce motion</em> on in your device's settings, nothing moves: the icon's light pulses slowly
 instead.</p>
-<h3 id="licence">Licence</h3>
+<h3 id="licence-1">Licence</h3>
 <p><strong>What each edition opens, in the manual.</strong> The licence panel's <em>Editions &amp; License</em> window
 is gone: the manual's introduction now lists, tab by tab, what Starter and Pro open, and the
 licence agreement stays one tap away from the sign-in page and the footer. Every edition —
@@ -1115,7 +1146,7 @@ that needs it opens.</p>
 to the top of a long chapter, and its ring shows how far you have read.</p>
 <p><strong>Less motion, when you ask for it.</strong> If your phone or computer is set to reduce motion, the
 app's tab bars now jump into place instead of gliding.</p>
-<h3 id="on-audiogravityapp-6">On audiogravity.app</h3>
+<h3 id="on-audiogravityapp-7">On audiogravity.app</h3>
 <p><strong>Back to the top, in one tap.</strong> On the landing and on every page of the online manual, a round
 button in the corner takes you back to the top, and its ring shows how far you have read.</p>
 <p><strong>The site reads better.</strong> Every text on the landing now meets the usual contrast floor in both

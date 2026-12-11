@@ -95,6 +95,15 @@ paused, or a track playing from Roon — it could stay on the previous track unt
 reloaded, while the full-screen player showed the right one. It now follows every change, and
 so do the figures of the top bar.
 
+### Security and updates
+
+**Signing in is what protects your box.** Everything you do on the box needs your signed-in
+session. A session lasts 12 hours, and a screen left open past it asks you to sign in again.
+
+**A failed update puts your box back as it was.** When an update cannot finish, the box returns
+to the version it had. That return could leave a box without its core, the settings written by
+the new version not suiting the old one; they no longer stop it.
+
 ### Licence
 
 **Your licence holds from one start to the next.** On some machines — a Mac mini under Debian,

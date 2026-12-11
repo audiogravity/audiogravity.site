@@ -74,8 +74,8 @@ curl -fsSL https://audiogravity.app/install-core.sh | sudo bash -s -- \
 > and `WEBAUTHN_RP_ID=ag.example.com`.
 
 > **For a standard setup you don't edit `.env` by hand.** The installer generates a
-> complete, working configuration: it creates the security secrets (API key, session key)
-> and the Web Push keys for you, so the box is **fully functional out of the box** — you
+> complete, working configuration: it creates the session secret and the Web Push keys
+> for you, so the box is **fully functional out of the box** — you
 > can log in, control audio, browse the library and radio without touching any file. The
 > flags above are simply the recommended way to set the two **optional** things they
 > name (another address for passkeys, and your own push contact); skip them and everything

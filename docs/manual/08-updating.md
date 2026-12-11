@@ -69,7 +69,7 @@ an OS reinstall (or on a schedule) and you can rebuild the box in minutes:
 | Your **listening history** | `/etc/audiogravity/listening.db` |
 | Your **licence** and its public key — valid on this installation only (see below) | `/etc/audiogravity/audiogravity.lic`, `license.pub` |
 | **Accounts** — users, roles, password hashes, passkeys | `/opt/audiogravity/core/users.json` |
-| Core **runtime config** — API key, security secrets, enabled modules | `/opt/audiogravity/core/.env` |
+| Core **runtime config** — session secret, enabled modules | `/opt/audiogravity/core/.env` |
 
 The simplest habit — grab everything in one archive:
 

@@ -130,6 +130,8 @@ brief pause while the audio service restarts.</p>
 <p>One-click self-update covers a <strong>co-located</strong> core + ui. If your core and interface
 run on <strong>different hosts</strong>, update each side separately (see below) — the one-click
 action updates the box it runs on.</p>
+<p>Update the core first, then the interface: from 1.1.0, the interface's installer stops if
+the core it talks to is older.</p>
 <h2 id="manual-update">Manual update</h2>
 <p>You can always update by re-running the installer; your configuration is preserved —
 both <code>.env</code> and your files under <code>/etc/audiogravity</code> (the signal-chain map, your saved

@@ -16,14 +16,14 @@
          a result shows before cutting. The link previews below keep the longer wording, tagline
          included: a preview card has the room. -->
     <meta name="description"
-        content="Audiogravity turns a Raspberry Pi or a Linux mini-PC into an audiophile streamer: MPD, Roon, HQPlayer, AirPlay, UPnP, Qobuz, Tidal — down to DSD.">
+        content="Audiogravity turns a Raspberry Pi or a mini-PC into an audiophile streamer: MPD, Roon, HQPlayer, AirPlay, UPnP, Google Cast, Qobuz, Tidal — down to DSD.">
     <!-- www.audiogravity.app serves this same page: this names the one address to index. -->
     <link rel="canonical" href="https://audiogravity.app/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Audiogravity">
     <meta property="og:title" content="Audiogravity — Your audio chain, fully controlled">
     <meta property="og:description"
-        content="Audiogravity is a streamer. A conductor, not a soloist. MPD, Roon, HQPlayer, AirPlay, UPnP, internet radio — every engine, every source, down to DSD and Hi-Res PCM. One interface. Total control.">
+        content="Audiogravity is a streamer. A conductor, not a soloist. MPD, Roon, HQPlayer, AirPlay, UPnP, Google Cast, internet radio — every engine, every source, down to DSD and Hi-Res PCM. One interface. Total control.">
     <meta property="og:url" content="https://audiogravity.app/">
     <meta property="og:image" content="https://audiogravity.app/assets/ag-image_black-og.png">
     <meta property="og:image:width" content="1200">
@@ -31,7 +31,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Audiogravity — Your audio chain, fully controlled">
     <meta name="twitter:description"
-        content="Audiogravity is a streamer. A conductor, not a soloist. MPD, Roon, HQPlayer, AirPlay, UPnP, internet radio — every engine, every source, down to DSD and Hi-Res PCM. One interface. Total control.">
+        content="Audiogravity is a streamer. A conductor, not a soloist. MPD, Roon, HQPlayer, AirPlay, UPnP, Google Cast, internet radio — every engine, every source, down to DSD and Hi-Res PCM. One interface. Total control.">
     <meta name="twitter:image" content="https://audiogravity.app/assets/ag-image_black-og.png">
     <!-- What search engines are told beside the page itself: the site's name, so a result reads
          "Audiogravity" rather than the bare domain, and what the product is. No price: €49 is
@@ -250,7 +250,7 @@
             <p class="hero-tag">Audiogravi<sup>ty</sup> is a streamer. <em>A conductor, not a soloist.</em></p>
             <!-- Two versions of one paragraph: a phone shows the short one, under the capture.
                  The short one says nothing the long one does not. -->
-            <p class="hero-lede"><span class="lede-long">MPD, Roon, HQPlayer, AirPlay, UPnP sources and renderers,
+            <p class="hero-lede"><span class="lede-long">MPD, Roon, HQPlayer, AirPlay, UPnP, Google Cast,
                 internet radio — every engine, every source, down to DSD and Hi-Res PCM. Send your library to any
                 network renderer. Audiogravi<sup>ty</sup> installs, configures and conducts every one of them — from
                 the system up to your Qobuz, Tidal and HIGHRESAUDIO libraries. It replaces none of them. One
@@ -642,6 +642,7 @@
                 Embedded</span><span class="sep">·</span><span>HQPlayer
                 NAA</span><span class="sep">·</span><span>upmpdcli</span><span
                 class="sep">·</span><span>Shairport-Sync</span><span class="sep">·</span><span>MinimServer</span><span class="sep">·</span><span>UPnP Control Point</span><span
+                class="sep">·</span><span>Google Cast</span><span
                 class="sep">·</span><span>Qobuz</span><span class="sep">·</span><span>Tidal</span><span class="sep">·</span><span>HIGHRESAUDIO</span><span
                 class="sep">·</span><span>Internet radio</span><span class="sep">·</span><span>DSD256</span><span
                 class="sep">·</span><span>PCM 768/32</span><span class="sep">·</span><span>SCHED_FIFO</span><span
@@ -653,6 +654,7 @@
                 Embedded</span><span class="sep">·</span><span>HQPlayer
                 NAA</span><span class="sep">·</span><span>upmpdcli</span><span
                 class="sep">·</span><span>Shairport-Sync</span><span class="sep">·</span><span>MinimServer</span><span class="sep">·</span><span>UPnP Control Point</span><span
+                class="sep">·</span><span>Google Cast</span><span
                 class="sep">·</span><span>Qobuz</span><span class="sep">·</span><span>Tidal</span><span class="sep">·</span><span>HIGHRESAUDIO</span><span
                 class="sep">·</span><span>Internet radio</span><span class="sep">·</span><span>DSD256</span><span
                 class="sep">·</span><span>PCM 768/32</span><span class="sep">·</span><span>SCHED_FIFO</span><span
@@ -849,7 +851,7 @@
                     <div class="fb-icon"><svg viewBox="0 0 24 24"> <path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="m19 9-5 5-4-4-3 3" /></svg></div>
                     <h3>Live signal-path visualisation</h3>
                     <p>An interactive graph of your entire Hi-Fi chain — every source, every active audio process,
-                        down to the DAC. Each link shows the exact stream format (PCM / DSD · 44.1 kHz → 768 kHz ·
+                        down to the DAC, or to the network speaker that plays. Each link shows the exact stream format (PCM / DSD · 44.1 kHz → 768 kHz ·
                         16 → 32 bit), a <b>full-resolution badge</b>, per-link latency and live play state. Click a
                         link to hot-reroute the audio to a different DAC — gapless on MPD; AirPlay warns you first,
                         since its receiver has to restart.</p>
@@ -1131,8 +1133,8 @@
                     </g>
                     <g class="pn">
                         <rect x="625" y="290" width="130" height="56" /><text x="690" y="315"
-                            text-anchor="middle">UPnP renderer</text><text x="690" y="331" text-anchor="middle"
-                            class="sub">network speaker</text>
+                            text-anchor="middle">Network speaker</text><text x="690" y="331" text-anchor="middle"
+                            class="sub">UPnP · Google Cast</text>
                     </g>
 
                     <text x="15" y="368" font-family="Inter,sans-serif" font-size="10.5" fill="#888" class="pl-note">Click any link →
@@ -1261,7 +1263,7 @@
                     <span class="stack-num">2</span>
                     <div class="stack-body">
                         <div class="stack-name">Audio Engine</div>
-                        <div class="stack-sub">MPD · Roon Bridge · HQPlayer Embedded · HQPlayer NAA · AirPlay · upmpdcli · UPnP renderers</div>
+                        <div class="stack-sub">MPD · Roon Bridge · Roon Server · HQPlayer Embedded · HQPlayer NAA · AirPlay · upmpdcli · UPnP renderers · Google Cast speakers</div>
                     </div>
                     <span class="stack-tag">Audiogravi<sup>ty</sup> manages</span>
                 </div>
@@ -1342,10 +1344,15 @@
                  ends on a row of prices. It also put Roon and MPD in one bag: Roon is a column
                  here, MPD is an engine Audiogravity installs. The distinction the sentence has to
                  carry is Roon vs Roon Bridge, and HQPlayer vs its NAA — one of each pair is a
-                 rival, the other is something this product installs to be compatible with it. -->
+                 rival, the other is something this product installs to be compatible with it.
+                 Roon Server joins HQPlayer Embedded as the rival's own software run on the box:
+                 still not a choice against Roon. "On a mini-PC" because Roon builds Roon Server for
+                 x86-64 only (download.roonlabs.net: roonserver-installer-linuxx64.sh 200,
+                 -linuxarmv8.sh 404, 2026-12-12). -->
             <p class="section-sub">Audiogravi<sup>ty</sup> is a streamer, and so are most of the columns below — the
                 table shows where each one stops. What sets it apart is that it does not ask you to choose against Roon
-                or HQPlayer: it installs <b>Roon Bridge</b> to be a Roon endpoint, and <b>HQPlayer NAA</b> to be an
+                or HQPlayer: it installs <b>Roon Bridge</b> to be a Roon endpoint — or <b>Roon Server</b> itself, on a
+                mini-PC, to be your Roon Core — and <b>HQPlayer NAA</b> to be an
                 HQPlayer endpoint — or <b>HQPlayer Embedded</b> itself, running on the box — so both keep working inside it. JPLAY iOS is listed for what it is: a control point,
                 not a streamer.</p>
 
@@ -1418,6 +1425,22 @@
                             <td class="cmp-no">—</td>
                             <td class="cmp-no">—</td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                        </tr>
+                        <tr>
+                            <!-- Checked 2026-12-12. Roon: its help article "Chromecast Devices And Roon"
+                                 (help.roonlabs.com). Volumio: "Plays to … Chromecast (with Volumio
+                                 Premium)" on volumio.com/get-started. moOde: no Cast output, only a
+                                 long-standing feature request and third-party tools on its forum.
+                                 HQPlayer: none among its outputs (ASIO, CoreAudio, ALSA, NAA); Signalyst's
+                                 own pages answered 404 that day. JPLAY iOS: its App Store listing names
+                                 UPnP AV/DLNA renderers only. -->
+                            <td class="cmp-cap">Play to Google Cast speakers</td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> (Premium)</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
                         </tr>
                         <tr>
                             <td class="cmp-cap">UPnP MediaRenderer (controllable from JPLAY / BubbleUPnP…)</td>
@@ -2044,7 +2067,7 @@
                 <span class="footer-made">Made with care <img src="assets/pics/made-eu.webp"
                         alt="Made in the EU" width="45" height="24"></span>
             </div>
-            <p class="footer-legal">Roon, HQPlayer, JPLAY, AirPlay, Qobuz, Tidal and HIGHRESAUDIO, and their
+            <p class="footer-legal">Roon, HQPlayer, JPLAY, AirPlay, Google Cast, Chromecast, Qobuz, Tidal and HIGHRESAUDIO, and their
                 respective logos, are trademarks of their respective owners. Audiogravi<sup>ty</sup> is not
                 affiliated with, endorsed by, or sponsored by any of them: it interoperates with their
                 software as a client, and each remains the property of its owner.</p>

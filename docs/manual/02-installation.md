@@ -91,7 +91,7 @@ curl -fsSL https://audiogravity.app/install-core.sh | sudo bash -s -- \
 | Flag | What it does |
 |------|--------------|
 | `--https` | Serves the interface over **HTTPS**, with the box's own certificate, on port **443**. What a new install chooses when you just press Enter. |
-| `--http` | Serves it in **plain HTTP**, on port **8080** — for a box behind a reverse proxy that handles HTTPS (see below). |
+| `--http` | Serves it in **plain HTTP**, on port **8080** — for a box behind a reverse proxy that handles HTTPS (see below). Without one, browsers offer no **passkeys**, no **notifications** and no installing it as an app: they keep these for HTTPS. |
 | `--port 9000` | Another port: **80**, **443**, or from **1024** to **65535** — except the core's two ports when it runs on the same box (**8000**, and **8010**, where it serves HQPlayer its radio stations), and in HTTPS **8081**, where the box hands out its certificate. |
 
 Without them, a new install asks the two questions, and an existing one keeps its mode

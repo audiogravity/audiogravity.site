@@ -39,6 +39,9 @@ One-click self-update covers a **co-located** core + ui. If your core and interf
 run on **different hosts**, update each side separately (see below) — the one-click
 action updates the box it runs on.
 
+Update the core first, then the interface: from 1.1.0, the interface's installer stops if
+the core it talks to is older.
+
 ## Manual update
 
 You can always update by re-running the installer; your configuration is preserved —

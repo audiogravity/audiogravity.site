@@ -116,6 +116,12 @@ is uploaded, the online check shows it at once.
 fewer than half of them. It now gives each one at the version the box runs, with the license
 and notice texts that version comes with.
 
+**The licence agreement leaves other authors' software under its own licence.** Audiogravi<sup>ty</sup>
+comes with software written by others, and installs more. A new article of the agreement says
+that each of these components stays under its own licence, which prevails for it: the
+agreement's restrictions do not apply to it, and the third-party notices say where to obtain
+the source code that a licence such as the GPL requires.
+
 ---
 
 ## 1.0.3 — 2026-11-29

@@ -4,6 +4,8 @@ By downloading, installing, or using this software, you agree to the following t
 If you do not accept them, you must not install or use the software.
 
 - **"Software"** — Audiogravi<sup>ty</sup> and all its components.
+- **"Third-Party Components"** — software by other authors that is included with the Software or
+  installed by it, and licensed under its own terms.
 - **"Starter Edition"** — the free tier activated after trial expiry.
 - **"Pro License"** — the paid, perpetual single-machine license.
 - **"License File"** — the cryptographically signed `.lic` file bound to your device.
@@ -37,13 +39,22 @@ You may not: reverse-engineer or decompile the Software; distribute, sell, or tr
 create derivative works; tamper with license enforcement; or share your License Key or License File
 with any third party.
 
-## 5. Disclaimer & Liability
+## 5. Third-Party Components
+
+Each Third-Party Component remains the property of its authors and is licensed to you under its
+own license, which prevails over this EULA for that component. Nothing in this EULA restricts the
+rights that license grants you; in particular, the restrictions of Section 4 do not apply to
+Third-Party Components. The [Third-Party Notices](THIRD_PARTY_NOTICES.md) list them with their
+licenses and, where a license requires the source code to be made available, such as the GNU
+General Public License, say where to obtain it.
+
+## 6. Disclaimer & Liability
 
 The Software is provided without warranty. The Licensor's total liability shall not exceed the
 amount paid by the Licensee. Indirect, incidental, or punitive damages are excluded to the extent
 permitted by law.
 
-## 6. License Validation Data
+## 7. License Validation Data
 
 To bind a License to a single machine and to enforce this EULA, the Software contacts the
 Licensor's license server on activation and once every 24 hours. It transmits a derived device
@@ -53,12 +64,12 @@ transmitted when it is verified. The server records the network address the requ
 No personal content, music library data, or third-party service credentials are transmitted. This
 exchange is a functional requirement of the license and cannot be disabled.
 
-## 7. Governing Law
+## 8. Governing Law
 
 This EULA is governed by French law. Disputes are subject to the exclusive jurisdiction of
 French courts.
 
-## 8. General
+## 9. General
 
 This EULA constitutes the entire agreement between the parties and supersedes all prior
 communications. If any provision is unenforceable, the remainder continues in effect.

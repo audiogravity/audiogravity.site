@@ -641,14 +641,14 @@ class TestLegal:
         assert '<link rel="canonical" href="https://audiogravity.app/docs/legal/eula">' in eula
         # Every article, in the words of the source.
         articles = re.findall(r"^## (.+)$", source, re.M)
-        assert len(articles) == 8
+        assert len(articles) == 9
         for article in articles:
             assert f">{html.escape(article, quote=False)}</h2>" in eula, article
 
     def test_outlines_its_articles(self, pages):
         import gen_manual_html as g
         eula = pages[g.LEGAL_DIR / "eula.html"]
-        assert 'href="#1-ownership"' in eula and 'href="#8-general"' in eula
+        assert 'href="#1-ownership"' in eula and 'href="#9-general"' in eula
 
     def test_stands_apart_from_the_manual_the_guides_and_the_blog(self, pages):
         import gen_manual_html as g

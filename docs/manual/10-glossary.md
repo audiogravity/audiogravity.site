@@ -3,7 +3,9 @@
 The terms this manual (and the audiophile world) takes for granted — two lines each.
 
 **AirPlay** — Apple's streaming protocol. The box *receives* AirPlay (via
-shairport-sync): your iPhone or Mac streams to it like to any AirPlay speaker.
+shairport-sync): your iPhone or Mac streams to it like to any AirPlay speaker. It also
+*sends* it: it plays to AirPlay speakers — see
+[6. Outputs & engines](06-outputs-engines.md#airplay-speakers).
 
 **ALSA** — the Linux kernel's audio layer. "ALSA device" = a sound card output as
 the OS sees it; Audiogravi<sup>ty</sup> resolves your DAC to one automatically.

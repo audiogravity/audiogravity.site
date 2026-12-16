@@ -54,6 +54,7 @@
                 <li><a href="#ui--bundled-in-the-web-application">UI — bundled in the web application</a></li>
                 <li><a href="#fonts--shipped-with-the-interface-and-with-this-website">Fonts — shipped with the interface and with this website</a></li>
                 <li><a href="#core--bundled-in-the-audiogravity-binary">Core — bundled in the Audiogravi<sup>ty</sup> binary</a></li>
+                <li><a href="#distributed-with-the-core-package">Distributed with the core package</a></li>
                 <li><a href="#runtime-system-binaries--invoked-at-runtime-not-bundled">Runtime system binaries — invoked at runtime, not bundled</a></li>
                 <li><a href="#external-api-services--called-at-runtime-no-code-bundled">External API services — called at runtime, no code bundled</a></li>
                 <li><a href="#audio-software--installable-via-the-audio-software-manager">Audio software — installable via the Audio Software Manager</a></li>
@@ -65,11 +66,12 @@
             <article class="man-md">
 <h1>Third-Party Notices — Audiogravi<sup>ty</sup></h1>
 <details class="man-outline-menu">
-<summary><span>On this page</span><span class="man-menu-count">7</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<summary><span>On this page</span><span class="man-menu-count">8</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <ul class="man-outline">
     <li><a href="#ui--bundled-in-the-web-application">UI — bundled in the web application</a></li>
     <li><a href="#fonts--shipped-with-the-interface-and-with-this-website">Fonts — shipped with the interface and with this website</a></li>
     <li><a href="#core--bundled-in-the-audiogravity-binary">Core — bundled in the Audiogravi<sup>ty</sup> binary</a></li>
+    <li><a href="#distributed-with-the-core-package">Distributed with the core package</a></li>
     <li><a href="#runtime-system-binaries--invoked-at-runtime-not-bundled">Runtime system binaries — invoked at runtime, not bundled</a></li>
     <li><a href="#external-api-services--called-at-runtime-no-code-bundled">External API services — called at runtime, no code bundled</a></li>
     <li><a href="#audio-software--installable-via-the-audio-software-manager">Audio software — installable via the Audio Software Manager</a></li>
@@ -3301,6 +3303,29 @@ CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 <p>All of the code and documentation in SQLite has been dedicated to the public domain by the
 authors.</p>
 <hr />
+<h2 id="distributed-with-the-core-package">Distributed with the core package</h2>
+<h3 id="cliairplay--the-airplay-sender">cliairplay — the AirPlay sender</h3>
+<p><strong>Copyright</strong> © 2024–2026 Music Assistant Contributors, and the authors of the libraries
+it contains<br />
+<strong>License</strong> GNU General Public License v3.0 (GPL-3.0)<br />
+<strong>Source</strong> https://github.com/music-assistant/airplay-cli<br />
+<strong>Used by</strong> AirPlay speakers — the program the box plays to them with</p>
+<p>The core package carries the program's binary for its architecture, version 0.5.28,
+unmodified, exactly as the airplay-cli project publishes it. It is installed in the <code>airplay</code>
+folder of the core, beside three files: <code>LICENSE</code>, the text of the licence; the project's
+own <code>THIRD_PARTY_NOTICES.md</code>, which lists the libraries the binary contains — among them
+libraop, the Apple ALAC codec and OpenSSL — with their notices; and <code>SOURCE.md</code>, which says
+where its source is.</p>
+<p><strong>Its source is published with each release of Audiogravi<sup>ty</sup> that carries it</strong>, at
+no charge, as an asset of that release on
+https://github.com/audiogravity/audiogravity.releases/releases:
+<code>cliairplay-0.5.28-source.tar.xz</code>, the project at commit
+975da93eb920d9530fa585919b1ef9ca368d24a4, tagged v0.5.28, with every submodule it is
+built from.</p>
+<p>This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, version 3.
+Full license: https://www.gnu.org/licenses/gpl-3.0.html</p>
+<hr />
 <h2 id="runtime-system-binaries--invoked-at-runtime-not-bundled">Runtime system binaries — invoked at runtime, not bundled</h2>
 <p>These programs are not distributed with Audiogravi<sup>ty</sup> but are required (or
 optionally used) at runtime. They must be present on the host system.</p>
@@ -3310,7 +3335,8 @@ optionally used) at runtime. They must be present on the host system.</p>
 <strong>License</strong> GNU General Public License v2.0 or later (GPL-2.0+)<br />
 <strong>Source</strong> https://ffmpeg.org<br />
 <strong>Used by</strong> Tidal streaming — remuxes DASH segments to FLAC; HQPlayer — converts to
-FLAC the radio stations and library files it cannot decode<br />
+FLAC the radio stations and library files it cannot decode; AirPlay speakers — decodes
+each track into the sound the box sends them<br />
 <strong>Install</strong> <code>apt install ffmpeg</code></p>
 <p>FFmpeg's own code is LGPL-2.1+, but the build that Debian and Raspberry Pi OS
 ship enables FFmpeg's optional GPL parts (<code>--enable-gpl</code>), and FFmpeg's license

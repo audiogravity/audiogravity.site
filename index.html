@@ -118,7 +118,7 @@
     <div class="announce-bar">
         <a href="docs/releases/release-notes">
             <span class="announce-badge">NEW</span>
-            v1.1.0 <span class="announce-date">· 29 Nov 2026</span> — Play to your Google Cast speakers – and the Pipeline follows the music to them.
+            v1.1.0 <span class="announce-date">· 29 Nov 2026</span> — Play to your Google Cast and AirPlay speakers – and the Pipeline follows the music to them.
             <span class="announce-arrow">→</span>
         </a>
         <a class="announce-news" hidden></a>
@@ -643,6 +643,7 @@
                 NAA</span><span class="sep">·</span><span>upmpdcli</span><span
                 class="sep">·</span><span>Shairport-Sync</span><span class="sep">·</span><span>MinimServer</span><span class="sep">·</span><span>UPnP Control Point</span><span
                 class="sep">·</span><span>Google Cast</span><span
+                class="sep">·</span><span>AirPlay</span><span
                 class="sep">·</span><span>Qobuz</span><span class="sep">·</span><span>Tidal</span><span class="sep">·</span><span>HIGHRESAUDIO</span><span
                 class="sep">·</span><span>Internet radio</span><span class="sep">·</span><span>DSD256</span><span
                 class="sep">·</span><span>PCM 768/32</span><span class="sep">·</span><span>SCHED_FIFO</span><span
@@ -655,6 +656,7 @@
                 NAA</span><span class="sep">·</span><span>upmpdcli</span><span
                 class="sep">·</span><span>Shairport-Sync</span><span class="sep">·</span><span>MinimServer</span><span class="sep">·</span><span>UPnP Control Point</span><span
                 class="sep">·</span><span>Google Cast</span><span
+                class="sep">·</span><span>AirPlay</span><span
                 class="sep">·</span><span>Qobuz</span><span class="sep">·</span><span>Tidal</span><span class="sep">·</span><span>HIGHRESAUDIO</span><span
                 class="sep">·</span><span>Internet radio</span><span class="sep">·</span><span>DSD256</span><span
                 class="sep">·</span><span>PCM 768/32</span><span class="sep">·</span><span>SCHED_FIFO</span><span
@@ -778,16 +780,18 @@
                 <div class="fb span2">
                     <span class="fb-tier starter">STARTER</span>
                     <div class="fb-icon"><svg viewBox="0 0 24 24"> <path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6" /> <path d="M2 12a9 9 0 0 1 8 8" /> <path d="M2 16a5 5 0 0 1 4 4" /> <line x1="2" x2="2.01" y1="20" y2="20" /></svg></div>
-                    <h3>UPnP Control Point &amp; Google Cast — play to any renderer</h3>
+                    <h3>UPnP Control Point, Google Cast &amp; AirPlay — play to any speaker</h3>
                     <p>Audiogravi<sup>ty</sup> becomes your UPnP control point: discover every renderer on your
                         network — network amplifiers, dedicated streamers, DLNA speakers — and drive them directly
                         from the interface. Pick your music, hit Play: the stream reaches the renderer
                         <b>bit-perfect, at full resolution</b>, without touching the server's audio path. Your
                         <b>Google Cast speakers</b> are in the list too — a Nest speaker, an amplifier
                         <i>Chromecast built-in</i>: the whole album goes to it and plays track after track, your
-                        Apple Lossless files converted to FLAC on the way, without loss. A live <b>"Up next"</b>
-                        strip shows the next track as it is loaded onto the speaker.</p>
-                    <span class="fb-chip">UPnP renderers · DLNA · Google&nbsp;Cast · bit-perfect · output selector · Up&nbsp;next</span>
+                        Apple Lossless files converted to FLAC on the way, without loss. Your <b>AirPlay
+                        speakers</b> as well — a HomePod, an Apple TV, an AirPlay amplifier: the box streams the
+                        album to it itself, without loss, up to 24 bits on Apple's own speakers. A live
+                        <b>"Up next"</b> strip shows the next track as it is loaded onto the speaker.</p>
+                    <span class="fb-chip">UPnP renderers · DLNA · Google&nbsp;Cast · AirPlay · bit-perfect · output selector · Up&nbsp;next</span>
                 </div>
 
                 <div class="fb span2">
@@ -1111,7 +1115,7 @@
                             class="sub">MPD · queue · transport</text><text x="292" y="194" text-anchor="middle"
                             class="sub">HQPlayer Embedded</text><text x="292" y="209" text-anchor="middle"
                             class="sub">upmpdcli — UPnP renderer</text><text x="292" y="224" text-anchor="middle"
-                            class="sub">UPnP control point</text>
+                            class="sub">→ UPnP · Cast · AirPlay</text>
                     </g>
                     <g class="pn">
                         <rect x="430" y="144" width="130" height="60" class="active-r" /><text x="495" y="166"
@@ -1134,11 +1138,11 @@
                     <g class="pn">
                         <rect x="625" y="290" width="130" height="56" /><text x="690" y="315"
                             text-anchor="middle">Network speaker</text><text x="690" y="331" text-anchor="middle"
-                            class="sub">UPnP · Google Cast</text>
+                            class="sub">UPnP · Cast · AirPlay</text>
                     </g>
 
                     <text x="15" y="368" font-family="Inter,sans-serif" font-size="10.5" fill="#888" class="pl-note">Click any link →
-                        reroute the output: a different DAC, or any renderer on the network (gapless on MPD).
+                        reroute the output to a different DAC (gapless on MPD).
                         Latency, RSSI and 802.11 protocol shown for every network hop.</text>
                 </svg>
                 <div class="pipeline-legend">
@@ -1263,7 +1267,7 @@
                     <span class="stack-num">2</span>
                     <div class="stack-body">
                         <div class="stack-name">Audio Engine</div>
-                        <div class="stack-sub">MPD · Roon Bridge · Roon Server · HQPlayer Embedded · HQPlayer NAA · AirPlay · upmpdcli · UPnP renderers · Google Cast speakers</div>
+                        <div class="stack-sub">MPD · Roon Bridge · Roon Server · HQPlayer Embedded · HQPlayer NAA · AirPlay · upmpdcli · UPnP renderers · Google Cast speakers · AirPlay speakers</div>
                     </div>
                     <span class="stack-tag">Audiogravi<sup>ty</sup> manages</span>
                 </div>
@@ -1438,6 +1442,24 @@
                             <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> (Premium)</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                        </tr>
+                        <tr>
+                            <!-- Checked 2026-12-15. Roon: its help article "Airplay Setup in Roon"
+                                 (help.roonlabs.com) — "Roon now fully supports Airplay 2 streaming", with
+                                 AirPlay "capped at 44.1kHz/16 bit". Volumio: AirPlay is among what it plays
+                                 from on volumio.com/get-started, not in its "Plays to" list; a forum thread
+                                 announces an experimental third-party plugin (Volumio 4) for an AirPlay
+                                 output. moOde: "AirPlay 1 and 2" under its "Audio renderers", none under its
+                                 "Audio outputs" (moodeaudio.org). HQPlayer: no word of AirPlay on Signalyst's
+                                 Desktop and Embedded pages. JPLAY iOS: its App Store listing names UPnP
+                                 AV/DLNA renderers only. -->
+                            <td class="cmp-cap">Play to AirPlay speakers</td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-no">—</td>
                             <td class="cmp-no">—</td>
                             <td class="cmp-no">—</td>
                             <td class="cmp-no">—</td>
@@ -1923,8 +1945,6 @@
                         first.</span></li>
                 <li><span class="tag">Diretta</span><span>The transport protocol, alongside the
                         HQPlayer NAA already supported.</span></li>
-                <li><span class="tag">AirPlay sending</span><span>Sending to AirPlay devices, not
-                        only receiving from them.</span></li>
                 <li><span class="tag">Multiroom</span><span>The same music, in step, in more than
                         one room.</span></li>
             </ul>

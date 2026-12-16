@@ -79,6 +79,7 @@
                 <li><a href="#local-dac">Local DAC</a></li>
                 <li><a href="#network-upnp-renderers">Network UPnP renderers</a></li>
                 <li><a href="#google-cast-speakers">Google Cast speakers</a></li>
+                <li><a href="#airplay-speakers">AirPlay speakers</a></li>
                 <li><a href="#the-signal-path-and-the-chain-you-describe">The signal path, and the chain you describe</a></li>
                 <li><a href="#hqplayer">HQPlayer</a></li>
                 <li><a href="#hqplayer-embedded">HQPlayer Embedded</a></li>
@@ -97,12 +98,13 @@
             <article class="man-md">
 <h1>6. Outputs &amp; engines</h1>
 <details class="man-outline-menu">
-<summary><span>On this page</span><span class="man-menu-count">10</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<summary><span>On this page</span><span class="man-menu-count">11</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <ul class="man-outline">
     <li><a href="#the-output-selector">The output selector</a></li>
     <li><a href="#local-dac">Local DAC</a></li>
     <li><a href="#network-upnp-renderers">Network UPnP renderers</a></li>
     <li><a href="#google-cast-speakers">Google Cast speakers</a></li>
+    <li><a href="#airplay-speakers">AirPlay speakers</a></li>
     <li><a href="#the-signal-path-and-the-chain-you-describe">The signal path, and the chain you describe</a></li>
     <li><a href="#hqplayer">HQPlayer</a></li>
     <li><a href="#hqplayer-embedded">HQPlayer Embedded</a></li>
@@ -267,6 +269,57 @@ converted to FLAC by the box on the way, without any loss. <strong>DSD</strong> 
 Cast speaker: DSD tracks are left out of what you play, and a list holding only DSD is
 refused, with the reason.</li>
 <li>A <strong>left-swipe</strong> on a speaker removes it from the list, once you confirm.</li>
+</ul>
+<h2 id="airplay-speakers">AirPlay speakers</h2>
+<p>Audiogravi<sup>ty</sup> also plays to <strong>AirPlay</strong> speakers — a HomePod, an Apple TV, an
+amplifier or a speaker that supports AirPlay, another Audiogravi<sup>ty</sup> box.</p>
+<ol>
+<li>Open <strong>Library → Sources</strong>. Under <strong>Audio Output</strong>, tap <strong>Scan AirPlay speakers</strong>.</li>
+<li>The speakers found on your network appear below the button, by their name. Tap one: it
+becomes the output.</li>
+<li>Play an album, a playlist or a station as usual: the music goes to that speaker.</li>
+</ol>
+<img loading="lazy" src="images/ios-airplay-speakers.webp" alt="The AirPlay speakers: a HomePod selected and playing, with Disconnect and its volume, then three more speakers, each saying AirPlay 2 or AirPlay, an Apple TV among them that asks for a code, and the Scan AirPlay speakers button" width="360">
+<p>Under each name, the box says what the speaker is — <strong>AirPlay 2</strong>, or <strong>AirPlay</strong> for an
+older one — and what it asks for before it plays, if anything:</p>
+<ul>
+<li><strong>asks for a code</strong> — an Apple TV, usually. Tap it: the <em>Pair with</em> window opens, and
+the TV shows a code on its screen. Type it and tap <strong>Pair</strong>. The box keeps the pairing,
+so the TV asks only once. If the code is refused, <strong>Try again</strong> has it show a new one.</li>
+<li><strong>asks for a password</strong> — a speaker you set a password on. Type it in the <em>Password
+for</em> window and tap <strong>Save</strong>: the box keeps it, and gives it each time it plays there.</li>
+<li><strong>not supported</strong> — the first Apple TVs, which the box cannot play to.</li>
+</ul>
+<img loading="lazy" src="images/ios-airplay-pairing.webp" alt="The Pair with AD TV window: the field for the code shown on the TV, the note that the box keeps the pairing, Cancel and Pair" width="360">
+<p>Then:</p>
+<ul>
+<li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the box's own output.
+Its <strong>volume</strong> is next to it: the level the box plays at there, kept for the next time.
+A change made on the speaker itself does not show here. <strong>Password</strong> is there too for a
+speaker that asks for one, to give it again if you change it.</li>
+<li><strong>One network speaker at a time.</strong> Choosing an AirPlay speaker sets aside the UPnP
+renderer or the Cast speaker you were playing to, and the reverse.</li>
+<li><strong>Up next</strong>, the <strong>Queue</strong>, <strong>+</strong> and the transport work as they do with a UPnP
+renderer.</li>
+<li><strong>The box plays there itself.</strong> It reads each track — from a streaming service, your
+library, a media server or a station — and sends the sound to the speaker, so the signal
+path always shows the box.</li>
+<li><strong>Quality.</strong> The sound reaches the speaker without loss, in Apple Lossless. Apple's own
+speakers in AirPlay 2 — a HomePod, an Apple TV — receive up to 24 bits, at 44.1 or
+48 kHz depending on the track; other speakers receive CD quality, 16 bits at 44.1 kHz.
+A Hi-Res track is converted by the box on the way. <strong>DSD</strong> is never sent to an AirPlay
+speaker: DSD tracks are left out of what you play, and a list holding only DSD is
+refused, with the reason.</li>
+<li><strong>When another device takes the speaker</strong> — an iPhone that starts playing to it — the
+box stops and shows it stopped. Press play to take it back: the music starts again from
+the track it was on.</li>
+<li><strong>When a speaker refuses to play</strong>, the box says why: a code or a password to give
+again — <strong>Pair</strong> or <strong>Password</strong> then appears on the selected speaker —, or a speaker
+busy with another device, to try again once it is free.</li>
+<li>Your box's own AirPlay receiver is not in the list: playing on the box is what its own
+output does.</li>
+<li>A <strong>left-swipe</strong> on a speaker removes it from the list, once you confirm. The box forgets
+its pairing and its password with it: found again by a scan, it asks for them again.</li>
 </ul>
 <h2 id="the-signal-path-and-the-chain-you-describe">The signal path, and the chain you describe</h2>
 <p>The <strong>Pipeline</strong> tab (Pro) draws the route your music takes, device by device: the box, the
@@ -589,6 +642,7 @@ iPhone, iPad or Mac, and it plays through the same output chain, with the same
 now-playing readout.</p>
 <p>To move within a track, use the iPhone, iPad or Mac that is sending it: AirPlay does
 not let the box do it, so the progress bar follows the track but cannot be dragged.</p>
+<p>To play <em>from</em> the box to an AirPlay speaker, see <a href="#airplay-speakers">AirPlay speakers</a>.</p>
 <h2 id="seeing-the-whole-chain">Seeing the whole chain</h2>
 <p>The <strong>Audio Pipeline</strong> view (Pro) draws your entire signal chain as a live graph —
 controller → server → streamer → converter/amp → output. Animated particles mean audio
@@ -599,11 +653,12 @@ can carry, untouched, the format the box is sending.</p>
 layout, and show or hide the <strong>LEGEND</strong>, a <strong>MINIMAP</strong> and the <strong>NETWORK</strong> links. Two
 switches, off by default, add your idle <strong>analog sources</strong> (turntable, tuner…) and the
 <strong>controllers</strong> — the phones and apps that drive the box.</p>
-<p>When the music goes to a <strong>network speaker</strong> — a UPnP renderer or a Google Cast speaker —
-the chain ends with it: the speaker appears under your converter, reached from the box
-over the network, and the list shows its card with what it plays. A station or a media
-server's track goes to the speaker straight from where it is, so the link from the box
-stays still.</p>
+<p>When the music goes to a <strong>network speaker</strong> — a UPnP renderer, a Google Cast or an
+AirPlay speaker — the chain ends with it: the speaker appears under your converter,
+reached from the box over the network, and the list shows its card with what it plays. A
+station or a media server's track goes to a UPnP or Cast speaker straight from where it
+is, so the link from the box stays still; to an AirPlay speaker, the box sends everything
+itself.</p>
 <img loading="lazy" src="images/ios-pipeline-network-speaker.webp" alt="The Pipeline on a phone while a Google Cast speaker plays: the card of the stream, Google Cast and the local library, then the chain from the Music Streamer over Cast to the speaker Salon" width="360">
 <p>Beside the graph — under it in a narrower window — the same chain reads as a list: one
 card per stream, with the chain it takes and, for a service that can be steered, pills

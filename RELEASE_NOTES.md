@@ -24,6 +24,20 @@ transport follow it as they do a UPnP renderer, its own volume beside it. Your A
 files reach it converted to FLAC, without any loss, and DSD is never sent to it. One network
 speaker plays at a time, Cast or UPnP. In Starter as in Pro.
 
+**Play to your AirPlay speakers.** A HomePod, an Apple TV, an amplifier or a speaker that
+supports AirPlay, even another Audiogravi<sup>ty</sup> box: under **Audio Output**, **Scan
+AirPlay speakers** finds them, and a tap makes one the output. The box plays there itself, from
+any of its sources, and the sound arrives without loss — up to 24 bits on Apple's own speakers,
+CD quality on the others; DSD stays out. An Apple TV that asks for a code is paired once, from
+the code it shows on screen, and a speaker's password is given once: the box keeps them. Up
+next, the Queue and the transport work as they do with your other network speakers, and when
+an iPhone takes the speaker, a press on play takes it back. One network speaker plays at a
+time, UPnP, Cast or AirPlay. In Starter as in Pro.
+
+**No more false *offline*.** In **Audio Output**, every network speaker but the one you chose
+said *offline*, even while it played in the next room — the box follows only the speaker it
+plays to. It no longer says anything of the others.
+
 **The Pipeline follows the music to your network speaker.** When a UPnP renderer or a Google
 Cast speaker plays, the Pipeline tab no longer stays blank: the chain ends with the speaker,
 reached from the box over the network, and its card shows what it plays — as it starts,
@@ -82,6 +96,11 @@ greyed out for good, software your box can never run: Roon Server on a Raspberry
 Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already
 contains it. Software you could still install stays listed, greyed out, until you do.
 
+**AirPlay to your box, heard at any volume.** Played to from an iPhone or a Mac at a low
+volume, the box's AirPlay receiver could stay silent: it spread the volume over a range so
+wide that the lower half was barely audible. It now uses a narrower range, set on an update
+too unless you chose one yourself.
+
 ### Interface
 
 **Changing tab leaves the mini-player in place.** On a phone, sliding to the next tab used to
@@ -104,6 +123,9 @@ session. A session lasts 12 hours, and a screen left open past it asks you to si
 to the version it had. That return could leave a box without its core, the settings written by
 the new version not suiting the old one; they no longer stop it.
 
+**Updates and installs are hardened.** The update and the installers have been tightened.
+Updating is recommended.
+
 ### Licence
 
 **Your licence holds from one start to the next.** On some machines — a Mac mini under Debian,
@@ -114,7 +136,11 @@ is uploaded, the online check shows it at once.
 
 **The third-party notices name every open-source package in the box's core.** The page listed
 fewer than half of them. It now gives each one at the version the box runs, with the license
-and notice texts that version comes with.
+and notice texts that version comes with. They also name cliairplay, the program the box plays
+to AirPlay speakers with, whose complete source code comes with every release that ships it.
+
+**The landing names AirPlay speakers**, beside UPnP renderers and Google Cast speakers, in the
+comparison table too.
 
 **The licence agreement leaves other authors' software under its own licence.** Audiogravi<sup>ty</sup>
 comes with software written by others, and installs more. A new article of the agreement says

@@ -172,6 +172,60 @@ amplifier.
   refused, with the reason.
 - A **left-swipe** on a speaker removes it from the list, once you confirm.
 
+## AirPlay speakers
+
+Audiogravi<sup>ty</sup> also plays to **AirPlay** speakers — a HomePod, an Apple TV, an
+amplifier or a speaker that supports AirPlay, another Audiogravi<sup>ty</sup> box.
+
+1. Open **Library → Sources**. Under **Audio Output**, tap **Scan AirPlay speakers**.
+2. The speakers found on your network appear below the button, by their name. Tap one: it
+   becomes the output.
+3. Play an album, a playlist or a station as usual: the music goes to that speaker.
+
+<img src="images/ios-airplay-speakers.webp" alt="The AirPlay speakers: a HomePod selected and playing, with Disconnect and its volume, then three more speakers, each saying AirPlay 2 or AirPlay, an Apple TV among them that asks for a code, and the Scan AirPlay speakers button" width="360">
+
+Under each name, the box says what the speaker is — **AirPlay 2**, or **AirPlay** for an
+older one — and what it asks for before it plays, if anything:
+
+- **asks for a code** — an Apple TV, usually. Tap it: the *Pair with* window opens, and
+  the TV shows a code on its screen. Type it and tap **Pair**. The box keeps the pairing,
+  so the TV asks only once. If the code is refused, **Try again** has it show a new one.
+- **asks for a password** — a speaker you set a password on. Type it in the *Password
+  for* window and tap **Save**: the box keeps it, and gives it each time it plays there.
+- **not supported** — the first Apple TVs, which the box cannot play to.
+
+<img src="images/ios-airplay-pairing.webp" alt="The Pair with AD TV window: the field for the code shown on the TV, the note that the box keeps the pairing, Cancel and Pair" width="360">
+
+Then:
+
+- **Disconnect**, on the selected speaker, sends the music back to the box's own output.
+  Its **volume** is next to it: the level the box plays at there, kept for the next time.
+  A change made on the speaker itself does not show here. **Password** is there too for a
+  speaker that asks for one, to give it again if you change it.
+- **One network speaker at a time.** Choosing an AirPlay speaker sets aside the UPnP
+  renderer or the Cast speaker you were playing to, and the reverse.
+- **Up next**, the **Queue**, **+** and the transport work as they do with a UPnP
+  renderer.
+- **The box plays there itself.** It reads each track — from a streaming service, your
+  library, a media server or a station — and sends the sound to the speaker, so the signal
+  path always shows the box.
+- **Quality.** The sound reaches the speaker without loss, in Apple Lossless. Apple's own
+  speakers in AirPlay 2 — a HomePod, an Apple TV — receive up to 24 bits, at 44.1 or
+  48 kHz depending on the track; other speakers receive CD quality, 16 bits at 44.1 kHz.
+  A Hi-Res track is converted by the box on the way. **DSD** is never sent to an AirPlay
+  speaker: DSD tracks are left out of what you play, and a list holding only DSD is
+  refused, with the reason.
+- **When another device takes the speaker** — an iPhone that starts playing to it — the
+  box stops and shows it stopped. Press play to take it back: the music starts again from
+  the track it was on.
+- **When a speaker refuses to play**, the box says why: a code or a password to give
+  again — **Pair** or **Password** then appears on the selected speaker —, or a speaker
+  busy with another device, to try again once it is free.
+- Your box's own AirPlay receiver is not in the list: playing on the box is what its own
+  output does.
+- A **left-swipe** on a speaker removes it from the list, once you confirm. The box forgets
+  its pairing and its password with it: found again by a scan, it asks for them again.
+
 ## The signal path, and the chain you describe
 
 The **Pipeline** tab (Pro) draws the route your music takes, device by device: the box, the
@@ -509,6 +563,8 @@ now-playing readout.
 To move within a track, use the iPhone, iPad or Mac that is sending it: AirPlay does
 not let the box do it, so the progress bar follows the track but cannot be dragged.
 
+To play *from* the box to an AirPlay speaker, see [AirPlay speakers](#airplay-speakers).
+
 ## Seeing the whole chain
 
 The **Audio Pipeline** view (Pro) draws your entire signal chain as a live graph —
@@ -522,11 +578,12 @@ layout, and show or hide the **LEGEND**, a **MINIMAP** and the **NETWORK** links
 switches, off by default, add your idle **analog sources** (turntable, tuner…) and the
 **controllers** — the phones and apps that drive the box.
 
-When the music goes to a **network speaker** — a UPnP renderer or a Google Cast speaker —
-the chain ends with it: the speaker appears under your converter, reached from the box
-over the network, and the list shows its card with what it plays. A station or a media
-server's track goes to the speaker straight from where it is, so the link from the box
-stays still.
+When the music goes to a **network speaker** — a UPnP renderer, a Google Cast or an
+AirPlay speaker — the chain ends with it: the speaker appears under your converter,
+reached from the box over the network, and the list shows its card with what it plays. A
+station or a media server's track goes to a UPnP or Cast speaker straight from where it
+is, so the link from the box stays still; to an AirPlay speaker, the box sends everything
+itself.
 
 <img src="images/ios-pipeline-network-speaker.webp" alt="The Pipeline on a phone while a Google Cast speaker plays: the card of the stream, Google Cast and the local library, then the chain from the Music Streamer over Cast to the speaker Salon" width="360">
 

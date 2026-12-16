@@ -3674,6 +3674,35 @@ authors.
 
 ---
 
+## Distributed with the core package
+
+### cliairplay — the AirPlay sender
+**Copyright** © 2024–2026 Music Assistant Contributors, and the authors of the libraries
+it contains  
+**License** GNU General Public License v3.0 (GPL-3.0)  
+**Source** https://github.com/music-assistant/airplay-cli  
+**Used by** AirPlay speakers — the program the box plays to them with
+
+The core package carries the program's binary for its architecture, version 0.5.28,
+unmodified, exactly as the airplay-cli project publishes it. It is installed in the `airplay`
+folder of the core, beside three files: `LICENSE`, the text of the licence; the project's
+own `THIRD_PARTY_NOTICES.md`, which lists the libraries the binary contains — among them
+libraop, the Apple ALAC codec and OpenSSL — with their notices; and `SOURCE.md`, which says
+where its source is.
+
+**Its source is published with each release of Audiogravi<sup>ty</sup> that carries it**, at
+no charge, as an asset of that release on
+https://github.com/audiogravity/audiogravity.releases/releases:
+`cliairplay-0.5.28-source.tar.xz`, the project at commit
+975da93eb920d9530fa585919b1ef9ca368d24a4, tagged v0.5.28, with every submodule it is
+built from.
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, version 3.
+Full license: https://www.gnu.org/licenses/gpl-3.0.html
+
+---
+
 ## Runtime system binaries — invoked at runtime, not bundled
 
 These programs are not distributed with Audiogravi<sup>ty</sup> but are required (or
@@ -3686,7 +3715,8 @@ optionally used) at runtime. They must be present on the host system.
 **License** GNU General Public License v2.0 or later (GPL-2.0+)  
 **Source** https://ffmpeg.org  
 **Used by** Tidal streaming — remuxes DASH segments to FLAC; HQPlayer — converts to
-FLAC the radio stations and library files it cannot decode  
+FLAC the radio stations and library files it cannot decode; AirPlay speakers — decodes
+each track into the sound the box sends them  
 **Install** `apt install ffmpeg`
 
 FFmpeg's own code is LGPL-2.1+, but the build that Debian and Raspberry Pi OS

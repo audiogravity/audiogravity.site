@@ -13,7 +13,6 @@
 set -e
 
 REPO="audiogravity/audiogravity.releases"
-INSTALL_DIR="/tmp/ag-ui-install-$$"
 
 GREEN='\033[0;32m'; RED='\033[0;31m'; BLUE='\033[0;34m'; YELLOW='\033[1;33m'; NC='\033[0m'
 ok()   { echo -e "  ${GREEN}✓${NC} $1"; }
@@ -156,7 +155,8 @@ else:
 TARBALL_URL=$(asset_url "$TARBALL")
 SUMS_URL=$(asset_url "SHA256SUMS" 2>/dev/null || true)
 
-mkdir -p "$INSTALL_DIR"
+# A temporary folder of its own, named at random.
+INSTALL_DIR="$(mktemp -d /tmp/ag-ui-install-XXXXXX)" || fail "Could not create a temporary folder."
 trap 'rm -rf "$INSTALL_DIR"' EXIT
 
 info "Downloading $TARBALL..."
@@ -183,7 +183,8 @@ else
 fi
 
 info "Extracting..."
-tar -xzf "$INSTALL_DIR/$TARBALL" -C "$INSTALL_DIR"
+# The unpacked files belong to root, whatever owner the archive records.
+tar --no-same-owner -xzf "$INSTALL_DIR/$TARBALL" -C "$INSTALL_DIR"
 ok "Extracted"
 
 PACKAGE_DIR=$(find "$INSTALL_DIR" -maxdepth 1 -type d -name "audiogravity-ui-*" | head -1)

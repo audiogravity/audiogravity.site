@@ -260,7 +260,7 @@ Three components, three official logos:
 
 Last run: 2026-11-29 17:14 UTC
 
-See [TEST_REPORT.md](TEST_REPORT.md) for the full per-test breakdown.
+See [TEST_REPORT.md](TEST_REPORT.md) for the UI tests, one by one.
 
 ## Documentation
 

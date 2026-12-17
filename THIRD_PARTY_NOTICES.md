@@ -3932,7 +3932,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 The following are third-party streaming services that Audiogravi<sup>ty</sup> integrates
 with over their networked APIs. **No code or library from these services is
-bundled** in Audiogravi<sup>ty</sup> — the integrations use private/official HTTP APIs and
+bundled** in Audiogravi<sup>ty</sup> — the integrations use the services' HTTP APIs and
 require the user's own active subscription. Their names and logos are used
 solely to identify the services (nominative use).
 

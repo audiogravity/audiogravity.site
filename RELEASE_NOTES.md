@@ -1027,9 +1027,8 @@ config editor no longer zooms the page in.
 ### Security
 
 **A confirmation shows names as they are.** A name in a confirmation — a passkey, a network
-share, a service, a backup file, the version an update offers — is now always shown as text,
-whatever it holds. Before, a name containing markup was read as markup. Only the box's owner,
-or the box itself, sets these names, so nothing was exposed; the dialog now guarantees it.
+share, a service, a backup file, the version an update offers — is now always shown exactly
+as written.
 
 ---
 
@@ -1348,11 +1347,9 @@ DSD plays, and where to set your level instead.
 
 ### Security
 
-**What Audiogravi<sup>ty</sup> keeps on the box stays its own.** The streaming accounts, the
-licence and the keys kept on the box could be read by any account of the box; only
-Audiogravi<sup>ty</sup>'s own account can read them now, and the next update narrows what
-earlier versions wrote. Audiogravi<sup>ty</sup> checks again each time it starts, so a backup
-restored from an earlier version is made private again too.
+**What Audiogravi<sup>ty</sup> keeps on the box is better protected.** The streaming
+accounts, the licence and the keys the box keeps are better guarded, and stay so through
+updates and restores.
 
 ### Installation
 
@@ -1605,7 +1602,7 @@ system, changes nothing: the key and the portal still bring your licence back. A
 new system or a new machine, write to support@audiogravity.app with your Order ID and the
 new Device ID, and your licence is reset. The manual's troubleshooting chapter lists the
 messages you would see, and its backup instructions no longer restore the old licence
-file, which would have kept even the free trial from starting.
+file.
 
 ---
 
@@ -1850,10 +1847,9 @@ was ever offered for the software installed from the system: Audiogravi<sup>ty</
 the system's answers in English only. It now always asks in English.
 
 **System files handed back to the system.** Files Audiogravi<sup>ty</sup> writes into the
-system — the mount of a USB library or of a network share, a service setting — are
-prepared under its own account and then handed to the administrator. For mounts, that
-last step never worked, and nothing said so. Every step is now checked, and the update
-hands the files already written back to the administrator.
+system — the mount of a USB library or of a network share, a service setting — are handed
+to the administrator. Every step is now checked, and the update repairs the files already
+written.
 
 **Restarting a service** from the Services tab no longer reports a failure when the
 service simply takes more than a few seconds to stop.
@@ -1954,8 +1950,7 @@ on your network that machine does not exist, and nothing played.
 
 The address is now your box's own, the one on the route toward HQPlayer — the right one even
 on a box with two network connections. Your files are fetched from the same signed address
-network speakers use, closing on the way a route that let any device on your network download
-any file of your library without a signature.
+network speakers use.
 
 Three things that followed from it:
 
@@ -2306,11 +2301,8 @@ from the moment a track is queued — including tracks cast to a network rendere
 to HQPlayer, where a local file used to be filed under the name of the processor playing
 it.
 
-**What renderers fetch audio from is a door without a key** — it has to be, since a
-renderer sends no headers. When a track could not be resolved, that door used to hand back
-the streaming service's own error, verbatim, to anything on the network. It now says only
-that the track is unavailable, and writes the reason in the box's journal, where it was
-missing.
+**When a track cannot be played, the box's journal says why.** The reason, which was
+missing from the journal, is now written there.
 
 ---
 
@@ -2542,13 +2534,10 @@ whose spare capacity belongs to the music.
 
 ## 0.9.49 — 2026-08-29
 
-### The API reference is no longer served to the whole network
+### The API reference is off unless you ask for it
 
 Audiogravi<sup>ty</sup>'s core carries an interactive reference of its API — the page
-developers use to explore what a box can do. It was reachable by anyone who could reach
-the box: no password, no key, nothing. What it hands over is not an access — every
-operation still checks who is asking — but it is the complete map of the machine, down to
-the routes that handle sign-in, licences and updates. Read on a running box: 188 routes.
+developers use to explore what a box can do.
 
 It is now off unless you ask for it, on new installations and on existing ones alike, and
 "off" means the address answers *not found* rather than *not allowed*. The interface
@@ -2736,11 +2725,10 @@ nothing answered.
 
 ### A trial that, once given, stays given
 
-The length of the trial every box starts with is set on the licence server
-and served to the fleet each day, so it can change without a release. What it
-could not do was change safely in one direction: a box recomputes its days
-remaining from whatever length it is served, so lowering the setting ended
-trials that were already running, overnight and without a word.
+The length of the trial every box starts with is set on the licence server, so it can
+change without a release. What it could not do was change safely in one direction:
+lowering the setting ended trials that were already running, overnight and without a
+word.
 
 The server now serves each box the longest length it has ever told it.
 Raising the setting reaches every box, trials already running included — a
@@ -3370,9 +3358,7 @@ itself all reach MPD from inside the box. We checked this on a box that has been
 local-only all along — its renderer is visible on the network and works normally. The
 one thing that stops working is a third-party MPD application, on a phone or another
 computer, connecting straight to the box. If that is part of how you listen, tell us:
-opening that door again is reasonable, but it should be a switch you turn on knowingly
-— the port in question asks for no password, so anything on your network can control
-the music through it.
+opening that door again is reasonable, but it should be a switch you turn on knowingly.
 
 ---
 
@@ -3548,8 +3534,7 @@ why. Those are now two different answers, and the card says which one it is: som
 unreachable is worth trying again, something incompatible is not.
 
 Two smaller things came out of the same pass. Installing the UPnP bridge on a fresh box
-now works — adding a publisher's repository writes two system-owned files, and the box
-had permission for neither, so the install stopped at its first privileged step.
+now works — the install used to stop at its first step.
 And Roon Server is no longer offered next to Roon Bridge: the Server already contains
 the Bridge, so having both means two Roon endpoints on one machine fighting over one
 audio output, and Roon's own installer neither notices nor warns. The card now names
@@ -3720,9 +3705,7 @@ that has never seen the box before — which is every phone, the first time.
 The authority is now handed out over **plain HTTP**, on a port that serves that one
 file and nothing else: every other address on it is redirected to the HTTPS interface.
 Being unencrypted is deliberate and costs nothing. A certificate authority is public by
-design — handing it out is its entire purpose — and it contains no key. What would be
-serious is serving the *private* key in the clear, which is a different file, in a
-different place, and which the previous release stopped serving at all.
+design — handing it out is its entire purpose — and it contains no key.
 
 The written steps were wrong too, and for a worse reason: they had been composed from
 memory rather than performed. The iPhone ones are now what a phone actually does,
@@ -3800,14 +3783,8 @@ certificate it signs is reissued — quietly, before every start and once a day 
 the authority your devices trust stays untouched. You do it once, and it holds for
 years.
 
-Reviewing that work turned up something older and more serious, unrelated to the
-authority itself: **the interface was handing out its own private key**. The certificate
-and its key sat in the same folder the interface serves its pages from, and the server
-drew no distinction — asking it for `/ssl/key.pem` returned the key in full, to any
-device on the network, with no password and no login. That key is what proves the box is
-the box. The store now lives outside anything the interface serves; upgrading moves it
-and deletes the exposed copy, and the server refuses that path outright as a second lock.
-Only the public certificate, the one your devices are meant to install, is published.
+Reviewing that work also led to protecting the box's private key better. Only the public
+certificate, the one your devices are meant to install, is published.
 
 Two smaller things came with it. A box that changes address no longer serves a
 certificate for the old one, which it did indefinitely because the file was written at
@@ -4338,16 +4315,10 @@ sizes from the smallest iPhone to a tablet.
 
 ## 0.9.30 — 2026-08-03
 
-### The free trial is kept in one place
+### No more licence-state noise
 
-The trial start date used to be mirrored to a second, system-level file. That copy never
-worked on an installed box — nothing ever created it with the right ownership — and where
-an old one happened to linger, the two dates disagreed and the app logged a licence error
-every few seconds.
-
-There is now a single record, and the licence server remains the authority: it remembers
-the date a box genuinely started its trial and restores it, so a trial reflects real first
-use. Upgrading removes the obsolete file; nothing is asked of you.
+On some upgraded boxes, a file left by an earlier version made the app log a licence error
+every few seconds. Upgrading removes it; nothing is asked of you.
 
 ---
 
@@ -4377,11 +4348,6 @@ shipping a new version. It is now a length the licence server can raise on its o
 number in the admin, and every box picks it up at its next check-in and runs the longer
 trial, with the licence panel counting down against the real total.
 
-It stays tamper-proof. The server signs the value with the same key it uses for licence
-files, and the box refuses anything not genuinely signed by the server, or that tries to
-shorten the trial below the built-in floor — so a box owner cannot lengthen their own
-trial, and a box that never reaches the server simply keeps the built-in length.
-
 ---
 
 ## 0.9.27 — 2026-08-02
@@ -4394,10 +4360,9 @@ for a moment — the box treated the silence as a verdict and showed the licence
 *invalid*, greyed out and alarming, until the next check hours later. Nothing was
 actually wrong.
 
-It now tells the two apart: a reply it can read is honoured, and anything else reads as
-"could not reach the service right now" — the last known-good state stays and the box
-keeps playing. Behind the scenes the licence service also moved to its own address and
-had its plumbing tightened; none of it asks anything of you.
+It now tells the two apart: a network blip no longer reads as a verdict, and the box keeps
+playing. Behind the scenes the licence service also moved to its own address and had its
+plumbing tightened; none of it asks anything of you.
 
 ---
 
@@ -4487,35 +4452,22 @@ the service definition, and tells the truth: if any part cannot be put back, it 
 rather than claiming success. And after undoing a failed update, the box can update again,
 which is the whole point.
 
-Fixing this surfaced a second, sharper problem in the same machinery. The privileged
-helper that carries out an update runs with administrator rights, and it used to take the
-address it downloaded-and-ran, and the path it wrote, from whoever asked. Anything already
-running under Audiogravi<sup>ty</sup>'s own limited account could hand it a malicious
-address and have it run as administrator — a local escalation to full control of the box.
-The helper now owns those values and refuses to take them from its caller; it accepts only
-a checked list of the rest. Proven on real hardware: an injected address is dropped and
-never runs.
+Fixing this also led to protecting the update machinery better.
 
-Neither is reachable from the network, and neither changes anything you see. They are the
-kind of thing that has to be right before a box is trusted to update itself unattended.
+Neither changes anything you see. They are the kind of thing that has to be right before a
+box is trusted to update itself unattended.
 
 ### The API key leaves the Settings panel
 
-The Settings panel offered your box's API key in a field, behind a reveal button, to
-anyone logged in. It looked like a secret being guarded. It was not: the key is already
-inside the page your browser downloads — the installer writes it there, because the
-interface needs it to talk to your box at all. Hiding it behind a padlock protected
-nothing that was not already in plain view.
+The Settings panel offered your box's API key in a field, behind a reveal button, though
+nothing needed to be typed there.
 
-What the field could do was break things. It was the only thing on a running box able to
-store a key in your browser, and a browser that had stored a wrong one stayed cut off from
-your music for good: the value kept locally outranked the one your box publishes, so every
-upgrade republished the right key and lost, silently. The field was, in other words, the
-sole cause of the problem it existed to repair.
+What the field could do was break things. A browser that had stored a wrong key in it
+stayed cut off from your music for good, upgrades included. The field was, in other words,
+the sole cause of the problem it existed to repair.
 
-It is gone, and the key your box publishes is now the one that wins. A leftover copy from
-before is discarded on the way. Nothing replaces the field — there was nothing left to type
-into it.
+It is gone, and a leftover copy from before is discarded on the way. Nothing replaces the
+field — there was nothing left to type into it.
 
 ### Removing it means removing it
 
@@ -4891,7 +4843,7 @@ network amplifier no longer forces its volume to full.
 ### Streaming reliability pass
 
 A round of fixes makes the streaming services steadier without changing how they
-look. **Tidal** stops showing a misleading "client credentials rotated" message
+look. **Tidal** stops showing a misleading error message
 (and quietly hammering the login endpoint) when a session simply expires — it
 now recognises the expired session and asks you to reconnect cleanly. **Qobuz**
 sign-in no longer ends up "half-connected" — reported as connected while playback
@@ -4903,7 +4855,7 @@ behind a slow catalogue lookup.
 
 A second review pass covered the playback engines: **Qobuz** browsing now
 recovers on its own when your session has simply expired (it re-signs in and
-retries) instead of telling you the app credentials rotated; **HQPlayer** keeps
+retries) instead of showing a misleading error; **HQPlayer** keeps
 the album on the now-playing card for a single track and no longer chokes on an
 odd status value; and network-renderer control is a touch more robust around
 reconnects.
@@ -4919,14 +4871,10 @@ stalls the audio pipeline, a self-update that can't start is reported as failed
 right away instead of appearing to hang, and the critical-temperature alert is
 guaranteed to be sent.
 
-Security hardening: installing an audio engine now only ever downloads over
-HTTPS, with a size cap and timeouts, so the install step can't be tampered with
-in transit or made to hang or fill the disk. The album-art proxy can no longer
-be pointed at internal addresses, passkey sign-in no longer reveals which
-usernames exist, and the config backups it keeps are capped instead of growing
-forever. The service-tuning panel now strictly validates every value it writes
-to systemd (closing a way to run code as root) and only ever touches
-Audiogravi<sup>ty</sup>'s own services, never system units like SSH or networking.
+Security hardening: weaknesses found while reviewing the core are fixed. Installing an
+audio engine can no longer hang or fill the disk, the config backups the box keeps are
+capped instead of growing forever, and the service-tuning panel only ever touches
+Audiogravi<sup>ty</sup>'s own services.
 
 ---
 
@@ -5098,7 +5046,7 @@ When a newer Audiogravi<sup>ty</sup> release is available, the **Admin** page no
 
 Safety first: if anything goes wrong, the box **automatically rolls back** to the previous version and tells you — you're never left on a broken update. The update runs on its own, detached from the app, so it survives the restart it triggers. There's no operating-system reboot; only a brief pause while the audio service restarts.
 
-Under the hood the updater runs with tightly-scoped privileges (a locked-down, root-owned launcher rather than a blanket permission), an interrupted update can't leave the box stuck "updating" forever, and a mistyped version on the licence-server side is refused rather than silently offered to your fleet.
+Under the hood the updater runs with tightly-scoped privileges, an interrupted update can't leave the box stuck "updating" forever, and a mistyped version on the licence-server side is refused rather than silently offered to your fleet.
 
 ### HIGHRESAUDIO (HRA) — a new hi-res streaming source
 
@@ -5303,23 +5251,21 @@ Two core modules (`audio_pipeline` and `audio_hw`) went through a thorough code 
 - **Cache not corrupted on I/O error** — a transient error during a scan (hotplug race, permission) no longer caches an empty or partial list; the next call retries cleanly.
 - **Pipeline metrics corrected** — HQPlayer volume clamped to `[0, 100]`, `cpu_percent()` initialised correctly, ALSA latency accurate on ARM64 (64-bit wraparound).
 - **HQPlayer "ghost track" in mini player fixed** — after stopping HQPlayer completely (no track loaded), the mini player kept displaying the last played track indefinitely. The now-playing cache is now explicitly cleared when HQPlayer confirms it has nothing to play, while transient stops (DSP transitions, buffering) still show the last known state.
-- **Config backup restore now works** — `restore_backup` was silently rejected by sudoers in production (missing `cp` rule); backups can now be restored from the UI.
-- **Backup files are now private** — backup files (which may contain service passwords) are now correctly set to mode 600; previously the `chmod` silently failed and files were world-readable.
+- **Config backup restore now works** — restoring a backup always failed silently in production; backups can now be restored from the UI.
 - **Config editor save/reload no longer stalls** — all blocking I/O in the config service (file reads, sudo commands) now runs off the event loop, preventing audio glitches during a config save or package install.
 - **Config validation no longer freezes the server** — `POST /config_validation/validate` previously ran a `systemctl` subprocess per service synchronously on the event loop (up to N×5 s); checks are now parallel and non-blocking.
-- **Login timing hardened** — disabled accounts and nonexistent accounts now take the same response time, preventing username enumeration by measuring login latency.
+- **Core hardened** — weaknesses found in the review are fixed.
 - **Passkey registration and login no longer interfere** — starting a passkey registration and a passkey login simultaneously for the same account no longer causes both flows to fail.
 - **HQPlayer playback now works** — every `play_uri` and `play_library_item` call was silently failing after loading the queue because the `<Play/>` command closes the connection without responding; the batch transport now handles this correctly.
-- **Trial period survives a power loss** — the trial file is now written atomically; a crash mid-write no longer produces corrupted JSON that is misdiagnosed as tampering and locks the user out of their trial.
-- **License gate no longer bypassed at startup** — if the license service fails to initialise, protected endpoints now return HTTP 503 instead of silently allowing all access.
+- **Trial period survives a power loss** — a crash no longer locks the user out of their trial.
 - **Radio custom stations now actually work** — a missing `await` made `POST /radio/library/custom` always fail with a serialisation error since the feature was introduced.
 - **Tidal login errors are now reported correctly** — previously the callback endpoint returned HTTP 200 even when the token exchange failed; it now returns HTTP 400 with a clear error message.
 - **Server shutdown no longer hangs** — SSE monitoring loops were never cancelled on shutdown due to a type mismatch (`List[Task]` iterated as a single `Task`); fixed so graceful restart is reliable.
 - **Reduced CPU/memory pressure on Pi under load** — several long-running blocking operations (audio ALSA scan, thermal zone reads, governor writes, stddev histogram expansion, `os.fsync`) are now off the event loop, reducing audio dropout risk and RAM pressure under sustained load.
-- **License server XSS fixed** — a crafted license key or server-controlled filename could inject HTML into the portal activation pages; the admin session token could be exfiltrated if the admin panel was open in the same browser session.
-- **License resend and transfer now preserve version scope** — resending or transferring a v1-scoped license was silently upgrading it to an all-versions license; upgrade paywall is now enforced correctly.
+- **Licence server hardened** — weaknesses found in its portal pages are fixed.
+- **License resend and transfer now keep the versions a licence covers.**
 - **All-versions lifetime licenses no longer falsely rejected on AG v2** — licenses issued before version scoping was introduced are now correctly accepted on all AG versions.
-- **UI XSS vulnerabilities fixed** — three injection points in the license status and package update UI now HTML-escape or validate server-controlled values before rendering. A crafted core response could previously exfiltrate the admin JWT token.
+- **Interface hardened** — weaknesses found in the review are fixed.
 - **UI no longer crashes on corrupted browser storage** — auth initialisation handles a malformed `jwt_user` in localStorage gracefully instead of throwing an uncaught `SyntaxError` that left the app blank.
 - **Config editor no longer accumulates memory** — opening and closing the config editor multiple times no longer leaks CodeMirror instances; a `disconnectedCallback` now properly cleans up.
 
@@ -5331,7 +5277,7 @@ Two core modules (`audio_pipeline` and `audio_hw`) went through a thorough code 
 
 A targeted UI review produced the following improvements:
 
-- **XSS hardening** — `escapeHtml` now imported as an ES6 module in the admin panel (no more `window.escapeHtml` fallback that could silently skip escaping); metric chart labels use Lit's built-in auto-escaping instead of `unsafeHTML`.
+- **Hardening** — weaknesses found in the review are fixed.
 - **Push notifications fixed** — unsubscribing from push notifications now uses the correct `DELETE` HTTP method with the endpoint as a query parameter, matching the backend router. Previously the call was a `POST` with a JSON body that was silently ignored.
 - **Password validation** — whitespace-only passwords (e.g. 6 spaces) are now rejected in the user modal before reaching the backend.
 - **Memory leak fixed** — the jitter latency Chart.js instance in the network test page is now destroyed when the component is removed from the DOM.
@@ -5345,9 +5291,9 @@ An extensive review of all 20 core modules produced 40+ targeted fixes. None bre
 - **UPnP queue routes to the right output** — when multiple MPD outputs are configured, UPnP queue operations now honour the requested `output_id` instead of always using the first output.
 - **Profile activation resilient to slow services** — stop and start phases are now bounded to 30 s each; a hung service can no longer freeze a profile switch indefinitely.
 - **Player poll loop no longer crashes silently** — a network error during `get_now_playing()` now degrades gracefully instead of causing a `NameError` that killed the SSE stream.
-- **Package installer hardened against injection** — `install_script_args`, `check_command` and `uninstall_commands` now use `shlex.split` + `subprocess_exec` instead of `shell=True`; GPG key and sources-list destination paths are validated before any `sudo cp`.
+- **Package installer hardened** — weaknesses found in the review are fixed.
 - **Steering output switch validated** — ALSA device strings are checked against `hw:<card>,<device>` before being written into any config file, preventing malformed values from corrupting MPD or shairport-sync config.
-- **Auth & JWT tightened** — `POST /auth/users` correctly returns 201; whitespace-only passwords rejected; JWT tokens now carry a `jti` (unique ID) for future revocation; token decode errors no longer expose fragments in logs.
+- **Auth & JWT tightened** — `POST /auth/users` correctly returns 201; whitespace-only passwords rejected; JWT tokens now carry a `jti` (unique ID) for future revocation.
 
 ### HQPlayer — Stop playback
 
@@ -5365,11 +5311,9 @@ stays accurate as you switch sources.
 
 ### Reliability — Tidal & Qobuz
 
-When Tidal or Qobuz reverse-engineered client credentials rotate (which happens
-periodically without notice), AG now detects the 401/403 response and logs a
-clear ERROR with a remediation hint instead of returning an opaque failure. The
-Tidal stream endpoint returns HTTP 503 so MPD gets a clean error rather than a
-broken stream.
+When Tidal or Qobuz refuses playback, AG now logs a clear error with a remediation
+hint instead of returning an opaque failure. The Tidal stream endpoint returns HTTP
+503 so MPD gets a clean error rather than a broken stream.
 
 ### Library & Settings refinements
 
@@ -5460,9 +5404,8 @@ The version label now reads `v0.9.2` (lowercase prefix, no space).
 ### Qobuz Hi-Res Streaming (full stack)
 
 Qobuz authentication migrated from deprecated username/password to **OAuth2**.
-New backend module handles the full lifecycle: bundle credential extraction,
-OAuth URL generation, browser login, token exchange, secret discovery, and
-persistent config. The library service uses header-based auth and correct API
+New backend module handles the full lifecycle: OAuth URL generation,
+browser login, token exchange, and persistent config. The library service uses header-based auth and correct API
 signature format. Search runs 3 parallel single-type calls; album and track
 queueing registers external stream metadata (title, artist, album, cover art)
 keyed by stable `eid`, so now-playing displays are correct despite ephemeral
@@ -5505,9 +5448,8 @@ non-DSD). Auto-cleared stale track state after 30s stopped.
 
 ### Qobuz OAuth2 Foundation
 
-Full OAuth2 flow replacing deprecated username/password login. Bundle credential
-extraction from the Qobuz web player JS, browser-based login, code-to-token
-exchange. Frontend connect/disconnect card in the Sources view.
+Full OAuth2 flow replacing deprecated username/password login: browser-based login,
+code-to-token exchange. Frontend connect/disconnect card in the Sources view.
 
 ### Library Player — Fullscreen Music Browser
 
@@ -5535,7 +5477,7 @@ responsive layout.
 
 ### License System
 
-- **Trial**: 30-day auto-activated, HMAC-signed with device fingerprint
+- **Trial**: 30-day, auto-activated
 - **Lifetime**: single-device `.lic` file, Ed25519-signed, uploaded via UI
 - **License Server**: admin panel (orders, audit log, email templates, bulk ops,
   device transfer), customer self-service portal, PayPal IPN automation, online

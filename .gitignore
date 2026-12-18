@@ -10,3 +10,6 @@ __pycache__/
 
 # ── The local server's output, from ./dev.sh start ──────────────────────────
 dev.log
+
+# ── Files to review on the local server, never published ────────────────────
+assets/tmp/

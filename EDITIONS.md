@@ -31,8 +31,8 @@ system and play the music stored on it:
 - **Library** — the music stored on the box: album browsing, full-text search and queue management
 - **Internet radio** — Radio Browser directory, custom stations, favourites, and a filter that keeps the stations that really stream lossless
 - **Player** — play/pause, next/prev and volume for the box's music and the radio, in the mini-player and the full-screen player; seek, repeat/shuffle and the **sleep timer** in the full-screen player
-- **Outputs** — the box's DAC (USB, Toslink, HDMI…), switched without touching the streamer, or a DLNA/UPnP network speaker (**UPnP Control Point**)
-- **AirPlay and casting** — the box also plays what an iPhone, iPad or Mac sends it over AirPlay, or what a UPnP/DLNA app casts to it, and shows it in Now Playing
+- **Outputs** — the box's DAC (USB, Toslink, HDMI…), switched without touching the streamer, or a network speaker, one at a time: a DLNA/UPnP renderer (**UPnP Control Point**), an AirPlay speaker or a Google Cast speaker
+- **AirPlay and casting to the box** — the box also plays what an iPhone, iPad or Mac sends it over AirPlay, or what a UPnP/DLNA app casts to it, and shows it in Now Playing
 - **Now Playing** — current track, cover art, format and progress across all sources
 
 What Pro adds stays in view on a Starter box, behind a padlock: a tap opens the licence panel.

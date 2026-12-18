@@ -79,8 +79,8 @@ What each edition opens — the trial opens everything:
 | **Library** — browse, search and queue the music on the box | ✓ | ✓ |
 | **Internet radio** | ✓ | ✓ |
 | **Playback controls** — play, pause, skip, seek, volume, and the full-screen player with its sleep timer | ✓ | ✓ |
-| **Outputs** — the box's DAC, or a network renderer | ✓ | ✓ |
-| **AirPlay and casting** — play to the box from an iPhone, iPad or Mac, or from an app that casts to network speakers | ✓ | ✓ |
+| **Outputs** — the box's DAC, or a network speaker: UPnP/DLNA, AirPlay or Google Cast | ✓ | ✓ |
+| **AirPlay and casting to the box** — play to the box from an iPhone, iPad or Mac, or from a UPnP/DLNA app | ✓ | ✓ |
 | **Streaming** — Qobuz, Tidal and HIGHRESAUDIO | — | ✓ |
 | **UPnP media servers and Roon** — browse them, and control Roon's zones | — | ✓ |
 | **HQPlayer** — as the output, its filter and noise shaper, HQPlayer Embedded and the NAA | — | ✓ |

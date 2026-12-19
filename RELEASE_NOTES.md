@@ -179,6 +179,10 @@ that each of these components stays under its own licence, which prevails for it
 agreement's restrictions do not apply to it, and the third-party notices say where to obtain
 the source code that a licence such as the GPL requires.
 
+**The press release, in English and in French.** Audiogravi<sup>ty</sup> 1.1's press release — the
+release, a fact sheet and four screenshots — is on the site, linked from the landing's footer,
+*Press release EN / FR*.
+
 ---
 
 ## 1.0.3 — 2026-11-29

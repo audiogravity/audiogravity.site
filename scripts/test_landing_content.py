@@ -198,11 +198,12 @@ def test_the_documents_open_on_this_site_not_on_github():
         assert (ROOT / f"{target}.html").is_file(), target
 
 
-@pytest.mark.parametrize("name,lang", [("Audiogravity-1.0-press-release.pdf", "en"),
-                                       ("Audiogravity-1.0-communique-de-presse.pdf", "fr")])
+@pytest.mark.parametrize("name,lang", [("Audiogravity-1.1-press-release.pdf", "en"),
+                                       ("Audiogravity-1.1-communique-de-presse.pdf", "fr")])
 def test_the_footer_offers_the_press_release_in_english_and_french(name, lang):
-    """The 1.0 press release (2026-11-07) is linked from the footer on one line, "Press release
-    EN / FR", as asked for: each language a link of its own, named by its code.
+    """The latest press release is linked from the footer on one line, "Press release EN / FR",
+    as asked for: each language a link of its own, named by its code. 1.0's from 2026-11-07,
+    1.1's from 2026-12-19; the 1.0 kit stays in press/, presented by its blog post.
 
     Each link says its language to search engines and leads to a file on the site. The check of
     every file a page loads looks under assets/ only, and press/ is beside it, so a renamed or

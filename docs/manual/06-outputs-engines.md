@@ -17,8 +17,9 @@ The outputs have a tab of their own in the Library: **Outputs**, next to **Sourc
   speaker plays, that also brings the music back to the box.
 - **HQPlayer** — its card, with **Use as output** (see [HQPlayer](#hqplayer)).
 - **Network speakers** — the UPnP renderers, Google Cast and AirPlay speakers the box
-  knows: tap one to make it the output (see below). New ones are found in **Manage**, which
-  the line under them opens.
+  knows, each named with what it is — **UPnP**, **Google Cast**, **AirPlay 2** or
+  **AirPlay** — and its address on your network underneath: tap one to make it the output
+  (see below). New ones are found in **Manage**, which the line under them opens.
 
 With **Roon** as the source, the tab lists Roon's zones instead: tap the one to play in. A
 check mark shows the one chosen, and a zone says **PLAYING**, **PAUSED** or **LOADING…**
@@ -158,9 +159,9 @@ server's own audio path.
 > room, with no explanation. Wake the speaker up, or pick another output.
 
 > **Your box's own renderer.** Audiogravi<sup>ty</sup> advertises itself on the network (via
-> upmpdcli) so other apps can cast *to* it. That self-entry appears in the renderer
-> list as a non-selectable *"This device · receives external casts"* row — because
-> playing on the box is what the **Local DAC** output already does.
+> upmpdcli) so other apps can cast *to* it. **Scan renderers**, in **Manage**, finds it
+> too, greyed out: its line reads *UPnP · this device* and its address, and it says **Not
+> selectable** — because playing on the box is what the **Local DAC** output already does.
 
 > **Driving the box from another app.** Because Audiogravi<sup>ty</sup> advertises a standard
 > UPnP renderer, any control point on your network can send music to it — **JPLAY** on
@@ -184,7 +185,7 @@ amplifier.
    **Outputs** tab, where a tap makes it the output again later.
 3. Play an album, a playlist or a station as usual: the music goes to that speaker.
 
-<img src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, then the Google Cast speaker Salon selected and playing, with Disconnect and its volume" width="360">
+<img src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, its line reading UPnP and its address, then the Google Cast speaker Salon, reading Google Cast and its address, selected and playing, with Disconnect and its volume" width="360">
 
 - **Disconnect**, on the selected speaker, sends the music back to the output marked under
   **This box**. Its **volume** is next to it: it is the speaker's own.
@@ -211,10 +212,10 @@ amplifier or a speaker that supports AirPlay, another Audiogravi<sup>ty</sup> bo
    becomes the output, and joins the speakers of the **Outputs** tab.
 3. Play an album, a playlist or a station as usual: the music goes to that speaker.
 
-<img src="images/ios-airplay-speakers.webp" alt="The AirPlay speakers: a HomePod selected and playing, with Disconnect and its volume, then four more speakers, each saying AirPlay 2 or AirPlay, an Apple TV among them that asks for a code, and the line New speaker? Search in Manage" width="360">
+<img src="images/ios-airplay-speakers.webp" alt="The AirPlay speakers, each saying AirPlay 2 or AirPlay and its address: a HomePod selected and playing, with Disconnect and its volume, then four more, an Apple TV among them that asks for a code, and the line New speaker? Search in Manage" width="360">
 
-Under each name, the box says what the speaker is — **AirPlay 2**, or **AirPlay** for an
-older one — and what it asks for before it plays, if anything:
+Under each name, between what the speaker is — **AirPlay 2**, or **AirPlay** for an older
+one — and its address, the box says what it asks for before it plays, if anything:
 
 - **asks for a code** — an Apple TV, usually. Tap it: the *Pair with* window opens, and
   the TV shows a code on its screen. Type it and tap **Pair**. The box keeps the pairing,

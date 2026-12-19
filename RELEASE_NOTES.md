@@ -66,9 +66,12 @@ next, the Queue and the transport work as they do with your other network speake
 an iPhone takes the speaker, a press on play takes it back. One network speaker plays at a
 time, UPnP, Cast or AirPlay. In Starter as in Pro.
 
-**No more false *offline*.** Among the network speakers, every one but the one you chose
-said *offline*, even while it played in the next room — the box follows only the speaker it
-plays to. It no longer says anything of the others.
+**Each network speaker says what it is — and no more false *offline*.** Under each name, a
+line says what the speaker is — **UPnP**, **Google Cast**, **AirPlay 2** or **AirPlay** — and
+its address on your network. Every speaker but the one you chose used to say *offline*, even
+while it played in the next room — the box follows only the speaker it plays to: it no longer
+says anything of their state. And a UPnP renderer the router has given a new address is found
+again, when you choose it and when the box starts with it as its output.
 
 **The Pipeline follows the music to your network speaker.** When a UPnP renderer or a Google
 Cast speaker plays, the Pipeline tab no longer stays blank: the chain ends with the speaker,

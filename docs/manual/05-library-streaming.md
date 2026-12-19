@@ -48,8 +48,8 @@ Tap the line to open the full-screen player.
 At the bottom of **Sources**, **AirPlay** and the **UPnP Bridge** are the music other
 devices send to the box: an iPhone playing to it over AirPlay, an app that casts to it.
 Each says **Playing** or **Paused** while a device sends it music — a tap then opens the
-full-screen player — and **Off** while it is switched off: tap it to open the **Services**
-tab on it, where **START** switches it on.
+full-screen player —, **On** while it waits for one, and **Off** while it is switched off:
+tap it to open the **Services** tab on it, where **START** switches it on.
 
 ## Manage
 

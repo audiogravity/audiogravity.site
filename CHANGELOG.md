@@ -77,6 +77,7 @@ and this landing) are documented here. Format based on
 - **[core] Qobuz and Tidal errors say what to do, in fewer words.** When Qobuz is too slow, cannot be reached, cuts the connection, answers with an error or in a way this version does not expect, or when Qobuz or Tidal refuses a request, the message says so and what to do: try again, reconnect the service in *Library › Manage*, or update.
 - **[ops][site] The published test report lists the interface's tests one by one and counts the core's.**
 - **[ui][manual] The full-screen player no longer calls a network speaker the DAC.** With a UPnP renderer, a Google Cast or an AirPlay speaker as the output, the output line at the bottom of the full-screen player was headed *Output → DAC*; it is now headed *Output*, and *Output → DAC* stays for the box's own converter. The manual's picture of an album cast to a speaker shows the new heading.
+- **[ui][manual] The tiles of *Received by the box* are of one height, and a receiver ready to play says *On*.** At the bottom of *Library › Sources*, AirPlay or the UPnP Bridge at rest said nothing while its software ran, and its tile stood shorter than one that said *Off*. It now says *On*, by a filled grey dot — the empty ring stays for *Off*, the green for *Playing* —, and the tiles of a row are of one height whatever they say.
 
 ## [1.0.3] - 2026-11-29
 

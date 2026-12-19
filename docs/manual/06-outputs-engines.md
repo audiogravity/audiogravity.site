@@ -169,7 +169,7 @@ amplifier.
    in the Google Home app. Tap one: it becomes the output.
 3. Play an album, a playlist or a station as usual: the music goes to that speaker.
 
-<img src="images/ios-cast-speakers.webp" alt="The Audio Output section: the box's DAC and a UPnP renderer, then the Google Cast speaker Salon selected and playing, with Disconnect, its volume and the Scan Cast speakers button" width="360">
+<img src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, then the Google Cast speaker Salon selected and playing, with Disconnect, its volume and the Scan Cast speakers button" width="360">
 
 - **Disconnect**, on the selected speaker, sends the music back to the output marked under
   **This box**. Its **volume** is next to it: it is the speaker's own.

@@ -26,8 +26,17 @@ Roon stands while it has none; with music the box receives, that receiver's outp
 choosing an output now works whatever you picked in **Sources**: after a streaming service or a
 media server, it was refused.
 
+**Manage: what you set once, on a screen of its own.** **Sources** and **Outputs** now only
+choose — what you listen to, and where it plays. Signing in to your streaming services, adding
+your media servers — found on the network, or by their address —, choosing which HQPlayer,
+finding new network speakers, and forgetting any of them: it is all in **Manage**, at the top
+right of both tabs. A streaming service you have not signed in to yet has a card in **Sources**
+that says **Sign in**, and takes you there; leave Manage in the middle of signing in, and the
+sign-in goes on. Manage and **Outputs** read again what they show each time you come back to
+them. On Starter, Manage shows the same padlocks as the tabs.
+
 **Play to your Google Cast speakers.** A Google Nest speaker, an amplifier or a speaker
-*Chromecast built-in*, a Chromecast plugged into an amplifier: in **Library › Outputs**, under
+*Chromecast built-in*, a Chromecast plugged into an amplifier: in **Library › Manage**, under
 **Network speakers**, **Scan Cast speakers** finds them by the names you gave them in the Google Home
 app, and a tap makes one the output. Play an album, a playlist or a station as usual: the
 speaker receives the whole list and plays it track after track, while Up next, the Queue and the

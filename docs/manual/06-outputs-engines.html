@@ -126,13 +126,15 @@ names it, with the connector underneath. The one in use is marked, even while no
 plays — none while a network speaker plays instead. Pick one to make it the active
 output: while a network speaker plays, that also brings the music back to the box.</li>
 <li><strong>HQPlayer</strong> — its card, with <strong>Use as output</strong> (see <a href="#hqplayer">HQPlayer</a>).</li>
-<li><strong>Network speakers</strong> — the UPnP renderers, Google Cast and AirPlay speakers
-Audiogravi<sup>ty</sup> has found (see below).</li>
+<li><strong>Network speakers</strong> — the UPnP renderers, Google Cast and AirPlay speakers the box
+knows: tap one to make it the output (see below). New ones are found in <strong>Manage</strong>, which
+the line under them opens.</li>
 </ul>
 <p>With <strong>Roon</strong> as the source, the tab lists Roon's zones instead: tap the one to play in.
 With music the box receives as the source — from an iPhone over AirPlay, say — it lists
 the box's outputs only, for that receiver. Streaming services and media servers are
-connected in <strong>Library → Sources</strong>.</p>
+connected in <strong>Manage</strong>, at the top right of this tab and of <strong>Sources</strong> (see
+<a href="05-library-streaming#manage">5. Library &amp; streaming</a>).</p>
 <img src="images/ios-outputs.webp" alt="The Outputs tab: under This box, the Heed Abacus on the optical output marked active, and the analog and HDMI outputs ready" width="360">
 <p>Switching is designed to be seamless. <strong>MPD's output flips gapless</strong> — no silence, and
 a cast already playing keeps going on the new output. <strong>AirPlay</strong> is the exception: its
@@ -212,9 +214,11 @@ them directly from the interface. Browse a source, hit <strong>Play</strong>, an
 reaches the renderer at <strong>full resolution, bit-perfect</strong>, without touching the
 server's own audio path.</p>
 <ul>
-<li>The output selector switches between physical DAC outputs and network renderers.
-A <strong>left-swipe</strong> on a renderer removes it from the known list, once you confirm (a
-renderer still on the network simply reappears at the next scan).</li>
+<li>The output selector switches between physical DAC outputs and network renderers. To
+find a renderer, open <strong>Manage</strong> and, under <strong>Network speakers</strong>, tap <strong>Scan renderers</strong>:
+tap one it finds to make it the output. In <strong>Manage</strong>, a <strong>left-swipe</strong> on a renderer
+removes it from the known list, once you confirm (a renderer still on the network simply
+reappears at the next scan).</li>
 <li>A live <strong>&quot;Up next&quot;</strong> strip shows the track being loaded onto the renderer, and the
 <strong>Queue</strong> lists everything you sent to it: tap a track there to play it.</li>
 <li><strong>+</strong> adds an album or a track at the end of what the renderer plays. When it plays
@@ -262,12 +266,15 @@ tab.</p>
 speaker, an amplifier or a speaker <em>Chromecast built-in</em>, a Chromecast plugged into an
 amplifier.</p>
 <ol>
-<li>Open <strong>Library → Outputs</strong>. Under <strong>Network speakers</strong>, tap <strong>Scan Cast speakers</strong>.</li>
+<li>Open <strong>Manage</strong>, at the top right of <strong>Library → Outputs</strong> — or with <strong>New speaker?
+Search in Manage</strong>, under its speakers. Under <strong>Network speakers</strong>, tap <strong>Scan Cast
+speakers</strong>.</li>
 <li>The speakers found on your network appear below the button, by the name you gave them
-in the Google Home app. Tap one: it becomes the output.</li>
+in the Google Home app. Tap one: it becomes the output, and joins the speakers of the
+<strong>Outputs</strong> tab, where a tap makes it the output again later.</li>
 <li>Play an album, a playlist or a station as usual: the music goes to that speaker.</li>
 </ol>
-<img loading="lazy" src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, then the Google Cast speaker Salon selected and playing, with Disconnect, its volume and the Scan Cast speakers button" width="360">
+<img loading="lazy" src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, then the Google Cast speaker Salon selected and playing, with Disconnect and its volume" width="360">
 <ul>
 <li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the output marked under
 <strong>This box</strong>. Its <strong>volume</strong> is next to it: it is the speaker's own.</li>
@@ -279,18 +286,21 @@ you were playing to, and the reverse.</li>
 converted to FLAC by the box on the way, without any loss. <strong>DSD</strong> is never sent to a
 Cast speaker: DSD tracks are left out of what you play, and a list holding only DSD is
 refused, with the reason.</li>
-<li>A <strong>left-swipe</strong> on a speaker removes it from the list, once you confirm.</li>
+<li>In <strong>Manage</strong>, a <strong>left-swipe</strong> on a speaker removes it from the list, once you confirm —
+any but the one in use.</li>
 </ul>
 <h2 id="airplay-speakers">AirPlay speakers</h2>
 <p>Audiogravi<sup>ty</sup> also plays to <strong>AirPlay</strong> speakers — a HomePod, an Apple TV, an
 amplifier or a speaker that supports AirPlay, another Audiogravi<sup>ty</sup> box.</p>
 <ol>
-<li>Open <strong>Library → Outputs</strong>. Under <strong>Network speakers</strong>, tap <strong>Scan AirPlay speakers</strong>.</li>
+<li>Open <strong>Manage</strong>, at the top right of <strong>Library → Outputs</strong> — or with <strong>New speaker?
+Search in Manage</strong>, under its speakers. Under <strong>Network speakers</strong>, tap <strong>Scan AirPlay
+speakers</strong>.</li>
 <li>The speakers found on your network appear below the button, by their name. Tap one: it
-becomes the output.</li>
+becomes the output, and joins the speakers of the <strong>Outputs</strong> tab.</li>
 <li>Play an album, a playlist or a station as usual: the music goes to that speaker.</li>
 </ol>
-<img loading="lazy" src="images/ios-airplay-speakers.webp" alt="The AirPlay speakers: a HomePod selected and playing, with Disconnect and its volume, then three more speakers, each saying AirPlay 2 or AirPlay, an Apple TV among them that asks for a code, and the Scan AirPlay speakers button" width="360">
+<img loading="lazy" src="images/ios-airplay-speakers.webp" alt="The AirPlay speakers: a HomePod selected and playing, with Disconnect and its volume, then four more speakers, each saying AirPlay 2 or AirPlay, an Apple TV among them that asks for a code, and the line New speaker? Search in Manage" width="360">
 <p>Under each name, the box says what the speaker is — <strong>AirPlay 2</strong>, or <strong>AirPlay</strong> for an
 older one — and what it asks for before it plays, if anything:</p>
 <ul>
@@ -329,8 +339,9 @@ again — <strong>Pair</strong> or <strong>Password</strong> then appears on the
 busy with another device, to try again once it is free.</li>
 <li>Your box's own AirPlay receiver is not in the list: playing on the box is what its own
 output does.</li>
-<li>A <strong>left-swipe</strong> on a speaker removes it from the list, once you confirm. The box forgets
-its pairing and its password with it: found again by a scan, it asks for them again.</li>
+<li>In <strong>Manage</strong>, a <strong>left-swipe</strong> on a speaker removes it from the list, once you confirm —
+any but the one in use. The box forgets its pairing and its password with it: found again
+by a scan, it asks for them again.</li>
 </ul>
 <h2 id="the-signal-path-and-the-chain-you-describe">The signal path, and the chain you describe</h2>
 <p>The <strong>Pipeline</strong> tab (Pro) draws the route your music takes, device by device: the box, the
@@ -361,8 +372,9 @@ your network, Audiogravi<sup>ty</sup> integrates with it three ways:</p>
 <ul>
 <li><strong>DSP remote</strong> — change the interpolation <strong>filter</strong>, <strong>noise shaper</strong> and output
 <strong>mode</strong> on your HQPlayer instance from the interface, under the <strong>DSP</strong> button of the
-HQPlayer card. It's auto-discovered on the LAN — connect in one tap. If you use more
-than one HQPlayer, each keeps the filter, noise shaper and mode you chose for it.</li>
+HQPlayer card in <strong>Outputs</strong>. The HQPlayer itself is picked in <strong>Manage</strong> (see
+<a href="#choosing-your-hqplayer">Choosing your HQPlayer</a> below). If you use more than one
+HQPlayer, each keeps the filter, noise shaper and mode you chose for it.</li>
 <li><strong>Volume</strong> — the HQPlayer card shows HQPlayer's volume, in dB, and its slider changes
 it, whether HQPlayer plays through the box or not. The slider covers the range set in
 HQPlayer's own settings, <strong>Volume min</strong> to <strong>Volume max</strong>: to cap the volume, lower
@@ -382,6 +394,18 @@ mismatched pair plays nothing. So the NAA offered in <strong>Audio Software</str
 HQPlayer you are connected to rather than the line already on the box, and both the <strong>Use
 as output</strong> switch and playback itself refuse a pair that cannot work, naming the two
 versions instead of letting the music fail without a word.</p>
+<h3 id="choosing-your-hqplayer">Choosing your HQPlayer</h3>
+<ol>
+<li>Open <strong>Manage</strong>, at the top right of <strong>Library → Outputs</strong>. While none is chosen, the
+HQPlayer card of <strong>Outputs</strong> leads there too.</li>
+<li>Under <strong>HQPlayer</strong>, tap <strong>Scan network</strong>: the HQPlayers found on your network are listed,
+each with its address. Tap the one to use.</li>
+<li>An HQPlayer on another subnet is out of the scan's reach: type its address in the field
+instead, and tap <strong>Connect</strong>.</li>
+</ol>
+<p><strong>Manage</strong> then shows the HQPlayer chosen. <strong>Forget</strong> stops what it is playing and sets it
+aside, with the filters, noise shapers and modes you chose: the box plays through its own
+outputs again.</p>
 <h3 id="use-as-output">Use as output</h3>
 <img loading="lazy" src="images/ios-hqplayer-output.webp" alt="The HQPlayer card: HQPlayer Desktop and its version, its output mode and rate, connected, with the Use as output switch turned on and its volume at -6.0 dB with a slider" width="360">
 <p>With the switch on, playing an album routes it to HQPlayer, which processes it and
@@ -553,11 +577,10 @@ other settings stay as they are, which is why there is no <em>Reset to default</
 HQPlayer Embedded is running, it restarts to take the new output, so whatever it is playing
 stops for a moment.</p>
 <p><strong>Its web page.</strong> HQPlayer's own settings, its filters, modulators and DSD rate among them,
-are set on its web page. The quickest way there: open the <strong>Library</strong>, go to <strong>Outputs</strong>, and
-on the HQPlayer card click <strong>WEB UI</strong> — it opens in a new tab. With Roon, or music the box
-receives, as the source, the card is not there: pick another source first. The button is there
-whenever HQPlayer Embedded is the one running on your box, and it stays available even when
-the card says it is offline, which is when you are most likely to need it. Otherwise, type
+are set on its web page. The quickest way there: open <strong>Manage</strong>, at the top right of
+<strong>Library → Sources</strong>, and under <strong>HQPlayer</strong> click <strong>WEB UI</strong> — it opens in a new tab. The
+button is there whenever HQPlayer Embedded runs on your box, even while its card in
+<strong>Outputs</strong> says it is offline, which is when you are most likely to need it. Otherwise, type
 <code>http://&lt;your box&gt;:8088</code> in your browser — your box's address followed by <code>:8088</code>.</p>
 <p>Sign in as <strong><code>hqplayer</code></strong> with the password noted at the install. You can change it there
 too; it asks for the current one. Lost it? See
@@ -594,9 +617,11 @@ what you start from the <strong>Library</strong> goes to HQPlayer Embedded, and 
 DAC. The HQPlayer card in <strong>Library → Outputs</strong> shows <strong>This box</strong>, with <strong>Use as output</strong>
 on and locked for as long as it runs. An HQPlayer you had chosen on your network is kept:
 when HQPlayer Embedded stops, the card returns to it, with its own <strong>Use as output</strong>
-setting. The formats HQPlayer cannot decode are converted here too — see
+setting. <strong>Manage</strong> shows the box's own as <strong>This box</strong> too, and names the HQPlayer that
+comes back when it stops: <strong>Forget</strong> there drops that one. The formats HQPlayer cannot
+decode are converted here too — see
 <a href="#what-can-and-cannot-go-through-hqplayer">What can and cannot go through HQPlayer</a>.</p>
-<img loading="lazy" src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Connected, Use as output on and locked, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP, Web UI and Forget buttons" width="360">
+<img loading="lazy" src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Connected, Use as output on and locked, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360">
 <p><strong>If something did not go through.</strong> When HQPlayer Embedded is installed but a step after
 that could not be done, the result says <strong>Install Incomplete</strong> and what is left to do. If
 its password could not be set, the card shows <strong>Set pwd</strong>: click it to set one.

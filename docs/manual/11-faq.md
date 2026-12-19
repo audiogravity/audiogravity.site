@@ -36,7 +36,7 @@ To **listen** to them in full, yes: each needs its own active subscription, and 
 services come with Pro. Browsing is
 another matter — Qobuz and Tidal let a lapsed account sign in and browse the whole
 catalogue, and play thirty seconds of each track; HIGHRESAUDIO refuses the catalogue but
-still plays what you bought from it. The sources card names the state in each case, so
+still plays what you bought from it. Each account's card in **Manage** names the state, so
 short tracks are never a mystery. See
 [5. Library & streaming](05-library-streaming.md#when-a-subscription-ends).
 
@@ -76,8 +76,8 @@ iOS (16.4 or later) the installed app is what receives push notifications. Step 
 
 ## How do I connect Qobuz, Tidal or HIGHRESAUDIO?
 
-With Pro, all three connect from **Library → Sources**: open the service's card and tap
-**Connect**. **Qobuz** signs in and redirects back automatically. **Tidal** lands
+With Pro, all three connect from **Manage**, at the top right of **Library → Sources**: tap
+**Connect** on the service's card. **Qobuz** signs in and redirects back automatically. **Tidal** lands
 on a fixed URL that a web app can't intercept — copy that full URL from the
 address bar and paste it back into the Tidal card, once: the sign-in completes on
 its own (in Chrome or Edge on a computer, with the box's https address, coming back

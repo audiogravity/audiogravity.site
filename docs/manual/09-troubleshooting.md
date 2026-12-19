@@ -313,16 +313,16 @@ The new albums appear once the icon stops turning.
   could not provide “…”: the next track plays.* The service did not send that track,
   which happens even with a subscription. The next track plays and the skipped one stays
   in the queue. When none of the tracks could be had, playback does not start and a
-  message says so. If that happens with every track, open **Library → Sources**: the
-  service may need you to sign in again, or be out of reach.
-- Confirm the service is **Connected** in Library → Sources, and **read the line under
+  message says so. If that happens with every track, open **Manage**, at the top right of
+  **Library → Sources**: the service may need you to sign in again, or be out of reach.
+- Confirm the service is **Connected** in **Manage**, and **read the line under
   the account name** — it states what the service will actually play, which is not the
   quality Audiogravi<sup>ty</sup> asks for (see
   [5. Library & streaming](05-library-streaming.md#when-a-subscription-ends)).
 - A track that played before but fails later: **retry it**.
 - **Every track stops after thirty seconds.** The subscription has ended. Qobuz and
   Tidal keep the account signed in and keep serving music — thirty seconds of each
-  track, at any quality setting. Library → Sources says so under the account name:
+  track, at any quality setting. Its card in **Manage** says so under the account name:
   *No subscription · 30-second previews*. Nothing on the box is at fault, and no
   setting changes it.
 - **HIGHRESAUDIO** allows a single active device — if it signed out, reconnect.
@@ -542,7 +542,7 @@ See [5. Library & streaming → Listening history](05-library-streaming.md#liste
 ## A UPnP renderer or media server isn't discovered
 
 UPnP discovery rides on **multicast** (SSDP). If a device you know is on doesn't
-show up after a **manual scan**:
+show up after a scan in the Library's **Manage**:
 
 - Make sure the box and the device are on the **same subnet / VLAN** — multicast
   rarely crosses network segments.
@@ -551,6 +551,8 @@ show up after a **manual scan**:
   disable snooping for that LAN.
 - Some Wi-Fi access points ship with **multicast filtering / "IGMP proxy"** enabled —
   try the device on Ethernet to isolate the cause.
+- A **media server** on another subnet can still be added: type its address in the field
+  beside **Scan** (see [5. Library & streaming](05-library-streaming.md#upnp--dlna-media-servers)).
 
 ## The box doesn't appear as an AirPlay speaker
 
@@ -665,8 +667,8 @@ Your output setting is kept, and so are HQPlayer's own settings: there is nothin
 again.
 
 A licence from Signalyst removes the limit. It is bought from Signalyst directly, and
-entered on HQPlayer Embedded's own web page — reachable from the HQPlayer card in
-**Library → Outputs**, with **WEB UI**. That page keeps answering while the half
+entered on HQPlayer Embedded's own web page — reachable from **Manage**, in the Library,
+with **WEB UI** under **HQPlayer**. That page keeps answering while the half
 hour is up, so you can go there without restarting anything first.
 
 ## Locked out of HQPlayer Embedded's web page

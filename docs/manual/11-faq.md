@@ -77,7 +77,7 @@ iOS (16.4 or later) the installed app is what receives push notifications. Step 
 ## How do I connect Qobuz, Tidal or HIGHRESAUDIO?
 
 With Pro, all three connect from **Manage**, at the top right of **Library → Sources**: tap
-**Connect** on the service's card. **Qobuz** signs in and redirects back automatically. **Tidal** lands
+**Sign in** on the service's card. **Qobuz** signs in and redirects back automatically. **Tidal** lands
 on a fixed URL that a web app can't intercept — copy that full URL from the
 address bar and paste it back into the Tidal card, once: the sign-in completes on
 its own (in Chrome or Edge on a computer, with the box's https address, coming back

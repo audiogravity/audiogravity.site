@@ -96,7 +96,7 @@ with the *License activation* window open (see
 [7. Administration → Licence](07-administration.md#licence)). When the trial ends, streaming
 tracks still in the queue no longer play; the music on the box plays on.
 
-<img src="images/ios-sources-starter.webp" alt="The Library's sources on a Starter box: the local library active; Roon, Qobuz, HIGHRESAUDIO and Tidal each behind a PRO padlock; the radio open" width="360">
+<img src="images/ios-sources-starter.webp" alt="The Library's sources on a Starter box: the local library selected; Roon, Qobuz, HIGHRESAUDIO and Tidal each behind a PRO padlock; the radio open" width="360">
 
 > **Note:** streaming from Qobuz, Tidal or HIGHRESAUDIO requires your own active
 > subscription to each service. Audiogravi<sup>ty</sup> does not provide access to them.

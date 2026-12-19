@@ -11,21 +11,27 @@ The outputs have a tab of their own in the Library: **Outputs**, next to **Sourc
 
 - **This box** — the box's physical outputs (USB, optical, HDMI…), each named after the
   device it feeds, as your [audio topology](07-administration.md#audio-topology-signal-chain-map)
-  names it, with the connector underneath. The one in use is marked, even while nothing
-  plays — none while a network speaker plays instead. Pick one to make it the active
-  output: while a network speaker plays, that also brings the music back to the box.
+  names it, with the connector underneath. The one in use is framed, even while nothing
+  plays — none while a network speaker plays instead —, and says **PLAYING** or **PAUSED**
+  while the music goes through it. Pick one to make it the active output: while a network
+  speaker plays, that also brings the music back to the box.
 - **HQPlayer** — its card, with **Use as output** (see [HQPlayer](#hqplayer)).
 - **Network speakers** — the UPnP renderers, Google Cast and AirPlay speakers the box
   knows: tap one to make it the output (see below). New ones are found in **Manage**, which
   the line under them opens.
 
-With **Roon** as the source, the tab lists Roon's zones instead: tap the one to play in.
+With **Roon** as the source, the tab lists Roon's zones instead: tap the one to play in. A
+check mark shows the one chosen, and a zone says **PLAYING**, **PAUSED** or **LOADING…**
+while Roon plays there.
 With music the box receives as the source — from an iPhone over AirPlay, say — it lists
 the box's outputs only, for that receiver. Streaming services and media servers are
 connected in **Manage**, at the top right of this tab and of **Sources** (see
 [5. Library & streaming](05-library-streaming.md#manage)).
 
-<img src="images/ios-outputs.webp" alt="The Outputs tab: under This box, the Heed Abacus on the optical output marked active, and the analog and HDMI outputs ready" width="360">
+<img src="images/ios-outputs.webp" alt="The Outputs tab: the line Qobuz to Heed Abacus, playing, in FLAC 24-bit / 96 kHz; then, under This box, the analog output, the Heed Abacus on the optical output framed and marked PLAYING, and the three HDMI outputs" width="360">
+
+The line at the top of the tab says what you are listening to and where it goes, as on
+**Sources** (see [5. Library & streaming](05-library-streaming.md#what-plays-and-where)).
 
 
 Switching is designed to be seamless. **MPD's output flips gapless** — no silence, and
@@ -123,6 +129,8 @@ server's own audio path.
   tap one it finds to make it the output. In **Manage**, a **left-swipe** on a renderer
   removes it from the known list, once you confirm (a renderer still on the network simply
   reappears at the next scan).
+- The renderer you selected says **Playing** or **Paused** while the music goes to it.
+  Google Cast and AirPlay speakers do the same.
 - A live **"Up next"** strip shows the track being loaded onto the renderer, and the
   **Queue** lists everything you sent to it: tap a track there to play it.
 - **+** adds an album or a track at the end of what the renderer plays. When it plays
@@ -145,8 +153,8 @@ server's own audio path.
   for nothing.
 
 > **A speaker that does not answer stops the play.** If the renderer you selected is
-> asleep, off the network or still reconnecting, Audiogravi<sup>ty</sup> refuses the play and
-> says so, rather than quietly sending the music out of the local DAC — the wrong
+> asleep, off the network or still reconnecting — it then says **Unreachable** —,
+> Audiogravi<sup>ty</sup> refuses the play and says so, rather than quietly sending the music out of the local DAC — the wrong
 > room, with no explanation. Wake the speaker up, or pick another output.
 
 > **Your box's own renderer.** Audiogravi<sup>ty</sup> advertises itself on the network (via
@@ -319,14 +327,16 @@ outputs again.
 
 ### Use as output
 
-<img src="images/ios-hqplayer-output.webp" alt="The HQPlayer card: HQPlayer Desktop and its version, its output mode and rate, connected, with the Use as output switch turned on and its volume at -6.0 dB with a slider" width="360">
+<img src="images/ios-hqplayer-output.webp" alt="The HQPlayer card: HQPlayer Desktop and its version, its address, its output mode and rate, the Use as output switch turned on, its volume at -6.0 dB with a slider, and the DSP button" width="360">
 
 With the switch on, playing an album routes it to HQPlayer, which processes it and
 sends it back to your DAC through the NAA. The player badges the track with where the
 music actually comes from — **Library** — and the signal path shows the full chain, with
 HQPlayer under the name it gives itself: *Library → HQPlayer Desktop*, then the network's
 icon — the music crosses your network to reach the box —, then *HQPlayer NAA → your DAC*.
-HQPlayer is a **processor** in that chain, not the source of the music.
+HQPlayer is a **processor** in that chain, not the source of the music. While the music
+goes through it, its card says **Playing** or **Paused**; it says **Unreachable** when the
+box cannot reach HQPlayer.
 
 The setting lives **on the box, not in your browser**: turn it on from your phone and
 your laptop shows it on too. Turning it off releases the sound card so local playback
@@ -487,7 +497,7 @@ stops for a moment.
 are set on its web page. The quickest way there: open **Manage**, at the top right of
 **Library → Sources**, and under **HQPlayer** click **WEB UI** — it opens in a new tab. The
 button is there whenever HQPlayer Embedded runs on your box, even while its card in
-**Outputs** says it is offline, which is when you are most likely to need it. Otherwise, type
+**Outputs** says it is **Unreachable**, which is when you are most likely to need it. Otherwise, type
 `http://<your box>:8088` in your browser — your box's address followed by `:8088`.
 
 Sign in as **`hqplayer`** with the password noted at the install. You can change it there
@@ -533,7 +543,7 @@ comes back when it stops: **Forget** there drops that one. The formats HQPlayer 
 decode are converted here too — see
 [What can and cannot go through HQPlayer](#what-can-and-cannot-go-through-hqplayer).
 
-<img src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Connected, Use as output on and locked, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360">
+<img src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Use as output on and locked, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360">
 
 **If something did not go through.** When HQPlayer Embedded is installed but a step after
 that could not be done, the result says **Install Incomplete** and what is left to do. If
@@ -597,7 +607,9 @@ zone by zone: where it does not allow it, the bar follows the track but cannot b
 
 The box can act as an **AirPlay receiver** (shairport-sync) — stream to it from an
 iPhone, iPad or Mac, and it plays through the same output chain, with the same
-now-playing readout.
+now-playing readout. In **Library → Sources**, it is **AirPlay**, under **Received by the
+box**: when it says **Off**, a tap opens the **Services** tab on it, where **START**
+switches it on (see [5. Library & streaming](05-library-streaming.md#received-by-the-box)).
 
 To move within a track, use the iPhone, iPad or Mac that is sending it: AirPlay does
 not let the box do it, so the progress bar follows the track but cannot be dragged.

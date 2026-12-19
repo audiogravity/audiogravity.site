@@ -35,6 +35,17 @@ that says **Sign in**, and takes you there; leave Manage in the middle of signin
 sign-in goes on. Manage and **Outputs** read again what they show each time you come back to
 them. On Starter, Manage shows the same padlocks as the tabs.
 
+**What plays, and where, at a glance.** At the top of **Sources** and **Outputs**, a line names
+where the music comes from and where it goes — *Qobuz → your DAC*, HQPlayer in between when the
+music goes through it —, says **Playing** or **Paused** with the format, and opens the
+full-screen player at a tap. When nothing plays, it shows, greyed, the source you selected and
+the output it would play to. The music your box receives — AirPlay, UPnP Bridge — now sits at
+the bottom of **Sources**, under **Received by the box**; one that is off takes you to its tile
+in the **Services** tab, where **START** switches it on. And the Library says less: a word only
+when something happens — **Playing**, in green, or **Paused** — or when something stands in the
+way — **Unreachable**, **No output**, **NAA offline**, in orange —, and nothing at rest, where a
+frame or a check mark shows what you chose. Your streaming accounts say **Signed in**.
+
 **Play to your Google Cast speakers.** A Google Nest speaker, an amplifier or a speaker
 *Chromecast built-in*, a Chromecast plugged into an amplifier: in **Library › Manage**, under
 **Network speakers**, **Scan Cast speakers** finds them by the names you gave them in the Google Home

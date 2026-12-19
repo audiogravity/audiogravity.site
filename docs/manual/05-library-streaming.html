@@ -114,16 +114,19 @@ output, and the music flows at full resolution.</p>
 <h2 id="how-the-library-tab-is-organised">How the Library tab is organised</h2>
 <p>The Library tab holds several views, one per tab of its bar:</p>
 <ul>
-<li><strong>Browse</strong> — albums for the active source, with infinite scroll.</li>
+<li><strong>Browse</strong> — albums for the source you selected, with infinite scroll.</li>
 <li><strong>Search</strong> — full-text across artists, albums and tracks. Tapping an <strong>artist</strong>
 opens that artist's albums — across your local library and, with Pro, Qobuz, Tidal
 and HIGHRESAUDIO — with a back control to return to your results.</li>
 <li><strong>Queue</strong> — what's playing and coming up.</li>
-<li><strong>Sources</strong> — pick the active source (local, streaming, Roon, UPnP server);
-on Starter, those that come with Pro carry a padlock. A streaming service you have not
-signed in to says <strong>Sign in</strong>: tap it to sign in (see <a href="#manage">Manage</a> below). Signing in
-or out of a service updates this list straight away. Outputs never appear here: a
-network speaker and HQPlayer are destinations, not places to browse.</li>
+<li><strong>Sources</strong> — pick the source to listen to (local, streaming, Roon, UPnP server): it
+moves to the top, under <strong>Selected source</strong>, and says <strong>Playing</strong> or <strong>Paused</strong> while it
+plays. On Starter, those that come with Pro carry a padlock. A streaming service you have
+not signed in to says <strong>Sign in</strong>: tap it to sign in (see <a href="#manage">Manage</a> below). Signing
+in or out of a service updates this list straight away. Outputs never appear here: a
+network speaker and HQPlayer are destinations, not places to browse. At the bottom,
+<strong>Received by the box</strong> holds what other devices send to the box (see
+<a href="#received-by-the-box">below</a>).</li>
 <li><strong>Outputs</strong> — where the audio goes: the box's outputs, HQPlayer and the network
 speakers, or Roon's zones when Roon is the source (see
 <a href="06-outputs-engines#the-output-selector">6. Outputs &amp; engines</a>).</li>
@@ -132,7 +135,20 @@ below).</li>
 <li><strong>Stats</strong> — what the box has played: time listened and when, sources, sound quality,
 most played (see <a href="#listening-history">Listening history</a> below).</li>
 </ul>
-<img src="images/ios-sources.webp" alt="The Sources view: the active source at the top, then the other sources, the AirPlay and UPnP inputs, and the UPnP servers the box knows" width="360">
+<img src="images/ios-sources.webp" alt="The Sources view: the line Qobuz to Heed Abacus, playing, in FLAC 24-bit / 96 kHz; Qobuz selected and playing; the other sources; the UPnP server the box knows; and, received by the box, AirPlay and the UPnP Bridge, both off" width="360">
+<h3 id="what-plays-and-where">What plays, and where</h3>
+<p><strong>Sources</strong> and <strong>Outputs</strong> both open on a line that says what you are listening to and
+where it goes — <em>Qobuz → Heed Abacus</em> —, with <strong>HQPlayer</strong> between the two when it
+processes the music. Under it: <strong>Playing</strong> or <strong>Paused</strong>, then the format of the track.</p>
+<p>When nothing plays, the line names the source you selected and the output, greyed, with
+<strong>Stopped</strong>. It says <strong>Unreachable</strong> when the output does not answer.</p>
+<p>Tap the line to open the full-screen player.</p>
+<h3 id="received-by-the-box">Received by the box</h3>
+<p>At the bottom of <strong>Sources</strong>, <strong>AirPlay</strong> and the <strong>UPnP Bridge</strong> are the music other
+devices send to the box: an iPhone playing to it over AirPlay, an app that casts to it.
+Each says <strong>Playing</strong> or <strong>Paused</strong> while a device sends it music — a tap then opens the
+full-screen player — and <strong>Off</strong> while it is switched off: tap it to open the <strong>Services</strong>
+tab on it, where <strong>START</strong> switches it on.</p>
 <h2 id="manage">Manage</h2>
 <p><strong>Manage</strong>, at the right end of the bar in <strong>Sources</strong> and in <strong>Outputs</strong>, holds what you
 set once and seldom touch again — so that <strong>Sources</strong> and <strong>Outputs</strong> only ask you what to
@@ -150,7 +166,7 @@ knows, and the search for new ones (see
 </ul>
 <p>The arrow at its top left takes you back to the tab you opened it from. On Starter, the
 streaming accounts, the media servers and HQPlayer carry a padlock here too.</p>
-<img loading="lazy" src="images/ios-manage.webp" alt="Manage: the streaming accounts — Qobuz, Tidal and HIGHRESAUDIO, each connected, with Disconnect — then the UPnP server the box knows, and the address field and Scan button that look for more" width="360">
+<img loading="lazy" src="images/ios-manage.webp" alt="Manage: the streaming accounts — Qobuz, Tidal and HIGHRESAUDIO, each signed in, with Disconnect — then the UPnP server the box knows, and the address field and Scan button that look for more" width="360">
 <h2 id="your-local-library">Your local library</h2>
 <p>Files on your NAS or USB drive (served by MPD) appear as a browsable, searchable
 source — album view with infinite scroll, full-text search, queue management. You can
@@ -210,10 +226,10 @@ All three deliver audio at its native resolution. Each requires <strong>your own
 subscription</strong> — Audiogravi<sup>ty</sup> provides no access itself.</p>
 <p>Sign in to them in <strong>Manage</strong>, under <strong>Streaming accounts</strong> — or tap a service that says
 <strong>Sign in</strong> in <strong>Sources</strong>, which opens its card there. The session is then kept alive and
-refreshed for you. Each card shows its connection state, and <strong>Disconnect</strong>.</p>
+refreshed for you. Each card says <strong>Signed in</strong> once you are, with <strong>Disconnect</strong>.</p>
 <h3 id="qobuz">Qobuz</h3>
-<p>Tap <strong>Connect</strong> — an <strong>OAuth2</strong> login opens; sign in and Qobuz redirects back
-automatically, and the card switches to <strong>Connected</strong>. Hi-Res up to 24-bit / 192 kHz,
+<p>Tap <strong>Sign in</strong> — an <strong>OAuth2</strong> login opens; sign in there and Qobuz redirects back
+automatically, and the card says <strong>Signed in</strong>. Hi-Res up to 24-bit / 192 kHz,
 plus full search.</p>
 <h4 id="browsing-qobuz">Browsing Qobuz</h4>
 <p>The bar carries these shelves — <strong>Favorites</strong>, <strong>Purchases</strong>, <strong>Shelves</strong>,
@@ -247,7 +263,7 @@ genre, and the heading above the albums says where you are.</p>
 form to narrow a Qobuz search by genre, format or release type.</p>
 </blockquote>
 <h3 id="tidal">Tidal</h3>
-<p>Tidal uses the <strong>PKCE</strong> flow: tap <strong>Connect</strong>, sign in, and Tidal lands on a fixed
+<p>Tidal uses the <strong>PKCE</strong> flow: tap <strong>Sign in</strong>, sign in on Tidal's page, and Tidal lands on a fixed
 redirect page (<code>tidal.com/android/login/auth?code=…</code>) that a web app can't intercept —
 so <strong>copy that full URL</strong> from the address bar and paste it back into the Tidal card:
 the sign-in completes on its own. In Chrome or Edge on a computer, on the box's <code>https</code>
@@ -273,8 +289,8 @@ strip drills in place the way the genres do, or sections of content, which open 
 strip of their own.</p>
 <p>Unlike Qobuz and HIGHRESAUDIO, Tidal has no <strong>Purchases</strong> shelf.</p>
 <h3 id="highresaudio">HIGHRESAUDIO</h3>
-<p>Simpler still — enter your account <strong>email and password</strong> directly in the card: no
-redirect, no copy-paste. FLAC at each album's own resolution, as HIGHRESAUDIO sends it. Your
+<p>Simpler still — enter your account <strong>email and password</strong> directly in the card and tap
+<strong>Sign in</strong>: no redirect, no copy-paste. FLAC at each album's own resolution, as HIGHRESAUDIO sends it. Your
 password is stored encrypted on the device.</p>
 <blockquote>
 <p><strong>One device per HRA account.</strong> HIGHRESAUDIO allows a single active device — connecting

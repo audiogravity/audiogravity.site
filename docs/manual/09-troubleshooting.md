@@ -315,7 +315,7 @@ The new albums appear once the icon stops turning.
   in the queue. When none of the tracks could be had, playback does not start and a
   message says so. If that happens with every track, open **Manage**, at the top right of
   **Library → Sources**: the service may need you to sign in again, or be out of reach.
-- Confirm the service is **Connected** in **Manage**, and **read the line under
+- Confirm the service is **Signed in** in **Manage**, and **read the line under
   the account name** — it states what the service will actually play, which is not the
   quality Audiogravi<sup>ty</sup> asks for (see
   [5. Library & streaming](05-library-streaming.md#when-a-subscription-ends)).

@@ -9,16 +9,19 @@ output, and the music flows at full resolution.
 
 The Library tab holds several views, one per tab of its bar:
 
-- **Browse** — albums for the active source, with infinite scroll.
+- **Browse** — albums for the source you selected, with infinite scroll.
 - **Search** — full-text across artists, albums and tracks. Tapping an **artist**
   opens that artist's albums — across your local library and, with Pro, Qobuz, Tidal
   and HIGHRESAUDIO — with a back control to return to your results.
 - **Queue** — what's playing and coming up.
-- **Sources** — pick the active source (local, streaming, Roon, UPnP server);
-  on Starter, those that come with Pro carry a padlock. A streaming service you have not
-  signed in to says **Sign in**: tap it to sign in (see [Manage](#manage) below). Signing in
-  or out of a service updates this list straight away. Outputs never appear here: a
-  network speaker and HQPlayer are destinations, not places to browse.
+- **Sources** — pick the source to listen to (local, streaming, Roon, UPnP server): it
+  moves to the top, under **Selected source**, and says **Playing** or **Paused** while it
+  plays. On Starter, those that come with Pro carry a padlock. A streaming service you have
+  not signed in to says **Sign in**: tap it to sign in (see [Manage](#manage) below). Signing
+  in or out of a service updates this list straight away. Outputs never appear here: a
+  network speaker and HQPlayer are destinations, not places to browse. At the bottom,
+  **Received by the box** holds what other devices send to the box (see
+  [below](#received-by-the-box)).
 - **Outputs** — where the audio goes: the box's outputs, HQPlayer and the network
   speakers, or Roon's zones when Roon is the source (see
   [6. Outputs & engines](06-outputs-engines.md#the-output-selector)).
@@ -27,7 +30,26 @@ The Library tab holds several views, one per tab of its bar:
 - **Stats** — what the box has played: time listened and when, sources, sound quality,
   most played (see [Listening history](#listening-history) below).
 
-<img src="images/ios-sources.webp" alt="The Sources view: the active source at the top, then the other sources, the AirPlay and UPnP inputs, and the UPnP servers the box knows" width="360">
+<img src="images/ios-sources.webp" alt="The Sources view: the line Qobuz to Heed Abacus, playing, in FLAC 24-bit / 96 kHz; Qobuz selected and playing; the other sources; the UPnP server the box knows; and, received by the box, AirPlay and the UPnP Bridge, both off" width="360">
+
+### What plays, and where
+
+**Sources** and **Outputs** both open on a line that says what you are listening to and
+where it goes — *Qobuz → Heed Abacus* —, with **HQPlayer** between the two when it
+processes the music. Under it: **Playing** or **Paused**, then the format of the track.
+
+When nothing plays, the line names the source you selected and the output, greyed, with
+**Stopped**. It says **Unreachable** when the output does not answer.
+
+Tap the line to open the full-screen player.
+
+### Received by the box
+
+At the bottom of **Sources**, **AirPlay** and the **UPnP Bridge** are the music other
+devices send to the box: an iPhone playing to it over AirPlay, an app that casts to it.
+Each says **Playing** or **Paused** while a device sends it music — a tap then opens the
+full-screen player — and **Off** while it is switched off: tap it to open the **Services**
+tab on it, where **START** switches it on.
 
 ## Manage
 
@@ -48,7 +70,7 @@ listen to, and where. From top to bottom:
 The arrow at its top left takes you back to the tab you opened it from. On Starter, the
 streaming accounts, the media servers and HQPlayer carry a padlock here too.
 
-<img src="images/ios-manage.webp" alt="Manage: the streaming accounts — Qobuz, Tidal and HIGHRESAUDIO, each connected, with Disconnect — then the UPnP server the box knows, and the address field and Scan button that look for more" width="360">
+<img src="images/ios-manage.webp" alt="Manage: the streaming accounts — Qobuz, Tidal and HIGHRESAUDIO, each signed in, with Disconnect — then the UPnP server the box knows, and the address field and Scan button that look for more" width="360">
 
 ## Your local library
 
@@ -122,12 +144,12 @@ subscription** — Audiogravi<sup>ty</sup> provides no access itself.
 
 Sign in to them in **Manage**, under **Streaming accounts** — or tap a service that says
 **Sign in** in **Sources**, which opens its card there. The session is then kept alive and
-refreshed for you. Each card shows its connection state, and **Disconnect**.
+refreshed for you. Each card says **Signed in** once you are, with **Disconnect**.
 
 ### Qobuz
 
-Tap **Connect** — an **OAuth2** login opens; sign in and Qobuz redirects back
-automatically, and the card switches to **Connected**. Hi-Res up to 24-bit / 192 kHz,
+Tap **Sign in** — an **OAuth2** login opens; sign in there and Qobuz redirects back
+automatically, and the card says **Signed in**. Hi-Res up to 24-bit / 192 kHz,
 plus full search.
 
 #### Browsing Qobuz
@@ -169,7 +191,7 @@ genre, and the heading above the albums says where you are.
 
 ### Tidal
 
-Tidal uses the **PKCE** flow: tap **Connect**, sign in, and Tidal lands on a fixed
+Tidal uses the **PKCE** flow: tap **Sign in**, sign in on Tidal's page, and Tidal lands on a fixed
 redirect page (`tidal.com/android/login/auth?code=…`) that a web app can't intercept —
 so **copy that full URL** from the address bar and paste it back into the Tidal card:
 the sign-in completes on its own. In Chrome or Edge on a computer, on the box's `https`
@@ -205,8 +227,8 @@ Unlike Qobuz and HIGHRESAUDIO, Tidal has no **Purchases** shelf.
 
 ### HIGHRESAUDIO
 
-Simpler still — enter your account **email and password** directly in the card: no
-redirect, no copy-paste. FLAC at each album's own resolution, as HIGHRESAUDIO sends it. Your
+Simpler still — enter your account **email and password** directly in the card and tap
+**Sign in**: no redirect, no copy-paste. FLAC at each album's own resolution, as HIGHRESAUDIO sends it. Your
 password is stored encrypted on the device.
 
 > **One device per HRA account.** HIGHRESAUDIO allows a single active device — connecting

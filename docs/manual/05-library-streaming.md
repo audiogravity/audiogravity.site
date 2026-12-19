@@ -15,9 +15,10 @@ The Library tab holds several views, one per tab of its bar:
   and HIGHRESAUDIO — with a back control to return to your results.
 - **Queue** — what's playing and coming up.
 - **Sources** — pick the active source (local, streaming, Roon, UPnP server);
-  on Starter, those that come with Pro carry a padlock. Connecting or disconnecting a
-  service updates this list straight away. Outputs never appear here: a network speaker
-  and HQPlayer are destinations, not places to browse.
+  on Starter, those that come with Pro carry a padlock. A streaming service you have not
+  signed in to says **Sign in**: tap it to sign in (see [Manage](#manage) below). Signing in
+  or out of a service updates this list straight away. Outputs never appear here: a
+  network speaker and HQPlayer are destinations, not places to browse.
 - **Outputs** — where the audio goes: the box's outputs, HQPlayer and the network
   speakers, or Roon's zones when Roon is the source (see
   [6. Outputs & engines](06-outputs-engines.md#the-output-selector)).
@@ -26,7 +27,28 @@ The Library tab holds several views, one per tab of its bar:
 - **Stats** — what the box has played: time listened and when, sources, sound quality,
   most played (see [Listening history](#listening-history) below).
 
-<img src="images/ios-sources.webp" alt="The Sources view: the active source at the top, then the other sources, the AirPlay and UPnP inputs, and the discovered UPnP servers" width="360">
+<img src="images/ios-sources.webp" alt="The Sources view: the active source at the top, then the other sources, the AirPlay and UPnP inputs, and the UPnP servers the box knows" width="360">
+
+## Manage
+
+**Manage**, at the right end of the bar in **Sources** and in **Outputs**, holds what you
+set once and seldom touch again — so that **Sources** and **Outputs** only ask you what to
+listen to, and where. From top to bottom:
+
+- **Streaming accounts** — signing in to Qobuz, Tidal and HIGHRESAUDIO, and out of them (see
+  [Streaming services](#streaming-services) below).
+- **UPnP servers** — the media servers the box knows, and the search for new ones (see
+  [UPnP / DLNA media servers](#upnp--dlna-media-servers) below).
+- **HQPlayer** — which HQPlayer the box uses (see
+  [6. Outputs & engines](06-outputs-engines.md#hqplayer)).
+- **Network speakers** — the UPnP renderers, Google Cast and AirPlay speakers the box
+  knows, and the search for new ones (see
+  [6. Outputs & engines](06-outputs-engines.md#google-cast-speakers)).
+
+The arrow at its top left takes you back to the tab you opened it from. On Starter, the
+streaming accounts, the media servers and HQPlayer carry a padlock here too.
+
+<img src="images/ios-manage.webp" alt="Manage: the streaming accounts — Qobuz, Tidal and HIGHRESAUDIO, each connected, with Disconnect — then the UPnP server the box knows, and the address field and Scan button that look for more" width="360">
 
 ## Your local library
 
@@ -53,10 +75,19 @@ leaves your library as it is and says so: switch the NAS on, then press **Refres
 ## UPnP / DLNA media servers
 
 Media servers come with **Pro**.
-In **Sources**, Audiogravi<sup>ty</sup> lists the UPnP media servers it already knows and lets
-you run a **manual scan** to discover more (e.g. **MinimServer**); found servers are
-saved automatically, and a **left-swipe** removes a saved server you no longer use, once
-you confirm.
+**Sources** lists the media servers the box knows, under **UPnP servers**: tap one to browse
+it. To add one — **MinimServer**, for instance:
+
+1. Open **Manage**. Under **UPnP servers**, tap **Scan**.
+2. The servers the scan finds are listed above the button, and the box remembers them.
+
+A scan only finds servers on the same network as the box. For one on another network
+segment or another VLAN, type its address in the field beside **Scan** before tapping it —
+for MinimServer, its full device address, which the note under the field spells out. If a
+server still does not appear, see
+[9. Troubleshooting](09-troubleshooting.md#a-upnp-renderer-or-media-server-isnt-discovered).
+
+In **Manage**, a **left-swipe** on a server removes it, once you confirm.
 
 Browse any server's tree, with each entry's titles and cover art:
 
@@ -76,10 +107,6 @@ Browse any server's tree, with each entry's titles and cover art:
 An album or a playlist of more than 5,000 tracks does not play, whole or from one of its
 tracks: the message says how many it holds. A track's **+** still adds it alone.
 
-> **A scan only finds servers on the same network as the box.** A media server on
-> another network segment or another VLAN will not appear, however healthy it is — see
-> [9. Troubleshooting](09-troubleshooting.md#a-upnp-renderer-or-media-server-isnt-discovered).
-
 ## Roon
 
 Roon comes with **Pro**.
@@ -93,9 +120,9 @@ their tracks left in the queue no longer play, and **Queue** shows them with a p
 All three deliver audio at its native resolution. Each requires **your own active
 subscription** — Audiogravi<sup>ty</sup> provides no access itself.
 
-Connect them from **Library → Sources**: open the service's card, sign in, and the
-session is kept alive and refreshed for you. Each card shows its connection state and
-a disconnect action.
+Sign in to them in **Manage**, under **Streaming accounts** — or tap a service that says
+**Sign in** in **Sources**, which opens its card there. The session is then kept alive and
+refreshed for you. Each card shows its connection state, and **Disconnect**.
 
 ### Qobuz
 
@@ -207,7 +234,7 @@ subscription is running.
 That last point has a consequence worth knowing: an account that only ever bought
 albums, with no subscription at all, signs in perfectly well and is offered the Vault
 **alone** — the shop, the favourites, the genres and the playlists all need a
-subscription. The sources card says as much next to the account name.
+subscription. Its card in **Manage** says as much next to the account name.
 
 **Genres** is HIGHRESAUDIO's second way of arranging the same catalogue. Pick a genre
 and the strip becomes that genre plus its own subdivisions, with **All** standing for
@@ -347,7 +374,7 @@ Qobuz and Tidal simply serve a **thirty-second excerpt** of each track — at an
 setting, so nothing about the setting explains it. Audiogravi<sup>ty</sup> cannot tell
 that from a very short song either.
 
-So the sources card says it, under the account name: **`No subscription · 30-second
+So its card in **Manage** says it, under the account name: **`No subscription · 30-second
 previews`** for Qobuz and Tidal, **`purchases only, no subscription`** for
 HIGHRESAUDIO. It is read again from the service from time to time rather than
 remembered from the day you signed in — the line is still right the day the plan

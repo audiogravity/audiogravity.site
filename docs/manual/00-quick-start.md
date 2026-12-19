@@ -42,8 +42,8 @@ generated configs are minimal, and MPD's is **bit-perfect** with the volume at 1
 ## 5. Connect your music
 
 - **Local library** — already there: whatever you picked in step 4.
-- **Qobuz, Tidal, HIGHRESAUDIO** (Pro) — **Library → Sources**, sign in to each service
-  with your own subscription *(walkthroughs:
+- **Qobuz, Tidal, HIGHRESAUDIO** (Pro) — in **Library → Sources**, tap **Manage** and sign
+  in to each service with your own subscription *(walkthroughs:
   [5. Library & streaming](05-library-streaming.md))*.
 - **Internet radio** — works out of the box, starter stations included.
 

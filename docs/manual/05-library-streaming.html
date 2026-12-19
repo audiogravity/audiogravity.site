@@ -75,6 +75,7 @@
             <a class="man-nav-item active" href="05-library-streaming" aria-current="page"><span class="man-nav-n">05</span><span>Library & streaming</span></a>
             <ul class="man-outline">
                 <li><a href="#how-the-library-tab-is-organised">How the Library tab is organised</a></li>
+                <li><a href="#manage">Manage</a></li>
                 <li><a href="#your-local-library">Your local library</a></li>
                 <li><a href="#upnp--dlna-media-servers">UPnP / DLNA media servers</a></li>
                 <li><a href="#roon">Roon</a></li>
@@ -94,9 +95,10 @@
             <article class="man-md">
 <h1>5. Library &amp; streaming</h1>
 <details class="man-outline-menu">
-<summary><span>On this page</span><span class="man-menu-count">7</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<summary><span>On this page</span><span class="man-menu-count">8</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <ul class="man-outline">
     <li><a href="#how-the-library-tab-is-organised">How the Library tab is organised</a></li>
+    <li><a href="#manage">Manage</a></li>
     <li><a href="#your-local-library">Your local library</a></li>
     <li><a href="#upnp--dlna-media-servers">UPnP / DLNA media servers</a></li>
     <li><a href="#roon">Roon</a></li>
@@ -118,9 +120,10 @@ opens that artist's albums — across your local library and, with Pro, Qobuz, T
 and HIGHRESAUDIO — with a back control to return to your results.</li>
 <li><strong>Queue</strong> — what's playing and coming up.</li>
 <li><strong>Sources</strong> — pick the active source (local, streaming, Roon, UPnP server);
-on Starter, those that come with Pro carry a padlock. Connecting or disconnecting a
-service updates this list straight away. Outputs never appear here: a network speaker
-and HQPlayer are destinations, not places to browse.</li>
+on Starter, those that come with Pro carry a padlock. A streaming service you have not
+signed in to says <strong>Sign in</strong>: tap it to sign in (see <a href="#manage">Manage</a> below). Signing in
+or out of a service updates this list straight away. Outputs never appear here: a
+network speaker and HQPlayer are destinations, not places to browse.</li>
 <li><strong>Outputs</strong> — where the audio goes: the box's outputs, HQPlayer and the network
 speakers, or Roon's zones when Roon is the source (see
 <a href="06-outputs-engines#the-output-selector">6. Outputs &amp; engines</a>).</li>
@@ -129,7 +132,25 @@ below).</li>
 <li><strong>Stats</strong> — what the box has played: time listened and when, sources, sound quality,
 most played (see <a href="#listening-history">Listening history</a> below).</li>
 </ul>
-<img src="images/ios-sources.webp" alt="The Sources view: the active source at the top, then the other sources, the AirPlay and UPnP inputs, and the discovered UPnP servers" width="360">
+<img src="images/ios-sources.webp" alt="The Sources view: the active source at the top, then the other sources, the AirPlay and UPnP inputs, and the UPnP servers the box knows" width="360">
+<h2 id="manage">Manage</h2>
+<p><strong>Manage</strong>, at the right end of the bar in <strong>Sources</strong> and in <strong>Outputs</strong>, holds what you
+set once and seldom touch again — so that <strong>Sources</strong> and <strong>Outputs</strong> only ask you what to
+listen to, and where. From top to bottom:</p>
+<ul>
+<li><strong>Streaming accounts</strong> — signing in to Qobuz, Tidal and HIGHRESAUDIO, and out of them (see
+<a href="#streaming-services">Streaming services</a> below).</li>
+<li><strong>UPnP servers</strong> — the media servers the box knows, and the search for new ones (see
+<a href="#upnp--dlna-media-servers">UPnP / DLNA media servers</a> below).</li>
+<li><strong>HQPlayer</strong> — which HQPlayer the box uses (see
+<a href="06-outputs-engines#hqplayer">6. Outputs &amp; engines</a>).</li>
+<li><strong>Network speakers</strong> — the UPnP renderers, Google Cast and AirPlay speakers the box
+knows, and the search for new ones (see
+<a href="06-outputs-engines#google-cast-speakers">6. Outputs &amp; engines</a>).</li>
+</ul>
+<p>The arrow at its top left takes you back to the tab you opened it from. On Starter, the
+streaming accounts, the media servers and HQPlayer carry a padlock here too.</p>
+<img loading="lazy" src="images/ios-manage.webp" alt="Manage: the streaming accounts — Qobuz, Tidal and HIGHRESAUDIO, each connected, with Disconnect — then the UPnP server the box knows, and the address field and Scan button that look for more" width="360">
 <h2 id="your-local-library">Your local library</h2>
 <p>Files on your NAS or USB drive (served by MPD) appear as a browsable, searchable
 source — album view with infinite scroll, full-text search, queue management. You can
@@ -150,10 +171,18 @@ copied into your music folder.</li>
 leaves your library as it is and says so: switch the NAS on, then press <strong>Refresh</strong> again.</p>
 <h2 id="upnp--dlna-media-servers">UPnP / DLNA media servers</h2>
 <p>Media servers come with <strong>Pro</strong>.
-In <strong>Sources</strong>, Audiogravi<sup>ty</sup> lists the UPnP media servers it already knows and lets
-you run a <strong>manual scan</strong> to discover more (e.g. <strong>MinimServer</strong>); found servers are
-saved automatically, and a <strong>left-swipe</strong> removes a saved server you no longer use, once
-you confirm.</p>
+<strong>Sources</strong> lists the media servers the box knows, under <strong>UPnP servers</strong>: tap one to browse
+it. To add one — <strong>MinimServer</strong>, for instance:</p>
+<ol>
+<li>Open <strong>Manage</strong>. Under <strong>UPnP servers</strong>, tap <strong>Scan</strong>.</li>
+<li>The servers the scan finds are listed above the button, and the box remembers them.</li>
+</ol>
+<p>A scan only finds servers on the same network as the box. For one on another network
+segment or another VLAN, type its address in the field beside <strong>Scan</strong> before tapping it —
+for MinimServer, its full device address, which the note under the field spells out. If a
+server still does not appear, see
+<a href="09-troubleshooting#a-upnp-renderer-or-media-server-isnt-discovered">9. Troubleshooting</a>.</p>
+<p>In <strong>Manage</strong>, a <strong>left-swipe</strong> on a server removes it, once you confirm.</p>
 <p>Browse any server's tree, with each entry's titles and cover art:</p>
 <ul>
 <li>An <strong>album</strong> or a <strong>playlist</strong> of the server carries <strong>Play</strong> and <strong>+</strong> at the end of its
@@ -170,11 +199,6 @@ lists the next ones.</li>
 <img loading="lazy" src="images/ios-media-server.webp" alt="A media server's albums: MinimServer's 474 albums, each row with its cover, title and artist, and the Play and + buttons that play or queue it whole" width="360">
 <p>An album or a playlist of more than 5,000 tracks does not play, whole or from one of its
 tracks: the message says how many it holds. A track's <strong>+</strong> still adds it alone.</p>
-<blockquote>
-<p><strong>A scan only finds servers on the same network as the box.</strong> A media server on
-another network segment or another VLAN will not appear, however healthy it is — see
-<a href="09-troubleshooting#a-upnp-renderer-or-media-server-isnt-discovered">9. Troubleshooting</a>.</p>
-</blockquote>
 <h2 id="roon">Roon</h2>
 <p>Roon comes with <strong>Pro</strong>.
 Pick Roon in <strong>Sources</strong>, then the zone to play in under <strong>Outputs</strong>.
@@ -184,9 +208,9 @@ A dedicated Roon browser navigates the Roon library hierarchy.</p>
 their tracks left in the queue no longer play, and <strong>Queue</strong> shows them with a padlock.
 All three deliver audio at its native resolution. Each requires <strong>your own active
 subscription</strong> — Audiogravi<sup>ty</sup> provides no access itself.</p>
-<p>Connect them from <strong>Library → Sources</strong>: open the service's card, sign in, and the
-session is kept alive and refreshed for you. Each card shows its connection state and
-a disconnect action.</p>
+<p>Sign in to them in <strong>Manage</strong>, under <strong>Streaming accounts</strong> — or tap a service that says
+<strong>Sign in</strong> in <strong>Sources</strong>, which opens its card there. The session is then kept alive and
+refreshed for you. Each card shows its connection state, and <strong>Disconnect</strong>.</p>
 <h3 id="qobuz">Qobuz</h3>
 <p>Tap <strong>Connect</strong> — an <strong>OAuth2</strong> login opens; sign in and Qobuz redirects back
 automatically, and the card switches to <strong>Connected</strong>. Hi-Res up to 24-bit / 192 kHz,
@@ -272,7 +296,7 @@ subscription is running.</p>
 <p>That last point has a consequence worth knowing: an account that only ever bought
 albums, with no subscription at all, signs in perfectly well and is offered the Vault
 <strong>alone</strong> — the shop, the favourites, the genres and the playlists all need a
-subscription. The sources card says as much next to the account name.</p>
+subscription. Its card in <strong>Manage</strong> says as much next to the account name.</p>
 <p><strong>Genres</strong> is HIGHRESAUDIO's second way of arranging the same catalogue. Pick a genre
 and the strip becomes that genre plus its own subdivisions, with <strong>All</strong> standing for
 the whole genre. The heading above the albums says where you are — <em>Soundtrack ·
@@ -407,7 +431,7 @@ signing you in, the catalogue keeps browsing, and pressing play still produces s
 Qobuz and Tidal simply serve a <strong>thirty-second excerpt</strong> of each track — at any quality
 setting, so nothing about the setting explains it. Audiogravi<sup>ty</sup> cannot tell
 that from a very short song either.</p>
-<p>So the sources card says it, under the account name: <strong><code>No subscription · 30-second previews</code></strong> for Qobuz and Tidal, <strong><code>purchases only, no subscription</code></strong> for
+<p>So its card in <strong>Manage</strong> says it, under the account name: <strong><code>No subscription · 30-second previews</code></strong> for Qobuz and Tidal, <strong><code>purchases only, no subscription</code></strong> for
 HIGHRESAUDIO. It is read again from the service from time to time rather than
 remembered from the day you signed in — the line is still right the day the plan
 lapses.</p>

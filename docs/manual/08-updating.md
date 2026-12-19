@@ -97,7 +97,7 @@ sudo systemctl restart ag-core-server
 ```
 
 Service config files regenerate through the guided setup, and streaming-service logins
-are simply re-entered in **Library → Sources**. Your music itself lives on the NAS/USB
+are simply re-entered in the Library's **Manage**. Your music itself lives on the NAS/USB
 drive — it is never stored on the box.
 
 The licence file is left out on purpose: it only matches the installation it was

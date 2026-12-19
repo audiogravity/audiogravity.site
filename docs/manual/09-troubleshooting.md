@@ -71,8 +71,8 @@ answer is usually on screen:
 
 If nothing is displayed:
 
-- Check the **output selector** — is the right destination (Local DAC vs a network
-  renderer) selected?
+- Check the **output selector** (**Library → Outputs**) — is the right destination (Local
+  DAC vs a network renderer) selected?
 - In **Services**, confirm the relevant service (mpd, shairport-sync…) is **RUNNING**.
 - **Then open the support report rather than hunting.** Its *Audio stack* section
   prints, for each service, the output chosen for it in **Guided** next to the one that
@@ -666,7 +666,7 @@ again.
 
 A licence from Signalyst removes the limit. It is bought from Signalyst directly, and
 entered on HQPlayer Embedded's own web page — reachable from the HQPlayer card in
-**Library → Sources**, with **WEB UI**. That page keeps answering while the half
+**Library → Outputs**, with **WEB UI**. That page keeps answering while the half
 hour is up, so you can go there without restarting anything first.
 
 ## Locked out of HQPlayer Embedded's web page

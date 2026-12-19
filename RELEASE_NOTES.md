@@ -15,9 +15,20 @@ _Nothing yet._
 
 ### Outputs
 
+**Outputs, a tab of their own.** What you listen to and where you hear it no longer share one
+screen. **Library › Outputs**, next to **Sources**, gathers the box's outputs, HQPlayer and your
+network speakers — and **Switch**, under the full-screen player, takes you there. Each output of
+the box carries the name of the device it feeds — your DAC rather than *Optical* — and the one
+in use is marked even when nothing plays; pick it while a network speaker plays, and the music
+comes back to the box. **Disconnect**, on a network speaker, now returns to that output too,
+rather than to the box's first. With Roon as the source, the tab shows Roon's zones, or where
+Roon stands while it has none; with music the box receives, that receiver's outputs. And
+choosing an output now works whatever you picked in **Sources**: after a streaming service or a
+media server, it was refused.
+
 **Play to your Google Cast speakers.** A Google Nest speaker, an amplifier or a speaker
-*Chromecast built-in*, a Chromecast plugged into an amplifier: in **Library › Sources**, under
-**Audio Output**, **Scan Cast speakers** finds them by the names you gave them in the Google Home
+*Chromecast built-in*, a Chromecast plugged into an amplifier: in **Library › Outputs**, under
+**Network speakers**, **Scan Cast speakers** finds them by the names you gave them in the Google Home
 app, and a tap makes one the output. Play an album, a playlist or a station as usual: the
 speaker receives the whole list and plays it track after track, while Up next, the Queue and the
 transport follow it as they do a UPnP renderer, its own volume beside it. Your Apple Lossless
@@ -25,7 +36,7 @@ files reach it converted to FLAC, without any loss, and DSD is never sent to it.
 speaker plays at a time, Cast or UPnP. In Starter as in Pro.
 
 **Play to your AirPlay speakers.** A HomePod, an Apple TV, an amplifier or a speaker that
-supports AirPlay, even another Audiogravi<sup>ty</sup> box: under **Audio Output**, **Scan
+supports AirPlay, even another Audiogravi<sup>ty</sup> box: under **Network speakers**, **Scan
 AirPlay speakers** finds them, and a tap makes one the output. The box plays there itself, from
 any of its sources, and the sound arrives without loss — up to 24 bits on Apple's own speakers,
 CD quality on the others; DSD stays out. An Apple TV that asks for a code is paired once, from
@@ -34,7 +45,7 @@ next, the Queue and the transport work as they do with your other network speake
 an iPhone takes the speaker, a press on play takes it back. One network speaker plays at a
 time, UPnP, Cast or AirPlay. In Starter as in Pro.
 
-**No more false *offline*.** In **Audio Output**, every network speaker but the one you chose
+**No more false *offline*.** Among the network speakers, every one but the one you chose
 said *offline*, even while it played in the next room — the box follows only the speaker it
 plays to. It no longer says anything of the others.
 
@@ -45,7 +56,7 @@ pauses or goes on to the next track.
 
 **HQPlayer Embedded tells you when it has no output.** Freshly installed, HQPlayer Embedded
 plays nothing until you choose its output in the Config tab — and the music seemed to play
-all the same. Its card in **Library › Sources** now reads **No output** and tells you where
+all the same. Its card in **Library › Outputs** now reads **No output** and tells you where
 to choose one, and an album or a station started meanwhile is refused with the same advice.
 A station that will not start, for any reason, now says why.
 
@@ -68,7 +79,7 @@ the track — and a tap or a drag on it moves the track to that point, wherever 
 **Roon in the player: your box's zone, at once and through a pause.** The player now shows the
 Roon zone that plays on your box — recognised by the name Roon gives your converter, even once
 you have renamed the zone — and no longer another room's, which it could show because Roon
-listed it first. A zone in another room shows only if you pick it in **Library › Sources**, and
+listed it first. A zone in another room shows only if you pick it in **Library › Outputs**, and
 the player then names that room rather than your converter. A track started from Roon shows as
 soon as it plays — it could take up to 40 seconds —, and when your Roon Core comes up after the
 box, the box finds it as soon as Roon plays on it, where it could wait up to fifteen minutes,

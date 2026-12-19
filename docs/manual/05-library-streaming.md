@@ -14,12 +14,13 @@ The Library tab holds several views, one per tab of its bar:
   opens that artist's albums — across your local library and, with Pro, Qobuz, Tidal
   and HIGHRESAUDIO — with a back control to return to your results.
 - **Queue** — what's playing and coming up.
-- **Sources** — pick the active source (local, streaming, Roon zone, UPnP server);
+- **Sources** — pick the active source (local, streaming, Roon, UPnP server);
   on Starter, those that come with Pro carry a padlock. Connecting or disconnecting a
-  service updates this list straight away. Outputs
-  never appear here: a network speaker and HQPlayer are destinations, not places to
-  browse. The **Outputs** button at the top of this view opens the list of outputs,
-  where you pick where the audio goes (see [6. Outputs & engines](06-outputs-engines.md)).
+  service updates this list straight away. Outputs never appear here: a network speaker
+  and HQPlayer are destinations, not places to browse.
+- **Outputs** — where the audio goes: the box's outputs, HQPlayer and the network
+  speakers, or Roon's zones when Roon is the source (see
+  [6. Outputs & engines](06-outputs-engines.md#the-output-selector)).
 - **Radio** — internet radio, with tabs of its own (see [Internet radio](#internet-radio)
   below).
 - **Stats** — what the box has played: time listened and when, sources, sound quality,
@@ -82,7 +83,7 @@ tracks: the message says how many it holds. A track's **+** still adds it alone.
 ## Roon
 
 Roon comes with **Pro**.
-Connect a Roon source in **Sources**; it expands to show the available **zones**.
+Pick Roon in **Sources**, then the zone to play in under **Outputs**.
 A dedicated Roon browser navigates the Roon library hierarchy.
 
 ## Streaming services

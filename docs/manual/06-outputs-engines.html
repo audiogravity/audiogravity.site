@@ -117,16 +117,27 @@
 attached DAC, a network renderer across the room, or HQPlayer's DSP engine. The <strong>output
 selector</strong> switches between them in one tap.</p>
 <h2 id="the-output-selector">The output selector</h2>
-<p>The list of outputs opens from <strong>Library → Sources</strong>, with the <strong>Outputs</strong> button at the top
-of the view — or with <strong>Switch</strong>, on the output line of the fullscreen player. It lists every
-physical output the box exposes (USB, optical, HDMI…) alongside the network renderers
-Audiogravi<sup>ty</sup> has discovered, and switches the active output when you pick one.
-Streaming and HQPlayer connections are managed in <strong>Library → Sources</strong> itself.</p>
-<img src="images/ios-outputs.webp" alt="The output selector: the active USB DAC and the ready optical and HDMI outputs" width="360">
+<p>The outputs have a tab of their own in the Library: <strong>Outputs</strong>, next to <strong>Sources</strong> —
+<strong>Switch</strong>, on the output line of the fullscreen player, opens it too. It lists:</p>
+<ul>
+<li><strong>This box</strong> — the box's physical outputs (USB, optical, HDMI…), each named after the
+device it feeds, as your <a href="07-administration#audio-topology-signal-chain-map">audio topology</a>
+names it, with the connector underneath. The one in use is marked, even while nothing
+plays — none while a network speaker plays instead. Pick one to make it the active
+output: while a network speaker plays, that also brings the music back to the box.</li>
+<li><strong>HQPlayer</strong> — its card, with <strong>Use as output</strong> (see <a href="#hqplayer">HQPlayer</a>).</li>
+<li><strong>Network speakers</strong> — the UPnP renderers, Google Cast and AirPlay speakers
+Audiogravi<sup>ty</sup> has found (see below).</li>
+</ul>
+<p>With <strong>Roon</strong> as the source, the tab lists Roon's zones instead: tap the one to play in.
+With music the box receives as the source — from an iPhone over AirPlay, say — it lists
+the box's outputs only, for that receiver. Streaming services and media servers are
+connected in <strong>Library → Sources</strong>.</p>
+<img src="images/ios-outputs.webp" alt="The Outputs tab: under This box, the Heed Abacus on the optical output marked active, and the analog and HDMI outputs ready" width="360">
 <p>Switching is designed to be seamless. <strong>MPD's output flips gapless</strong> — no silence, and
 a cast already playing keeps going on the new output. <strong>AirPlay</strong> is the exception: its
-receiver has to restart to change output, so the panel warns you first that it will
-interrupt any AirPlay session in progress. And when a switch does not take, the panel
+receiver has to restart to change output, so the tab warns you first that it will
+interrupt any AirPlay session in progress. And when a switch does not take, the tab
 tells you instead of pretending it worked — it shows the reason and rolls back to the
 real state.</p>
 <h2 id="local-dac">Local DAC</h2>
@@ -251,15 +262,15 @@ tab.</p>
 speaker, an amplifier or a speaker <em>Chromecast built-in</em>, a Chromecast plugged into an
 amplifier.</p>
 <ol>
-<li>Open <strong>Library → Sources</strong>. Under <strong>Audio Output</strong>, tap <strong>Scan Cast speakers</strong>.</li>
+<li>Open <strong>Library → Outputs</strong>. Under <strong>Network speakers</strong>, tap <strong>Scan Cast speakers</strong>.</li>
 <li>The speakers found on your network appear below the button, by the name you gave them
 in the Google Home app. Tap one: it becomes the output.</li>
 <li>Play an album, a playlist or a station as usual: the music goes to that speaker.</li>
 </ol>
 <img loading="lazy" src="images/ios-cast-speakers.webp" alt="The Audio Output section: the box's DAC and a UPnP renderer, then the Google Cast speaker Salon selected and playing, with Disconnect, its volume and the Scan Cast speakers button" width="360">
 <ul>
-<li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the box's own output.
-Its <strong>volume</strong> is next to it: it is the speaker's own.</li>
+<li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the output marked under
+<strong>This box</strong>. Its <strong>volume</strong> is next to it: it is the speaker's own.</li>
 <li><strong>One network speaker at a time.</strong> Choosing a Cast speaker sets aside the UPnP renderer
 you were playing to, and the reverse.</li>
 <li>The speaker plays the <strong>whole list</strong> you send it, track after track. <strong>Up next</strong>, the
@@ -274,7 +285,7 @@ refused, with the reason.</li>
 <p>Audiogravi<sup>ty</sup> also plays to <strong>AirPlay</strong> speakers — a HomePod, an Apple TV, an
 amplifier or a speaker that supports AirPlay, another Audiogravi<sup>ty</sup> box.</p>
 <ol>
-<li>Open <strong>Library → Sources</strong>. Under <strong>Audio Output</strong>, tap <strong>Scan AirPlay speakers</strong>.</li>
+<li>Open <strong>Library → Outputs</strong>. Under <strong>Network speakers</strong>, tap <strong>Scan AirPlay speakers</strong>.</li>
 <li>The speakers found on your network appear below the button, by their name. Tap one: it
 becomes the output.</li>
 <li>Play an album, a playlist or a station as usual: the music goes to that speaker.</li>
@@ -293,8 +304,8 @@ for</em> window and tap <strong>Save</strong>: the box keeps it, and gives it ea
 <img loading="lazy" src="images/ios-airplay-pairing.webp" alt="The Pair with AD TV window: the field for the code shown on the TV, the note that the box keeps the pairing, Cancel and Pair" width="360">
 <p>Then:</p>
 <ul>
-<li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the box's own output.
-Its <strong>volume</strong> is next to it: the level the box plays at there, kept for the next time.
+<li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the output marked under
+<strong>This box</strong>. Its <strong>volume</strong> is next to it: the level the box plays at there, kept for the next time.
 A change made on the speaker itself does not show here. <strong>Password</strong> is there too for a
 speaker that asks for one, to give it again if you change it.</li>
 <li><strong>One network speaker at a time.</strong> Choosing an AirPlay speaker sets aside the UPnP
@@ -529,7 +540,7 @@ instead.</li>
 <img loading="lazy" src="images/ios-hqplayer-embedded-install.webp" alt="The install window of HQPlayer Embedded: the version to install, the 30-minute limit without a licence key, the password for its web page, and Signalyst's licence" width="360">
 <p><strong>Choosing its output.</strong> HQPlayer Embedded has no output after installation and plays
 nothing until you give it one. Until then, Audiogravi<sup>ty</sup> sends it nothing to play and
-tells you so when you start an album or a station, and its card in <strong>Library › Sources</strong> reads
+tells you so when you start an album or a station, and its card in <strong>Library › Outputs</strong> reads
 <strong>No output</strong>. Choose it in Audiogravi<sup>ty</sup>, as for any player on the box:</p>
 <ol>
 <li>Open <strong>Config</strong> and click <strong>EDIT CONFIG</strong> on the <strong>HQPlayer Embedded</strong> tile.</li>
@@ -542,8 +553,9 @@ other settings stay as they are, which is why there is no <em>Reset to default</
 HQPlayer Embedded is running, it restarts to take the new output, so whatever it is playing
 stops for a moment.</p>
 <p><strong>Its web page.</strong> HQPlayer's own settings, its filters, modulators and DSD rate among them,
-are set on its web page. The quickest way there: open the <strong>Library</strong>, go to <strong>Sources</strong>, and
-on the HQPlayer card click <strong>WEB UI</strong> — it opens in a new tab. The button is there
+are set on its web page. The quickest way there: open the <strong>Library</strong>, go to <strong>Outputs</strong>, and
+on the HQPlayer card click <strong>WEB UI</strong> — it opens in a new tab. With Roon, or music the box
+receives, as the source, the card is not there: pick another source first. The button is there
 whenever HQPlayer Embedded is the one running on your box, and it stays available even when
 the card says it is offline, which is when you are most likely to need it. Otherwise, type
 <code>http://&lt;your box&gt;:8088</code> in your browser — your box's address followed by <code>:8088</code>.</p>
@@ -579,7 +591,7 @@ decides which one plays. On a box without HQPlayer Embedded, both profiles show 
 <strong>UNAVAILABLE</strong> until you install it — or not at all on a box it cannot run on.</p>
 <p><strong>Playing music.</strong> While HQPlayer Embedded runs, Audiogravi<sup>ty</sup> plays through it:
 what you start from the <strong>Library</strong> goes to HQPlayer Embedded, and from it straight to your
-DAC. The HQPlayer card in <strong>Library → Sources</strong> shows <strong>This box</strong>, with <strong>Use as output</strong>
+DAC. The HQPlayer card in <strong>Library → Outputs</strong> shows <strong>This box</strong>, with <strong>Use as output</strong>
 on and locked for as long as it runs. An HQPlayer you had chosen on your network is kept:
 when HQPlayer Embedded stops, the card returns to it, with its own <strong>Use as output</strong>
 setting. The formats HQPlayer cannot decode are converted here too — see
@@ -616,10 +628,11 @@ stores it, and it reconnects on its own afterwards (no need to re-authorize on r
 </ol>
 <blockquote>
 <p>Until you click <strong>Enable</strong> in Roon (step 2), the connection stays unauthorized and Roon
-data won't appear. <strong>The Roon card in Library → Sources says where you are</strong>: whether
-Roon Bridge is running here, whether a Core is answering, whether the extension is still
-waiting for you — with the name to look for — or how many zones are connected. Once you
-have clicked Enable, <em>I have enabled it</em> on the card checks again straight away.</p>
+data won't appear. <strong>With Roon as the source, Library → Outputs says where you are</strong>, in
+place of the zones: whether Roon Bridge is running here, whether a Core is answering,
+whether the extension is still waiting for you — with the name to look for — or how many
+zones are connected. Once you have clicked Enable, <em>I have enabled it</em> checks again
+straight away.</p>
 </blockquote>
 <p><strong>If the Core cannot be found.</strong> On a network where the search cannot reach it — a Core on
 another segment, or a router that blocks the broadcast — name it in
@@ -629,7 +642,7 @@ another segment, or a router that blocks the broadcast — name it in
 <p>An address that answers is used straight away; one that does not is not a dead end, the
 search still runs.</p>
 <p><strong>Which zone the player shows.</strong> The zone on this box's converter. When the box has none,
-or has paused its own while the zone you picked under <strong>Library → Sources</strong> plays, the
+or has paused its own while the zone you picked under <strong>Library → Outputs</strong> plays, the
 player shows the zone you picked — even one in another room: it then names that room's
 device rather than your converter. A zone you have not picked is never shown, whatever its
 place in Roon's list.</p>

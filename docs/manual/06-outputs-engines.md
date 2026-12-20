@@ -156,7 +156,8 @@ server's own audio path.
 > **A speaker that does not answer stops the play.** If the renderer you selected is
 > asleep, off the network or still reconnecting — it then says **Unreachable** —,
 > Audiogravi<sup>ty</sup> refuses the play and says so, rather than quietly sending the music out of the local DAC — the wrong
-> room, with no explanation. Wake the speaker up, or pick another output.
+> room, with no explanation. Wake the speaker up, or pick another output. A renderer your
+> router has given a new address is found again on its own.
 
 > **Your box's own renderer.** Audiogravi<sup>ty</sup> advertises itself on the network (via
 > upmpdcli) so other apps can cast *to* it. **Scan renderers**, in **Manage**, finds it

@@ -72,7 +72,8 @@ its address on your network. Every speaker but the one you chose used to say *of
 while it played in the next room — the box follows only the speaker it plays to: it no longer
 says anything of their state. And a UPnP renderer the router has given a new address is found
 again — when you choose it, when the box starts with it as its output, and while it is the
-output: it no longer stays *Unreachable* until you choose it again.
+output: it no longer stays *Unreachable* until you choose it again, and a device that has taken
+its old address is no longer taken for it.
 
 **The Pipeline follows the music to your network speaker.** When a UPnP renderer or a Google
 Cast speaker plays, the Pipeline tab no longer stays blank: the chain ends with the speaker,

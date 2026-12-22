@@ -31,6 +31,9 @@ The documents kept at the repository's root are rendered on that shell too: the 
 (``RELEASES``). The footer linked them on GitHub as well, a code host's view of a file — for the
 terms a buyer agrees to among others; their pages put them on the site's own domain. Their
 Markdown stays at the root, where the release scripts write it (``LEGAL_DOCS``, ``RELEASE_DOCS``).
+Beside them in ``docs/releases``, the press page lists the press kits of ``press/``; no release
+script writes it, so its Markdown sits next to its page, where its links to the kits hold on
+GitHub as on the site.
 
 The chapter list comes from the manual's own README "Contents" list, the same single source of
 truth ``ag-manual-modal.js`` parses in the interface. Add a chapter there and it appears here.
@@ -171,6 +174,8 @@ DOCUMENT_SECTIONS = (LEGAL, RELEASES)
 #: where GitHub still shows them; the Manual workflow watches each of them
 #: (test_gen_manual_html.py checks it). The editions belong with the licence: the EULA grants the
 #: Starter Edition "within the Starter Edition functional limits", which EDITIONS.md sets out.
+#: The press page is the one source no release script writes: it sits in docs/releases beside
+#: its page, so that its links to press/ land from both.
 LEGAL_DOCS = (
     ("editions", "Editions and plans", REPO_DIR / "EDITIONS.md"),
     ("eula", "End-User License Agreement", REPO_DIR / "EULA.md"),
@@ -179,6 +184,7 @@ LEGAL_DOCS = (
 RELEASE_DOCS = (
     ("release-notes", "Release notes", REPO_DIR / "RELEASE_NOTES.md"),
     ("changelog", "Changelog", REPO_DIR / "CHANGELOG.md"),
+    ("press", "Press", RELEASES_DIR / "press.md"),
 )
 
 #: Where each root document is read on the site, from any page of these sections — so that a
@@ -2000,13 +2006,14 @@ def build_legal() -> dict[Path, str]:
 
 
 def build_releases() -> dict[Path, str]:
-    """Render the release notes and the changelog (RELEASE_DOCS) and their front page.
+    """Render the release notes, the changelog and the press page (RELEASE_DOCS) and their
+    front page.
 
     Returns:
         Mapping of output path to file contents.
     """
     return build_documents(RELEASES, RELEASES_DIR, RELEASE_DOCS, "Releases",
-                           "Audiogravity — release notes and changelog.")
+                           "Audiogravity — release notes, changelog and press kits.")
 
 
 def _mentions_notice(path: Path) -> bool:

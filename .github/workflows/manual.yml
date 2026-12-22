@@ -27,6 +27,10 @@ on:
       - 'THIRD_PARTY_NOTICES.md'
       - 'RELEASE_NOTES.md'
       - 'CHANGELOG.md'
+      # And the press page, whose Markdown sits beside its page (RELEASE_DOCS).
+      - 'docs/releases/press.md'
+      # And the kits it lists: a kit pushed alone runs the test that looks for it on the page.
+      - 'press/*'
       - 'scripts/gen_manual_html.py'
       # Each page asks for its stylesheets and scripts with a stamp of their content
       # (scripts/asset_versions.py): a changed file means new stamps, so the pages are rewritten.

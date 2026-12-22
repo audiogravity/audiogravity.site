@@ -712,6 +712,29 @@ class TestReleases:
         assert 'href="../releases/changelog"' in notes
         assert 'href="CHANGELOG.md"' not in notes
 
+    def test_the_press_page_offers_every_kit_in_press(self, pages):
+        """Every press release and screenshot set in press/ is on the press page (2026-12-22):
+        the landing's footer links the latest kit alone, and the 1.0 one was reached only
+        through its blog post."""
+        import gen_manual_html as g
+        press = pages[g.RELEASES_DIR / "press.html"]
+        assert "<title>Press — Audiogravity</title>" in press
+        assert '<link rel="canonical" href="https://audiogravity.app/docs/releases/press">' in press
+        kits = sorted(f.name for f in (REPO_DIR / "press").iterdir() if f.suffix in (".pdf", ".zip"))
+        assert len(kits) >= 6, kits
+        for name in kits:
+            assert f'href="../../press/{name}"' in press, name
+        # A kit pushed alone runs this test too: the Manual workflow watches press/.
+        workflow = (REPO_DIR / ".github" / "workflows" / "manual.yml").read_text(encoding="utf-8")
+        assert "- 'press/*'" in workflow
+
+    def test_the_press_page_sits_beside_its_markdown_and_is_listed(self, pages):
+        """Its Markdown is the one source of the section no release script writes: kept in
+        docs/releases, its links to press/ land from GitHub's view of it as from its page."""
+        import gen_manual_html as g
+        assert ("press", "Press", g.RELEASES_DIR / "press.md") in g.RELEASE_DOCS
+        assert '<a href="press">Press</a>' in pages[g.RELEASES_DIR / "index.html"]
+
     def test_every_link_lands(self, pages):
         import gen_manual_html as g
         assert links_that_land(pages, g.RELEASES_DIR, {doc_id for doc_id, _, _ in g.RELEASE_DOCS}) > 0
@@ -983,45 +1006,57 @@ class TestPictureViewer:
         assert (REPO_DIR / "assets" / "image-viewer.js").is_file()
 
 
+#: Each press release's post, the ZIP of its screenshots in press/, and how many it holds.
+PRESS_POSTS = (
+    ("audiogravity-1-0-press-release", "audiogravity-1.0-screenshots.zip", 9),
+    ("audiogravity-1-1-press-release", "audiogravity-1.1-screenshots.zip", 4),
+)
+
+
+@pytest.mark.parametrize("post_id, shots_zip, count", PRESS_POSTS)
 class TestPressReleaseScreenshots:
-    """The press release's nine screenshots, shown on its post and opened full size there
-    (2026-11-15): until then the post described them and offered them in a ZIP only."""
+    """Each press release's screenshots, shown on its post and opened full size there: 1.0's
+    from 2026-11-15, when the post stopped describing them and offering them in a ZIP only;
+    1.1's from its post, 2026-12-22."""
 
     @staticmethod
-    def _post() -> str:
+    def _post(post_id: str) -> str:
         import gen_manual_html as g
-        return g.build_blog()[g.BLOG_DIR / "audiogravity-1-0-press-release.html"]
+        return g.build_blog()[g.BLOG_DIR / f"{post_id}.html"]
 
-    def _shots(self) -> list[tuple[str, str, str, str]]:
+    @staticmethod
+    def _shots(post: str) -> list[tuple[str, str, str, str]]:
         return re.findall(r'<figure><a class="man-zoom" href="([^"]+)"><img [^>]*src="([^"]+)" alt="([^"]+)"'
-                          r'[^>]*></a><figcaption>(.*?)</figcaption></figure>', self._post())
+                          r'[^>]*></a><figcaption>(.*?)</figcaption></figure>', post)
 
-    def test_all_nine_are_there_in_the_press_release_s_order(self):
+    def test_all_are_there_in_the_press_release_s_order(self, post_id, shots_zip, count):
         """Numbered and named as the ZIP's PNG files are, which the post says."""
         import zipfile
-        names = sorted(Path(n).stem for n in zipfile.ZipFile(REPO_DIR / "press" / "audiogravity-1.0-screenshots.zip").namelist()
+        names = sorted(Path(n).stem for n in zipfile.ZipFile(REPO_DIR / "press" / shots_zip).namelist()
                        if n.endswith(".png"))
-        shots = self._shots()
-        assert [Path(href).stem for href, _, _, _ in shots] == names and len(names) == 9
+        shots = self._shots(self._post(post_id))
+        assert [Path(href).stem for href, _, _, _ in shots] == names and len(names) == count
         for k, (_, _, _, caption) in enumerate(shots, 1):
             assert caption.startswith(f"<strong>{k}. "), caption
 
-    def test_each_shows_a_small_file_and_opens_its_large_one(self):
+    def test_each_shows_a_small_file_and_opens_its_large_one(self, post_id, shots_zip, count):
         import gen_manual_html as g
-        for href, src, alt, _ in self._shots():
+        for href, src, alt, _ in self._shots(self._post(post_id)):
             large, small = g.BLOG_DIR / href, g.BLOG_DIR / src
             assert large.is_file() and small.is_file(), href
             assert src == href.replace(".webp", "-small.webp")
             assert small.stat().st_size < large.stat().st_size, src
             assert len(alt) > 40, alt
 
-    def test_the_phones_held_sideways_are_set_apart(self):
+    def test_the_phones_held_sideways_are_set_apart(self, post_id, shots_zip, count):
         """Three to a row upright, two sideways: the two shapes do not share a row."""
-        post = self._post()
+        post = self._post(post_id)
+        held_sideways = [href for href, _, _, _ in self._shots(post) if "sideways" in href or "showcase" in href]
         upright = post[post.index('<div class="man-shots">'):post.index('<div class="man-shots is-wide">')]
         sideways = post[post.index('<div class="man-shots is-wide">'):]
-        assert upright.count("<figure>") == 6 and "sideways" not in upright and "showcase" not in upright
-        assert sideways.count("<figure>") >= 3
+        assert upright.count("<figure>") == count - len(held_sideways)
+        assert "sideways" not in upright and "showcase" not in upright
+        assert sideways.count("<figure>") >= len(held_sideways) > 0
 
 
 class TestGuideGroups:

@@ -11,7 +11,7 @@ _Nothing yet._
 
 ---
 
-## 1.1.0 — 2026-11-29
+## 1.1.0 — coming soon
 
 ### Outputs
 

@@ -9,7 +9,7 @@ and this landing) are documented here. Format based on
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-11-29
+## [1.1.0] - coming soon
 
 ### Added
 - **[core][ui][manual] Library has an *Outputs* tab: where the music plays, apart from what plays.** *Sources* held what to hear — the library, the streaming services, Roon, the media servers, the inputs — and where to hear it: *Audio Output*, HQPlayer, and the box's outputs behind an *Outputs* button. The box's outputs, HQPlayer and the network speakers now make a tab of their own, next to *Sources*; **Switch**, on the output line of the full-screen player, opens it. Under *This box*, each output is named after the device it feeds, as the audio topology names it — the name of your DAC, the connector under it —, and the one in use is marked even while nothing plays; choosing one while a network speaker plays brings the music back to the box. With Roon as the source, the tab lists its zones — no longer unfolded under the Roon card — or, while there are none, where Roon stands; with music the box receives, that receiver's outputs only.

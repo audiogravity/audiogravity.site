@@ -125,7 +125,7 @@ device it feeds, as your <a href="07-administration#audio-topology-signal-chain-
 names it, with the connector underneath. The one in use is framed, even while nothing
 plays — none while a network speaker plays instead —, and says <strong>PLAYING</strong> or <strong>PAUSED</strong>
 while the music goes through it. Pick one to make it the active output: while a network
-speaker plays, that also brings the music back to the box.</li>
+speaker plays, the music comes back to the box, at its place.</li>
 <li><strong>HQPlayer</strong> — its card, with <strong>Use as output</strong> (see <a href="#hqplayer">HQPlayer</a>).</li>
 <li><strong>Network speakers</strong> — the UPnP renderers, Google Cast and AirPlay speakers the box
 knows, each named with what it is — <strong>UPnP</strong>, <strong>Google Cast</strong>, <strong>AirPlay 2</strong> or
@@ -142,6 +142,14 @@ connected in <strong>Manage</strong>, at the top right of this tab and of <stron
 <img src="images/ios-outputs.webp" alt="The Outputs tab: the line Qobuz to Heed Abacus, playing, in FLAC 24-bit / 96 kHz; then, under This box, the analog output, the Heed Abacus on the optical output framed and marked PLAYING, and the three HDMI outputs" width="360">
 <p>The line at the top of the tab says what you are listening to and where it goes, as on
 <strong>Sources</strong> (see <a href="05-library-streaming#what-plays-and-where">5. Library &amp; streaming</a>).</p>
+<p><strong>The music follows the output you choose.</strong> Choose another output while music plays —
+a network speaker, or one of the box's outputs while a speaker plays — and it moves
+there: from the track playing, at its place to the second, paused if it was paused, a
+radio station live. The output you leave stops. Coming back to the box, a track already
+in the box's queue is taken up there, and only what the queue lacks is added after it.
+If the new output cannot play that music — a DSD track to a Google Cast or AirPlay
+speaker —, it is not selected: the reason is shown, and the music plays on where it was.
+Turning HQPlayer on as the output, or choosing a Roon zone, does not carry it over.</p>
 <p>Switching is designed to be seamless. <strong>MPD's output flips gapless</strong> — no silence, and
 a cast already playing keeps going on the new output. <strong>AirPlay</strong> is the exception: its
 receiver has to restart to change output, so the tab warns you first that it will
@@ -246,7 +254,8 @@ box, or more than one.</li>
 speaker starts — one piece of music, in one place. The hand-over happens at the last
 moment, so a speaker that has left the network, or a streaming link that expires while
 it is being fetched, leaves what you were listening to playing rather than stopping it
-for nothing.</li>
+for nothing. Choosing the renderer while the box plays takes that music there, at its
+place (see <a href="#the-output-selector">The output selector</a>).</li>
 </ul>
 <blockquote>
 <p><strong>A speaker that does not answer stops the play.</strong> If the renderer you selected is
@@ -285,8 +294,9 @@ in the Google Home app. Tap one: it becomes the output, and joins the speakers o
 </ol>
 <img loading="lazy" src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, its line reading UPnP and its address, then the Google Cast speaker Salon, reading Google Cast and its address, selected and playing, with Disconnect and its volume" width="360">
 <ul>
-<li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the output marked under
-<strong>This box</strong>. Its <strong>volume</strong> is next to it: it is the speaker's own.</li>
+<li><strong>Disconnect</strong>, on the selected speaker, stops it and makes the output marked under
+<strong>This box</strong> the output again. To have the music go on at the box, pick that output
+instead: it comes back at its place. Its <strong>volume</strong> is next to it: it is the speaker's own.</li>
 <li><strong>One network speaker at a time.</strong> Choosing a Cast speaker sets aside the UPnP renderer
 you were playing to, and the reverse.</li>
 <li>The speaker plays the <strong>whole list</strong> you send it, track after track. <strong>Up next</strong>, the
@@ -323,8 +333,9 @@ for</em> window and tap <strong>Save</strong>: the box keeps it, and gives it ea
 <img loading="lazy" src="images/ios-airplay-pairing.webp" alt="The Pair with AD TV window: the field for the code shown on the TV, the note that the box keeps the pairing, Cancel and Pair" width="360">
 <p>Then:</p>
 <ul>
-<li><strong>Disconnect</strong>, on the selected speaker, sends the music back to the output marked under
-<strong>This box</strong>. Its <strong>volume</strong> is next to it: the level the box plays at there, kept for the next time.
+<li><strong>Disconnect</strong>, on the selected speaker, stops it and makes the output marked under
+<strong>This box</strong> the output again. To have the music go on at the box, pick that output
+instead: it comes back at its place. Its <strong>volume</strong> is next to it: the level the box plays at there, kept for the next time.
 A change made on the speaker itself does not show here. <strong>Password</strong> is there too for a
 speaker that asks for one, to give it again if you change it.</li>
 <li><strong>One network speaker at a time.</strong> Choosing an AirPlay speaker sets aside the UPnP

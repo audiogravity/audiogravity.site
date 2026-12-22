@@ -20,11 +20,21 @@ screen. **Library › Outputs**, next to **Sources**, gathers the box's outputs,
 network speakers — and **Switch**, under the full-screen player, takes you there. Each output of
 the box carries the name of the device it feeds — your DAC rather than *Optical* — and the one
 in use is marked even when nothing plays; pick it while a network speaker plays, and the music
-comes back to the box. **Disconnect**, on a network speaker, now returns to that output too,
+comes back to the box, at its place in the track. **Disconnect**, on a network speaker, now returns to that output too,
 rather than to the box's first. With Roon as the source, the tab shows Roon's zones, or where
 Roon stands while it has none; with music the box receives, that receiver's outputs. And
 choosing an output now works whatever you picked in **Sources**: after a streaming service or a
 media server, it was refused.
+
+**The music follows the output you choose.** Change outputs while an album plays and it no
+longer stops: it moves to the speaker or the output you chose — from one network speaker to
+another, UPnP, Google Cast or AirPlay, from the box to a speaker and back — on the track that
+was playing, at the very second, paused if you had paused it, a radio station live. Back on
+the box, a track already in its queue is picked up there rather than added twice. A speaker
+that cannot play that music — a DSD track to Cast or AirPlay — says why, and the music plays
+on where it was. A UPnP renderer you leave now stops, where it could play its track to the
+end in the room you had left; and an AirPlay speaker handed a Qobuz track at its place starts
+it in under two seconds, where it took up to fifteen.
 
 **Manage: what you set once, on a screen of its own.** **Sources** and **Outputs** now only
 choose — what you listen to, and where it plays. Signing in to your streaming services, adding

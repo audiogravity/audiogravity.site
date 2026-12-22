@@ -156,6 +156,12 @@ def _footer_lines() -> list[str]:
     return re.findall(r'<p class="footer-line">(.*?)</p>', _footer(), re.S)
 
 
+def _press_line() -> str | None:
+    """The footer's "Press release EN / FR" line, its inner HTML; None when it is gone."""
+    return next((text for text in _footer_lines()
+                 if re.sub(r"<[^>]+>", "", text).strip().startswith("Press release")), None)
+
+
 def test_the_github_button_leads_to_the_project_repository():
     """The top bar's GitHub button opens the site's repository (2026-11-07): its README presents
     Audiogravity, and its Discussions, Issues and release notes are the footer's links. It said
@@ -193,7 +199,7 @@ def test_the_documents_open_on_this_site_not_on_github():
     page = (ROOT / "index.html").read_text(encoding="utf-8")
     assert "audiogravity.site/blob/main/" not in page
     for target in ("docs/legal/editions", "docs/legal/eula", "docs/legal/third-party-notices",
-                   "docs/releases/release-notes", "docs/releases/changelog"):
+                   "docs/releases/release-notes", "docs/releases/changelog", "docs/releases/press"):
         assert f'href="{target}"' in page, target
         assert (ROOT / f"{target}.html").is_file(), target
 
@@ -203,19 +209,30 @@ def test_the_documents_open_on_this_site_not_on_github():
 def test_the_footer_offers_the_press_release_in_english_and_french(name, lang):
     """The latest press release is linked from the footer on one line, "Press release EN / FR",
     as asked for: each language a link of its own, named by its code. 1.0's from 2026-11-07,
-    1.1's from 2026-12-19; the 1.0 kit stays in press/, presented by its blog post.
+    1.1's from 2026-12-19; every kit is on the press page, which the line's words open.
 
     Each link says its language to search engines and leads to a file on the site. The check of
     every file a page loads looks under assets/ only, and press/ is beside it, so a renamed or
     missing PDF would leave a dead link that nothing reports.
     """
-    line = next((text for text in _footer_lines() if text.startswith("Press release")), None)
+    line = _press_line()
     assert line, "no press release line in the footer"
     link = re.search(rf'<a href="press/{re.escape(name)}"[^>]*>([^<]*)</a>', line)
     assert link, f"the press release line no longer links {name}"
     assert f'hreflang="{lang}"' in link.group(0), name
     assert link.group(1).strip() == lang.upper(), f"{name} is not named {lang.upper()}"
     assert (ROOT / "press" / name).is_file(), f"press/{name} is not on the site"
+
+
+def test_the_press_release_line_opens_the_press_page():
+    """The words "Press release" open the press page (2026-12-22), which lists every kit of
+    press/, newest first — the line's two PDFs are the latest kit's alone."""
+    line = _press_line()
+    assert line, "no press release line in the footer"
+    link = re.search(r'<a href="([^"]+)">Press release</a>', line)
+    assert link, "the words Press release are no longer a link"
+    assert link.group(1) == "docs/releases/press", link.group(1)
+    assert (ROOT / "docs" / "releases" / "press.html").is_file()
 
 
 #: The hero's press, from its block to its end: one <figure> per quotation, no <div> inside.
@@ -281,5 +298,14 @@ def test_the_footer_lists_the_press_in_the_order_it_appeared():
     assert line, "no In the press line in the footer"
     links = re.findall(r'<a href="([^"]+)"\s+hreflang="([a-z]+)">([^<]+)</a>', line)
     assert [(name.strip(), lang, href) for href, lang, name in links] == PRESS
-    press_release = next(i for i, text in enumerate(lines) if text.startswith("Press release"))
+    press_release = lines.index(_press_line())
     assert lines.index(line) == press_release + 1, "it no longer follows the press release"
+
+
+def test_the_press_page_names_the_footer_s_articles():
+    """The press page's "In the press" (2026-12-22) links each article of the footer, in its
+    language: it is a copy of the footer's list, which an article added to the footer alone
+    would leave behind."""
+    page = (ROOT / "docs" / "releases" / "press.md").read_text(encoding="utf-8")
+    for name, lang, href in PRESS:
+        assert f'<a href="{href}" hreflang="{lang}">{name}</a>' in page, name

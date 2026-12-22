@@ -267,8 +267,7 @@ See [TEST_REPORT.md](TEST_REPORT.md) for the UI tests, one by one.
 - **[User Manual](docs/manual/)** — the complete guide: install, first-run setup, listening, streaming, outputs, administration, updating, troubleshooting
 - **[Guides](docs/guides/)** — answers to the questions audiophiles ask about Raspberry Pi and Linux streamers — DACs, libraries, streaming, Roon, HQPlayer, DSD — checked and dated
 - **[Blog](docs/blog/)** — hi-fi equipment, what it takes to use it with a streamer today, and news of Audiogravi<sup>ty</sup>
-- **Press release** — Audiogravi<sup>ty</sup> 1.1, in [English](press/Audiogravity-1.1-press-release.pdf) and [French](press/Audiogravity-1.1-communique-de-presse.pdf), each with its fact sheet; the four screenshots full size in [a ZIP](press/audiogravity-1.1-screenshots.zip)
-- **1.0's press release** — in [English](press/Audiogravity-1.0-press-release.pdf) and [French](press/Audiogravity-1.0-communique-de-presse.pdf), each with its fact sheet; the nine screenshots full size in [a ZIP](press/audiogravity-1.0-screenshots.zip); all three presented on [the blog](docs/blog/audiogravity-1-0-press-release.md)
+- **[Press](docs/releases/press.md)** — every press release, newest first, in English and in French, each with its fact sheet and its screenshots full size in a ZIP
 - [RELEASE_NOTES.md](RELEASE_NOTES.md) — synthesized release notes per version
 - [CHANGELOG.md](CHANGELOG.md) — detailed changelog (single source of truth)
 - [EDITIONS.md](EDITIONS.md) · [EULA.md](EULA.md) — editions and end-user licence agreement

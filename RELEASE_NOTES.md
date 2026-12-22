@@ -58,7 +58,7 @@ switches it on. And the rest of the Library says less: a word only when somethin
 shows what you chose. Your streaming accounts say **Signed in**.
 
 **Play to your Google Cast speakers.** A Google Nest speaker, an amplifier or a speaker
-*Chromecast built-in*, a Chromecast plugged into an amplifier: in **Library › Manage**, under
+*Chromecast built-in*: in **Library › Manage**, under
 **Network speakers**, **Scan Cast speakers** finds them by the names you gave them in the Google Home
 app, and a tap makes one the output. Play an album, a playlist or a station as usual: the
 speaker receives the whole list and plays it track after track, while Up next, the Queue and the
@@ -195,9 +195,11 @@ that each of these components stays under its own licence, which prevails for it
 agreement's restrictions do not apply to it, and the third-party notices say where to obtain
 the source code that a licence such as the GPL requires.
 
-**The press release, in English and in French.** Audiogravi<sup>ty</sup> 1.1's press release — the
-release, a fact sheet and four screenshots — is on the site, linked from the landing's footer,
-*Press release EN / FR*.
+**The press release, in English and in French, and a press page.** Audiogravi<sup>ty</sup> 1.1's
+press release — the release, a fact sheet and four screenshots — is on the site, linked from the
+landing's footer, *Press release EN / FR*, and presented by a blog post that shows the four
+screenshots with their captions. A press page now gathers every press release, 1.0's included,
+with the articles written about Audiogravi<sup>ty</sup>; the footer's *Press release* opens it.
 
 ---
 

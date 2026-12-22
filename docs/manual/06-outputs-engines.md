@@ -184,8 +184,7 @@ server's own audio path.
 ## Google Cast speakers
 
 Audiogravi<sup>ty</sup> also plays to speakers that support **Google Cast** — a Google Nest
-speaker, an amplifier or a speaker *Chromecast built-in*, a Chromecast plugged into an
-amplifier.
+speaker, an amplifier or a speaker *Chromecast built-in*.
 
 1. Open **Manage**, at the top right of **Library → Outputs** — or with **New speaker?
    Search in Manage**, under its speakers. Under **Network speakers**, tap **Scan Cast

@@ -14,7 +14,7 @@ The outputs have a tab of their own in the Library: **Outputs**, next to **Sourc
   names it, with the connector underneath. The one in use is framed, even while nothing
   plays — none while a network speaker plays instead —, and says **PLAYING** or **PAUSED**
   while the music goes through it. Pick one to make it the active output: while a network
-  speaker plays, that also brings the music back to the box.
+  speaker plays, the music comes back to the box, at its place.
 - **HQPlayer** — its card, with **Use as output** (see [HQPlayer](#hqplayer)).
 - **Network speakers** — the UPnP renderers, Google Cast and AirPlay speakers the box
   knows, each named with what it is — **UPnP**, **Google Cast**, **AirPlay 2** or
@@ -34,6 +34,14 @@ connected in **Manage**, at the top right of this tab and of **Sources** (see
 The line at the top of the tab says what you are listening to and where it goes, as on
 **Sources** (see [5. Library & streaming](05-library-streaming.md#what-plays-and-where)).
 
+**The music follows the output you choose.** Choose another output while music plays —
+a network speaker, or one of the box's outputs while a speaker plays — and it moves
+there: from the track playing, at its place to the second, paused if it was paused, a
+radio station live. The output you leave stops. Coming back to the box, a track already
+in the box's queue is taken up there, and only what the queue lacks is added after it.
+If the new output cannot play that music — a DSD track to a Google Cast or AirPlay
+speaker —, it is not selected: the reason is shown, and the music plays on where it was.
+Turning HQPlayer on as the output, or choosing a Roon zone, does not carry it over.
 
 Switching is designed to be seamless. **MPD's output flips gapless** — no silence, and
 a cast already playing keeps going on the new output. **AirPlay** is the exception: its
@@ -151,7 +159,8 @@ server's own audio path.
   speaker starts — one piece of music, in one place. The hand-over happens at the last
   moment, so a speaker that has left the network, or a streaming link that expires while
   it is being fetched, leaves what you were listening to playing rather than stopping it
-  for nothing.
+  for nothing. Choosing the renderer while the box plays takes that music there, at its
+  place (see [The output selector](#the-output-selector)).
 
 > **A speaker that does not answer stops the play.** If the renderer you selected is
 > asleep, off the network or still reconnecting — it then says **Unreachable** —,
@@ -188,8 +197,9 @@ amplifier.
 
 <img src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, its line reading UPnP and its address, then the Google Cast speaker Salon, reading Google Cast and its address, selected and playing, with Disconnect and its volume" width="360">
 
-- **Disconnect**, on the selected speaker, sends the music back to the output marked under
-  **This box**. Its **volume** is next to it: it is the speaker's own.
+- **Disconnect**, on the selected speaker, stops it and makes the output marked under
+  **This box** the output again. To have the music go on at the box, pick that output
+  instead: it comes back at its place. Its **volume** is next to it: it is the speaker's own.
 - **One network speaker at a time.** Choosing a Cast speaker sets aside the UPnP renderer
   you were playing to, and the reverse.
 - The speaker plays the **whole list** you send it, track after track. **Up next**, the
@@ -229,8 +239,9 @@ one — and its address, the box says what it asks for before it plays, if anyth
 
 Then:
 
-- **Disconnect**, on the selected speaker, sends the music back to the output marked under
-  **This box**. Its **volume** is next to it: the level the box plays at there, kept for the next time.
+- **Disconnect**, on the selected speaker, stops it and makes the output marked under
+  **This box** the output again. To have the music go on at the box, pick that output
+  instead: it comes back at its place. Its **volume** is next to it: the level the box plays at there, kept for the next time.
   A change made on the speaker itself does not show here. **Password** is there too for a
   speaker that asks for one, to give it again if you change it.
 - **One network speaker at a time.** Choosing an AirPlay speaker sets aside the UPnP

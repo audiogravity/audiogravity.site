@@ -139,9 +139,9 @@ needed — and only the app added to the Home Screen receives them:
 
 Monitor and control individual systemd services in real time.
 
-- **Status** — active (green), inactive (grey) or failed (red); the dot blinks orange
-  while a start/stop is pending. A segmented **health bar** shows the running / stopped
-  / failed proportions at a glance.
+- **Status** — **RUNNING** (green), **STOPPED** (grey) or **FAILED** (red); the dot
+  blinks orange while a start/stop is pending. A segmented **health bar** shows the
+  running / stopped / failed proportions at a glance.
 - **Control** — start, stop or restart any service from its tile. The **ENABLED /
   DISABLED** badge controls whether it starts at boot. Uptime is shown next to the
   unit name.

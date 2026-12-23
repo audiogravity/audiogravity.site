@@ -101,13 +101,18 @@ Media servers come with **Pro**.
 it. To add one — **MinimServer**, for instance:
 
 1. Open **Manage**. Under **UPnP servers**, tap **Scan**.
-2. The servers the scan finds are listed above the button, and the box remembers them.
+2. The servers the scan finds are listed above the button, and the box remembers them —
+   even one that is off the next time you scan.
 
 A scan only finds servers on the same network as the box. For one on another network
 segment or another VLAN, type its address in the field beside **Scan** before tapping it —
 for MinimServer, its full device address, which the note under the field spells out. If a
 server still does not appear, see
 [9. Troubleshooting](09-troubleshooting.md#a-upnp-renderer-or-media-server-isnt-discovered).
+
+When a server you open does not answer, the screen says so within a few seconds: switch
+the server on, then open it again. If its address has changed, **Scan** again — with the
+new address typed in the field first, for a server on another network.
 
 In **Manage**, a **left-swipe** on a server removes it, once you confirm.
 

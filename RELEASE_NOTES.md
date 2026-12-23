@@ -143,10 +143,22 @@ greyed out for good, software your box can never run: Roon Server on a Raspberry
 Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already
 contains it. Software you could still install stays listed, greyed out, until you do.
 
+**Tiles that say what their filter says.** In the Services tab, a tile now reads **RUNNING**,
+**STOPPED** or **FAILED**, the words of the filter above it, where it said *UP* or *IDLE*; in the
+Profiles tab, the profile in use reads **ACTIVE**. And a service that is starting or stopping
+reads **PENDING** until it is done: just after **START**, its tile could read as stopped.
+
 **AirPlay to your box, heard at any volume.** Played to from an iPhone or a Mac at a low
 volume, the box's AirPlay receiver could stay silent: it spread the volume over a range so
 wide that the lower half was barely audible. It now uses a narrower range, set on an update
 too unless you chose one yourself.
+
+**Your media servers stay in the list, and say when they are off.** A scan used to drop the
+servers that did not answer it: one that was off or asleep left the list, and one on another
+network had to be typed again. A scan now keeps them, and you remove a server with a swipe.
+Open one that is off, and the screen says so within a few seconds, where it could keep you
+waiting close to a minute: switch it on, open it again, and your music is there. And when your
+router has given a server a new address, a scan is enough: it opens there at once.
 
 ### Interface
 

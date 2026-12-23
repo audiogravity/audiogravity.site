@@ -173,7 +173,7 @@ an OS reinstall (or on a schedule) and you can rebuild the box in minutes:</p>
 <td><code>/opt/audiogravity/core/users.json</code></td>
 </tr>
 <tr>
-<td>Core <strong>runtime config</strong> — session secret, enabled modules</td>
+<td>Core <strong>runtime config</strong> — session secret, passkey address</td>
 <td><code>/opt/audiogravity/core/.env</code></td>
 </tr>
 </tbody>
@@ -186,20 +186,32 @@ an OS reinstall (or on a schedule) and you can rebuild the box in minutes:</p>
     /opt/audiogravity/core/.env
 </code></pre>
 <p><strong>Restore</strong> on a fresh install: run the installer first
-(see <a href="02-installation">2. Installation</a>), then unpack the archive over the new
-files and restart the core:</p>
-<pre data-copy="no"><code class="language-bash"><span class="hl-cmd">sudo</span> <span class="hl-cmd">tar</span> <span class="hl-opt">-xzf</span> ag-backup-….tar.gz <span class="hl-opt">-C</span> / <span class="hl-opt">--exclude=etc/audiogravity/audiogravity.lic</span> \
+(see <a href="02-installation">2. Installation</a>). Then stop the core, unpack the archive over
+the new files and run the installer again: this second run brings the settings of your
+backup up to the version you installed, and starts the core.</p>
+<pre data-copy="no"><code class="language-bash"><span class="hl-cmd">sudo</span> <span class="hl-cmd">systemctl</span> stop ag-core-server
+<span class="hl-cmd">sudo</span> <span class="hl-cmd">tar</span> <span class="hl-opt">-xzf</span> ag-backup-….tar.gz <span class="hl-opt">-C</span> / <span class="hl-opt">--exclude=etc/audiogravity/audiogravity.lic</span> \
+    <span class="hl-opt">--exclude=</span><span class="hl-string">'etc/audiogravity/.trial*'</span> \
     <span class="hl-opt">--exclude=</span><span class="hl-string">'etc/audiogravity/audio-config.json*'</span> \
     <span class="hl-opt">--exclude=etc/audiogravity/packages-registry.json</span> \
     <span class="hl-opt">--exclude=etc/audiogravity/packages-config.json</span>
-<span class="hl-cmd">sudo</span> <span class="hl-cmd">systemctl</span> restart ag-core-server
+<span class="hl-cmd">curl</span> <span class="hl-opt">-fsSL</span> https://audiogravity.app/install.sh | <span class="hl-cmd">sudo</span> <span class="hl-cmd">bash</span>
 </code></pre>
+<p>The last line changes in two cases:</p>
+<ul>
+<li><strong>The core is alone on its machine</strong>, the interface on another: run <code>install-core.sh</code> in
+place of <code>install.sh</code>, as you did to install it.</li>
+<li><strong>The box has a new name</strong>: passkeys would stay tied to the old one. Give the address you
+now open the app at — <code>… | sudo bash -s -- --public-url https://new-name.local</code> —
+and register your passkeys again.</li>
+</ul>
 <p>Service config files regenerate through the guided setup, and streaming-service logins
 are simply re-entered in the Library's <strong>Manage</strong>. Your music itself lives on the NAS/USB
 drive — it is never stored on the box.</p>
-<p>The licence file is left out on purpose: it only matches the installation it was
-activated on, and a reinstalled system has a new <strong>Device ID</strong>. Brought back, it would be
-refused, and would keep the free trial from starting. To have your licence reset, see
+<p>The licence file and the records of the old free trial are left out on purpose. A licence
+only matches the installation it was activated on, and a reinstalled system has a new
+<strong>Device ID</strong>: brought back, it would be refused. Either would also keep the free trial of
+the new installation from running. To have your licence reset, see
 <a href="09-troubleshooting#licence-not-recognised-after-a-reinstall-or-a-new-machine">9. Troubleshooting</a>.</p>
 <p>The services and profiles, and the list of audio software, are left out too: they come
 with the version you install, and the archive's would bring back those of the version you

@@ -72,7 +72,7 @@ an OS reinstall (or on a schedule) and you can rebuild the box in minutes:
 | Your **listening history** | `/etc/audiogravity/listening.db` |
 | Your **licence** and its public key — valid on this installation only (see below) | `/etc/audiogravity/audiogravity.lic`, `license.pub` |
 | **Accounts** — users, roles, password hashes, passkeys | `/opt/audiogravity/core/users.json` |
-| Core **runtime config** — session secret, enabled modules | `/opt/audiogravity/core/.env` |
+| Core **runtime config** — session secret, passkey address | `/opt/audiogravity/core/.env` |
 
 The simplest habit — grab everything in one archive:
 
@@ -85,24 +85,36 @@ sudo tar -czf ag-backup-$(hostname)-$(date +%F).tar.gz \
 ```
 
 **Restore** on a fresh install: run the installer first
-(see [2. Installation](02-installation.md)), then unpack the archive over the new
-files and restart the core:
+(see [2. Installation](02-installation.md)). Then stop the core, unpack the archive over
+the new files and run the installer again: this second run brings the settings of your
+backup up to the version you installed, and starts the core.
 
 ```bash nocopy
+sudo systemctl stop ag-core-server
 sudo tar -xzf ag-backup-….tar.gz -C / --exclude=etc/audiogravity/audiogravity.lic \
+    --exclude='etc/audiogravity/.trial*' \
     --exclude='etc/audiogravity/audio-config.json*' \
     --exclude=etc/audiogravity/packages-registry.json \
     --exclude=etc/audiogravity/packages-config.json
-sudo systemctl restart ag-core-server
+curl -fsSL https://audiogravity.app/install.sh | sudo bash
 ```
+
+The last line changes in two cases:
+
+- **The core is alone on its machine**, the interface on another: run `install-core.sh` in
+  place of `install.sh`, as you did to install it.
+- **The box has a new name**: passkeys would stay tied to the old one. Give the address you
+  now open the app at — `… | sudo bash -s -- --public-url https://new-name.local` —
+  and register your passkeys again.
 
 Service config files regenerate through the guided setup, and streaming-service logins
 are simply re-entered in the Library's **Manage**. Your music itself lives on the NAS/USB
 drive — it is never stored on the box.
 
-The licence file is left out on purpose: it only matches the installation it was
-activated on, and a reinstalled system has a new **Device ID**. Brought back, it would be
-refused, and would keep the free trial from starting. To have your licence reset, see
+The licence file and the records of the old free trial are left out on purpose. A licence
+only matches the installation it was activated on, and a reinstalled system has a new
+**Device ID**: brought back, it would be refused. Either would also keep the free trial of
+the new installation from running. To have your licence reset, see
 [9. Troubleshooting](09-troubleshooting.md#licence-not-recognised-after-a-reinstall-or-a-new-machine).
 
 The services and profiles, and the list of audio software, are left out too: they come

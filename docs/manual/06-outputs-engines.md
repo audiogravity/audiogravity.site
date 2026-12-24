@@ -207,6 +207,12 @@ speaker, an amplifier or a speaker *Chromecast built-in*.
   you were playing to, and the reverse.
 - The speaker plays the **whole list** you send it, track after track. **Up next**, the
   **Queue**, **+** and the transport work as they do with a UPnP renderer.
+- **Stopped from another app** — Google Home, for example —, the speaker keeps your list.
+  The play button of the **Queue** starts the track it was on again, a tap on another one
+  plays that one, and what you add with **+** waits at the end. Once the list has played to
+  its end, play starts it again from the first track, and **+** starts what you add at once.
+- **Left paused**, the speaker closes by itself after a while, and shows stopped. Press
+  play: the music goes on from where you paused it.
 - **Formats.** The speaker plays what it can read. Your **Apple Lossless** files are
   converted to FLAC by the box on the way, without any loss. **DSD** is never sent to a
   Cast speaker: DSD tracks are left out of what you play, and a list holding only DSD is

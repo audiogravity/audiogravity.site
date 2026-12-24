@@ -86,6 +86,13 @@ again — when you choose it, when the box starts with it as its output, and whi
 output: it no longer stays *Unreachable* until you choose it again, and a device that has taken
 its old address is no longer taken for it.
 
+**Stop on your UPnP renderer means stop.** Press **Stop** on the renderer itself, on its remote
+or its buttons, and the music stays stopped, where the next track used to start at once. The
+**Queue** keeps your list: its play button starts again the track you stopped. Music another app
+plays there is left alone too: your list no longer comes back over it. And the place in the
+track is right around a pause, so an output chosen at that moment picks the music up at the
+right second.
+
 **The Pipeline follows the music to your network speaker.** When a UPnP renderer or a Google
 Cast speaker plays, the Pipeline tab no longer stays blank: the chain ends with the speaker,
 reached from the box over the network, and its card shows what it plays — as it starts,

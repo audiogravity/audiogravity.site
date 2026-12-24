@@ -143,7 +143,11 @@ server's own audio path.
 - A live **"Up next"** strip shows the track being loaded onto the renderer, and the
   **Queue** lists everything you sent to it: tap a track there to play it.
 - **+** adds an album or a track at the end of what the renderer plays. When it plays
-  nothing you sent — stopped, or playing from another app — **+** starts it at once.
+  nothing you sent — stopped from the app, or playing from another app — **+** starts it
+  at once.
+- **Stop the music on the renderer itself**, with its remote or its buttons, and it stays
+  stopped. The **Queue** keeps your list: its play button starts the track it was on
+  again, and a tap on another one plays that one.
 - Transport (next / prev / pause / seek / volume) is routed through the renderer that
   owns the queue.
 - You can **cast your local NAS/USB library** to a network renderer too, exactly like

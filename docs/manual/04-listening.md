@@ -34,7 +34,9 @@ Album, Artist, Year, Genre, Format, Position, Source — and its tracklist.
   full **transport**: repeat · previous · play/pause · next · shuffle. A button that
   would do nothing is greyed, never removed: next on the last track, and on a station
   played alone everything but play/pause — save a repeat or shuffle left on, which you
-  can still turn off.
+  can still turn off. Repeat and shuffle act on what the box plays itself: they are greyed
+  on a network speaker, with Roon and HQPlayer, with most apps that play to the box over
+  AirPlay, and while nothing plays.
 - **Album details** — Album, Artist, Format, Genre, Year, Position, Source and the
   full **Tracklist**.
 - A **Queue** view for what's coming up (see below).
@@ -139,9 +141,11 @@ including **Qobuz, Tidal and HIGHRESAUDIO** albums, with their real titles and a
 - **While the music goes out through HQPlayer or a network speaker**, the Queue shows
   the list you sent there, under its name: the track playing, then what comes next. **Tap
   a track** to play it there: the tracks above it are skipped. Its tracks cannot be moved
-  or removed, and there is no **Clear**. **+** on an album or a track adds it at the end. When the app has no list
-  of yours to show there — after the box restarts, once the list has ended, or when
-  another app changed it — it says so.
+  or removed, and there is no **Clear**. **+** on an album or a track adds it at the end. On
+  a Google Cast or AirPlay speaker, a list that has ended stays there: tap a track to play
+  it again. When the app has no list of yours to show there — after the box restarts, once
+  the list has ended in HQPlayer or on a UPnP renderer, or when another app changed it — it
+  says so.
 
 <img src="images/ios-cast-renderer.webp" alt="A Qobuz album cast to a network speaker: the cover is badged Qobuz, the signal path reads Qobuz, then the box, then the network's icon before the speaker's name, and the output bar names the speaker" width="360">
 

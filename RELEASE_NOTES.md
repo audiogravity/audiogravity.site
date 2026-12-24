@@ -64,7 +64,10 @@ shows what you chose. Your streaming accounts say **Signed in**.
 app, and a tap makes one the output. Play an album, a playlist or a station as usual: the
 speaker receives the whole list and plays it track after track, while Up next, the Queue and the
 transport follow it as they do a UPnP renderer, its own volume beside it. Your Apple Lossless
-files reach it converted to FLAC, without any loss, and DSD is never sent to it. One network
+files reach it converted to FLAC, without any loss, and DSD is never sent to it. Stopped from
+another app — Google Home, for example —, the speaker keeps your list: **Play** starts again the
+track it was on, and a tap in the Queue plays another. A pause can last too: the speaker closes
+by itself after a while, and **Play** goes on from the place you paused at. One network
 speaker plays at a time, Cast or UPnP. In Starter as in Pro.
 
 **Play to your AirPlay speakers.** A HomePod, an Apple TV, an amplifier or a speaker that
@@ -180,6 +183,11 @@ changes, without the slide.
 paused, or a track playing from Roon — it could stay on the previous track until the page was
 reloaded, while the full-screen player showed the right one. It now follows every change, and
 so do the figures of the top bar.
+
+**Repeat and Shuffle show where they work.** The two buttons of the full-screen player act on
+what your box plays itself. On a network speaker, with Roon or HQPlayer, and with most apps that
+play to the box over AirPlay, a press did nothing, without a word: they are now greyed there, as
+**Next** is on the last track.
 
 ### Security and updates
 

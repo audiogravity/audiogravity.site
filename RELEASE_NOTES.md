@@ -32,10 +32,11 @@ another, UPnP, Google Cast or AirPlay, from the box to a speaker and back — on
 was playing, at the very second, paused if you had paused it, a radio station live. Back on
 the box, a track already in its queue is picked up there rather than added twice. A speaker
 that cannot play that music — a DSD track to Cast or AirPlay — says why, and the music plays
-on where it was. What you press while it moves — Pause, Next, another album — goes with it, to
-the output you chose. A UPnP renderer you leave now stops, where it could play its track to the
-end in the room you had left; and an AirPlay speaker handed a Qobuz track at its place starts
-it in under two seconds, where it took up to fifteen.
+on where it was. The tracks waiting after it come along, up to 100 in all: when some stay
+behind, the app says how many, and where they are. What you press while the music moves — Pause,
+Next, another album — goes with it, to the output you chose. A UPnP renderer you leave now stops,
+where it could play its track to the end in the room you had left; and an AirPlay speaker handed
+a Qobuz track at its place starts it in under two seconds, where it took up to fifteen.
 
 **Manage: what you set once, on a screen of its own.** **Sources** and **Outputs** now only
 choose — what you listen to, and where it plays. Signing in to your streaming services, adding
@@ -64,21 +65,22 @@ shows what you chose. Your streaming accounts say **Signed in**.
 app, and a tap makes one the output. Play an album, a playlist or a station as usual: the
 speaker receives the whole list and plays it track after track, while Up next, the Queue and the
 transport follow it as they do a UPnP renderer, its own volume beside it. Your Apple Lossless
-files reach it converted to FLAC, without any loss, and DSD is never sent to it. Stopped from
-another app — Google Home, for example —, the speaker keeps your list: **Play** starts again the
-track it was on, and a tap in the Queue plays another. A pause can last too: the speaker closes
-by itself after a while, and **Play** goes on from the place you paused at. One network
-speaker plays at a time, Cast or UPnP. In Starter as in Pro.
+files reach it converted to FLAC, without any loss, and DSD is never sent to it: when an album
+holds some, the app says how many tracks were left out. Stopped from another app — Google Home,
+for example —, the speaker keeps your list: **Play** starts again the track it was on, and a tap
+in the Queue plays another. A pause can last too: the speaker closes by itself after a while, and
+**Play** goes on from the place you paused at. One network speaker plays at a time, Cast or UPnP.
+In Starter as in Pro.
 
 **Play to your AirPlay speakers.** A HomePod, an Apple TV, an amplifier or a speaker that
 supports AirPlay, even another Audiogravi<sup>ty</sup> box: under **Network speakers**, **Scan
 AirPlay speakers** finds them, and a tap makes one the output. The box plays there itself, from
 any of its sources, and the sound arrives without loss — up to 24 bits on Apple's own speakers,
-CD quality on the others; DSD stays out. An Apple TV that asks for a code is paired once, from
-the code it shows on screen, and a speaker's password is given once: the box keeps them. Up
-next, the Queue and the transport work as they do with your other network speakers, and when
-an iPhone takes the speaker, a press on play takes it back. One network speaker plays at a
-time, UPnP, Cast or AirPlay. In Starter as in Pro.
+CD quality on the others; DSD stays out, and the app says how many tracks were left out. An
+Apple TV that asks for a code is paired once, from the code it shows on screen, and a speaker's
+password is given once: the box keeps them. Up next, the Queue and the transport work as they do
+with your other network speakers, and when an iPhone takes the speaker, a press on play takes it
+back. One network speaker plays at a time, UPnP, Cast or AirPlay. In Starter as in Pro.
 
 **Each network speaker says what it is — and no more false *offline*.** Under each name, a
 line says what the speaker is — **UPnP**, **Google Cast**, **AirPlay 2** or **AirPlay** — and
@@ -191,6 +193,19 @@ as *X feat. Y*, opened an empty page from Search. It now shows the albums they p
 **Search shows what you asked for, and nothing else.** Pick another source, and the results of the
 one you left no longer stay on screen. A search that fails gives its reason alone, without the
 results of the search before it, and one you cancel no longer comes back a moment later.
+
+**Shelves, playlists and box sets, to the last one.** A shelf could end long before its last album:
+HIGHRESAUDIO's *Recently Added* stopped at 249, out of more than 46,000. Every shelf now goes on as
+you scroll, to its end. And a long list goes to the queue whole, up to 5,000 tracks: of a Tidal
+playlist or album, only the first 100 were queued, and the first 500 of a Qobuz album, without a
+word. The **Queue** shows the cover and the length of its first 2,048 streaming tracks, where it
+lost them past 512.
+
+**Roon, all of it.** Its browser stopped at the first 100 artists or albums: it now goes on as you
+scroll. An album plays wherever it is in the list, where a tap could play nothing once you had
+scrolled. **+** adds at the end of the zone's queue, and no longer right after the track playing. A
+search puts artists, albums and tracks in their place, shows three times as many albums and tracks,
+and an artist it finds opens their albums. And what Roon refuses, the app now says, with the reason.
 
 ### Interface
 

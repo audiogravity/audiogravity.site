@@ -44,7 +44,8 @@
 - Unified transport across MPD, Roon, HQPlayer NAA, AirPlay and UPnP
 - UPnP Control Point — discover and cast to any network renderer (amplifiers, streamers, DLNA speakers) at full resolution, bit-perfect, with a live "Up next" queue
 - UPnP renderer mode via upmpdcli — drive Audiogravi<sup>ty</sup> from any UPnP control point (JPLAY, BubbleUPnP, mconnect); OpenHome controllers such as Kazoo once enabled in the upmpdcli config
-- Fullscreen Now Playing — cover art, seekable progress bar, transport controls, album tracklist, multi-source swipe, dynamic background; on a phone held sideways, everything on one screen
+- Fullscreen Now Playing — cover art, seekable progress bar, transport controls, multi-source swipe, dynamic background; on a phone held sideways, everything on one screen
+- Album details — artist, year, genre, format and the full tracklist, at a tap on the mini-player's cover
 - VU meters — two needles in place of the cover, in step with what the DAC plays, and a showcase mode that gives them the whole screen
 - HQPlayer DSP remote — filter, shaper, output mode, volume with auto-discovery
 - HQPlayer as the output — the desktop application or HQPlayer Embedded, on the box or on another computer with the box as its NAA; Qobuz, Tidal and HIGHRESAUDIO stream through it

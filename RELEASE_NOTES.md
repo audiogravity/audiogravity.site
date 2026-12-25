@@ -171,6 +171,27 @@ Open one that is off, and the screen says so within a few seconds, where it coul
 waiting close to a minute: switch it on, open it again, and your music is there. And when your
 router has given a server a new address, a scan is enough: it opens there at once.
 
+### Library
+
+**Tidal holds through an internet cut.** When your box lost its connection at the wrong
+moment, Tidal showed as signed out, and stayed so until you signed in again or the core
+restarted. It now stays signed in, and comes back with the connection. And while Tidal cannot be
+reached, the app says so and tells you to check the box's connection, where a shelf stayed on
+*Loading…* and a search found nothing.
+
+**What your library shows, it plays.** An album whose files had been moved or renamed since the
+list was shown stopped the music and emptied your queue: the app now says that it is no longer in
+the library, and the music goes on. So did an album tagged with a space at the end of its name,
+which now plays. And two albums whose names differ by their capitals alone — *Greatest Hits* and
+*Greatest hits* — each show their own cover and artist.
+
+**An artist always opens albums.** In your own library, a guest on a few tracks, or a credit such
+as *X feat. Y*, opened an empty page from Search. It now shows the albums they play on.
+
+**Search shows what you asked for, and nothing else.** Pick another source, and the results of the
+one you left no longer stay on screen. A search that fails gives its reason alone, without the
+results of the search before it, and one you cancel no longer comes back a moment later.
+
 ### Interface
 
 **Changing tab leaves the mini-player in place.** On a phone, sliding to the next tab used to

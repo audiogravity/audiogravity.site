@@ -37,8 +37,6 @@ Album, Artist, Year, Genre, Format, Position, Source — and its tracklist.
   can still turn off. Repeat and shuffle act on what the box plays itself: they are greyed
   on a network speaker, with Roon and HQPlayer, with most apps that play to the box over
   AirPlay, and while nothing plays.
-- **Album details** — Album, Artist, Format, Genre, Year, Position, Source and the
-  full **Tracklist**.
 - A **Queue** view for what's coming up (see below).
 - Under the cover, a **Cover | VU meter** switch puts a pair of VU meters in the
   cover's place — see [The level meter](#the-level-meter).

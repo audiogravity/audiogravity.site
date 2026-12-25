@@ -12,7 +12,9 @@ The Library tab holds several views, one per tab of its bar:
 - **Browse** — albums for the source you selected, with infinite scroll.
 - **Search** — full-text across artists, albums and tracks. Tapping an **artist**
   opens that artist's albums — across your local library and, with Pro, Qobuz, Tidal
-  and HIGHRESAUDIO — with a back control to return to your results.
+  and HIGHRESAUDIO — with a back control to return to your results. In your local
+  library, an artist with no album of their own — a guest on a few tracks — opens the
+  albums they play on, under *Albums with…*.
 - **Queue** — what's playing and coming up.
 - **Sources** — pick the source to listen to (local, streaming, Roon, UPnP server): it
   moves to the top, under **Selected source**, and says **Playing** or **Paused** while it

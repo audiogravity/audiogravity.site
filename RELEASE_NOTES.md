@@ -127,7 +127,10 @@ now shows in the player — title, artist and cover.
 
 **Roon stays connected across restarts.** Once you have enabled Audiogravi<sup>ty</sup> in Roon's
 extensions, the box finds your Roon Core again each time it restarts, without you typing its
-address. It used to find it only the first time.
+address. It used to find it only the first time. And when it is Roon that stops, the player and
+the list of zones empty within seconds, where a track could show as playing for as long as Roon
+was away. The box then looks for it less and less often, instead of calling it every 23 seconds
+and filling its journal — and at once when you open **Library › Outputs** with Roon as the source.
 
 **Move within a Roon track.** In the full-screen player, the progress bar of a track playing
 from Roon now follows the music second by second — it used to stand still from the start of

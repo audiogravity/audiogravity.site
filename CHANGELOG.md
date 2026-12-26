@@ -142,6 +142,9 @@ and this landing) are documented here. Format based on
 - **[core] An Apple Lossless or AAC album whose first file cannot be read plays on HQPlayer from the next one.** The whole album was refused.
 - **[core] Previous no longer stops the music on HQPlayer just after a play.** In the first seconds of the first track, a press on it made HQPlayer stop.
 - **[core] A Tidal track left before its end no longer takes up space on the box.** Each left a piece of file behind, until the box or Audiogravi<sup>ty</sup> restarted.
+- **[core][manual] When Roon Server stops, the box no longer calls it back without end.** It called it back every 23 seconds for as long as Roon was away, and wrote seven lines in its journal each time: 8,482 lines for one absence of less than eight hours. Meanwhile the player went on showing the Roon track as playing, and the signal path took two seconds more at each reading. The box now notes once that Roon has gone, the player and the list of zones empty within seconds, and it looks for Roon again after 20 seconds, then less and less often, up to every 15 minutes — every 10 seconds at most when Roon plays on the box, and at once when you open **Library › Outputs** with Roon as the source.
+- **[core] A Roon Server that vanishes without a word is noticed within a minute and a half.** When its computer lost its power or its network, the box took a quarter of an hour to see it, the zones still listed.
+- **[core] The box still hears your *Enable* when Roon Server restarted before you clicked it.** It went on waiting for an answer that could no longer come, until its core restarted; it now asks Roon again. And when Roon Bridge had been restarted meanwhile, **Library › Outputs** said that it was not running on the box; it now says that your authorisation is awaited.
 
 ## [1.0.3] - 2026-11-29
 

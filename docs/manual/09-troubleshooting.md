@@ -44,9 +44,15 @@ answer is usually on screen:
   one clear answer instead of music stopping partway through.
 - *"HQPlayer could not open this track"* (or *"could not open 2 of 12 tracks"*) —
   HQPlayer accepted the track, then dropped it without an error of its own: a file it
-  cannot reach on your network, or cannot decode. The message names the tracks. If
-  HQPlayer kept part of an album, the rest plays; if it kept nothing, nothing is sent to
-  play. Turn **Use as output** off to play them on the local output.
+  cannot reach, or cannot decode. The message names the tracks; for a long list, it comes once
+  the whole of it is sent, minutes after the music started. If HQPlayer kept part of the
+  list, the rest plays; if it kept nothing, nothing is sent to play. When many are missing,
+  the network or the internet connection was down while the list was being sent: play it
+  again. Otherwise, turn **Use as output** off to play them on the local output.
+- *"40 of 60 tracks were not added to HQPlayer's queue"* — the end of a long list was not
+  sent: HQPlayer stopped answering for a minute, or its playlist was changed from its own
+  remote meanwhile; the message says which. What HQPlayer has already received goes on
+  playing. Play the list again to have it whole.
 - *"this box runs NAA 6, which does not work with HQPlayer 5.x"* — the adapter on your box
   and the HQPlayer it feeds are on different major lines, and that pair carries no audio.
   Open **Audio Software** and install the NAA line the message names: the version offered

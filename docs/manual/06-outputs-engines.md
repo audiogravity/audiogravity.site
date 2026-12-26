@@ -373,15 +373,23 @@ Audiogravi<sup>ty</sup> does not hold your tap while it checks. It watches in th
 and if no sound actually comes out it tells you under the output, a few seconds
 later. A track that plays normally shows nothing: silence there means it worked.
 
+**A long list starts on its first track.** HQPlayer opens every track before it accepts it,
+which takes minutes for a playlist of several hundred. So the first track plays as soon as
+HQPlayer has it, and the others join it while the music goes on. The **Queue** lists them
+all from the start. Tap one that is still on its way, and the list starts again from it: the
+tracks above it leave the queue.
+
 Audiogravi<sup>ty</sup> refuses to turn the switch on when nothing would come out — no HQPlayer
 configured, or its NAA not running on the box — and tells you which of the two is
 missing rather than sending your music into silence.
 
 **You are told what HQPlayer kept.** HQPlayer can accept a track and then drop it without
-saying so — a file it cannot reach, or cannot decode. Each time it sends music,
-Audiogravi<sup>ty</sup> reads HQPlayer's playlist back and names the tracks that did not
-make it: an album plays with what HQPlayer kept, a play it kept nothing of is refused at
-once, and adding to the queue tells you when a track was lost.
+saying so — a file it cannot reach, or cannot decode. As it sends music,
+Audiogravi<sup>ty</sup> reads HQPlayer's playlist back: the tracks that did not make it leave
+the **Queue**, and the others play. Once the whole list is sent, a message names the missing
+ones, once on each of your devices — on a phone that was asleep, when you open the app
+again. A play HQPlayer kept nothing of is refused, and adding to the queue tells you when a
+track was lost.
 
 **What the player shows while HQPlayer is your output.** The progress bar works: it knows
 how long the track is, it advances, and you can drag it to move around inside the track —
@@ -454,11 +462,6 @@ those, play it on the local output: turn **Use as output** off — or, with
 [HQPlayer Embedded](#hqplayer-embedded), activate a profile that does not run it.
 Speex and AMR, two formats made for speech rather than music, are not converted either:
 they are refused the same way, with the reason.
-
-> **An album starts on its first track.** HQPlayer inspects every track before accepting
-> it, and that inspection is what sets the conversion going. So an album that needs
-> converting starts on its first track and fills in behind it, rather than making you wait
-> for the whole record.
 
 > **The same file can be named two ways.** M4A and MP4 are one container under two
 > names, and media servers disagree: MinimServer publishes a track as `.m4a`, Plex

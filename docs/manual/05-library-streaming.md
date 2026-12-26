@@ -139,8 +139,19 @@ tracks: the message says how many it holds. A track's **+** still adds it alone.
 ## Roon
 
 Roon comes with **Pro**.
-Pick Roon in **Sources**, then the zone to play in under **Outputs**.
-A dedicated Roon browser navigates the Roon library hierarchy.
+Pick Roon in **Sources**, then the zone to play in under **Outputs**. The Library then shows
+the albums of your Roon library, and **Search** looks for its artists, albums and tracks: an
+artist it finds opens their albums.
+
+- **Tap an album** to play it: it takes the place of what the zone had in its queue. Its
+  **+** adds it at the end of that queue.
+- **Roon**, at the top right of the albums, opens Roon's own browser: your library as Roon
+  sorts it, your playlists, your live radio and your genres. A long list goes on as you
+  scroll down. Past 1,000 entries, **Show more** at its foot lists the next ones.
+- When Roon cannot do what you ask, a message gives the reason. *Roon has closed this list:
+  open it again* means that the list on screen is out of date — Roon has restarted, for
+  instance. The browser then goes back to its start; for the albums, press **Refresh**,
+  beside the **Albums** title.
 
 ## Streaming services
 

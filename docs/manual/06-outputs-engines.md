@@ -39,6 +39,9 @@ a network speaker, or one of the box's outputs while a speaker plays — and it 
 there: from the track playing, at its place to the second, paused if it was paused, a
 radio station live. The output you leave stops. Coming back to the box, a track already
 in the box's queue is taken up there, and only what the queue lacks is added after it.
+The track playing goes with the ones after it, up to 100 in all. When there are more, a
+message says how many moved, and how many did not: the box keeps its own in its queue, and
+those of a speaker you leave go with its list.
 If the new output cannot play that music — a DSD track to a Google Cast or AirPlay
 speaker —, it is not selected: the reason is shown, and the music plays on where it was.
 Turning HQPlayer on as the output, or choosing a Roon zone, does not carry it over.
@@ -215,8 +218,8 @@ speaker, an amplifier or a speaker *Chromecast built-in*.
   play: the music goes on from where you paused it.
 - **Formats.** The speaker plays what it can read. Your **Apple Lossless** files are
   converted to FLAC by the box on the way, without any loss. **DSD** is never sent to a
-  Cast speaker: DSD tracks are left out of what you play, and a list holding only DSD is
-  refused, with the reason.
+  Cast speaker: DSD tracks are left out of what you play — a message says how many —, and
+  a list holding only DSD is refused, with the reason.
 - In **Manage**, a **left-swipe** on a speaker removes it from the list, once you confirm —
   any but the one in use.
 
@@ -264,8 +267,8 @@ Then:
   speakers in AirPlay 2 — a HomePod, an Apple TV — receive up to 24 bits, at 44.1 or
   48 kHz depending on the track; other speakers receive CD quality, 16 bits at 44.1 kHz.
   A Hi-Res track is converted by the box on the way. **DSD** is never sent to an AirPlay
-  speaker: DSD tracks are left out of what you play, and a list holding only DSD is
-  refused, with the reason.
+  speaker: DSD tracks are left out of what you play — a message says how many —, and a list
+  holding only DSD is refused, with the reason.
 - **When another device takes the speaker** — an iPhone that starts playing to it — the
   box stops and shows it stopped. Press play to take it back: the music starts again from
   the track it was on.

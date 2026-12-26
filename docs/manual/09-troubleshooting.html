@@ -200,9 +200,15 @@ Turn the switch off to play it on the local output. A whole album is refused if
 one clear answer instead of music stopping partway through.</li>
 <li><em>&quot;HQPlayer could not open this track&quot;</em> (or <em>&quot;could not open 2 of 12 tracks&quot;</em>) —
 HQPlayer accepted the track, then dropped it without an error of its own: a file it
-cannot reach on your network, or cannot decode. The message names the tracks. If
-HQPlayer kept part of an album, the rest plays; if it kept nothing, nothing is sent to
-play. Turn <strong>Use as output</strong> off to play them on the local output.</li>
+cannot reach, or cannot decode. The message names the tracks; for a long list, it comes once
+the whole of it is sent, minutes after the music started. If HQPlayer kept part of the
+list, the rest plays; if it kept nothing, nothing is sent to play. When many are missing,
+the network or the internet connection was down while the list was being sent: play it
+again. Otherwise, turn <strong>Use as output</strong> off to play them on the local output.</li>
+<li><em>&quot;40 of 60 tracks were not added to HQPlayer's queue&quot;</em> — the end of a long list was not
+sent: HQPlayer stopped answering for a minute, or its playlist was changed from its own
+remote meanwhile; the message says which. What HQPlayer has already received goes on
+playing. Play the list again to have it whole.</li>
 <li><em>&quot;this box runs NAA 6, which does not work with HQPlayer 5.x&quot;</em> — the adapter on your box
 and the HQPlayer it feeds are on different major lines, and that pair carries no audio.
 Open <strong>Audio Software</strong> and install the NAA line the message names: the version offered

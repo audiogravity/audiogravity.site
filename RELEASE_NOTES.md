@@ -109,6 +109,14 @@ all the same. Its card in **Library › Outputs** now reads **No output** and te
 to choose one, and an album or a station started meanwhile is refused with the same advice.
 A station that will not start, for any reason, now says why.
 
+**HQPlayer starts at once, however long the list.** An album or a playlist was sent whole before
+the first note: half a minute of silence for forty tracks of a streaming service, minutes for a few
+hundred. The first track now starts within seconds, and the others join it while it plays; the
+**Queue** lists them all from the start. A list of Qobuz tracks no longer stops after an hour. The
+tracks HQPlayer cannot open leave the queue, and a message names them once the list is sent — on
+your phone too, if it was asleep —, while the others keep their titles and covers. And the last
+thing you ask is what plays: another album, or another output, no longer waits behind the first list.
+
 ### Services
 
 **Roon Server gets its tile and its profile.** On a box where Roon Server runs, the Services

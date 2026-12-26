@@ -621,6 +621,11 @@ ROON_CORE_HOST=192.168.1.50    # the IP of the machine running Roon Core
 An address that answers is used straight away; one that does not is not a dead end, the
 search still runs.
 
+**When your Core stops or restarts.** Its zones leave the list within seconds, and the player
+no longer shows its track. The box then looks for your Core by itself: after 20 seconds, then
+less and less often, up to every 15 minutes — every 10 seconds at most when Roon plays on the
+box. To have it look at once, open **Library → Outputs** with Roon as the source.
+
 **Which zone the player shows.** The zone on this box's converter. When the box has none,
 or has paused its own while the zone you picked under **Library → Outputs** plays, the
 player shows the zone you picked — even one in another room: it then names that room's

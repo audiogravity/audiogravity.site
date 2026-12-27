@@ -21,9 +21,16 @@ The outputs have a tab of their own in the Library: **Outputs**, next to **Sourc
   **AirPlay** — and its address on your network underneath: tap one to make it the output
   (see below). New ones are found in **Manage**, which the line under them opens.
 
-With **Roon** as the source, the tab lists Roon's zones instead: tap the one to play in. A
-check mark shows the one chosen, and a zone says **PLAYING**, **PAUSED** or **LOADING…**
-while Roon plays there.
+With **Roon** as the source, the tab lists Roon's zones instead: tap the one to play in. The
+player goes to it at once, and your next album plays there. A check mark shows the one chosen —
+the same on all your screens —, and a zone says **PLAYING**, **PAUSED** or **LOADING…** while
+Roon plays there.
+
+Tapping a zone leaves the music where it plays. To take it along, press **Move here** beside the
+zone: the music goes on there, with its queue, and the player follows. It is the music of the
+zone chosen that moves, or else of the only one playing. When the zone it goes to is playing too,
+you are asked first: the music that arrives replaces its own.
+
 With music the box receives as the source — from an iPhone over AirPlay, say — it lists
 the box's outputs only, for that receiver. Streaming services and media servers are
 connected in **Manage**, at the top right of this tab and of **Sources** (see
@@ -44,7 +51,8 @@ message says how many moved, and how many did not: the box keeps its own in its 
 those of a speaker you leave go with its list.
 If the new output cannot play that music — a DSD track to a Google Cast or AirPlay
 speaker —, it is not selected: the reason is shown, and the music plays on where it was.
-Turning HQPlayer on as the output, or choosing a Roon zone, does not carry it over.
+Turning HQPlayer on as the output, or choosing a Roon zone, does not carry it over — for a
+Roon zone, **Move here** does.
 
 Switching is designed to be seamless. **MPD's output flips gapless** — no silence, and
 a cast already playing keeps going on the new output. **AirPlay** is the exception: its
@@ -626,11 +634,12 @@ no longer shows its track. The box then looks for your Core by itself: after 20 
 less and less often, up to every 15 minutes — every 10 seconds at most when Roon plays on the
 box. To have it look at once, open **Library → Outputs** with Roon as the source.
 
-**Which zone the player shows.** The zone on this box's converter. When the box has none,
-or has paused its own while the zone you picked under **Library → Outputs** plays, the
-player shows the zone you picked — even one in another room: it then names that room's
-device rather than your converter. A zone you have not picked is never shown, whatever its
-place in Roon's list.
+**Which zone the player shows.** The one you picked under **Library → Outputs**, playing or
+not, or the one you last played an album in — even in another room: the player and the
+**Pipeline** then name that room rather than your converter. When music starts on this box
+while that zone is not playing, the player goes to the box; your next album still goes to the
+zone you picked. If you picked none, the player shows the zone on this box's converter. Another
+room's zone is never shown unless you picked it.
 
 **Moving within a track.** In the full-screen player, the progress bar follows a Roon track
 second by second, and a tap or a drag on it moves the track to that point. Roon decides it

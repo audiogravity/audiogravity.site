@@ -259,9 +259,25 @@ Updating is recommended.
 
 ### Licence
 
+**Restore license brings Pro back in one tap.** The licence deleted, or its file gone? In the
+licence panel, **Restore license** fetches the one tied to your box, with neither key nor file:
+the box only needs to be online. And when it finds none, or one that has ended, it says so.
+
+**Deleting your licence holds no surprise.** The window now says where the box goes — back to
+your trial if it is still running, or to the Starter Edition —, shows your key, which stays tied
+to this box, and tells you how to bring Pro back, or to use your key on another machine. And the
+panel no longer shows a deleted licence as active.
+
 **Your licence holds from one start to the next.** On some machines — a Mac mini under Debian,
 say — a restart could have the box's licence refused; it no longer can. And once a licence file
 is uploaded, the online check shows it at once.
+
+**When a key is refused, the window says what to do.** A key used on another machine sends you to
+support, who moves it. And when the licence server does not answer, the window says so, where it
+showed an internal error.
+
+**Licence keys are better guarded.** The support report gives only the start of yours: enough
+for support to find your order. Updating is recommended.
 
 ### On audiogravity.app
 

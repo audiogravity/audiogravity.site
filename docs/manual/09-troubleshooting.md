@@ -826,6 +826,7 @@ Reinstalling the operating system, or moving Audiogravi<sup>ty</sup> to another 
 gives the box a new **Device ID**. Your licence belongs to the Device ID it was activated
 on, so the new installation refuses it, with one of these messages:
 
+- *"No license is tied to this box."* — when you tap **Restore license**;
 - *"No license found for this key on this device."* — when you check your key;
 - *"This license is bound to a different device."* — when you upload your old `.lic`
   file;
@@ -835,7 +836,8 @@ on, so the new installation refuses it, with one of these messages:
 The licence portal cannot help here. Write to
 [support@audiogravity.app](mailto:support@audiogravity.app) with your **Order ID** (in
 your purchase email) and the new **Device ID**, shown in the licence panel with a copy
-button: a licence reset is available on request.
+button: a licence reset is available on request. Once it is done, **Restore license** in the
+licence panel brings Pro back on the new installation.
 
 ## Getting help
 

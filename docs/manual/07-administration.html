@@ -521,7 +521,8 @@ compare two sections by eye.</p>
 network, and its <code>.local</code> name beside it, each with the port to use.</p>
 <p><strong>Passwords, API keys and access tokens are removed before the report is built.</strong> A
 credential's <em>name</em> stays visible so you can still see the setting exists, but its value
-never appears. Neither does the content of your library.</p>
+never appears. Neither does the content of your library. Your licence key is cut to its
+first characters: enough for support to find your order.</p>
 <p>Nothing is sent anywhere. The report is displayed for you to read; <strong>Copy</strong> puts it on
 your clipboard and <strong>Download</strong> saves it as a text file, so it travels only if you
 attach it to a message yourself.</p>
@@ -653,6 +654,8 @@ version, and the 0.9 beta before it (see
 <li><strong>Time-limited</strong> — the same file, issued to run until a given date. The panel shows
 that date while the licence is valid, and the plan reads <em>Time-limited</em> rather than
 <em>Perpetual</em>. Every Pro feature is unlocked exactly as with a lifetime licence.</li>
+<li><strong>Restore license</strong> — brings back the licence tied to this box, with neither key nor
+file: after you deleted it, for instance. The box needs to be online.</li>
 <li><strong>Import / re-download</strong> — import a <code>.lic</code> file, or re-download yours from the
 self-service portal (purchase email + Device ID, no account needed) if it has gone
 missing from this installation.</li>
@@ -663,10 +666,10 @@ with your <strong>Order ID</strong> and the new <strong>Device ID</strong>: a li
 request (see
 <a href="09-troubleshooting#licence-not-recognised-after-a-reinstall-or-a-new-machine">9. Troubleshooting</a>).</li>
 </ul>
-<img loading="lazy" src="images/ios-license.webp" alt="The licence panel during the trial: days remaining, server status, the Device ID with its copy button, and the activation steps" width="360">
+<img loading="lazy" src="images/ios-license.webp" alt="The licence panel during the trial: days remaining, server status, the Device ID with its copy button, the activation steps, and the buttons to pay, to restore the licence, and to download or import its file" width="360">
 <p>When the trial ends without a licence, the badge reads <strong>Starter</strong> and the panel keeps the
 steps to buy one; the box carries on in the Starter Edition.</p>
-<img loading="lazy" src="images/ios-license-starter.webp" alt="The licence panel on a Starter box: the Starter badge, the trial-expired message, the Device ID with its copy button, and the purchase steps" width="360">
+<img loading="lazy" src="images/ios-license-starter.webp" alt="The licence panel on a Starter box: the Starter badge, the trial-expired message, the Device ID with its copy button, the purchase steps, and the buttons to pay, to restore the licence, and to download or import its file" width="360">
 <p>Once the licence is activated the same panel changes shape: the countdown gives way to
 the plan, the order the key came from, and the date it was activated.</p>
 <img loading="lazy" src="images/ios-license-active.webp" alt="The licence panel on an activated box: the Lifetime badge, the licence-server status, the Device ID and Order ID with their copy buttons, the activation date and the plan" width="360">
@@ -693,8 +696,8 @@ the plan, and all three steps in green. Every Pro feature is open at once.
 <p>When a key is refused, the window says why. At <strong>CHECK KEY</strong>:</p>
 <ul>
 <li><em>No license found for this key on this device.</em> — check the key against your
-purchase email. If it is right, it is tied to another box: after a reinstall or on a
-new machine, see
+purchase email. If it is right, it is tied to another box, even one whose licence you
+deleted: after a reinstall or on a new machine, see
 <a href="09-troubleshooting#licence-not-recognised-after-a-reinstall-or-a-new-machine">9. Troubleshooting</a>.</li>
 <li><em>This license has been revoked.</em> or <em>This license expired on …</em> — the key can no
 longer be activated.</li>
@@ -721,6 +724,15 @@ above.</li>
 tied to another box.</li>
 </ul>
 <img loading="lazy" src="images/ios-license-verify.webp" alt="Verify existing license: the key typed in, this box's Device ID, the Verify button, and the answer with the key, the plan and the Active status" width="360">
+<h3 id="deleting-the-licence">Deleting the licence</h3>
+<p><strong>Delete license</strong>, in the licence panel, removes the licence from this box once you have
+entered your password. The box goes back to your trial if it is still running, or to the
+Starter Edition.</p>
+<p>Your key stays tied to this box, unless support has moved or revoked it. To bring Pro back,
+tap <strong>Restore license</strong> in the same panel, or <a href="#activating-a-licence-key">enter the key
+again</a>. Deleting the licence does not free the key for another
+machine: only support can move it, as described in
+<a href="09-troubleshooting#licence-not-recognised-after-a-reinstall-or-a-new-machine">9. Troubleshooting</a>.</p>
 <h3 id="what-the-box-sends-to-the-licence-server">What the box sends to the licence server</h3>
 <p>Whether Pro is unlocked is decided <strong>on the box</strong>, from the signature of its <code>.lic</code> file —
 no network round-trip gates it. Alongside that, the box checks in with the licence

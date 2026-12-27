@@ -11,6 +11,8 @@ sources** at once, with quick transport — previous, play/pause, next, and volu
 phone as on a computer. Previous and next are greyed where they would do nothing, as in
 the fullscreen player: on a station played alone, for instance. Repeat and shuffle are
 in the fullscreen player. On a phone the bar gives the title and the artist a line each.
+When the music plays elsewhere than on the box — on a network speaker, or in a Roon zone in
+another room —, the bar says where, after the source.
 The thin line along the bottom of the bar shows how far the track has played; to move
 within the track, open the fullscreen player.
 

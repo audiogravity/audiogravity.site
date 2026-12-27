@@ -38,6 +38,14 @@ Next, another album — goes with it, to the output you chose. A UPnP renderer y
 where it could play its track to the end in the room you had left; and an AirPlay speaker handed
 a Qobuz track at its place starts it in under two seconds, where it took up to fifteen.
 
+**Roon, from room to room.** Pick a zone in **Library › Outputs**, and the player goes to it at
+once, playing or not: its track, its buttons, and the name of its room — in the mini-player, in
+the full-screen player, and at the end of the Pipeline, which stayed empty until now. **Move
+here**, beside a zone, takes the music there: it goes on in the other room, with its queue. And
+all your screens agree: the zone you pick on your computer is ticked on your phone too, and your
+next album plays there whichever you start it from. A zone that starts, pauses or changes its name
+shows it at once, without opening the tab again.
+
 **Manage: what you set once, on a screen of its own.** **Sources** and **Outputs** now only
 choose — what you listen to, and where it plays. Signing in to your streaming services, adding
 your media servers — found on the network, or by their address —, choosing which HQPlayer,
@@ -101,7 +109,8 @@ right second.
 **The Pipeline follows the music to your network speaker.** When a UPnP renderer or a Google
 Cast speaker plays, the Pipeline tab no longer stays blank: the chain ends with the speaker,
 reached from the box over the network, and its card shows what it plays — as it starts,
-pauses or goes on to the next track.
+pauses or goes on to the next track. And a speaker you left on pause is no longer named on the
+music your box plays itself.
 
 **HQPlayer Embedded tells you when it has no output.** Freshly installed, HQPlayer Embedded
 plays nothing until you choose its output in the Config tab — and the music seemed to play
@@ -157,10 +166,10 @@ in it, where it was taken for MPD. Roon's format reads the same there as in the 
 rate, *44.1kHz*, or the DSD — where it showed a FLAC at 16 bits, guessed, beside the player's
 *32bit*: Roon does not say what format the music is in.
 
-**Library › Roon on the right zone.** Opened while Roon plays on your box, the library now goes
-through the zone that plays — no longer the first one Roon lists, or an error asking for a
-zone —, keeps a zone you picked, and reloads the albums and the search on screen when you pick
-another one. With no zone at all, it says to pick one.
+**Library › Roon on the right zone.** The library now goes through the zone you picked, or else
+the one that plays — no longer the first one Roon lists, or an error asking for a zone. Pick
+another one, and the list on screen stays at the place you had reached. With no zone at all, it
+says to pick one.
 
 **Only what your box can run.** The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which

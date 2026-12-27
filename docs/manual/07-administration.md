@@ -438,7 +438,8 @@ network, and its `.local` name beside it, each with the port to use.
 
 **Passwords, API keys and access tokens are removed before the report is built.** A
 credential's *name* stays visible so you can still see the setting exists, but its value
-never appears. Neither does the content of your library.
+never appears. Neither does the content of your library. Your licence key is cut to its
+first characters: enough for support to find your order.
 
 Nothing is sent anywhere. The report is displayed for you to read; **Copy** puts it on
 your clipboard and **Download** saves it as a text file, so it travels only if you
@@ -588,6 +589,8 @@ brings you here too, with the *License activation* window open over the panel.
 - **Time-limited** — the same file, issued to run until a given date. The panel shows
   that date while the licence is valid, and the plan reads *Time-limited* rather than
   *Perpetual*. Every Pro feature is unlocked exactly as with a lifetime licence.
+- **Restore license** — brings back the licence tied to this box, with neither key nor
+  file: after you deleted it, for instance. The box needs to be online.
 - **Import / re-download** — import a `.lic` file, or re-download yours from the
   self-service portal (purchase email + Device ID, no account needed) if it has gone
   missing from this installation.
@@ -598,12 +601,12 @@ brings you here too, with the *License activation* window open over the panel.
   request (see
   [9. Troubleshooting](09-troubleshooting.md#licence-not-recognised-after-a-reinstall-or-a-new-machine)).
 
-<img src="images/ios-license.webp" alt="The licence panel during the trial: days remaining, server status, the Device ID with its copy button, and the activation steps" width="360">
+<img src="images/ios-license.webp" alt="The licence panel during the trial: days remaining, server status, the Device ID with its copy button, the activation steps, and the buttons to pay, to restore the licence, and to download or import its file" width="360">
 
 When the trial ends without a licence, the badge reads **Starter** and the panel keeps the
 steps to buy one; the box carries on in the Starter Edition.
 
-<img src="images/ios-license-starter.webp" alt="The licence panel on a Starter box: the Starter badge, the trial-expired message, the Device ID with its copy button, and the purchase steps" width="360">
+<img src="images/ios-license-starter.webp" alt="The licence panel on a Starter box: the Starter badge, the trial-expired message, the Device ID with its copy button, the purchase steps, and the buttons to pay, to restore the licence, and to download or import its file" width="360">
 
 Once the licence is activated the same panel changes shape: the countdown gives way to
 the plan, the order the key came from, and the date it was activated.
@@ -636,8 +639,8 @@ turn green.
 When a key is refused, the window says why. At **CHECK KEY**:
 
 - *No license found for this key on this device.* — check the key against your
-  purchase email. If it is right, it is tied to another box: after a reinstall or on a
-  new machine, see
+  purchase email. If it is right, it is tied to another box, even one whose licence you
+  deleted: after a reinstall or on a new machine, see
   [9. Troubleshooting](09-troubleshooting.md#licence-not-recognised-after-a-reinstall-or-a-new-machine).
 - *This license has been revoked.* or *This license expired on …* — the key can no
   longer be activated.
@@ -665,6 +668,18 @@ time-limited licence, and the key's status:
   tied to another box.
 
 <img src="images/ios-license-verify.webp" alt="Verify existing license: the key typed in, this box's Device ID, the Verify button, and the answer with the key, the plan and the Active status" width="360">
+
+### Deleting the licence
+
+**Delete license**, in the licence panel, removes the licence from this box once you have
+entered your password. The box goes back to your trial if it is still running, or to the
+Starter Edition.
+
+Your key stays tied to this box, unless support has moved or revoked it. To bring Pro back,
+tap **Restore license** in the same panel, or [enter the key
+again](#activating-a-licence-key). Deleting the licence does not free the key for another
+machine: only support can move it, as described in
+[9. Troubleshooting](09-troubleshooting.md#licence-not-recognised-after-a-reinstall-or-a-new-machine).
 
 ### What the box sends to the licence server
 

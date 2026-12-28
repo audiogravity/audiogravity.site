@@ -466,8 +466,7 @@ starts.
 so Audiogravi<sup>ty</sup> never does it silently: a DST-compressed DFF is refused, with
 the reason. The same holds for an address Audiogravi<sup>ty</sup> only passes on to
 HQPlayer without carrying the audio — there is nothing for it to convert. To hear one of
-those, play it on the local output: turn **Use as output** off — or, with
-[HQPlayer Embedded](#hqplayer-embedded), activate a profile that does not run it.
+those, play it on the local output: turn **Use as output** off.
 Speex and AMR, two formats made for speech rather than music, are not converted either:
 they are refused the same way, with the reason.
 
@@ -526,8 +525,9 @@ tells you so when you start an album or a station, and its card in **Library ›
 
 The tile then shows **CONFIGURED** and the output. Only the output changes: HQPlayer's
 other settings stay as they are, which is why there is no *Reset to default* for it. If
-HQPlayer Embedded is running, it restarts to take the new output, so whatever it is playing
-stops for a moment.
+HQPlayer Embedded is running, it restarts to take the new output. That takes a few seconds and
+stops what is playing; its volume and its filters come back as they were. If another program
+is using that output, a message names it, and nothing changes.
 
 **Its web page.** HQPlayer's own settings, its filters, modulators and DSD rate among them,
 are set on its web page. The quickest way there: open **Manage**, at the top right of
@@ -562,7 +562,8 @@ so that HQPlayer has your DAC to itself:
 - **MPD + HQPlayer Embedded** keeps MPD running beside it: your own music library plays
   through HQPlayer Embedded, as well as everything else.
 - **HQPlayer Embedded** stops MPD too: streaming services, internet radio and media servers
-  play through it, but not your own library.
+  play through it, but not your own library. HQPlayer is then the only player left: if you
+  had turned **Use as output** off, this profile turns it back on.
 
 Any other profile switches back, except AirPlay's and Roon Server's, which start their own
 service alongside whatever is playing. The NAA and HQPlayer Embedded can both be installed: the profile you choose
@@ -572,14 +573,28 @@ decides which one plays. On a box without HQPlayer Embedded, both profiles show 
 **Playing music.** While HQPlayer Embedded runs, Audiogravi<sup>ty</sup> plays through it:
 what you start from the **Library** goes to HQPlayer Embedded, and from it straight to your
 DAC. The HQPlayer card in **Library → Outputs** shows **This box**, with **Use as output**
-on and locked for as long as it runs. An HQPlayer you had chosen on your network is kept:
-when HQPlayer Embedded stops, the card returns to it, with its own **Use as output**
-setting. **Manage** shows the box's own as **This box** too, and names the HQPlayer that
-comes back when it stops: **Forget** there drops that one. The formats HQPlayer cannot
-decode are converted here too — see
+on. An HQPlayer you had chosen on your network is kept: when HQPlayer Embedded stops, the
+card returns to it, with its own **Use as output** setting. **Manage** shows the box's own
+as **This box** too, and names the HQPlayer that comes back when it stops: **Forget** there
+drops that one. The formats HQPlayer cannot decode are converted here too — see
 [What can and cannot go through HQPlayer](#what-can-and-cannot-go-through-hqplayer).
 
-<img src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Use as output on and locked, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360">
+<img src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Use as output turned on, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360">
+
+**Playing without it.** Turn **Use as output** off on that card, and your music goes straight
+to your DAC again, through MPD. HQPlayer Embedded is not stopped: it keeps running without
+sound, so nothing sent to it is heard meanwhile, whether from Roon or from HQPlayer's own
+remote. Turn the switch back on, and HQPlayer has your DAC again, with its filters and its
+volume as you left them. Each way takes a few seconds — the card says **Applying…** — and
+stops what is playing. The box remembers your choice when it restarts.
+
+- **If MPD is stopped**, nothing can play on your DAC while the switch is off, and the card
+  says so. Start MPD in **Services**, or turn the switch back on.
+- **If another program is using your DAC** (Roon Bridge, for example) when you turn the switch
+  back on, a message names it, and nothing changes. Stop that program in **Services**, then
+  turn the switch on again.
+- **On the Starter Edition**, the card has a padlock. If HQPlayer was left without sound,
+  **Turn HQPlayer back on** appears under it.
 
 **If something did not go through.** When HQPlayer Embedded is installed but a step after
 that could not be done, the result says **Install Incomplete** and what is left to do. If

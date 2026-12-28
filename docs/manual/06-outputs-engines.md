@@ -494,8 +494,8 @@ as the output, and its settings — like HQPlayer on your network.
 > Embedded before buying one, and that trial stops 30 minutes after HQPlayer Embedded
 > **starts** — whether or not you played anything meanwhile. It keeps running but stops
 > taking commands, so Audiogravi<sup>ty</sup> shows it as unavailable and the music stops.
-> Restart it from the **Services** tab, start your music again, and you have another half
-> hour. A licence from Signalyst removes the limit. See
+> Restart it from the **Services** tab, lower its volume, start your music again, and you have
+> another half hour. A licence from Signalyst removes the limit. See
 > [9. Troubleshooting → HQPlayer Embedded stops after half an hour](09-troubleshooting.md#hqplayer-embedded-stops-after-half-an-hour).
 
 **Installing it.** HQPlayer Embedded has a card in **Audio Software**; if your box cannot
@@ -578,6 +578,10 @@ card returns to it, with its own **Use as output** setting. **Manage** shows the
 as **This box** too, and names the HQPlayer that comes back when it stops: **Forget** there
 drops that one. The formats HQPlayer cannot decode are converted here too — see
 [What can and cannot go through HQPlayer](#what-can-and-cannot-go-through-hqplayer).
+
+**Check its volume first.** Each time HQPlayer Embedded starts — with the box, with a profile,
+or restarted from **Services** —, it is at the volume of its own settings, -3 dB as installed:
+close to full volume. Lower it on the card before you play.
 
 <img src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Use as output turned on, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360">
 

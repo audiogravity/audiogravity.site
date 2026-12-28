@@ -118,6 +118,19 @@ all the same. Its card in **Library › Outputs** now reads **No output** and te
 to choose one, and an album or a station started meanwhile is refused with the same advice.
 A station that will not start, for any reason, now says why.
 
+**With or without HQPlayer Embedded, at the touch of a switch.** While HQPlayer Embedded ran on the
+box, all the music went through it, and hearing your DAC on its own meant stopping it. **Use as
+output**, on its card in **Library › Outputs**, now turns off: HQPlayer keeps running without
+sound, and your music goes straight to the DAC. Turn it back on, and HQPlayer has your DAC again,
+its filters and its volume as you left them. Each way takes a few seconds and stops what is
+playing: start your album again, and compare. If another program is using your DAC, the app names
+it and changes nothing.
+
+**HQPlayer Embedded keeps your volume when you give it another DAC.** Changing its output in the
+Config tab restarts it, and it came back at the volume written in its own file: -3 dB, close to
+full volume, wherever you had set it. It now comes back at your volume, with your filters. And
+if another program is using that DAC, the app says so and changes nothing.
+
 **HQPlayer starts at once, however long the list.** An album or a playlist was sent whole before
 the first note: half a minute of silence for forty tracks of a streaming service, minutes for a few
 hundred. The first track now starts within seconds, and the others join it while it plays; the

@@ -188,7 +188,9 @@ Safely edit the real configuration files of your audio services (see also
   friendly interface, with a description for each field. HQPlayer Embedded has none: its
   file is edited in Expert mode.
 - **Expert (Raw) mode** — edit the raw file directly. A basic check before saving
-  catches a broken structure (an unclosed section or tag), not a wrong value.
+  catches a broken structure (an unclosed section or tag), not a wrong value. Saving
+  HQPlayer Embedded's file never makes it louder: it comes back at the volume it had, or at
+  the one in the file if that is lower.
 - **Preview changes (Diff)** — a unified diff (raw) or a before/after field table
   (form) of your unsaved edits.
 - **Automatic backups** — every save, and every restore, first backs up the current

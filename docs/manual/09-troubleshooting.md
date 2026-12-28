@@ -19,6 +19,9 @@ answer is usually on screen:
   makes bit-perfect playback possible), so only one player can hold it at a time.
   Stop the other one — often HQPlayer: turn its **Use as output** switch off and the
   card is released (see [6. Outputs & engines](06-outputs-engines.md)).
+- *"… is using the DAC"* — you turned HQPlayer Embedded back on as the output, or gave it
+  another output, while another program holds that DAC; the message names it. Stop that
+  program in **Services**, then try again.
 - *"Track could not be reached"* — the box could not get the track from where it comes
   from: an internet radio that is off the air, a box that has lost its internet
   connection, or — for Qobuz, Tidal and HIGHRESAUDIO, whose tracks come through
@@ -671,6 +674,10 @@ To carry on:
 
 Your output setting is kept, and so are HQPlayer's own settings: there is nothing to set up
 again.
+
+Or go on without it: turn **Use as output** off on its card, in **Library → Outputs**, and
+start your music again. It goes straight to your DAC — see
+[6. Outputs & engines → Playing without it](06-outputs-engines.md#hqplayer-embedded).
 
 A licence from Signalyst removes the limit. It is bought from Signalyst directly, and
 entered on HQPlayer Embedded's own web page — reachable from **Manage**, in the Library,

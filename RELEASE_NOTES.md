@@ -162,9 +162,20 @@ track's title is no longer taken for its format.
 **The signal path says what really plays.** On a box running Roon Server, it now names Roon
 Server, not Roon Bridge. With a network speaker chosen as the output, Roon playing through your
 box's converter is no longer drawn going to the speaker. And the UPnP bridge has its own place
-in it, where it was taken for MPD. Roon's format reads the same there as in the player — the
-rate, *44.1kHz*, or the DSD — where it showed a FLAC at 16 bits, guessed, beside the player's
-*32bit*: Roon does not say what format the music is in.
+in it, where it was taken for MPD.
+
+**The format of what Roon plays.** With Roon Server on your box, the player now shows the track
+as it is — *16bit*, *44.1kHz*, *1411kbps*, *ALAC*, say — whatever room Roon plays it in: on your
+converter, where the player gave a bit depth that was not the track's, and on AirPlay, Google Cast
+or a Roon player elsewhere, where it gave nothing. It comes a few seconds after the track starts.
+Where your box runs Roon Bridge, with Roon Server on another machine, the player shows what Roon
+sends your converter, without the codec. The signal path now says the same as the player, where it
+showed a FLAC at 16 bits, guessed.
+
+**Your DAC's volume around DSD.** During DSD, the box sets your DAC's volume to maximum, then gives
+it back. Two cases played louder than you had set: DSD that MPD converts to PCM, while the player
+showed another room or a network speaker, and what you played after a DSD track stopped partway from
+another app. Both now play at your volume.
 
 **Library › Roon on the right zone.** The library now goes through the zone you picked, or else
 the one that plays — no longer the first one Roon lists, or an error asking for a zone. Pick

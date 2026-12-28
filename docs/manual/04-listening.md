@@ -162,6 +162,9 @@ On every track change, Audiogravi<sup>ty</sup> shows the format of the track pla
 - The **codec** (FLAC, ALAC, MP3, AAC, DSD…), **sample rate**, **bit depth** — *Lossy* for a
   compressed format such as MP3 or AAC, which has none — and instantaneous **bitrate**. A
   cell shows a dash when nothing tells its value.
+- For what Roon plays, they come a few seconds into the track, whatever the room, when Roon
+  Server runs on the box. When the box runs Roon Bridge, they are those of the music Roon
+  sends your DAC, with no codec, and there are none for another room.
 - For a DSD track, a couple of seconds in, how it reaches your DAC when that is not as
   DSD: **DoP**, or **Converted to PCM** — see
   [6. Outputs & engines → DSD](06-outputs-engines.md#dsd-as-dsd-as-dop-or-converted-to-pcm).
@@ -177,7 +180,8 @@ for a DSD track started from another app — from Roon, when it sends DSD as DSD
 DoP. To leave the volume of a DAC that lowers DSD
 properly as you set it, see
 [6. Outputs & engines → DSD](06-outputs-engines.md#dsd-as-dsd-as-dop-or-converted-to-pcm).
-Through HQPlayer, or on a network speaker, the volume stays yours to set.
+Through HQPlayer, on a network speaker or in a Roon zone of another room, the volume stays
+yours to set.
 
 On a box whose DAC does not take DSD — a HAT on a Raspberry Pi, for instance — the volume
 control stays too, and works on DSD tracks as on any other: the DSD is converted to PCM

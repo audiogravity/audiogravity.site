@@ -132,6 +132,10 @@ its own file: -3 dB, close to full volume, wherever you had set it. It now comes
 had. Give it another DAC in the Config tab, and it keeps your filters too; if another program is using
 that DAC, the app says so and changes nothing.
 
+**The player keeps up with HQPlayer.** An album launched on HQPlayer could stay on *Paused* for a quarter of a
+minute while its music was playing, and each of its next tracks showed up to eleven seconds late. The title,
+the cover and the play button now follow the music within a second or two.
+
 **HQPlayer starts at once, however long the list.** An album or a playlist was sent whole before
 the first note: half a minute of silence for forty tracks of a streaming service, minutes for a few
 hundred. The first track now starts within seconds, and the others join it while it plays; the

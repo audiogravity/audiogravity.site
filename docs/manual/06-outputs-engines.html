@@ -585,8 +585,9 @@ as the output, and its settings — like HQPlayer on your network.</p>
 Embedded before buying one, and that trial stops 30 minutes after HQPlayer Embedded
 <strong>starts</strong> — whether or not you played anything meanwhile. It keeps running but stops
 taking commands, so Audiogravi<sup>ty</sup> shows it as unavailable and the music stops.
-Restart it from the <strong>Services</strong> tab, start your music again, and you have another half
-hour. A licence from Signalyst removes the limit. See
+Restart it from the <strong>Services</strong> tab, lower its volume if your version is older than 1.1.0,
+start your music again, and you have another half hour. A licence from Signalyst removes
+the limit. See
 <a href="09-troubleshooting#hqplayer-embedded-stops-after-half-an-hour">9. Troubleshooting → HQPlayer Embedded stops after half an hour</a>.</p>
 </blockquote>
 <p><strong>Installing it.</strong> HQPlayer Embedded has a card in <strong>Audio Software</strong>; if your box cannot
@@ -615,8 +616,8 @@ click <strong>Apply changes</strong>.</li>
 <p>The tile then shows <strong>CONFIGURED</strong> and the output. Only the output changes: HQPlayer's
 other settings stay as they are, which is why there is no <em>Reset to default</em> for it. If
 HQPlayer Embedded is running, it restarts to take the new output. That takes a few seconds and
-stops what is playing; its volume and its filters come back as they were. If another program
-is using that output, a message names it, and nothing changes.</p>
+stops what is playing. From version 1.1.0, its volume and its filters come back as they were;
+and if another program is using that output, a message names it, and nothing changes.</p>
 <p><strong>Its web page.</strong> HQPlayer's own settings, its filters, modulators and DSD rate among them,
 are set on its web page. The quickest way there: open <strong>Manage</strong>, at the top right of
 <strong>Library → Sources</strong>, and under <strong>HQPlayer</strong> click <strong>WEB UI</strong> — it opens in a new tab. The
@@ -663,10 +664,11 @@ as <strong>This box</strong> too, and names the HQPlayer that comes back when it
 drops that one. The formats HQPlayer cannot decode are converted here too — see
 <a href="#what-can-and-cannot-go-through-hqplayer">What can and cannot go through HQPlayer</a>.</p>
 <p><strong>Check its volume the first time.</strong> HQPlayer Embedded comes set to -3 dB, close to full
-volume: lower it on the card before you play for the first time. After that, it keeps your
-volume. Whenever it starts again — with the box, with a profile, or restarted from
+volume: lower it on the card before you play for the first time. From version 1.1.0, it then
+keeps your volume: whenever it starts again — with the box, with a profile, or restarted from
 <strong>Services</strong> —, and when you save its settings on its web page, it is back within seconds at
-the volume it had, or at the one of those settings if that is lower.</p>
+the volume it had, or at the one of those settings if that is lower. <strong>Before 1.1.0</strong>, it
+starts at the volume of its own settings every time: lower it before you play.</p>
 <img loading="lazy" src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Use as output turned on, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360">
 <p><strong>Playing without it.</strong> Turn <strong>Use as output</strong> off on that card, and your music goes straight
 to your DAC again, through MPD. HQPlayer Embedded is not stopped: it keeps running without

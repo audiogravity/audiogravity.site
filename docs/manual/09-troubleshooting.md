@@ -672,12 +672,15 @@ the half hour, not a fresh one.
 To carry on:
 
 1. Open **Services**, find **HQPlayer Embedded** and click **RESTART**.
-2. **Start your music again** — the restart leaves HQPlayer with an empty queue, and
+2. **If your version is older than 1.1.0, lower its volume before you play**, on its card:
+   HQPlayer starts at the volume of its own settings, -3 dB as installed, close to full
+   volume — not at the one you had.
+3. **Start your music again** — the restart leaves HQPlayer with an empty queue, and
    nothing resumes on its own.
 
-Your output setting and your volume are kept, and so is what you set under **Configuration**
-on HQPlayer's own web page. What you chose with the card's **DSP** button is not: HQPlayer is
-back on the filter, the noise shaper and the mode set there.
+Your output setting is kept, your volume too from version 1.1.0, and so is what you set under
+**Configuration** on HQPlayer's own web page. What you chose with the card's **DSP** button is
+not: HQPlayer is back on the filter, the noise shaper and the mode set there.
 
 Or go on without it: turn **Use as output** off on its card, in **Library → Outputs**, and
 start your music again. It goes straight to your DAC — see

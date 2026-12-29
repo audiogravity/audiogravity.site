@@ -583,9 +583,20 @@ multicast):
   see a speaker that the box does not.
 - The same **multicast filtering** culprits as above (IGMP snooping, AP isolation,
   "client/guest isolation" on the Wi-Fi network) also hide these speakers.
-- If neither **Scan Cast speakers** nor **Scan AirPlay speakers** ever finds anything, check
-  the program the box searches with: on the box, `pgrep -a avahi` must show a line. If it
-  shows none, start it with `sudo systemctl start avahi-daemon`, then scan again.
+
+**The search itself fails** — the line under the button starts with *The search failed*. The
+speakers have nothing to do with it:
+
+- ***avahi, which the box searches with, does not answer*** — this program has been turned off
+  on the box. Turn it back on, then scan again:
+
+  ```bash
+  sudo systemctl unmask avahi-daemon.service avahi-daemon.socket
+  sudo systemctl enable --now avahi-daemon
+  ```
+
+- ***the box does not answer*** — your phone has lost the box. See whether the app's other
+  pages load, then scan again.
 
 **The speaker is found, but refuses to play** — the app gives the reason:
 

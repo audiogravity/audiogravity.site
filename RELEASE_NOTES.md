@@ -99,6 +99,10 @@ again — when you choose it, when the box starts with it as its output, and whi
 output: it no longer stays *Unreachable* until you choose it again, and a device that has taken
 its old address is no longer taken for it.
 
+**A search that fails says so.** In **Manage**, a search for speakers, media servers or HQPlayer
+that could not be done ended on *No … found*, as if nothing were there. It now says *The search
+failed*, and what does not answer, so that you no longer look for the fault in your speaker.
+
 **Stop on your UPnP renderer means stop.** Press **Stop** on the renderer itself, on its remote
 or its buttons, and the music stays stopped, where the next track used to start at once. The
 **Queue** keeps your list: its play button starts again the track you stopped. Music another app

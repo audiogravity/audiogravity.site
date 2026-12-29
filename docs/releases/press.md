@@ -5,7 +5,7 @@ its fact sheet and screenshots of the app at full size. For a question, a detail
 screen that is not in a set, write to me at
 [contact@audiogravity.app](mailto:contact@audiogravity.app).
 
-## Audiogravi<sup>ty</sup> 1.1 — 19 December 2026
+## Audiogravi<sup>ty</sup> 1.1 — 29 December 2026
 
 *Audiogravi<sup>ty</sup> 1.1 plays to AirPlay and Google Cast speakers.*
 

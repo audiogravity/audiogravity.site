@@ -82,8 +82,8 @@ curl -fsSL https://audiogravity.app/install-core.sh | sudo bash -s -- \
 > else still works. To set them later, re-run the installer with the flag: an update keeps
 > everything else.
 >
-> **Roon needs nothing here either**: install Roon Bridge from the Audio Software page and
-> authorize the extension once inside Roon. See
+> **Roon needs nothing here either**: install Roon Bridge, or Roon Server, from the Audio
+> Software page and authorize the extension once inside Roon. See
 > [6. Outputs & engines → Roon](06-outputs-engines.md#roon).
 
 ## Optional flags (ui installer)

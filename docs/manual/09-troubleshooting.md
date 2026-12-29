@@ -567,6 +567,38 @@ show up after a scan in the Library's **Manage**:
 - A **media server** on another subnet can still be added: type its address in the field
   beside **Scan** (see [5. Library & streaming](05-library-streaming.md#upnp--dlna-media-servers)).
 
+## A Google Cast or AirPlay speaker isn't found, or refuses to play
+
+The box plays to these speakers from version 1.1.0.
+
+**The scan finds nothing** — *No Cast speaker found on the network*, or *No AirPlay speaker
+found on the network*. These speakers announce themselves over **mDNS/Bonjour** (UDP 5353
+multicast):
+
+- Look for the speaker from your phone first — in the Google Home app, or in the AirPlay list
+  of an iPhone. If the phone doesn't see it either, look at the speaker: is it on, and on your
+  network?
+- The speaker must be on the **same subnet** as the box — mDNS does not cross VLANs without an
+  mDNS repeater on the router. Your phone may be on another network than the box: it can then
+  see a speaker that the box does not.
+- The same **multicast filtering** culprits as above (IGMP snooping, AP isolation,
+  "client/guest isolation" on the Wi-Fi network) also hide these speakers.
+- If neither **Scan Cast speakers** nor **Scan AirPlay speakers** ever finds anything, check
+  the program the box searches with: on the box, `pgrep -a avahi` must show a line. If it
+  shows none, start it with `sudo systemctl start avahi-daemon`, then scan again.
+
+**The speaker is found, but refuses to play** — the app gives the reason:
+
+- **It asks for a code or a password** — tap the speaker and give it: see
+  [6. Outputs & engines → AirPlay speakers](06-outputs-engines.md#airplay-speakers). If it
+  refuses one it used to accept, **Pair** or **Password** appears on it, to give it again.
+- **Another device is playing on it** — stop the music there, then press play again.
+- **It does not answer** — it is off, asleep or away from the network. Wake it up, or pick
+  another output.
+- **The list holds only DSD** — DSD is never sent to a Cast or AirPlay speaker. Play it on
+  your DAC, or on a UPnP renderer that takes DSD.
+- **It says *not supported*** — one of the first Apple TVs, which the box cannot play to.
+
 ## The box doesn't appear as an AirPlay speaker
 
 AirPlay is announced over **mDNS/Bonjour** (UDP 5353 multicast):

@@ -225,6 +225,10 @@ and reports playing, but nothing is coming out: the sound card is held elsewhere
 Same fix as the first entry.</li>
 <li><em>&quot;accepted the track but never started playing it&quot;</em> — either the sound card is busy,
 or HQPlayer cannot decode that format.</li>
+<li><em>&quot;HQPlayer was restarted while your music was starting&quot;</em> — HQPlayer Embedded was restarted
+from <strong>Services</strong>, or stopped by itself, before the first note, and lost what you had sent
+it. Play it again. If the same track does it each time, turn <strong>Use as output</strong> off to play
+it on the local output.</li>
 </ul>
 <blockquote>
 <p><strong>A message can arrive a few seconds after you press play.</strong> Whether sound really
@@ -744,16 +748,12 @@ the half hour, not a fresh one.</p>
 <p>To carry on:</p>
 <ol>
 <li>Open <strong>Services</strong>, find <strong>HQPlayer Embedded</strong> and click <strong>RESTART</strong>.</li>
-<li><strong>Lower its volume before you play</strong>, on its card in <strong>Library → Outputs</strong>: HQPlayer
-starts at the volume of its own settings, -3 dB as installed, close to full volume — not
-at the one you had.</li>
 <li><strong>Start your music again</strong> — the restart leaves HQPlayer with an empty queue, and
-nothing resumes on its own. The player may go on showing the album that was playing
-until you do.</li>
+nothing resumes on its own.</li>
 </ol>
-<p>Your output setting is kept, and so is what you set under <strong>Configuration</strong> on HQPlayer's
-own web page. What you chose with the card's <strong>DSP</strong> button is not: HQPlayer is back on the
-filter, the noise shaper and the mode set there.</p>
+<p>Your output setting and your volume are kept, and so is what you set under <strong>Configuration</strong>
+on HQPlayer's own web page. What you chose with the card's <strong>DSP</strong> button is not: HQPlayer is
+back on the filter, the noise shaper and the mode set there.</p>
 <p>Or go on without it: turn <strong>Use as output</strong> off on its card, in <strong>Library → Outputs</strong>, and
 start your music again. It goes straight to your DAC — see
 <a href="06-outputs-engines#hqplayer-embedded">6. Outputs &amp; engines → Playing without it</a>.</p>

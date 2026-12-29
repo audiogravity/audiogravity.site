@@ -69,6 +69,10 @@ answer is usually on screen:
   Same fix as the first entry.
 - *"accepted the track but never started playing it"* — either the sound card is busy,
   or HQPlayer cannot decode that format.
+- *"HQPlayer was restarted while your music was starting"* — HQPlayer Embedded was restarted
+  from **Services**, or stopped by itself, before the first note, and lost what you had sent
+  it. Play it again. If the same track does it each time, turn **Use as output** off to play
+  it on the local output.
 
 > **A message can arrive a few seconds after you press play.** Whether sound really
 > came out of HQPlayer cannot be known instantly — a heavy chain takes time to start.
@@ -668,16 +672,12 @@ the half hour, not a fresh one.
 To carry on:
 
 1. Open **Services**, find **HQPlayer Embedded** and click **RESTART**.
-2. **Lower its volume before you play**, on its card in **Library → Outputs**: HQPlayer
-   starts at the volume of its own settings, -3 dB as installed, close to full volume — not
-   at the one you had.
-3. **Start your music again** — the restart leaves HQPlayer with an empty queue, and
-   nothing resumes on its own. The player may go on showing the album that was playing
-   until you do.
+2. **Start your music again** — the restart leaves HQPlayer with an empty queue, and
+   nothing resumes on its own.
 
-Your output setting is kept, and so is what you set under **Configuration** on HQPlayer's
-own web page. What you chose with the card's **DSP** button is not: HQPlayer is back on the
-filter, the noise shaper and the mode set there.
+Your output setting and your volume are kept, and so is what you set under **Configuration**
+on HQPlayer's own web page. What you chose with the card's **DSP** button is not: HQPlayer is
+back on the filter, the noise shaper and the mode set there.
 
 Or go on without it: turn **Use as output** off on its card, in **Library → Outputs**, and
 start your music again. It goes straight to your DAC — see

@@ -686,9 +686,21 @@ mDNS repeater on the router. Your phone may be on another network than the box: 
 see a speaker that the box does not.</li>
 <li>The same <strong>multicast filtering</strong> culprits as above (IGMP snooping, AP isolation,
 &quot;client/guest isolation&quot; on the Wi-Fi network) also hide these speakers.</li>
-<li>If neither <strong>Scan Cast speakers</strong> nor <strong>Scan AirPlay speakers</strong> ever finds anything, check
-the program the box searches with: on the box, <code>pgrep -a avahi</code> must show a line. If it
-shows none, start it with <code>sudo systemctl start avahi-daemon</code>, then scan again.</li>
+</ul>
+<p><strong>The search itself fails</strong> — the line under the button starts with <em>The search failed</em>. The
+speakers have nothing to do with it:</p>
+<ul>
+<li>
+<p><em><strong>avahi, which the box searches with, does not answer</strong></em> — this program has been turned off
+on the box. Turn it back on, then scan again:</p>
+<pre><code class="language-bash"><span class="hl-cmd">sudo</span> <span class="hl-cmd">systemctl</span> unmask avahi-daemon.service avahi-daemon.socket
+<span class="hl-cmd">sudo</span> <span class="hl-cmd">systemctl</span> enable <span class="hl-opt">--now</span> avahi-daemon
+</code></pre>
+</li>
+<li>
+<p><em><strong>the box does not answer</strong></em> — your phone has lost the box. See whether the app's other
+pages load, then scan again.</p>
+</li>
 </ul>
 <p><strong>The speaker is found, but refuses to play</strong> — the app gives the reason:</p>
 <ul>

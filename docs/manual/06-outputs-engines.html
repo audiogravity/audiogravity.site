@@ -114,8 +114,9 @@
 </ul>
 </details>
 <p>Audiogravi<sup>ty</sup> can send the same music to very different destinations — a locally
-attached DAC, a network renderer across the room, or HQPlayer's DSP engine. The <strong>output
-selector</strong> switches between them in one tap.</p>
+attached DAC, a network speaker in another room — a UPnP renderer or, from version 1.1.0, a
+Google Cast or AirPlay speaker —, or HQPlayer's DSP engine. The <strong>output selector</strong> switches
+between them in one tap.</p>
 <h2 id="the-output-selector">The output selector</h2>
 <p>The outputs have a tab of their own in the Library: <strong>Outputs</strong>, next to <strong>Sources</strong> —
 <strong>Switch</strong>, on the output line of the fullscreen player, opens it too. It lists:</p>
@@ -695,16 +696,19 @@ again. A plain <strong>UNINSTALL</strong> keeps HQPlayer's settings and password
 them again. To erase them too, tick <em>Also delete its settings and data</em> — keep a copy of
 your licence first, as this cannot be undone.</p>
 <h2 id="roon">Roon</h2>
-<p>Roon comes with <strong>Pro</strong>. Audiogravi<sup>ty</sup> works with a <strong>Roon Bridge</strong> endpoint and connects to your remote <strong>Roon
-Core</strong> for metadata and transport — so a Roon zone can sit alongside your other
-outputs in the same interface.</p>
+<p>Roon comes with <strong>Pro</strong>. Audiogravi<sup>ty</sup> connects to your <strong>Roon Core</strong> for metadata and
+transport — so a Roon zone can sit alongside your other outputs in the same interface. The
+Core can be on another machine, the box then running <strong>Roon Bridge</strong> to be one of its outputs;
+or on the box itself, with <strong>Roon Server</strong>.</p>
 <p><strong>Setting it up.</strong> Nothing to configure on the box, and no file to edit:</p>
 <ol>
 <li>
-<p><strong>Install Roon Bridge</strong> from the <strong>Audio Software</strong> page, and leave it running. That is
-what tells Audiogravi<sup>ty</sup> that Roon belongs on this box — it then looks for your
-Core on the network by itself. You do not need to know your Core's address, and its port
-is fixed by Roon, so there is nothing to set for either.</p>
+<p><strong>Install Roon Bridge</strong>, or <strong>Roon Server</strong>, from the <strong>Audio Software</strong> page, and leave it
+running. Either one tells Audiogravi<sup>ty</sup> that Roon belongs on this box — it then
+looks for your Core by itself. You do not need to know your Core's address, and its port
+is fixed by Roon, so there is nothing to set for either. One of the two is enough, and
+they cannot share a box: Roon Server already contains Roon Bridge. Roon makes no Roon
+Server for a Raspberry Pi.</p>
 </li>
 <li>
 <p><strong>Authorize the extension in Roon.</strong> Open Roon (the desktop or mobile app connected to
@@ -717,11 +721,15 @@ stores it, and it reconnects on its own afterwards (no need to re-authorize on r
 <blockquote>
 <p>Until you click <strong>Enable</strong> in Roon (step 2), the connection stays unauthorized and Roon
 data won't appear. <strong>With Roon as the source, Library → Outputs says where you are</strong>, in
-place of the zones: whether Roon Bridge is running here, whether a Core is answering,
+place of the zones: whether Roon Bridge or Roon Server is running here, whether a Core is answering,
 whether the extension is still waiting for you — with the name to look for — or how many
 zones are connected. Once you have clicked Enable, <em>I have enabled it</em> checks again
 straight away.</p>
 </blockquote>
+<p><strong>Roon Server on the box.</strong> From version 1.1.0, it has its tile in the <strong>Services</strong> tab, to
+start, stop and restart it, and a <strong>Roon Server</strong> profile, which starts it and stops nothing.
+No other profile stops it, since it is Roon's core for every room of the house: to stop it, use
+<strong>STOP</strong> on its tile, or the <strong>Stop All</strong> profile.</p>
 <p><strong>If the Core cannot be found.</strong> On a network where the search cannot reach it — a Core on
 another segment, or a router that blocks the broadcast — name it in
 <code>/opt/audiogravity/core/.env</code> and restart the core:</p>

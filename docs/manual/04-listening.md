@@ -49,8 +49,8 @@ Album, Artist, Year, Genre, Format, Position, Source — and its tracklist.
   the track into one of your playlists on that service — see
   [5. Library & streaming](05-library-streaming.md#adding-to-your-playlists).
 - **Swipe** between active sources; close with the back button or swipe-down.
-- When playing to a network renderer, a **"Routed to UPnP renderer"** indicator makes
-  the destination clear.
+- When playing to a network speaker, the signal path under the cover ends with its name,
+  and the output line at the bottom names it too.
 
 > **Controls tell you the truth.** Audiogravi<sup>ty</sup> waits for the player's answer
 > before showing a command as done. If the player refuses one, the control returns to its
@@ -247,7 +247,7 @@ destination — your DAC or the speaker you selected — even when nothing is pl
 and marks it **Stopped** when it sits idle or **Unreachable** when it cannot be
 contacted. Any reason the sound is not coming out appears on that same line.
 
-Choosing **where** music plays — your local DAC, a network renderer or HQPlayer — is
-covered in **[6. Outputs & engines](06-outputs-engines.md)**, and so is receiving AirPlay. Connecting
+Choosing **where** music plays — your local DAC, a network speaker (UPnP, Google Cast or
+AirPlay) or HQPlayer — is covered in **[6. Outputs & engines](06-outputs-engines.md)**, and so is receiving AirPlay. Connecting
 streaming services and browsing your library is in
 **[5. Library & streaming](05-library-streaming.md)**.

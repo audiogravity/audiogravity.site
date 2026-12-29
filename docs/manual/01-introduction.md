@@ -8,8 +8,9 @@ you a single, beautiful interface — in any browser, on your phone, tablet or
 laptop — to run every part of your listening chain.
 
 It plays your local library, streams Qobuz, Tidal and HIGHRESAUDIO, tunes internet
-radio, drives HQPlayer, casts to network renderers, and even tunes the Linux kernel
-underneath for bit-perfect, glitch-free playback — all from the same screen.
+radio, drives HQPlayer, plays to your network speakers — UPnP, Google Cast, AirPlay —,
+and even tunes the Linux kernel underneath for bit-perfect, glitch-free playback — all
+from the same screen.
 
 ## What Audiogravi<sup>ty</sup> is *not*
 
@@ -43,7 +44,9 @@ though everything remains open and inspectable if you want to.
 - **See what you listen to** — time listened, sources, sound quality and your most
   played, kept on the box (Pro).
 - **Send music where you want** — your local DAC, a network UPnP renderer
-  (Marantz, Linn, DLNA speakers) or HQPlayer's DSP engine (Pro).
+  (Marantz, Linn, DLNA speakers), HQPlayer's DSP engine (Pro) or, from version 1.1.0, a
+  Google Cast or AirPlay speaker. From that version too, the music playing moves with you
+  when you change outputs.
 - **Set up your audio stack in a few clicks** — a guided setup detects your DAC
   and music library and generates minimal configurations for you, MPD's bit-perfect
   with the volume at 100.

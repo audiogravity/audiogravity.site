@@ -1,8 +1,9 @@
 # 6. Outputs & engines
 
 Audiogravi<sup>ty</sup> can send the same music to very different destinations — a locally
-attached DAC, a network renderer across the room, or HQPlayer's DSP engine. The **output
-selector** switches between them in one tap.
+attached DAC, a network speaker in another room — a UPnP renderer or, from version 1.1.0, a
+Google Cast or AirPlay speaker —, or HQPlayer's DSP engine. The **output selector** switches
+between them in one tap.
 
 ## The output selector
 
@@ -617,16 +618,19 @@ your licence first, as this cannot be undone.
 
 ## Roon
 
-Roon comes with **Pro**. Audiogravi<sup>ty</sup> works with a **Roon Bridge** endpoint and connects to your remote **Roon
-Core** for metadata and transport — so a Roon zone can sit alongside your other
-outputs in the same interface.
+Roon comes with **Pro**. Audiogravi<sup>ty</sup> connects to your **Roon Core** for metadata and
+transport — so a Roon zone can sit alongside your other outputs in the same interface. The
+Core can be on another machine, the box then running **Roon Bridge** to be one of its outputs;
+or on the box itself, with **Roon Server**.
 
 **Setting it up.** Nothing to configure on the box, and no file to edit:
 
-1. **Install Roon Bridge** from the **Audio Software** page, and leave it running. That is
-   what tells Audiogravi<sup>ty</sup> that Roon belongs on this box — it then looks for your
-   Core on the network by itself. You do not need to know your Core's address, and its port
-   is fixed by Roon, so there is nothing to set for either.
+1. **Install Roon Bridge**, or **Roon Server**, from the **Audio Software** page, and leave it
+   running. Either one tells Audiogravi<sup>ty</sup> that Roon belongs on this box — it then
+   looks for your Core by itself. You do not need to know your Core's address, and its port
+   is fixed by Roon, so there is nothing to set for either. One of the two is enough, and
+   they cannot share a box: Roon Server already contains Roon Bridge. Roon makes no Roon
+   Server for a Raspberry Pi.
 
 2. **Authorize the extension in Roon.** Open Roon (the desktop or mobile app connected to
    your Core) → **Settings → Extensions**. An extension named **“Audiogravity”** appears
@@ -636,10 +640,15 @@ outputs in the same interface.
 
 > Until you click **Enable** in Roon (step 2), the connection stays unauthorized and Roon
 > data won't appear. **With Roon as the source, Library → Outputs says where you are**, in
-> place of the zones: whether Roon Bridge is running here, whether a Core is answering,
+> place of the zones: whether Roon Bridge or Roon Server is running here, whether a Core is answering,
 > whether the extension is still waiting for you — with the name to look for — or how many
 > zones are connected. Once you have clicked Enable, *I have enabled it* checks again
 > straight away.
+
+**Roon Server on the box.** From version 1.1.0, it has its tile in the **Services** tab, to
+start, stop and restart it, and a **Roon Server** profile, which starts it and stops nothing.
+No other profile stops it, since it is Roon's core for every room of the house: to stop it, use
+**STOP** on its tile, or the **Stop All** profile.
 
 **If the Core cannot be found.** On a network where the search cannot reach it — a Core on
 another segment, or a router that blocks the broadcast — name it in

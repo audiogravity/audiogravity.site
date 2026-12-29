@@ -318,6 +318,11 @@ to AirPlay speakers with, whose complete source code comes with every release th
 **The landing names AirPlay speakers**, beside UPnP renderers and Google Cast speakers, in the
 comparison table too.
 
+**In the manual, a speaker that cannot be found.** *Troubleshooting* says what to check when a
+scan finds no Google Cast or AirPlay speaker, and what to do when one refuses to play: a code to
+give, another device playing on it, a list that holds only DSD. The Roon section now covers Roon
+Server on the box as well as Roon Bridge.
+
 **The licence agreement leaves other authors' software under its own licence.** Audiogravi<sup>ty</sup>
 comes with software written by others, and installs more. A new article of the agreement says
 that each of these components stays under its own licence, which prevails for it: the

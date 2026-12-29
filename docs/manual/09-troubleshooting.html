@@ -96,6 +96,7 @@
                 <li><a href="#a-listen-is-missing-from-stats">A listen is missing from Stats</a></li>
                 <li><a href="#casting-to-a-renderer-stalls">Casting to a renderer stalls</a></li>
                 <li><a href="#a-upnp-renderer-or-media-server-isnt-discovered">A UPnP renderer or media server isn't discovered</a></li>
+                <li><a href="#a-google-cast-or-airplay-speaker-isnt-found-or-refuses-to-play">A Google Cast or AirPlay speaker isn't found, or refuses to play</a></li>
                 <li><a href="#the-box-doesnt-appear-as-an-airplay-speaker">The box doesn't appear as an AirPlay speaker</a></li>
                 <li><a href="#audio-glitches--dropouts">Audio glitches / dropouts</a></li>
                 <li><a href="#manual-nas-mount-terminal">Manual NAS mount (terminal)</a></li>
@@ -121,7 +122,7 @@
             <article class="man-md">
 <h1>9. Troubleshooting</h1>
 <details class="man-outline-menu">
-<summary><span>On this page</span><span class="man-menu-count">34</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<summary><span>On this page</span><span class="man-menu-count">35</span><svg class="man-menu-chev" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <ul class="man-outline">
     <li><a href="#no-sound--wrong-output">No sound / wrong output</a></li>
     <li><a href="#my-dac-is-not-in-the-output-list-raspberry-pi-hat">My DAC is not in the output list (Raspberry Pi HAT)</a></li>
@@ -141,6 +142,7 @@
     <li><a href="#a-listen-is-missing-from-stats">A listen is missing from Stats</a></li>
     <li><a href="#casting-to-a-renderer-stalls">Casting to a renderer stalls</a></li>
     <li><a href="#a-upnp-renderer-or-media-server-isnt-discovered">A UPnP renderer or media server isn't discovered</a></li>
+    <li><a href="#a-google-cast-or-airplay-speaker-isnt-found-or-refuses-to-play">A Google Cast or AirPlay speaker isn't found, or refuses to play</a></li>
     <li><a href="#the-box-doesnt-appear-as-an-airplay-speaker">The box doesn't appear as an AirPlay speaker</a></li>
     <li><a href="#audio-glitches--dropouts">Audio glitches / dropouts</a></li>
     <li><a href="#manual-nas-mount-terminal">Manual NAS mount (terminal)</a></li>
@@ -669,6 +671,36 @@ disable snooping for that LAN.</li>
 try the device on Ethernet to isolate the cause.</li>
 <li>A <strong>media server</strong> on another subnet can still be added: type its address in the field
 beside <strong>Scan</strong> (see <a href="05-library-streaming#upnp--dlna-media-servers">5. Library &amp; streaming</a>).</li>
+</ul>
+<h2 id="a-google-cast-or-airplay-speaker-isnt-found-or-refuses-to-play">A Google Cast or AirPlay speaker isn't found, or refuses to play</h2>
+<p>The box plays to these speakers from version 1.1.0.</p>
+<p><strong>The scan finds nothing</strong> — <em>No Cast speaker found on the network</em>, or <em>No AirPlay speaker
+found on the network</em>. These speakers announce themselves over <strong>mDNS/Bonjour</strong> (UDP 5353
+multicast):</p>
+<ul>
+<li>Look for the speaker from your phone first — in the Google Home app, or in the AirPlay list
+of an iPhone. If the phone doesn't see it either, look at the speaker: is it on, and on your
+network?</li>
+<li>The speaker must be on the <strong>same subnet</strong> as the box — mDNS does not cross VLANs without an
+mDNS repeater on the router. Your phone may be on another network than the box: it can then
+see a speaker that the box does not.</li>
+<li>The same <strong>multicast filtering</strong> culprits as above (IGMP snooping, AP isolation,
+&quot;client/guest isolation&quot; on the Wi-Fi network) also hide these speakers.</li>
+<li>If neither <strong>Scan Cast speakers</strong> nor <strong>Scan AirPlay speakers</strong> ever finds anything, check
+the program the box searches with: on the box, <code>pgrep -a avahi</code> must show a line. If it
+shows none, start it with <code>sudo systemctl start avahi-daemon</code>, then scan again.</li>
+</ul>
+<p><strong>The speaker is found, but refuses to play</strong> — the app gives the reason:</p>
+<ul>
+<li><strong>It asks for a code or a password</strong> — tap the speaker and give it: see
+<a href="06-outputs-engines#airplay-speakers">6. Outputs &amp; engines → AirPlay speakers</a>. If it
+refuses one it used to accept, <strong>Pair</strong> or <strong>Password</strong> appears on it, to give it again.</li>
+<li><strong>Another device is playing on it</strong> — stop the music there, then press play again.</li>
+<li><strong>It does not answer</strong> — it is off, asleep or away from the network. Wake it up, or pick
+another output.</li>
+<li><strong>The list holds only DSD</strong> — DSD is never sent to a Cast or AirPlay speaker. Play it on
+your DAC, or on a UPnP renderer that takes DSD.</li>
+<li><strong>It says <em>not supported</em></strong> — one of the first Apple TVs, which the box cannot play to.</li>
 </ul>
 <h2 id="the-box-doesnt-appear-as-an-airplay-speaker">The box doesn't appear as an AirPlay speaker</h2>
 <p>AirPlay is announced over <strong>mDNS/Bonjour</strong> (UDP 5353 multicast):</p>

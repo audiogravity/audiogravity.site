@@ -4,7 +4,7 @@ Audiogravi<sup>ty</sup> 1.1 plays to AirPlay and Google Cast speakers. Its press
 in English and in French, for anyone who writes about hi-fi and streaming: a page on what 1.1
 brings, the fact sheet brought up to 1.1, and four screenshots of the app.
 
-<img src="images/audiogravity-1-1-press-kit-dec-29.webp" alt="The first page of the Audiogravity 1.1 press release, beside two screenshots of the app: the player playing to an AirPlay speaker, the AD HomePod, and the list of network speakers" width="1500" height="1000">
+<img src="images/audiogravity-1-1-press-kit-dec-30.webp" alt="The first page of the Audiogravity 1.1 press release, beside two screenshots of the app: the player playing to an AirPlay speaker, the AD HomePod, and the list of network speakers" width="1500" height="1000">
 
 ## Download
 

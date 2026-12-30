@@ -56,7 +56,9 @@ those of a speaker you leave go with its list.
 If the new output cannot play that music — a DSD track to a Google Cast or AirPlay
 speaker —, it is not selected: the reason is shown, and the music plays on where it was.
 Turning HQPlayer on as the output, or choosing a Roon zone, does not carry it over — for a
-Roon zone, **Move here** does.
+Roon zone, **Move here** does. When you turn on an HQPlayer of your network, what the box
+plays goes on until you start something on HQPlayer: from version 1.1.0, it stops then.
+**Before 1.1.0**, stop it yourself first, or you will not hear HQPlayer.
 
 Switching is designed to be seamless. **MPD's output flips gapless** — no silence, and
 a cast already playing keeps going on the new output. **AirPlay** is the exception: its

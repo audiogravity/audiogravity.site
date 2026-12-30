@@ -146,6 +146,12 @@ top bar, on every page, even when nothing plays: you know where your next album 
 box** are now those of the player you hear: with HQPlayer just turned off, picking one was said to be
 done, and the music stayed where it was.
 
+**An album on HQPlayer takes the place of what was playing.** Launched on an HQPlayer on your network
+while the box was playing, an album was said to start and was never heard: the music before it went on.
+The box now falls silent as HQPlayer starts — and plays on if HQPlayer cannot. With HQPlayer set to DSD,
+your DAC is at its maximum volume before the first note, where the first half second went out below it,
+silent or noisy on some DACs. And an HQPlayer you stop using leaves the player at once.
+
 **HQPlayer starts at once, however long the list.** An album or a playlist was sent whole before
 the first note: half a minute of silence for forty tracks of a streaming service, minutes for a few
 hundred. The first track now starts within seconds, and the others join it while it plays; the

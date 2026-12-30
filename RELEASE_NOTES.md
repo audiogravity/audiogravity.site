@@ -140,6 +140,12 @@ that DAC, the app says so and changes nothing.
 minute while its music was playing, and each of its next tracks showed up to eleven seconds late. The title,
 the cover and the play button now follow the music within a second or two.
 
+**HQPlayer's logo, when it is the output.** While **Use as output** is on, HQPlayer's logo stands in the
+top bar, on every page, even when nothing plays: you know where your next album goes. A tap on it opens
+**Library › Outputs** on HQPlayer's card, where the switch is. And the outputs listed there under **This
+box** are now those of the player you hear: with HQPlayer just turned off, picking one was said to be
+done, and the music stayed where it was.
+
 **HQPlayer starts at once, however long the list.** An album or a playlist was sent whole before
 the first note: half a minute of silence for forty tracks of a streaming service, minutes for a few
 hundred. The first track now starts within seconds, and the others join it while it plays; the

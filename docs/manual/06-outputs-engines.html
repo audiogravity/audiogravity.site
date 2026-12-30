@@ -489,8 +489,11 @@ track was lost.</p>
 <p><strong>What the player shows while HQPlayer is your output.</strong> The progress bar works: it knows
 how long the track is, it advances, and you can drag it to move around inside the track —
 HQPlayer is asked to jump, exactly as your local output would be. This holds track by
-track through an album. The <strong>Queue</strong> lists the tracks you sent to HQPlayer — tap one to
-play it —, and the full-screen player shows the one that comes next.</p>
+track through an album. From version 1.1.0, you can also go back in an MP3, and move in a
+Tidal track you play for the first time, a few seconds in, once the box has the whole of it:
+HQPlayer then opens the track again, with about a second of silence. The <strong>Queue</strong> lists the
+tracks you sent to HQPlayer — tap one to play it —, and the full-screen player shows the one
+that comes next.</p>
 <p>The title, the artist and the cover follow the track too, all the way through an album —
 as long as the album was started from Audiogravi<sup>ty</sup>. Two cases show no title,
 and both are cases where it cannot know what is playing:</p>
@@ -545,6 +548,9 @@ that address redirects straight to the service's servers, so your box hands over
 and steps aside — it never carries the music. <strong>Tidal</strong> is the one exception: it delivers
 its audio in a form that has to be converted first, so that stream does pass through the
 box. Nothing is re-encoded either way; the audio is bit-for-bit what the service sent.</p>
+<p>If a firewall stands between HQPlayer's computer and the box, it must let HQPlayer reach the
+box on ports <strong>8000</strong> and <strong>8010</strong>: radio stations come from the second and, from version
+1.1.0, your MP3 files and Tidal tracks too.</p>
 <blockquote>
 <p><strong>Keep Tidal on a lossless quality.</strong> Its lower quality settings (HIGH, LOW) produce no
 sound at all — on every output, not only through HQPlayer. With HQPlayer as your output

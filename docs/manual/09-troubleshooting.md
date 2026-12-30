@@ -51,7 +51,10 @@ answer is usually on screen:
   the whole of it is sent, minutes after the music started. If HQPlayer kept part of the
   list, the rest plays; if it kept nothing, nothing is sent to play. When many are missing,
   the network or the internet connection was down while the list was being sent: play it
-  again. Otherwise, turn **Use as output** off to play them on the local output.
+  again. When it is every MP3, or every radio station, a firewall may stand between HQPlayer
+  and the box's port **8010**
+  ([6. Outputs & engines](06-outputs-engines.md#what-can-and-cannot-go-through-hqplayer)).
+  Otherwise, turn **Use as output** off to play them on the local output.
 - *"40 of 60 tracks were not added to HQPlayer's queue"* — the end of a long list was not
   sent: HQPlayer stopped answering for a minute, or its playlist was changed from its own
   remote meanwhile; the message says which. What HQPlayer has already received goes on
@@ -526,7 +529,8 @@ Jumping inside a track is declined — and says so — in two cases, neither of 
 
 - **The first seconds of a Tidal track's first listen.** The track plays while it is still
   arriving; the seekable copy is ready a few seconds in. Wait a moment and drag again — the
-  rest of that first listen seeks normally.
+  rest of that first listen seeks normally. With HQPlayer as your output, from version 1.1.0,
+  the bar cannot be dragged until then.
 - **Two jumps in quick succession.** The second is declined while the first is still
   being applied. Wait a moment and drag again.
 

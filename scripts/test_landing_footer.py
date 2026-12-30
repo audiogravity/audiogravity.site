@@ -6,16 +6,20 @@ width, for the button that rests in the corner at the end of the page. The longe
 takes two columns, and the trademark notice stops short of the button instead of standing above
 it: 327px on a desktop, 764px on a phone.
 
-Each test holds one of the two, by the stylesheet's own figures, and the last one the line
-between the lists and what closes the page, lost on the dark theme's ground until then. The
-Landing workflow runs this file; run it locally with ``python3 -m pytest scripts/``.
+Each test holds one of the two, by the stylesheet's own figures; the last ones hold the line
+between the lists and what closes the page, lost on the dark theme's ground until then, and the
+copyright's year. The Landing workflow runs this file; run it locally with
+``python3 -m pytest scripts/``.
 """
 
+import json
+import os
 import re
+import subprocess
 
 import pytest
 
-from landing_days import PAGE, SITE_CSS as CSS, contrast
+from landing_days import PAGE, ROOT, SITE_CSS as CSS, contrast, fixed_clock, needs_node
 
 #: The air the button keeps round it, in px.
 AIR = 12
@@ -127,3 +131,43 @@ def test_the_line_under_the_lists_shows(theme):
         alpha = float(white.group(1))
         line = "#" + "".join(f"{round(255 * alpha + int(ground[i:i + 2], 16) * (1 - alpha)):02x}" for i in (1, 3, 5))
     assert contrast(line, ground) >= 1.2, f"{line} on {ground}, the {theme} theme"
+
+
+def _year_shown(now: str, written: str) -> str:
+    """The footer's year once main.js has run, whole, on a stand-in for the page.
+
+    Args:
+        now: The visitor's local date and time, ISO 8601 without a zone.
+        written: The year written in the page.
+    """
+    harness = """
+        %(clock)s
+        const year = { textContent: %(written)s };
+        globalThis.window = globalThis;
+        globalThis.document = {
+            querySelector: (s) => (s === '.footer-year' ? year : null),
+            querySelectorAll: () => [],
+            getElementById: () => null,
+            addEventListener() {},
+        };
+        %(script)s
+        console.log(String(year.textContent));
+    """ % {"clock": fixed_clock(now), "written": json.dumps(written),
+           "script": (ROOT / "assets" / "main.js").read_text(encoding="utf-8")}
+    # Half a day ahead of UTC, where the new year is not yet the one of UTC.
+    out = subprocess.run(["node", "-e", harness], capture_output=True, text=True, timeout=20, check=True,
+                         env={**os.environ, "TZ": "Pacific/Auckland"})
+    return out.stdout.strip()
+
+
+@needs_node
+def test_the_copyrights_year_is_the_current_one():
+    """Written by the page itself, by the visitor's own clock: the footer said 2026 whatever the year,
+    under a New Year scene that works its own out. The year in the page is what a browser without
+    scripts shows, and a clock gone back in time never shows an earlier one."""
+    written = re.search(r'<span>© <span class="footer-year">(\d{4})</span> Audiogravi<sup>ty</sup></span>', PAGE)
+    assert written, "the copyright's year has no element of its own"
+    year = int(written.group(1))
+    for now, shown in ((f"{year}-12-31T23:59:59", year), (f"{year + 1}-01-01T00:00:00", year + 1),
+                       (f"{year + 5}-06-15T12:00:00", year + 5), ("1970-01-01T00:00:00", year)):
+        assert _year_shown(now, str(year)) == str(shown), now

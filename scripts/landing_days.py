@@ -8,8 +8,8 @@ that script under Node, at a given local date and time, so that the date is chec
 reads it rather than as the source reads to a person. Node is installed on the Landing workflow's
 runner; where it is not, those tests are skipped (needs_node).
 
-Shared by scripts/test_halloween.py, scripts/test_christmas.py, scripts/test_newyear.py and
-scripts/test_days.py; not a test file itself.
+Shared by scripts/test_halloween.py, scripts/test_christmas.py, scripts/test_newyear.py,
+scripts/test_days.py and scripts/test_landing_footer.py; not a test file itself.
 """
 import json
 import re
@@ -25,6 +25,23 @@ PAGE = (ROOT / "index.html").read_text(encoding="utf-8")
 SITE_CSS = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
 
 needs_node = pytest.mark.skipif(shutil.which("node") is None, reason="Node is not installed")
+
+
+def fixed_clock(now: str) -> str:
+    """The JavaScript that holds Date at one instant: the first lines of every script run here.
+
+    Args:
+        now: The visitor's local date and time, ISO 8601 without a zone.
+
+    Returns:
+        The lines, to put before the script under test.
+    """
+    return """const RealDate = Date;
+        const fixed = new RealDate(%s).getTime();
+        globalThis.Date = class extends RealDate {
+            constructor(...a) { a.length ? super(...a) : super(fixed); }
+            static now() { return fixed; }
+        };""" % json.dumps(now)
 
 
 def head_script() -> str:
@@ -48,12 +65,7 @@ def run_head(now: str, search: str = "", saved: str | None = None) -> dict:
         The classes and the data-theme the script left on the root element.
     """
     harness = """
-        const RealDate = Date;
-        const fixed = new RealDate(%(now)s).getTime();
-        globalThis.Date = class extends RealDate {
-            constructor(...a) { a.length ? super(...a) : super(fixed); }
-            static now() { return fixed; }
-        };
+        %(clock)s
         const classes = new Set();
         const attrs = {};
         globalThis.localStorage = { getItem: (k) => (k === 'ag-theme' ? %(saved)s : null) };
@@ -64,7 +76,7 @@ def run_head(now: str, search: str = "", saved: str | None = None) -> dict:
         } };
         %(script)s
         console.log(JSON.stringify({ classes: [...classes], theme: attrs['data-theme'] || null }));
-    """ % {"now": json.dumps(now), "saved": json.dumps(saved), "search": json.dumps(search),
+    """ % {"clock": fixed_clock(now), "saved": json.dumps(saved), "search": json.dumps(search),
            "script": head_script()}
     out = subprocess.run(["node", "-e", harness], capture_output=True, text=True, timeout=20, check=True)
     return json.loads(out.stdout)
@@ -106,12 +118,7 @@ def run_day(day: str, now: str, dressed: bool = True) -> dict:
     sections = [names.split() for names in re.findall(r'<section class="([^"]*)"', PAGE)]
     shared, *own = [path.read_text(encoding="utf-8") for path in day_files(day, "js")]
     harness = """
-        const RealDate = Date;
-        const fixed = new RealDate(%(now)s).getTime();
-        globalThis.Date = class extends RealDate {
-            constructor(...a) { a.length ? super(...a) : super(fixed); }
-            static now() { return fixed; }
-        };
+        %(clock)s
         const out = { laid: [], strip: null, game: null, news: null, asked: [], watched: [] };
         globalThis.fetch = (url) => { out.asked.push(String(url)); return new Promise(() => {}); };
         globalThis.location = { hostname: 'audiogravity.app', protocol: 'https:', search: '' };
@@ -149,7 +156,7 @@ def run_day(day: str, now: str, dressed: bool = True) -> dict:
         out.strip_id = strip.id;
         out.rested = [hero, ...sections, footer].filter((p) => [...p.held].some((c) => c.endsWith('-paused'))).map((p) => p.name);
         console.log(JSON.stringify(out));
-    """ % {"now": json.dumps(now), "sections": json.dumps(sections),
+    """ % {"clock": fixed_clock(now), "sections": json.dumps(sections),
            "classes": json.dumps([day] if dressed else []), "shared": shared, "own": "\n".join(own)}
     out = subprocess.run(["node", "-e", harness], capture_output=True, text=True, timeout=20, check=True)
     return json.loads(out.stdout)
@@ -255,12 +262,7 @@ def run_announce(now: str, steps: tuple = (), fade: str = "0.18s") -> dict:
         opacity: which link, whether the bar was fading, whether the link was hidden.
     """
     harness = """
-        const RealDate = Date;
-        const fixed = new RealDate(%(now)s).getTime();
-        globalThis.Date = class extends RealDate {
-            constructor(...a) { a.length ? super(...a) : super(fixed); }
-            static now() { return fixed; }
-        };
+        %(clock)s
         let clock = 0;
         let last = 0;
         const timers = new Map();
@@ -313,7 +315,7 @@ def run_announce(now: str, steps: tuple = (), fade: str = "0.18s") -> dict:
             seen.push(showing());
         }
         console.log(JSON.stringify({ seen, href: news.href, said: news.said, wrote, reads }));
-    """ % {"now": json.dumps(now), "steps": json.dumps(list(steps)), "fade": json.dumps(fade),
+    """ % {"clock": fixed_clock(now), "steps": json.dumps(list(steps)), "fade": json.dumps(fade),
            "script": announce_script()}
     out = subprocess.run(["node", "-e", harness], capture_output=True, text=True, timeout=20, check=True)
     return json.loads(out.stdout)

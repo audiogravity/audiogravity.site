@@ -2635,44 +2635,48 @@ nav {
     line-height: 1.5
 }
 
-/* FOOTER */
+/* FOOTER
+   Kept low: it closes the page, it is not one more section of it. It stood 514px tall on a
+   desktop and 1,110px on a phone (measured 2026-12-30), near half of it empty: 84px under the
+   last line for the back-to-top button, which now has its own corner beside the trademark
+   notice (.footer-legal), and Resources, seven lines where its neighbours have four, which now
+   takes two columns (.footer-wide). */
 footer {
     background: var(--inv);
     color: #fff;
-    padding: 64px 48px 40px
+    /* The foot clears the home indicator of a phone, too. */
+    padding: 40px var(--foot-side) max(32px, env(safe-area-inset-bottom, 0px) + 12px);
+    --foot-side: 48px
 }
 
 @media(max-width:720px) {
     footer {
-        padding: 48px 24px 32px
+        --foot-side: 24px
     }
-}
-
-/* Room under the last line for the back-to-top button, which rests in that corner at the
-   end of the page: without it the button sat on the trademark notice at most widths under
-   1100px (measured 2026-10-03). 20px from the edge + 52px of button + 12px of air. */
-footer {
-    padding-bottom: 84px
 }
 
 .footer-top {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 48px;
-    border-bottom: 1px solid #1a1a1a
+    grid-template-columns: 1.9fr repeat(4, 1fr);
+    gap: 28px clamp(24px, 2.4vw, 40px);
+    padding-bottom: 24px;
+    /* A white over the ground, not a grey of its own: #1a1a1a is the footer's ground in the dark
+       theme, where the line was lost. On the light theme's black it draws that same grey. */
+    border-bottom: 1px solid rgba(255, 255, 255, .1)
 }
 
-@media(max-width:820px) {
-    .footer-top {
-        grid-template-columns: 1fr 1fr
-    }
+/* The longest list over two of the grid's columns, its two halves on the columns' own lines:
+   half of the span each, with the same gap between them. */
+.footer-wide {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: inherit;
+    align-content: start
 }
 
-@media(max-width:480px) {
-    .footer-top {
-        grid-template-columns: 1fr
-    }
+.footer-wide h4 {
+    grid-column: 1 / -1
 }
 
 .footer-brand .logo {
@@ -2721,14 +2725,16 @@ footer {
     text-transform: uppercase;
     letter-spacing: .12em;
     color: #8a8a8a; /* #7a7a7a read 4.05:1 on the dark theme's #1a1a1a */
-    margin-bottom: 18px
+    margin-bottom: 12px
 }
 
+/* The lists' step, 27px, is the line's own height rather than a margin under it: no dead ground
+   between two links for a finger, and a line that wraps keeps the step. */
 .footer-col a {
     display: block;
     font-size: var(--font-size-sm);
+    line-height: 2.1;
     color: #bcbcbc;
-    margin-bottom: 11px;
     transition: color var(--ease)
 }
 
@@ -2741,15 +2747,44 @@ footer {
    by an underline. */
 .footer-line {
     font-size: var(--font-size-sm);
+    line-height: 2.1;
     color: #bcbcbc;
-    margin: 0 0 11px
+    margin: 0
 }
 
 .footer-col .footer-line a {
     display: inline;
-    margin: 0;
+    white-space: nowrap;
     text-decoration: underline;
     text-underline-offset: 3px
+}
+
+/* Narrower than five columns can be: the brand takes a line of its own. */
+@media(max-width:960px) {
+    .footer-top {
+        grid-template-columns: repeat(4, 1fr)
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1
+    }
+
+    .footer-brand .tagline {
+        max-width: none
+    }
+}
+
+/* A phone: two columns, Product above Legal and Resources beside both. */
+@media(max-width:599px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .footer-wide {
+        display: block;
+        grid-column: auto;
+        grid-row: span 2
+    }
 }
 
 .footer-bottom {
@@ -2758,7 +2793,7 @@ footer {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    padding-top: 28px;
+    padding-top: 16px;
     font-family: var(--font);
     font-size: var(--font-size-xs);
     font-weight: 600;
@@ -2771,7 +2806,10 @@ footer {
    flex line of short uppercase items at 9px and a sentence would break it. Kept in
    sentence case and readable rather than styled down to a legal murmur. */
 .footer-legal {
-    margin: 20px 0 0;
+    /* At the end of the page the back-to-top button rests in the corner, at the notice's
+       height: the notice stops 12px short of it — its distance from the edge, a phone's notch
+       included (.to-top), and its 52px. */
+    margin: 20px calc(max(20px, env(safe-area-inset-right, 0px)) + 64px - var(--foot-side)) 0 0;
     font-size: var(--font-size-xs);
     line-height: 1.6;
     /* A fixed grey, as the rest of this footer: it stays dark in both themes, and

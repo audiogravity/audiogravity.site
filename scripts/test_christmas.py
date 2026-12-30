@@ -412,15 +412,13 @@ class TestTheLastScene:
 
     @pytest.mark.parametrize("screen", ["wide", "phone"])
     def test_its_bauble_keeps_above_the_footers_first_line(self, screen):
-        """In the footer's empty top: 64px (48px on a phone), less 8px of air."""
+        """In the footer's empty top — the days' own: the footer has less on any other day —, 64px
+        (48px on a phone), less 8px of air."""
         block = CSS if screen == "wide" else _phone_block()
         sky = 64 if screen == "wide" else 48
-        top = re.search(r"footer\s*\{\s*background: var\(--inv\);\s*color: #fff;\s*padding: (\d+)px", SITE_CSS)
-        assert int(top.group(1)) == 64
-        if screen == "wide":
-            assert re.search(r"^\.xm-sky-foot \{\s*height: 64px", CSS, re.M)
-        else:
-            assert re.search(r"\.xm-sky-foot \{\s*height: 48px", block)
+        start = "^" if screen == "wide" else r"^\s+"
+        assert re.search(start + r"\.christmas footer \{\s*padding-top: %dpx" % sky, block, re.M)
+        assert re.search(start + r"\.xm-sky-foot \{\s*height: %dpx" % sky, block, re.M)
         width = float(re.search(r"width: (\d+)px", _rule("xm-f-hang", block)).group(1))
         ribbon = float(re.search(r"\.xm-f-hang \.xm-ribbon \{ height: (\d+)px", block).group(1))
         assert ribbon + width * _ratio("bauble-gold") <= sky - 8

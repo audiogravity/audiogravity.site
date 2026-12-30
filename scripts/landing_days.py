@@ -1,21 +1,22 @@
-"""What the tests of the days the landing dresses up share: the theme script run as a browser runs
-it, and readers of the files they check.
+"""What the tests of the days the landing dresses up share: the theme script and the days' own
+scripts run as a browser runs them, and readers of the files they check.
 
 index.html's <head> holds a few lines of JavaScript that decide, before the first paint, the theme
 a visitor sees and whether the page dresses up for a day of the year: Halloween every 31 October,
-Christmas every 24 and 25 December. Each day's tests run that script under Node, at a given local
-date and time, so that the date is checked as the browser reads it rather than as the source reads
-to a person. Node is installed on the Landing workflow's runner; where it is not, those tests are
-skipped (needs_node).
+Christmas every 24 and 25 December, New Year from 1 to 7 January every year. Each day's tests run
+that script under Node, at a given local date and time, so that the date is checked as the browser
+reads it rather than as the source reads to a person. Node is installed on the Landing workflow's
+runner; where it is not, those tests are skipped (needs_node).
 
-Shared by scripts/test_halloween.py, scripts/test_christmas.py and scripts/test_days.py; not a test
-file itself.
+Shared by scripts/test_halloween.py, scripts/test_christmas.py, scripts/test_newyear.py and
+scripts/test_days.py; not a test file itself.
 """
 import json
 import re
 import shutil
 import subprocess
 from pathlib import Path
+from typing import NamedTuple
 
 import pytest
 
@@ -67,6 +68,121 @@ def run_head(now: str, search: str = "", saved: str | None = None) -> dict:
            "script": head_script()}
     out = subprocess.run(["node", "-e", harness], capture_output=True, text=True, timeout=20, check=True)
     return json.loads(out.stdout)
+
+
+def day_files(day: str, kind: str) -> list[Path]:
+    """The files a day's template asks for at the end of the page, in the order written.
+
+    Args:
+        day: The day: its class on <html>.
+        kind: "css" for its sheets, "js" for its scripts.
+
+    Returns:
+        The files.
+    """
+    template = re.search(r'<template id="[\w-]+" data-day="%s">(.*?)</template>' % day, PAGE, re.S)
+    assert template, f"{day} has no template of its own"
+    names = re.findall(r'(?:href|src)="(assets/[\w.-]+\.%s)\?v=[0-9a-f]{10}"' % kind, template.group(1))
+    return [ROOT / name for name in names]
+
+
+def run_day(day: str, now: str, dressed: bool = True) -> dict:
+    """Run a day's scripts under Node, those its template asks for and in its order, on a stand-in
+    for the page: the parts days.js looks for, each noting what is laid in it. What the day hands to
+    the strip, to the game and to the announce bar is noted too, not played: they have tests of
+    their own (test_days.py).
+
+    Args:
+        day: The day: its class on <html>.
+        now: The visitor's local date and time, ISO 8601 without a zone.
+        dressed: False for a page whose <html> does not carry the day's class.
+
+    Returns:
+        ``title``, the page's in the end; ``laid``, what was laid in order: ``on`` which part,
+        ``where``, its ``html``; ``strip``, ``game`` and ``news``, None when the day has none;
+        ``strip_id``; ``asked``, the addresses asked for; ``watched`` and ``rested``, the parts
+        watched and those marked away once out of sight.
+    """
+    sections = [names.split() for names in re.findall(r'<section class="([^"]*)"', PAGE)]
+    shared, *own = [path.read_text(encoding="utf-8") for path in day_files(day, "js")]
+    harness = """
+        const RealDate = Date;
+        const fixed = new RealDate(%(now)s).getTime();
+        globalThis.Date = class extends RealDate {
+            constructor(...a) { a.length ? super(...a) : super(fixed); }
+            static now() { return fixed; }
+        };
+        const out = { laid: [], strip: null, game: null, news: null, asked: [], watched: [] };
+        globalThis.fetch = (url) => { out.asked.push(String(url)); return new Promise(() => {}); };
+        globalThis.location = { hostname: 'audiogravity.app', protocol: 'https:', search: '' };
+        const part = (name, classes = [], inside = {}) => {
+            const held = new Set(classes);
+            return {
+                name, held, id: '',
+                classList: { add: (c) => held.add(c), contains: (c) => held.has(c),
+                             toggle: (c, on) => { on ? held.add(c) : held.delete(c); } },
+                querySelector: (s) => inside[s] || null,
+                insertAdjacentHTML: (where, html) => { out.laid.push({ on: name, where, html }); },
+            };
+        };
+        const panel = part('panel', [], { '.hero-carousel': part('phone') });
+        const hero = part('hero', [], { '.hero-cta': part('buttons'), '.hero-right': panel });
+        const sections = %(sections)s.map((classes, i) => part('section ' + i, classes));
+        const footer = part('footer');
+        const strip = part('strip');
+        globalThis.window = globalThis;
+        globalThis.IntersectionObserver = class {
+            constructor(seen) { this.seen = seen; }
+            observe(target) { out.watched.push(target.name); this.seen([{ target, isIntersecting: false }]); }
+        };
+        globalThis.document = {
+            title: 'the page', documentElement: part('html', %(classes)s), body: part('body'),
+            querySelector: (s) => ({ '.hero': hero, footer, '.np-strip': strip })[s] || null,
+            querySelectorAll: (s) => (s === '.section' ? sections.filter((p) => p.held.has('section')) : []),
+        };
+        %(shared)s
+        agDays.strip = (record) => { out.strip = record; };
+        agDays.game = (game) => { out.game = { ...game, sections: game.sections.map((p) => p.name) }; };
+        globalThis.agAnnounce = (item) => { out.news = item; };
+        %(own)s
+        out.title = document.title;
+        out.strip_id = strip.id;
+        out.rested = [hero, ...sections, footer].filter((p) => [...p.held].some((c) => c.endsWith('-paused'))).map((p) => p.name);
+        console.log(JSON.stringify(out));
+    """ % {"now": json.dumps(now), "sections": json.dumps(sections),
+           "classes": json.dumps([day] if dressed else []), "shared": shared, "own": "\n".join(own)}
+    out = subprocess.run(["node", "-e", harness], capture_output=True, text=True, timeout=20, check=True)
+    return json.loads(out.stdout)
+
+
+class Rule(NamedTuple):
+    """One rule of a sheet: the at-rules it sits in, outermost first, its selectors, and what it sets."""
+
+    around: tuple[str, ...]
+    selectors: tuple[str, ...]
+    sets: dict[str, str]
+
+
+def read_css(css: str) -> list[Rule]:
+    """A sheet's rules, in the order written. The steps of its keyframes are rules like the others.
+
+    Args:
+        css: The sheet.
+
+    Returns:
+        Its rules.
+    """
+    rules, around, text = [], [], ""
+    for token in re.split(r"([{}])", re.sub(r"/\*.*?\*/", "", css, flags=re.S)):
+        if token == "{":
+            around.append(" ".join(text.split()))
+        elif token == "}":
+            opened = around.pop()
+            if text.strip():
+                sets = dict(re.split(r":\s*", line.strip(), maxsplit=1) for line in text.split(";") if line.strip())
+                rules.append(Rule(tuple(around), tuple(s.strip() for s in opened.split(",")), sets))
+        text = "" if token in ("{", "}") else token
+    return rules
 
 
 def column() -> tuple[int, int, int]:

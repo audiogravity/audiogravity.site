@@ -1,0 +1,817 @@
+/* ==========================================================================
+   NEW YEAR — the landing from 1 to 7 January, every year, by the visitor's own clock
+   Fetched those days only: the theme script in index.html's <head> sets html.newyear, and the
+   loader at the end of <body> then asks for this sheet and for assets/newyear.js, which builds
+   the decoration. ?newyear in the address does the same on any day, to preview it. Every rule
+   below sits on the decoration's own elements, save six on the page's, prefixed with .newyear:
+   the hero, the sections and the footer it is laid in, the panel the phone stands in, the words
+   beside the phone, kept clear of it, the buttons' row on a small screen, and the strip that
+   shows a track playing, which a press in the announce bar leads to.
+
+   Gold, silver and light, after the mock-up chosen on 2026-12-30: no figure and no cartoon. The
+   year that begins stands above the phone in fine gold, a mirror ball on a thread for its 0, the
+   wish under it; fireworks open on either side of the phone, drawn as trails of light; notes of
+   music in gold and silver fall beside it and mirror balls hang there; gold dust lies in the
+   corners, with stars that come and go. Down the page the notes, a ball and the dust in the
+   margins beside the text; on the footer's edge the year once more, fireworks behind it.
+
+   The digits, the balls and the notes are pictures (assets/newyear/), the same in both themes; the
+   light, the dust and the wish take each theme's own colours, set just below.
+
+   Cost: every animation moves transform or opacity only. Nothing is drawn in a part of the page
+   scrolled away (ny-paused, which newyear.js sets on the hero, a section or the footer), and
+   nothing moves for a visitor who asked for less motion: the notes go, the rest stands still.
+   Nothing asks for a layer of its own.
+   ========================================================================== */
+
+.ny-decor {
+    pointer-events: none
+}
+
+/* The light, as each theme's ground needs it: deep on the light one, where gold would not show,
+   bright on the dark one. Core, warm and heart: the glow a firework or a star opens from; the two
+   metals: a trail's own light, and its tip's; night: the wash over the panel the phone stands in;
+   veil: the panel's colour under that wash where the words beside the phone are (sampled in
+   Chromium at 1551, 1920 and 2560px, halfway between the highest and the lowest of them). */
+:root {
+    --ny-core: #c08a1e;
+    --ny-warm: #d99a2b;
+    --ny-heart-core: .6;
+    --ny-heart-near: .34;
+    --ny-heart-far: .1;
+    --ny-gold: #b98522;
+    --ny-gold-tip: #8f6212;
+    --ny-silver: #9aa5b5;
+    --ny-silver-tip: #6d7787;
+    --ny-ray: #b07a14;
+    --ny-words: #111;
+    --ny-line: linear-gradient(#8f6212, #d9ab4a);
+    --ny-dust: url(newyear/dust-light.svg);
+    --ny-night: radial-gradient(90% 46% at 50% 0, rgba(214, 178, 98, .16), transparent 100%);
+    --ny-veil: #f7f6f4
+}
+
+[data-theme="dark"] {
+    --ny-core: #fff;
+    --ny-warm: #ffb443;
+    --ny-heart-core: 1;
+    --ny-heart-near: .62;
+    --ny-heart-far: .16;
+    --ny-gold: #e2ac4c;
+    --ny-gold-tip: #fff0c4;
+    --ny-silver: #aeb9ca;
+    --ny-silver-tip: #fff;
+    --ny-ray: #fff7df;
+    --ny-words: #fff;
+    --ny-line: linear-gradient(#7d5a22, #f3cf83);
+    --ny-dust: url(newyear/dust-dark.svg);
+    --ny-night: radial-gradient(95% 62% at 50% 6%, rgba(44, 62, 112, .62), rgba(20, 29, 58, .34) 55%, transparent 100%);
+    --ny-veil: #12151d
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --ny-core: #fff;
+        --ny-warm: #ffb443;
+        --ny-heart-core: 1;
+        --ny-heart-near: .62;
+        --ny-heart-far: .16;
+        --ny-gold: #e2ac4c;
+        --ny-gold-tip: #fff0c4;
+        --ny-silver: #aeb9ca;
+        --ny-silver-tip: #fff;
+        --ny-ray: #fff7df;
+        --ny-words: #fff;
+        --ny-line: linear-gradient(#7d5a22, #f3cf83);
+        --ny-dust: url(newyear/dust-dark.svg);
+        --ny-night: radial-gradient(95% 62% at 50% 6%, rgba(44, 62, 112, .62), rgba(20, 29, 58, .34) 55%, transparent 100%);
+        --ny-veil: #12151d
+    }
+}
+
+.newyear .hero,
+.newyear .section,
+.newyear footer {
+    position: relative
+}
+
+/* The panel the phone stands in measures itself for the fireworks' room (THE FIREWORKS), under a
+   night of its own. It clips as it always does, but with `clip` rather than `hidden`, which would
+   make it a scroll box of its own and keep the dust from resting on the bottom of the screen (see
+   .ny-floor). It holds the z-index of what is laid in it (style.css, isolation): at -1 the
+   decoration is over the panel's grid, and under the phone, its controls and the words beside it. */
+.newyear .hero-right {
+    container: ny-panel / inline-size;
+    overflow: clip;
+    background-image: var(--ny-night)
+}
+
+/* The words beside the phone on a wide screen: a veil of the panel's own colour, blurred, behind
+   them, so that no note of music passing there takes anything from them. */
+.newyear .hero-caption::before,
+.newyear .hero-note::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -10px -14px;
+    border-radius: 12px;
+    background: var(--ny-veil);
+    opacity: .82;
+    filter: blur(9px)
+}
+
+/* --------------------------------------------------------------------------
+   THE STARS — the points of light that come and go on the digits, on the balls and in the dust:
+   26px wide unless their place says otherwise, from its middle.
+   -------------------------------------------------------------------------- */
+
+.ny-star {
+    --ny-wide: 26px;
+    position: absolute;
+    width: var(--ny-wide);
+    height: var(--ny-wide);
+    margin: calc(var(--ny-wide) / -2) 0 0 calc(var(--ny-wide) / -2);
+    animation: ny-shine 4.6s ease-in-out infinite both
+}
+
+.ny-rays {
+    fill: var(--ny-ray)
+}
+
+@keyframes ny-shine {
+    0%, 52%, 100% { opacity: 0; transform: scale(.35) rotate(-12deg) }
+    18% { opacity: 1; transform: scale(1) }
+    34% { opacity: .55; transform: scale(.8) rotate(8deg) }
+}
+
+/* --------------------------------------------------------------------------
+   THE FIREWORKS — behind the phone, in the room on either side of it: .ny-side, from the phone's
+   own edge, 4.74% inside its box, to the panel's (50cqw is half the panel's content box, inside
+   its padding, 32px, 24px from 900px down). Each opens in turn, in 9 seconds: it bursts, holds,
+   falls a little and goes out. Their heights and sizes are in px of a 380px phone, 26% less
+   beside the smaller phone of a small screen (style.css, .hero-right .hero-carousel); in two
+   columns below 1369px, where there is less room beside the phone, the sizes shrink with it, so
+   that no trail crosses the year above the phone, the widest of this century (2040) included.
+   -------------------------------------------------------------------------- */
+
+.ny-behind {
+    position: absolute;
+    inset: 0;
+    z-index: -1
+}
+
+.ny-side {
+    --ny-px: 1px;
+    --ny-size: min(1px, .22cqw - .365px);
+    position: absolute;
+    top: 0;
+    width: calc(50cqw - 140px)
+}
+
+.ny-left { right: 95.26% }
+.ny-right { left: 95.26% }
+
+@media (max-width: 900px) {
+    .ny-side {
+        width: calc(50cqw - 148px)
+    }
+}
+
+@media (max-width: 720px) {
+    .ny-side {
+        --ny-px: .74px;
+        --ny-size: .74px;
+        width: calc(50cqw - 102px)
+    }
+}
+
+.ny-burst {
+    position: absolute;
+    width: var(--ny-across);
+    height: var(--ny-across);
+    margin: calc(var(--ny-across) / -2) 0 0 calc(var(--ny-across) / -2);
+    overflow: visible;
+    animation: ny-burst 9s infinite both
+}
+
+/* The points of light past the trails' tips, in the wide shell's metal (newyear.js). */
+.ny-tips {
+    fill: none;
+    stroke-width: 1;
+    stroke-linecap: round
+}
+
+@keyframes ny-burst {
+    0% { opacity: 0; transform: scale(.1); animation-timing-function: cubic-bezier(.08, .72, .24, 1) }
+    2% { opacity: 1 }
+    16% { opacity: 1; transform: scale(.97); animation-timing-function: linear }
+    34% { opacity: .92; transform: scale(1.01) translateY(2px); animation-timing-function: ease-in }
+    54%, 100% { opacity: 0; transform: scale(1.04) translateY(9px) }
+}
+
+.ny-b1 { --ny-across: calc(250 * var(--ny-size)); top: calc(-22 * var(--ny-px)); left: 46%; animation-delay: -1.6s }
+.ny-b2 { --ny-across: calc(216 * var(--ny-size)); top: calc(18 * var(--ny-px)); left: 52%; animation-delay: -8.9s }
+.ny-b3 { --ny-across: calc(150 * var(--ny-size)); top: calc(262 * var(--ny-px)); left: 38%; animation-delay: -7.4s }
+.ny-b4 { --ny-across: calc(196 * var(--ny-size)); top: calc(316 * var(--ny-px)); left: 54%; animation-delay: -5.2s }
+.ny-b5 { --ny-across: calc(176 * var(--ny-size)); top: calc(500 * var(--ny-px)); left: 50%; animation-delay: -4.4s }
+.ny-b6 { --ny-across: calc(136 * var(--ny-size)); top: calc(572 * var(--ny-px)); left: 66%; animation-delay: -2.8s }
+
+/* Where the words show beside the phone (style.css, .hero-note and .hero-caption: from 1551px),
+   the notes down its left and the caption at its right's middle: the fireworks keep above the
+   first ones, and above and under the other. */
+@media (min-width: 1551px) {
+    .ny-b3 { top: calc(40 * var(--ny-px)); left: 12% }
+    .ny-b4 { top: calc(596 * var(--ny-px)); left: 50% }
+    .ny-b5 { top: calc(-60 * var(--ny-px)); left: 6% }
+}
+
+/* --------------------------------------------------------------------------
+   THE YEAR — --ny-u, which its place sets, is the height of a digit from its foot to its top, in
+   the middle of its line; a digit's picture, its tube's thickness included, is 1.22 of it, and the
+   mirror ball that stands for the 0 1.51, its cap included, resting on the digits' feet. Behind the
+   phone's top on a wide screen, with the wish under it; at the end of the buttons on a small one,
+   and on the footer's edge (further down).
+   -------------------------------------------------------------------------- */
+
+.ny-above {
+    display: none
+}
+
+@media (min-width: 901px) {
+    .ny-above {
+        --ny-u: 66px;
+        display: block;
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 2px);
+        transform: translateX(-50%)
+    }
+}
+
+.ny-year {
+    display: flex;
+    align-items: flex-end
+}
+
+.ny-digit,
+.ny-zero {
+    position: relative;
+    flex: none
+}
+
+.ny-digit + .ny-digit,
+.ny-digit + .ny-zero,
+.ny-zero + .ny-digit {
+    margin-left: calc(var(--ny-u) * .05)
+}
+
+.ny-year img {
+    display: block;
+    width: auto
+}
+
+.ny-digit img {
+    height: calc(var(--ny-u) * 1.22)
+}
+
+/* It swings from a point 200px above it, as a ball on a long thread does. The thread goes up past
+   the panel's top, which clips it, whatever the room above the year: 174px of it on a 2560 x 1440
+   screen, more on a taller one. */
+.ny-zero {
+    --ny-thread: max(240px, 50vh);
+    margin-top: calc(var(--ny-thread) * -1);
+    margin-bottom: calc(var(--ny-u) * -.013);
+    padding-top: var(--ny-thread);
+    transform-origin: 50% calc(var(--ny-thread) - 200px);
+    animation: ny-swing 5.2s ease-in-out infinite alternate
+}
+
+.ny-zero img {
+    height: calc(var(--ny-u) * 1.512)
+}
+
+@keyframes ny-swing {
+    from { transform: rotate(-.45deg) }
+    to { transform: rotate(.45deg) }
+}
+
+/* The thread of a ball, this one's and the others' (THE MIRROR BALLS): --ny-thread long, down the
+   top padding of the box that swings, never out of it. Hung above that box, the user's Safari drew
+   neither the thread nor the ball (capture of 2026-12-30, and Halloween's spiders before it).
+   WebKit works out where a moving box can be from the box itself, then misplaces that by whatever
+   sticks out above it or on its left: it took the ball for out of sight and dropped its drawing
+   (GraphicsLayerCA, setVisibleAndCoverageRects). */
+.ny-thread {
+    position: absolute;
+    left: calc(50% - .5px);
+    top: 0;
+    width: 1px;
+    height: calc(var(--ny-thread) + 2px);
+    background: var(--ny-line)
+}
+
+.ny-words {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 9px;
+    font: 500 11px/1 var(--font);
+    letter-spacing: .46em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--ny-words)
+}
+
+/* A hairline of gold on either side, as close to the first letter as to the last, which carries
+   its own space after it. */
+.ny-words::before,
+.ny-words::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ny-gold))
+}
+
+.ny-words::before {
+    margin-right: 2px
+}
+
+.ny-words::after {
+    margin-left: -3px;
+    transform: scaleX(-1)
+}
+
+/* On the ball, at its edge, on the first digit; on the last one, where newyear.js says. */
+.ny-year .ny-star { --ny-wide: calc(var(--ny-u) * .42) }
+.ny-year .ny-s-edge { --ny-wide: calc(var(--ny-u) * .28); left: 78%; top: calc(var(--ny-thread) + var(--ny-u)); animation-delay: -1.4s }
+.ny-year .ny-s-last { --ny-wide: calc(var(--ny-u) * .34); animation-delay: -2.5s }
+.ny-s-ball { left: 33%; top: calc(var(--ny-thread) + var(--ny-u) * .71); animation-delay: -3.4s }
+.ny-s-first { left: 24%; top: 12%; animation-delay: -.4s }
+
+/* --------------------------------------------------------------------------
+   SKIES — the panel the phone stands in, the margins beside the text down the page and, on a
+   phone, the band above each section's label: each clips what falls and hangs in it.
+   -------------------------------------------------------------------------- */
+
+.ny-sky {
+    position: absolute;
+    z-index: 3;
+    overflow: hidden;
+    container-type: size
+}
+
+/* The panel's sky reckons with the room beside the phone: --ny-gap, the width between the phone's
+   box and the panel's edge on either side, the phone being 380px wide (280px on a phone,
+   style.css). Its children read it, so its 100cqw is the panel's width. */
+.ny-sky-panel {
+    inset: 0;
+    z-index: -1;
+    container-name: ny-sky;
+    --ny-phone: 380px;
+    --ny-gap: calc((100cqw - var(--ny-phone)) / 2)
+}
+
+@media (max-width: 720px) {
+    .ny-sky-panel {
+        --ny-phone: 280px
+    }
+}
+
+/* THE NOTES — two planes of them, near and far, in a strip on either side of the phone: behind it
+   they would not be seen, and above it they would cross the year. Each plane is a tile of notes in
+   gold and silver (assets/newyear/notes-near.webp and notes-far.webp, drawn at twice this size)
+   repeated across the strip and moved down by one tile's height a turn, so that the turn never
+   shows; the far one smaller, dimmer and slower. The tiles are laid outwards, from the phone here
+   and from the text in the margins down the page, no note meeting a tile's side: none is ever cut
+   beside the phone or the text, only at the panel's or the screen's own edge. */
+.ny-fall {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: calc(var(--ny-gap) + 16px);
+    overflow: hidden
+}
+
+.ny-fall-l { left: 0 }
+.ny-fall-r { right: 0 }
+
+.ny-plane {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    background-repeat: repeat
+}
+
+.ny-fall-l .ny-plane,
+.ny-margin-l .ny-plane {
+    background-position-x: 100%
+}
+
+.ny-near {
+    top: -420px;
+    height: calc(100% + 420px);
+    background-image: url(newyear/notes-near.webp);
+    background-size: 360px 420px;
+    animation: ny-fall-near 22s linear infinite
+}
+
+.ny-far {
+    top: -300px;
+    height: calc(100% + 300px);
+    background-image: url(newyear/notes-far.webp);
+    background-size: 260px 300px;
+    opacity: .6;
+    animation: ny-fall-far 30s linear infinite
+}
+
+@keyframes ny-fall-near {
+    from { transform: translateY(0) }
+    to { transform: translateY(420px) }
+}
+
+@keyframes ny-fall-far {
+    from { transform: translateY(0) }
+    to { transform: translateY(300px) }
+}
+
+/* THE MIRROR BALLS — each on its thread from the top of its sky, --ny-thread long, swinging to
+   its own rhythm. In the panel a gold one and a small silver one on the left, a silver one on the
+   right: their places are shares of the room beside the phone, and never nearer to the panel's
+   edge than they swing, 10 and 11px, which would cut them where that room is narrow (901 to 1155px,
+   and the narrowest phones). */
+.ny-hang {
+    position: absolute;
+    top: 0;
+    padding-top: var(--ny-thread);
+    transform-origin: 50% 0;
+    animation: ny-sway 4.4s ease-in-out infinite alternate
+}
+
+.ny-hang img {
+    display: block;
+    width: 100%;
+    height: auto
+}
+
+@keyframes ny-sway {
+    from { transform: rotate(-2.4deg) }
+    to { transform: rotate(2.4deg) }
+}
+
+.ny-h1 { --ny-thread: 196px; left: max(10px, var(--ny-gap) * .46 - 24px); width: 48px; animation-delay: -1.9s }
+.ny-h2 { --ny-thread: 236px; right: max(12px, var(--ny-gap) * .3 - 19px); width: 38px; animation-duration: 3.9s; animation-delay: -.2s }
+.ny-h3 { --ny-thread: 74px; left: calc(var(--ny-gap) * .15 - 14px); width: 28px; animation-duration: 3.5s; animation-delay: -.6s }
+
+@container ny-sky (max-width: 639px) {
+    .ny-h3 {
+        display: none
+    }
+}
+
+/* Where the notes show beside the phone (from 1551px), the first of them comes 158px or more under
+   the panel's top: the gold ball hangs higher, above them all, as the small one already does. */
+@media (min-width: 1551px) {
+    .ny-h1 { --ny-thread: 92px }
+}
+
+/* On a phone the two in the narrow strips beside the phone, smaller; under 340px a strip is too
+   narrow for them. */
+@media (max-width: 720px) {
+    .ny-h1 { --ny-thread: 92px; left: max(5px, var(--ny-gap) * .5 - 15px); width: 30px }
+    .ny-h2 { --ny-thread: 150px; right: max(8px, var(--ny-gap) * .5 - 13px); width: 26px }
+
+    @container ny-sky (max-width: 339px) {
+        .ny-hang {
+            display: none
+        }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   THE DUST — gold dust, a drawing for each theme (assets/newyear/dust-dark.svg and dust-light.svg),
+   heaped in its lower left corner and thinning out from there: in the panel's two lower corners, in
+   the page's upper left one, turned over, and at the foot of a margin down the page.
+   -------------------------------------------------------------------------- */
+
+.ny-dust {
+    position: absolute;
+    aspect-ratio: 480 / 300;
+    background: var(--ny-dust) 0 100% / 100% 100% no-repeat
+}
+
+/* A line as wide as the panel, 40px above its foot (.ny-floor's own), that the dust and its stars
+   are placed from. On a screen too short to show the panel's foot, which is most of them, it holds
+   40px above the bottom of the screen instead, until that foot comes into view. */
+.ny-floor {
+    position: absolute;
+    inset: 0 0 40px;
+    z-index: -1;
+    display: flex;
+    align-items: flex-end
+}
+
+.ny-ground {
+    position: sticky;
+    bottom: 40px;
+    flex: 1;
+    height: 0
+}
+
+.ny-dust-l { left: 0; bottom: -44px; width: min(56%, 520px) }
+.ny-dust-r { right: 0; bottom: -44px; width: min(56%, 520px); transform: scaleX(-1) }
+
+@media (max-width: 900px) {
+    .ny-ground {
+        position: relative;
+        bottom: auto
+    }
+
+    .ny-dust-l,
+    .ny-dust-r { width: 64% }
+}
+
+.ny-s-a { left: 4%; bottom: 92px }
+.ny-s-b { --ny-wide: 36px; left: 11%; bottom: 16px; animation-delay: -2.1s }
+.ny-s-c { left: 25%; bottom: -26px; animation-delay: -3.3s }
+.ny-s-d { --ny-wide: 32px; right: 3%; bottom: 60px; animation-delay: -1.2s }
+.ny-s-e { right: 14%; bottom: -2px; animation-delay: -4s }
+.ny-s-f { --ny-wide: 18px; right: 22%; bottom: 38px; animation-delay: -.7s }
+
+/* In the room the hero leaves above its first line: 80px on a wide screen, 60px on a small one. */
+.ny-corner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 330px;
+    height: 78px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 35%, transparent 96%);
+    mask-image: linear-gradient(#000 35%, transparent 96%)
+}
+
+.ny-corner .ny-dust {
+    top: 0;
+    left: 0;
+    width: 100%;
+    transform: scaleY(-1)
+}
+
+@media (max-width: 900px) {
+    .ny-corner {
+        width: 250px;
+        height: 54px
+    }
+}
+
+.ny-s-g { left: 34px; top: 22px; animation-delay: -1.7s }
+.ny-s-h { --ny-wide: 18px; left: 118px; top: 14px; animation-delay: -3.7s }
+
+/* --------------------------------------------------------------------------
+   ON A SMALL SCREEN — the phone is below the first screen, or its panel has no room above it: the
+   year stands at the end of the hero's buttons, a firework behind it, where the second button
+   leaves the row free. All of it follows --ny-u, and lies under the buttons, which the row holds
+   above it.
+   -------------------------------------------------------------------------- */
+
+.ny-patch {
+    display: none
+}
+
+@media (max-width: 900px) {
+    .newyear .hero-cta {
+        position: relative;
+        isolation: isolate
+    }
+
+    .ny-patch {
+        --ny-u: 34px;
+        display: block;
+        position: absolute;
+        right: 0;
+        bottom: 4px;
+        z-index: -1
+    }
+
+    .ny-patch .ny-zero {
+        --ny-thread: var(--ny-u)
+    }
+
+    .ny-patch .ny-thread {
+        -webkit-mask-image: linear-gradient(transparent, #000);
+        mask-image: linear-gradient(transparent, #000)
+    }
+
+    .ny-b-patch {
+        --ny-across: calc(var(--ny-u) * 3.76);
+        top: calc(var(--ny-u) * .62);
+        left: 47%
+    }
+}
+
+/* The second button ends 565px from the left while it shares the row, 188px once it wraps under
+   the first (a phone). From 589px, where it comes up beside the first, to 720px the row has no
+   room left for the year; below 761px it has less, and so do the narrowest phones. */
+@media (min-width: 580px) and (max-width: 720px) {
+    .ny-patch {
+        display: none
+    }
+}
+
+@media (min-width: 721px) and (max-width: 760px) {
+    .ny-patch { --ny-u: 28px }
+}
+
+@media (max-width: 374px) {
+    .ny-patch { --ny-u: 29px }
+}
+
+@media (max-width: 339px) {
+    .ny-patch { --ny-u: 24px }
+}
+
+/* A folding phone, closed: no room for the year beside the second button. */
+@media (max-width: 309px) {
+    .ny-patch {
+        display: none
+    }
+}
+
+/* --------------------------------------------------------------------------
+   DOWN THE PAGE — every section but the figures under "End the jitter" (newyear.js): in the
+   margins beside its text (days.css, --day-margin), from its top to its foot, the notes falling,
+   the near plane alone; in one of the margins a mirror ball hung from the section's top, its
+   thread as long as newyear.js says, and at the foot of the other dust and a star. The margin
+   clips them as the panel clips its own: nothing of them ever reaches the text.
+   -------------------------------------------------------------------------- */
+
+.ny-sky-margin {
+    top: 0;
+    bottom: 0;
+    width: var(--day-margin)
+}
+
+.ny-margin-l { left: 0 }
+.ny-margin-r { right: 0 }
+
+.ny-mhang {
+    left: calc(50% - 19px);
+    width: 38px
+}
+
+/* It thins out before the text's column, whose edge would cut it. */
+.ny-dust-m {
+    left: 0;
+    bottom: -4px;
+    width: 250px;
+    opacity: .9;
+    -webkit-mask-image: linear-gradient(90deg, #000 26cqw, transparent 98cqw);
+    mask-image: linear-gradient(90deg, #000 26cqw, transparent 98cqw)
+}
+
+.ny-margin-r .ny-dust-m {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1)
+}
+
+.ny-s-m { left: 26px; bottom: 60px }
+.ny-margin-r .ny-s-m { left: auto; right: 14px }
+
+/* On a phone the margins are 20px (style.css, .w): no notes there, and the ball hangs in the band
+   above the section's label, smaller, near one edge of the screen — 56px of the 60px the section
+   leaves above its label. */
+.ny-sky-band {
+    display: none;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px
+}
+
+.ny-bhang { --ny-thread: 14px; width: 26px }
+.ny-band-0 { left: calc(14% - 13px) }
+.ny-band-1 { left: calc(86% - 13px) }
+
+@media (max-width: 720px) {
+    .ny-sky-margin {
+        display: none
+    }
+
+    .ny-sky-band {
+        display: block
+    }
+}
+
+/* --------------------------------------------------------------------------
+   THE FOOT OF THE PAGE — the year standing on the footer's top edge, at the right of the text
+   column, in the room the last section leaves above it: its bottom padding, 100px (60px on a
+   phone). Fireworks rise behind it from under the edge, one alone on a phone. All of it follows
+   --ny-u.
+   -------------------------------------------------------------------------- */
+
+.ny-foot {
+    --ny-u: 50px;
+    position: absolute;
+    top: 0;
+    left: var(--day-margin);
+    right: var(--day-margin);
+    height: 0;
+    z-index: 3
+}
+
+/* Its digits' feet on the edge: their pictures leave .054 of --ny-u under them. */
+.ny-year-foot {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--ny-u) * -.054)
+}
+
+.ny-year-foot .ny-zero {
+    --ny-thread: calc(var(--ny-u) * .38)
+}
+
+.ny-year-foot .ny-thread {
+    -webkit-mask-image: linear-gradient(transparent, #000);
+    mask-image: linear-gradient(transparent, #000)
+}
+
+/* Into the margin at the right, as wide as 96px or more, and to the screen's edge on a phone. */
+.ny-horizon {
+    --ny-out: 60px;
+    position: absolute;
+    right: calc(var(--ny-out) * -1);
+    bottom: 0;
+    width: calc(var(--ny-u) * 5.6 + var(--ny-out));
+    height: calc(var(--ny-u) * 1.9);
+    overflow: hidden
+}
+
+.ny-b-foot { --ny-across: calc(var(--ny-u) * 3); top: 81%; left: calc(var(--ny-u) * 1.96); animation-delay: -1.6s }
+.ny-b-foot2 { --ny-across: calc(var(--ny-u) * 2.2); top: 62%; left: calc(var(--ny-u) * 5.4); animation-delay: -5.6s }
+
+/* On a phone: the column's 20px of margin, 60px of room above the edge. */
+@media (max-width: 720px) {
+    .ny-foot {
+        --ny-u: 30px;
+        left: 20px;
+        right: 20px
+    }
+
+    .ny-horizon {
+        --ny-out: 20px
+    }
+
+    .ny-b-foot2 {
+        display: none
+    }
+}
+
+/* --------------------------------------------------------------------------
+   STILLNESS — a browser that cannot read container units (Safari before 16) drops what they
+   place, the skies and the fireworks beside the phone; the year, the dust, the buttons' patch and
+   the footer's edge stay. A visitor who asked for less motion keeps everything, standing still,
+   but the notes, which would hang in the air. A part of the page scrolled away is not drawn: held
+   still, a decoration still costs every frame the page draws (christmas.css, measured).
+   -------------------------------------------------------------------------- */
+
+@supports not (width: 1cqw) {
+    .ny-sky,
+    .ny-side {
+        display: none
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ny-plane {
+        display: none
+    }
+
+    .ny-hang,
+    .ny-zero,
+    .ny-burst,
+    .ny-star {
+        animation: none
+    }
+}
+
+.ny-paused .ny-decor {
+    display: none
+}
+
+/* --------------------------------------------------------------------------
+   THE STRIP THAT SHOWS A TRACK PLAYING — a press on the wish in the announce bar leads to it: it
+   stops under the page's top bar, 61px, its border included. In it, the round button that plays an
+   excerpt of The Blue Danube (days.js and days.css, shared with the other days): gold, the icon
+   black on it (6.8:1 where the gold is deepest).
+   -------------------------------------------------------------------------- */
+
+.newyear .np-strip {
+    scroll-margin-top: 61px
+}
+
+.newyear {
+    --day-np-bg: linear-gradient(160deg, #fbe3a4, #c8923a);
+    --day-np-ink: #111;
+    --day-np-ring: #e2ac4c
+}

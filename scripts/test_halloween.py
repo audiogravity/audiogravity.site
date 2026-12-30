@@ -38,7 +38,7 @@ class TestTheDay:
         assert _run_head(now) == {"classes": ["halloween"], "theme": "dark"}
 
     @pytest.mark.parametrize("now", ["2026-10-30T23:59:59", "2026-11-01T00:00:00", "2026-10-24T15:00:00",
-                                     "2027-12-31T12:00:00"])
+                                     "2027-08-31T12:00:00"])
     def test_stays_away_on_any_other_day(self, now):
         assert _run_head(now) == {"classes": [], "theme": None}
 

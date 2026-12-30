@@ -1,11 +1,12 @@
 """Guards for what the days the landing dresses up share (assets/days.js, assets/days.css).
 
-Halloween and Christmas lay their decoration and rest it out of sight through the same code, both
-make the strip that shows a track playing play the day's own record, with a button that plays an
-excerpt of it — Danse macabre on 31 October, the Nutcracker on 24 and 25 December — and both play
-the same game, a lifetime licence hidden down the page: an orange ghost, a gift. The mechanism is
-held once here, and each day's part of it (its record, its game's words) for both days. The
-announce bar the game writes in, with the release's sentence, is the page's own, held here too.
+Halloween, Christmas and New Year lay their decoration and rest it out of sight through the same
+code, and make the strip that shows a track playing play the day's own record, with a button that
+plays an excerpt of it — Danse macabre on 31 October, the Nutcracker on 24 and 25 December, The Blue
+Danube from 1 to 7 January. Halloween and Christmas play the same game too, a lifetime
+licence hidden down the page: an orange ghost, a gift. The mechanism is held once here, and each
+day's part of it (its record, its game's words) for each day. The announce bar the game writes in,
+with the release's sentence, is the page's own, held here too.
 
 Run with ``python3 -m pytest scripts/`` from the repository root.
 """
@@ -13,19 +14,22 @@ import re
 
 import pytest
 
-from landing_days import PAGE, ROOT, announce_script, column, needs_node, px, run_announce, webp_size
+from landing_days import PAGE, ROOT, announce_script, column, day_files, needs_node, px, run_announce, webp_size
 
 DAYS_JS = (ROOT / "assets" / "days.js").read_text(encoding="utf-8")
 DAYS_CSS = (ROOT / "assets" / "days.css").read_text(encoding="utf-8")
 SITE_CSS = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
-DAYS = {"halloween": "hw", "christmas": "xm"}
+DAYS = {"halloween": "hw", "christmas": "xm", "newyear": "ny"}
+# The days a game is played. New Year has none.
+GAMES = ("halloween", "christmas")
 STRIP = DAYS_JS[DAYS_JS.index("function strip(record)"):DAYS_JS.index("function listen(progress, record)")]
 LISTEN = DAYS_JS[DAYS_JS.index("function listen(progress, record)"):DAYS_JS.index("// THE GAME")]
 
 # Titles measured not to take more lines than the usual one at any width (Chromium, 320 to 1440px):
 # "Danse macabre" (2026-10-25), "The Nutcracker" (2026-11-10, where "Sugar Plum Fairy" took a second
-# line at 360px and the usual title one). A new title is measured, then named here.
-FITTING_TITLES = {"Danse macabre", "The Nutcracker"}
+# line at 360px and the usual title one), "Blue Danube" (2026-12-30, where "The Blue Danube" took a
+# second one at 360px). A new title is measured, then named here.
+FITTING_TITLES = {"Danse macabre", "The Nutcracker", "Blue Danube"}
 
 
 def _script(day: str) -> str:
@@ -41,7 +45,7 @@ def _sheet(day: str) -> str:
 def _record(day: str) -> dict:
     """The day's record, as its script hands it to the strip (agDays.strip)."""
     block = re.search(r"agDays\.strip\(\{(.*?)\}\);", _script(day), re.S).group(1)
-    record = dict(re.findall(r"(\w+): '([^']*)'", block))
+    record = {name: said.replace("\\'", "'") for name, said in re.findall(r"(\w+): '((?:[^'\\]|\\.)*)'", block)}
     record["heard"] = re.findall(r"'([^']*)'", re.search(r"heard: \[(.*?)\]", block).group(1))
     return record
 
@@ -52,18 +56,25 @@ def _strip_page() -> str:
 
 
 class TestTheLoader:
-    """Each day's template asks for the shared sheet and script first, then its own."""
+    """Each day's template asks for the shared sheet and script first, then its own: the decoration
+    costs nothing on another day, no request, no byte."""
 
     @pytest.mark.parametrize("day", DAYS)
     def test_the_shared_files_come_first(self, day):
-        template = re.search(r'<template id="[\w-]+" data-day="%s">(.*?)</template>' % day, PAGE, re.S).group(1)
-        sheets = re.findall(r'href="assets/([\w.-]+)\?v=[0-9a-f]{10}"', template)
-        scripts = re.findall(r'src="assets/([\w.-]+)\?v=[0-9a-f]{10}"', template)
-        assert sheets == ["days.css", f"{day}.css"] and scripts == ["days.js", f"{day}.js"]
+        assert [path.name for path in day_files(day, "css")] == ["days.css", f"{day}.css"]
+        assert [path.name for path in day_files(day, "js")] == ["days.js", f"{day}.js"]
 
-    def test_the_shared_files_are_asked_for_in_the_templates_alone(self):
+    def test_the_days_files_are_asked_for_in_the_templates_alone(self):
+        """Nor in another day's: every template of the page is one of the days checked here."""
+        assert re.findall(r'<template id="[\w-]+" data-day="(\w+)">', PAGE) == list(DAYS)
         outside = re.sub(r'<template id="[\w-]+" data-day="\w+">.*?</template>', "", PAGE, flags=re.S)
-        assert not re.search(r'(?:src|href)="assets/days\.(?:js|css)', outside), "fetched on every day"
+        for name in ("days", *DAYS):
+            assert not re.search(r"assets/%s(?:\.(?:js|css)|/)" % name, outside), f"{name}: fetched on every day"
+
+    def test_the_loader_waits_for_each_days_class(self):
+        loader = PAGE[PAGE.index('<template id="hw-assets"'):PAGE.index("</body>")]
+        assert "querySelectorAll('template[data-day]')" in loader
+        assert "classList.contains(template.getAttribute('data-day'))" in loader
 
     def test_the_loader_waits_for_every_sheet_and_keeps_the_scripts_in_order(self):
         loader = PAGE[PAGE.index('<template id="hw-assets"'):PAGE.index("</body>")]
@@ -73,7 +84,7 @@ class TestTheLoader:
 
 
 class TestLayingAndResting:
-    """One way to lay a piece of decoration and one to rest it, both days."""
+    """One way to lay a piece of decoration and one to rest it, every day."""
 
     def test_what_is_laid_is_hidden_from_assistive_technology(self):
         assert """'<div class="' + prefix + '-decor ' + classes + '" aria-hidden="true">' + inner + '</div>'""" in DAYS_JS
@@ -82,7 +93,7 @@ class TestLayingAndResting:
     @pytest.mark.parametrize("day", DAYS)
     def test_each_day_finds_the_page_through_it(self, day):
         """The parts of the page a day dresses are found once, in days.js (parts): a day that
-        looked for them itself would drift from the other when the page changes."""
+        looked for them itself would drift from the others when the page changes."""
         js = _script(day)
         assert "var page = agDays.parts();" in js and "page.all" in js
         for lookup in ("querySelector('.hero')", "querySelectorAll('.section')", "querySelector('footer')", "rt-proof"):
@@ -105,15 +116,15 @@ class TestLayingAndResting:
 
     @pytest.mark.parametrize("day, prefix", DAYS.items())
     def test_each_day_rests_its_parts(self, day, prefix):
-        """Its sheet says what resting is: Halloween holds its decoration still, Christmas takes it
-        off the page (christmas.css, where the measures are)."""
+        """Its sheet says what resting is: Halloween holds its decoration still, Christmas and New
+        Year take it off the page (christmas.css, where the measures are)."""
         assert re.search(r"agDays\.rest\('%s', " % prefix, _script(day))
         assert re.search(r"\.%s-paused \.%s-decor,?[^{]*\{\s*(?:animation-play-state:\s*paused|display:\s*none)"
                          % (prefix, prefix), _sheet(day))
 
 
 class TestTheMargin:
-    """The margin beside the text column down the page, where both days lay a section's margins
+    """The margin beside the text column down the page, where every day lays a section's margins
     and the ends of the last scene on the footer's edge: worked out once, from the page's own
     paddings and widths."""
 
@@ -125,13 +136,13 @@ class TestTheMargin:
     def test_it_is_worked_out_in_one_place(self):
         sheets = DAYS_CSS + "".join(_sheet(day) for day in DAYS)
         assert sheets.count("min(100% -") == 1, "the margin is worked out in more than one place"
-        assert "--hw-margin" not in sheets and "--xm-margin" not in sheets
+        assert not re.search(r"--(?:%s)-margin" % "|".join(DAYS.values()), sheets)
 
     @pytest.mark.parametrize("day, prefix", DAYS.items())
     def test_each_day_lays_its_margins_and_its_last_scene_in_it(self, day, prefix):
         sheet = _sheet(day)
         assert re.search(r"^\.%s-sky-margin \{[^}]*width: var\(--day-margin\)" % prefix, sheet, re.M)
-        assert re.search(r"^\.%s-foot,\s*\.%s-sky-foot \{[^}]*left: var\(--day-margin\);\s*right: var\(--day-margin\)"
+        assert re.search(r"^\.%s-foot(?:,\s*\.%s-sky-foot)? \{[^}]*left: var\(--day-margin\);\s*right: var\(--day-margin\)"
                          % (prefix, prefix), sheet, re.M)
 
 
@@ -268,6 +279,7 @@ class TestTheRecord:
 
 
 GAME = DAYS_JS[DAYS_JS.index("function game(day)"):]
+# The rules' page of each day that has a game.
 RULES_PAGES = {"halloween": ROOT / "orange-ghost.html", "christmas": ROOT / "hidden-gift.html"}
 RULES_CSS = (ROOT / "assets" / "rules.css").read_text(encoding="utf-8")
 
@@ -293,7 +305,7 @@ class TestTheGame:
         # Bounded: a server that does not answer leaves the page as it is.
         assert "AbortSignal.timeout(8000)" in GAME
 
-    @pytest.mark.parametrize("day", DAYS)
+    @pytest.mark.parametrize("day", GAMES)
     def test_each_day_plays_it_once_its_sections_are_laid(self, day):
         """Once its sections carry their decoration, so that the prize, laid after, stands in
         front of it; before the parts rest, which leaves the prize alone (it is no decoration)."""
@@ -301,7 +313,10 @@ class TestTheGame:
         assert js.count("agDays.game({") == 1
         assert js.index("sections.forEach(") < js.index("agDays.game({") < js.index("agDays.rest(")
 
-    @pytest.mark.parametrize("day", DAYS)
+    def test_the_days_with_a_game_are_the_ones_checked_here(self):
+        assert [day for day in DAYS if "agDays.game(" in _script(day)] == list(GAMES) == list(RULES_PAGES)
+
+    @pytest.mark.parametrize("day", GAMES)
     def test_each_day_says_every_word_the_game_says(self, day):
         """A word or a setting missing would show "undefined" in the banner or in a window."""
         call = _game_call(day)
@@ -345,15 +360,15 @@ class TestTheGame:
         """A name per day: under one, a winner of one day's game could not play the other's."""
         assert "localStorage.setItem(day.kept, JSON.stringify(mine));" in GAME
         assert "mine.year === new Date().getFullYear()" in GAME
-        kept = {re.search(r"kept: '([\w-]+)'", _game_call(day)).group(1) for day in DAYS}
-        assert len(kept) == len(DAYS)
+        kept = {re.search(r"kept: '([\w-]+)'", _game_call(day)).group(1) for day in GAMES}
+        assert len(kept) == len(GAMES)
 
     def test_the_banner_and_the_window_lead_to_the_days_rules(self):
         assert ("window.agAnnounce({ badge: day.badge, sentence: sentence, short: short, "
                 "href: day.rules, open: open });") in GAME
         assert """'<p class="day-catch-note"><a href="' + day.rules + '">The rules</a> · '""" in GAME
 
-    @pytest.mark.parametrize("day", DAYS)
+    @pytest.mark.parametrize("day", GAMES)
     def test_each_days_rules_exist_and_give_its_address(self, day):
         call = _game_call(day)
         rules = re.search(r"rules: '([\w.-]+)'", call).group(1)
@@ -386,7 +401,7 @@ class TestTheGame:
         assert re.search(r"^\.day-catch a \{[^}]*text-decoration: underline", DAYS_CSS, re.M)
         assert re.search(r"^\.rules a \{[^}]*text-decoration: underline", RULES_CSS, re.M)
 
-    @pytest.mark.parametrize("day", DAYS)
+    @pytest.mark.parametrize("day", GAMES)
     def test_the_rules_pages_share_their_look_and_stay_out_of_search(self, day):
         html = RULES_PAGES[day].read_text(encoding="utf-8")
         assert re.search(r'<link rel="stylesheet" href="assets/rules\.css\?v=[0-9a-f]{10}">', html)
@@ -408,7 +423,7 @@ class TestTheGame:
         for js in [DAYS_JS] + [_script(day) for day in DAYS]:
             assert ".announce-bar" not in js and ".announce-news" not in js
 
-    @pytest.mark.parametrize("day", DAYS)
+    @pytest.mark.parametrize("day", GAMES)
     def test_a_phone_reads_the_point_of_each_announcement(self, day):
         """A phone's bar holds one line, which cut a long sentence before its point ("31 OCT An
         orange ghost haunts this ...", measured at 390px): each says it shorter there."""

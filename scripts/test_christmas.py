@@ -82,7 +82,7 @@ class TestTheDays:
     def test_comes_on_24_and_25_december_every_year(self, now):
         assert run_head(now) == {"classes": ["christmas"], "theme": "dark"}
 
-    @pytest.mark.parametrize("now", ["2026-12-23T23:59:59", "2026-12-26T00:00:00", "2027-01-01T12:00:00",
+    @pytest.mark.parametrize("now", ["2026-12-23T23:59:59", "2026-12-26T00:00:00", "2027-01-24T12:00:00",
                                      "2026-11-24T12:00:00"])
     def test_stays_away_on_any_other_day(self, now):
         assert run_head(now) == {"classes": [], "theme": None}
@@ -299,6 +299,19 @@ class TestTheScene:
         assert re.search(r"@media \(min-width: 721px\) and \(max-width: 760px\) \{\s*\.xm-c-elf \{\s*display: none", CSS)
         assert re.search(r"@media \(max-width: 374px\) \{\s*\.xm-c-elf \{\s*display: none", CSS)
         assert re.search(r"@media \(max-width: 339px\) \{\s*\.xm-c-snowman \{\s*display: none", CSS)
+
+    def test_the_buttons_patch_goes_where_the_buttons_fill_the_row(self):
+        """From 589px, where the second button comes up beside the first, to 720px the row has no room
+        left for the patch: its figures stood on the button (measured in Chromium, 2026-12-30)."""
+        assert re.search(r"@media \(min-width: 580px\) and \(max-width: 720px\) \{\s*\.xm-cta-patch \{\s*display: none", CSS)
+        assert CSS.index("(min-width: 580px)") > CSS.index("    .xm-cta-patch {\n        display: block"), "the rule that shows it comes after and wins"
+
+    def test_the_words_beside_the_phone_stand_out_over_the_scene(self):
+        """Edged in the panel's own colour, whatever the theme: on a short screen the scene comes up
+        to three captures' lowest note, whose grey was lost on the snowman."""
+        panel = re.search(r"^\.hero-right \{[^}]*background: (var\(--[\w-]+\));", SITE_CSS, re.M).group(1)
+        edge = re.search(r"\.christmas \.hero-caption,\s*\.christmas \.hero-note \{[^}]*text-shadow: ([^;}]+)", CSS).group(1)
+        assert len(re.findall(re.escape(panel), edge)) >= 4 and not re.sub(r"0 0 \d+px |, |\s" + "|" + re.escape(panel), "", edge)
 
 
 class TestDownThePage:

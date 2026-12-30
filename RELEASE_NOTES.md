@@ -351,6 +351,12 @@ landing's footer, *Press release EN / FR*, and presented by a blog post that sho
 screenshots with their captions. A press page now gathers every press release, 1.0's included,
 with the articles written about Audiogravi<sup>ty</sup>; the footer's *Press release* opens it.
 
+**New Year on the landing.** From 1 to 7 January every year, by your own clock, audiogravity.app
+wishes you a happy new year in gold and silver: the year that begins above the phone, a mirror
+ball for its 0, fireworks on either side and notes of music falling. The strip that shows a track
+playing plays *The Blue Danube*, by Carlos Kleiber and the Wiener Philharmoniker, with a button to
+hear an excerpt.
+
 ---
 
 ## 1.0.3 — 2026-11-29

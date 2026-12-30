@@ -1,9 +1,9 @@
-// What the days the landing dresses up share — Halloween (halloween.js) and Christmas
-// (christmas.js): the parts of the page they dress, laying a piece of decoration, resting the
-// parts of the page scrolled away, the
-// strip that shows a track playing, which plays the day's own record and lets the visitor hear an
-// excerpt of it, and the day's game, a lifetime licence hidden down the page. Fetched with each
-// day's script, just before it, and on no other day (the templates at the end of index.html).
+// What the days the landing dresses up share — Halloween (halloween.js), Christmas (christmas.js)
+// and New Year (newyear.js): the parts of the page they dress, laying a piece of decoration,
+// resting the parts of the page scrolled away, the strip that shows a track playing, which plays
+// the day's own record and lets the visitor hear an excerpt of it, and the game of the days that
+// have one, a lifetime licence hidden down the page. Fetched with each day's script, just before
+// it, and on no other day (the templates at the end of index.html).
 window.agDays = (function () {
     /**
      * The parts of the landing a day dresses: the hero, the panel the phone stands in, the phone,
@@ -40,7 +40,8 @@ window.agDays = (function () {
      * Lays a piece of a day's decoration at the end of an element of the page, or just after it:
      * hidden from assistive technology, deaf to the pointer (<prefix>-decor in the day's sheet).
      *
-     * @param {string} prefix - The day's prefix: 'hw' for Halloween, 'xm' for Christmas.
+     * @param {string} prefix - The day's prefix: 'hw' for Halloween, 'xm' for Christmas, 'ny'
+     *     for New Year.
      * @param {Element} element - Where it goes.
      * @param {string} classes - Its classes, after <prefix>-decor.
      * @param {string} inner - Its content.
@@ -53,8 +54,8 @@ window.agDays = (function () {
 
     /**
      * Rests each part of the page while it is scrolled away: <prefix>-paused on it, which the
-     * day's sheet reads — Halloween's to hold every animation of the decoration inside,
-     * Christmas's to take the decoration off the page. A part comes back to life a little before
+     * day's sheet reads — Halloween's to hold every animation of the decoration inside, the two
+     * others' to take the decoration off the page. A part comes back to life a little before
      * it shows, 120px before it comes in at the foot of the screen or at its top, so that nothing
      * starts or appears in front of the visitor, whichever way they scroll: the observer answers a
      * frame late, and a section's foot, scrolled back up to, showed its figures appear.
@@ -116,8 +117,9 @@ window.agDays = (function () {
      * browser's AAC preview would be right to feel misled. Never on its own: a browser plays no
      * sound before the visitor has pressed something, and the page would not want to. The
      * recordings are protected: playing them on their day is the site owner's decision, the risk
-     * taken knowingly (2026-10-25 for Halloween, 2026-11-10 for Christmas). The button wears the
-     * carousel's own play and pause icons, copied from it rather than drawn twice.
+     * taken knowingly (2026-10-25 for Halloween, 2026-11-10 for Christmas, 2026-12-30 for New
+     * Year). The button wears the carousel's own play and pause icons, copied from it rather than
+     * drawn twice.
      *
      * @param {Element} progress - The strip's progress row: the time played, the bar, the time left.
      * @param {Object} record - The day's record (strip).

@@ -82,7 +82,7 @@ class TestTheDays:
     def test_comes_on_24_and_25_december_every_year(self, now):
         assert run_head(now) == {"classes": ["christmas"], "theme": "dark"}
 
-    @pytest.mark.parametrize("now", ["2026-12-23T23:59:59", "2026-12-26T00:00:00", "2027-01-01T12:00:00",
+    @pytest.mark.parametrize("now", ["2026-12-23T23:59:59", "2026-12-26T00:00:00", "2027-01-24T12:00:00",
                                      "2026-11-24T12:00:00"])
     def test_stays_away_on_any_other_day(self, now):
         assert run_head(now) == {"classes": [], "theme": None}

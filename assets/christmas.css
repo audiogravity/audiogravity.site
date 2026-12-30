@@ -62,7 +62,9 @@
 
 /* The carousel's controls stay above the snow bank the phone stands in, and the caption and
    the notes beside the phone on a wide screen above the falling snow, which passes behind
-   their words. */
+   their words. Edged in the panel's own colour: on a screen too short to show the foot of the
+   phone the scene comes up to three captures' lowest note (.xm-ground), whose grey was lost on
+   the snowman. */
 .christmas .hero-controls {
     position: relative;
     z-index: 4
@@ -70,7 +72,8 @@
 
 .christmas .hero-caption,
 .christmas .hero-note {
-    z-index: 4
+    z-index: 4;
+    text-shadow: 0 0 1px var(--bg2), 0 0 2px var(--bg2), 0 0 2px var(--bg2), 0 0 3px var(--bg2), 0 0 3px var(--bg2), 0 0 5px var(--bg2)
 }
 
 /* --------------------------------------------------------------------------
@@ -662,9 +665,17 @@
     .xm-c-gift { right: 4px; bottom: -14px; width: 20px }
 }
 
-/* The second button ends 565px from the left while it shares the row (721px to 900px), 188px
-   once it wraps under the first (a phone): below 761px, and below 375px, the elf would touch it,
-   below 340px the snowman too; the mound narrows with them. */
+/* The second button ends 565px from the left while it shares the row, 188px once it wraps under
+   the first (a phone). From 589px, where it comes up beside the first, to 720px the row has no
+   room left: the snowman, the tree and their presents stood on the button (measured in Chromium,
+   2026-12-30), and there are none. Below 761px, and below 375px, the elf would touch it, below
+   340px the snowman too; the mound narrows with them. */
+@media (min-width: 580px) and (max-width: 720px) {
+    .xm-cta-patch {
+        display: none
+    }
+}
+
 @media (min-width: 721px) and (max-width: 760px) {
     .xm-c-elf {
         display: none

@@ -160,6 +160,18 @@ tracks HQPlayer cannot open leave the queue, and a message names them once the l
 your phone too, if it was asleep —, while the others keep their titles and covers. And the last
 thing you ask is what plays: another album, or another output, no longer waits behind the first list.
 
+**MP3 and Tidal on HQPlayer, without the clicks.** On HQPlayer Embedded, the MP3s of your library clicked
+every couple of seconds and could stop before their end, and a Tidal track you played for the first time
+lost a tenth of a second about every second. Both now play clean, from the first note to the last — even
+after a long pause, which could cost an MP3 its ending and stop the music there. The box serves them to
+HQPlayer on port 8010, as it does your radio stations: if something filters the traffic between HQPlayer's
+computer and the box, open that port.
+
+**Move around in any track on HQPlayer.** Drag the progress bar, and the music goes there: back in an MP3,
+in a Tidal track you play for the first time, in a Qobuz track begun an hour ago — where nothing moved, or
+the music stopped. HQPlayer sometimes has to open the track again, which takes about a second of silence.
+While the box prepares a Tidal track, for a few seconds, the bar waits.
+
 ### Services
 
 **Roon Server gets its tile and its profile.** On a box where Roon Server runs, the Services
@@ -284,6 +296,10 @@ changes, without the slide.
 paused, or a track playing from Roon — it could stay on the previous track until the page was
 reloaded, while the full-screen player showed the right one. It now follows every change, and
 so do the figures of the top bar.
+
+**The progress bar stays under your finger.** Held behind the music in the full-screen player, its knob
+jumped back to it every couple of seconds. It now stays where you hold it. And when the track changes while
+you hold it, the next one plays from its start, where it could jump to that place.
 
 **Repeat and Shuffle show where they work.** The two buttons of the full-screen player act on
 what your box plays itself. On a network speaker, with Roon or HQPlayer, and with most apps that

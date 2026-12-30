@@ -15,7 +15,10 @@ The outputs have a tab of their own in the Library: **Outputs**, next to **Sourc
   names it, with the connector underneath. The one in use is framed, even while nothing
   plays — none while a network speaker plays instead —, and says **PLAYING** or **PAUSED**
   while the music goes through it. Pick one to make it the active output: while a network
-  speaker plays, the music comes back to the box, at its place.
+  speaker plays, the music comes back to the box, at its place. They are the outputs of the
+  player you hear: the box's own, or HQPlayer while it is the output. An HQPlayer on your
+  network chooses its output itself: the one it plays on is framed while it plays, and a tap
+  on another tells you to choose it there.
 - **HQPlayer** — its card, with **Use as output** (see [HQPlayer](#hqplayer)).
 - **Network speakers** — the UPnP renderers, Google Cast and AirPlay speakers the box
   knows, each named with what it is — **UPnP**, **Google Cast**, **AirPlay 2** or
@@ -375,6 +378,10 @@ box cannot reach HQPlayer.
 The setting lives **on the box, not in your browser**: turn it on from your phone and
 your laptop shows it on too. Turning it off releases the sound card so local playback
 works again immediately.
+
+From version 1.1.0, **HQPlayer's logo** stands in the top bar, before the Library button, for
+as long as the switch is on — on every page, and even while nothing plays. Tap it to come to
+this card.
 
 **Playback starts without making you wait.** A heavy processing chain can take half a
 minute to produce its first note — upsampling a DSD album, for instance — so

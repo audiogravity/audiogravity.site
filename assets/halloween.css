@@ -684,12 +684,14 @@
    section leaves above it: its bottom padding, 100px (60px on a phone), and more on the right
    of a wide screen, where its second column ends sooner. A group at the right of the text
    column, and from 721px one more on its left. A last spider hangs from the same edge into the
-   footer's own empty top, 64px (48px on a phone, style.css, footer). The footer is dark in both
-   themes, so that spider is drawn in the pale ink in both.
+   footer's own empty top, 64px (48px on a phone), which the footer has that day: 40px on any
+   other (style.css). The footer is dark in both themes, so that spider is drawn in the pale ink
+   in both.
    -------------------------------------------------------------------------- */
 
 .halloween footer {
-    position: relative
+    position: relative;
+    padding-top: 64px
 }
 
 /* The ground: the footer's top edge, as wide as the text column above it. */
@@ -742,6 +744,10 @@
 
     .hw-sky-foot {
         height: 48px
+    }
+
+    .halloween footer {
+        padding-top: 48px
     }
 
     .hw-pk-ea { right: 8px; width: 60px }

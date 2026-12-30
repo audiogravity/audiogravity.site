@@ -789,9 +789,13 @@
    leaves above it: its bottom padding, 100px (60px on a phone). At the right of the text column
    a tree, two presents and the polar bear on a mound of snow, and from 721px the snowman and an
    elf on another at its left. A last bauble hangs from the same edge into the footer's own empty
-   top, 64px (48px on a phone, style.css, footer). The footer is dark in both themes: the mounds'
-   white shows on it in both.
+   top, 64px (48px on a phone), which the footer has those days: 40px on any other (style.css).
+   The footer is dark in both themes: the mounds' white shows on it in both.
    -------------------------------------------------------------------------- */
+
+.christmas footer {
+    padding-top: 64px
+}
 
 /* The ground: the footer's top edge, as wide as the text column above it. */
 .xm-foot,
@@ -845,6 +849,10 @@
 
     .xm-sky-foot {
         height: 48px
+    }
+
+    .christmas footer {
+        padding-top: 48px
     }
 
     .xm-f-mound-r { right: -12px; bottom: -10px; width: 150px }

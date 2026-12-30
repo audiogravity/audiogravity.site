@@ -351,15 +351,15 @@ class TestTheLastScene:
 
     @pytest.mark.parametrize("screen", ["wide", "phone"])
     def test_the_last_spider_hangs_in_the_footers_empty_top(self, screen):
-        """Its sky is the footer's top padding, and at its lowest the spider keeps 6px above
-        the footer's first line."""
+        """Its sky is the footer's top padding — the day's own: the footer has less on any other
+        day —, and at its lowest the spider keeps 6px above the footer's first line."""
         if screen == "wide":
-            top = int(re.search(r"^footer\s*\{[^}]*padding:\s*(\d+)px", SITE_CSS, re.M).group(1))
+            top = int(re.search(r"^\.halloween footer\s*\{[^}]*padding-top:\s*(\d+)px", CSS, re.M).group(1))
             sky = int(re.search(r"^\.hw-sky-foot \{\s*height: (\d+)px", CSS, re.M).group(1))
             width = int(re.search(r"^\.hw-spider \{[^}]*width: (\d+)px", CSS, re.M).group(1))
         else:
-            top = int(re.search(r"@media\(max-width:720px\)\s*\{\s*footer\s*\{\s*padding:\s*(\d+)px", SITE_CSS).group(1))
             block = re.search(r"@media \(max-width: 720px\) \{\s*\.hw-foot,\s*\.hw-sky-foot \{(.*?)\n\}", CSS, re.S).group(1)
+            top = int(re.search(r"\.halloween footer \{\s*padding-top:\s*(\d+)px", block).group(1))
             sky = int(re.search(r"\.hw-sky-foot \{\s*height: (\d+)px", block).group(1))
             width = int(re.search(r"\.hw-s5 \{ width: (\d+)px", block).group(1))
         assert sky == top

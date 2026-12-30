@@ -132,3 +132,12 @@ spark('ds1', 1.2); spark('ds2', 2.8);
         else drawing.pauseAnimations();
     }).observe(drawing);
 })();
+
+// The footer's copyright year: the current one, by the visitor's own clock as the days'
+// decorations go by, so that nobody has to change it on 1 January. The year written in the page
+// stays for a browser that runs no script, and is the floor: a machine whose clock went back to
+// 1970 shows that one.
+(function () {
+    var year = document.querySelector('.footer-year');
+    if (year) year.textContent = Math.max(Number(year.textContent), new Date().getFullYear());
+})();

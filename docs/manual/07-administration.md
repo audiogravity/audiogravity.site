@@ -424,6 +424,19 @@ configuration file is Audiogravi<sup>ty</sup>-managed or hand-written, whether e
 account is signed in, the declared music library and whether MPD has actually indexed
 it — and the configuration files themselves.
 
+From version 1.1.0, it also says what most often explains a silence:
+
+- **which program has your DAC**, playing or not: a sound card takes one program at a time;
+- whether **the DAC you chose** is there, and which output or network speaker the library
+  plays on;
+- when a **network share** of your library is not mounted, or no longer answers;
+- which **services** have failed, or are stopped;
+- the **errors and warnings** your programs have written over the last seven days — or since
+  the date it gives, on a box that keeps them for less time.
+
+Beside the version, it gives the **build** your box runs: two boxes can show the same number
+and not run the same build.
+
 It also carries what a **certificate** incident turns on: the day the served
 certificate was **issued** and not only the day it expires, when the box's own
 **authority** was created and its fingerprint — an upgrade never replaces that

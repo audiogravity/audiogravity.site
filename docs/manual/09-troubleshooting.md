@@ -19,6 +19,8 @@ answer is usually on screen:
   makes bit-perfect playback possible), so only one player can hold it at a time.
   Stop the other one — often HQPlayer: turn its **Use as output** switch off and the
   card is released (see [6. Outputs & engines](06-outputs-engines.md)).
+  From version 1.1.0, the [support report](07-administration.md#support-report) names the
+  program that has the card.
 - *"… is using the DAC"* — you turned HQPlayer Embedded back on as the output, or gave it
   another output, while another program holds that DAC; the message names it. Stop that
   program in **Services**, then try again.

@@ -578,6 +578,13 @@ Low-level, per-service OS tuning using systemd **drop-in overrides** — the nat
   new settings and watched for a few seconds; if it does not stay up, the previous
   settings are put back, the service is started again, and you are told. A service that
   is not running is not started by a save: its new settings apply at its next start.
+- **Settings changed on another device** — a save sends every setting of the service, not
+  only the one you changed. From version 1.1.0, the editor opens on the settings in place
+  and reads them again before saving: if they have changed meanwhile, nothing is saved, and
+  the window shows the new ones with your own changes kept, for you to check and save
+  again. In earlier versions, if they may have been changed from another device since you
+  opened the tab, reload the page — or close the installed app and open it again — before
+  *Edit Properties*: your save would put the former ones back.
 
 ## Announcements
 

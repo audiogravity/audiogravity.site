@@ -238,6 +238,13 @@ contains it. Software you could still install stays listed, greyed out, until yo
 Profiles tab, the profile in use reads **ACTIVE**. And a service that is starting or stopping
 reads **PENDING** until it is done: just after **START**, its tile could read as stopped.
 
+**Systemd settings, from two devices.** A phone left open on the Systemd tab could undo, without a
+word, what another device had changed there since: a save sends every setting of the service, and the
+phone still had the former ones. *Edit Properties* now opens on the settings in place, and if they
+change while its window is open, nothing is saved: the window shows the new ones, with your own
+changes kept, for you to check. And a save the box refused can be corrected and sent again from the
+same window, where a second try did nothing.
+
 **AirPlay to your box, heard at any volume.** Played to from an iPhone or a Mac at a low
 volume, the box's AirPlay receiver could stay silent: it spread the volume over a range so
 wide that the lower half was barely audible. It now uses a narrower range, set on an update

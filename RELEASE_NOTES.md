@@ -306,6 +306,13 @@ what your box plays itself. On a network speaker, with Roon or HQPlayer, and wit
 play to the box over AirPlay, a press did nothing, without a word: they are now greyed there, as
 **Next** is on the last track.
 
+**The support report says why nothing plays.** *System › Actions › Support Report* now names the
+program that has your DAC, since a sound card takes one at a time, and says when the DAC you chose is
+switched off, when a network share of your library is not mounted, and when a service has failed. It
+shows the errors and warnings your programs have written lately, without the names of your library's
+files, your passwords or your keys. A share that no longer answers no longer holds it up. And beside
+the version, it gives the build your box runs.
+
 ### Security and updates
 
 **Signing in is what protects your box.** Everything you do on the box needs your signed-in

@@ -1,14 +1,14 @@
 # Audiogravi<sup>ty</sup> — Test Report
 
-Generated: **2026-11-29 17:14 UTC**
+Generated: **2027-01-01 17:56 UTC**
 
 ## Summary
 
 | | Tests | Passed | Failed | Skipped | Duration |
 |---|---:|---:|---:|---:|---:|
-| **core** PASS | 7936 | 7936 | 0 | 0 | 224.2s |
-| **ui** PASS | 4848 | 4848 | 0 | 0 | 49.2s |
-| **Total** PASS | **12784** | **12784** | **0** | **0** | **273.4s** |
+| **core** PASS | 13025 | 13025 | 0 | 0 | 713.2s |
+| **ui** PASS | 6140 | 6140 | 0 | 0 | 64.8s |
+| **Total** PASS | **19165** | **19165** | **0** | **0** | **778.0s** |
 
 ## Detail
 
@@ -49,7 +49,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/api-licence-refusal.test.js**
 
-  - [+] a refusal for want of Pro > asks for the licence again: Full license required. Activate your trial or purchase a license. (0.04s)
+  - [+] a refusal for want of Pro > asks for the licence again: Full license required. Activate your trial or purchase a license. (0.02s)
   - [+] a refusal for want of Pro > asks for the licence again: This license ended on 2026-10-01. Renew it to use this feature.
   - [+] a refusal for want of Pro > asks for the licence again: This license has ended. Renew it to use this feature.
   - [+] a refusal for want of Pro > leaves the licence alone for a 403 "Guests are not allowed to modify this resource"
@@ -61,18 +61,6 @@ Counted in the summary, not listed test by test: this repository is private.
 
   - [+] requests carrying the session > apiCall goes through the session
   - [+] requests carrying the session > apiUpload goes through the session
-
-**js/api.test.js**
-
-  - [+] buildAuthedUrl — URL construction > includes api_key param when provided
-  - [+] buildAuthedUrl — URL construction > does not include api_key when empty
-  - [+] buildAuthedUrl — URL construction > appends JWT token when provided
-  - [+] buildAuthedUrl — URL construction > does not append token param when token is null
-  - [+] buildAuthedUrl — URL construction > forwards extra params
-  - [+] buildAuthedUrl — URL construction > does not append extra params with null/undefined/empty values
-  - [+] buildAuthedUrl — URL construction > includes the path in the returned URL
-  - [+] buildAuthedUrl — URL construction > returns a string
-  - [+] buildAuthedUrl — URL construction > api_key and token both present when both provided
 
 **js/appearance.test.js**
 
@@ -106,7 +94,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/auth-init.test.js**
 
-  - [+] initAuth — corrupted localStorage (JSON.parse regression) > returns false without throwing when jwt_user is malformed JSON (0.03s)
+  - [+] initAuth — corrupted localStorage (JSON.parse regression) > returns false without throwing when jwt_user is malformed JSON (0.02s)
   - [+] initAuth — corrupted localStorage (JSON.parse regression) > clears auth state when jwt_user is invalid JSON
   - [+] initAuth — corrupted localStorage (JSON.parse regression) > returns true for a valid unexpired token
   - [+] initAuth — corrupted localStorage (JSON.parse regression) > does not authenticate with an expired token
@@ -120,6 +108,13 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] fetchInSession > ends the session the core refused
   - [+] fetchInSession > keeps it when the refused token had been replaced
   - [+] fetchInSession > keeps it on a 401 that is not about the session
+  - [+] checkSessionAfterStreamFailure > asks the core once, with the session, and ends a session it refuses
+  - [+] checkSessionAfterStreamFailure > keeps a session the core still accepts
+  - [+] checkSessionAfterStreamFailure > keeps it, and does not throw, when the box is out of reach
+  - [+] checkSessionAfterStreamFailure > ends a session past its expiry at once, without asking
+  - [+] checkSessionAfterStreamFailure > asks nothing without a session
+  - [+] checkSessionAfterStreamFailure > asks once for every stream that fails together, then not again for 30 s once accepted
+  - [+] checkSessionAfterStreamFailure > a check the core did not answer holds nothing off: the next failure asks, and ends a refused session
   - [+] two accounts in one browser > a guest tab whose session ended does not take up the admin signed in since
   - [+] two accounts in one browser > a persistent tab does not take up another account signed in since in the shared storage
   - [+] two accounts in one browser > a replaced token is written only where this tab keeps its session
@@ -177,8 +172,8 @@ Counted in the summary, not listed test by test: this repository is private.
 
   - [+] a badge that is not a button > has no frame
   - [+] a badge that is not a button > takes the tint of its variant, the neutral one without
-  - [+] a badge you can press > is a <button> or carries .clickable, so it keeps its frame (0.05s)
-  - [+] a tag of any family > draws no frame, whatever rule draws it (0.97s)
+  - [+] a badge you can press > is a <button> or carries .clickable, so it keeps its frame (0.04s)
+  - [+] a tag of any family > draws no frame, whatever rule draws it (1.02s)
   - [+] a tag of any family > keeps a box of its own where its frame used to draw one
   - [+] a tag of any family > draws the network test's verdict as a state tag: a tint, and the word in its colour
   - [+] a tag of any family > keeps one only when it is pressed — read in the templates (0.07s)
@@ -186,7 +181,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] a badge that can be pressed > keeps the frame of its variant — Set pwd and Restart required are buttons
   - [+] a pulse > fades no word of a badge: a tag's tint breathes, or a button's frame
   - [+] a pulse > stops on a filled badge, whose frame is the colour of its fill
-  - [+] a pulse > moves no opacity on a badge or a tag, in any family (0.05s)
+  - [+] a pulse > moves no opacity on a badge or a tag, in any family (0.06s)
 
 **js/button-sizes.test.js**
 
@@ -229,11 +224,12 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] a dialog's buttons > leave an unavailable one alone under the mouse, in every stylesheet (0.02s)
   - [+] a dialog's buttons > declare the filled one once, in components/button.css (0.02s)
   - [+] a radio station's Edit and Remove > keep the compact padding: no rule of the Radio view widens it again
-  - [+] Library › Sources' Scan renderers and Scan network > keep the width of their label: their column stretched them across the card, 327px on a phone
-  - [+] Library › Sources' Scan renderers and Scan network > — Scan network — is the first child of that column, which the rule reaches
-  - [+] Library › Sources' Scan renderers and Scan network > — Scan renderers — opens that column with the shared scan button
-  - [+] Library › Sources' Scan renderers and Scan network > — Scan Cast speakers — opens that column with the shared scan button
-  - [+] Library › Sources' Scan renderers and Scan network > the shared scan button is the first tag of its template, a compact action button
+  - [+] Library › Manage's Scan renderers and Scan network > keep the width of their label: their column stretched them across the card, 327px on a phone
+  - [+] Library › Manage's Scan renderers and Scan network > — Scan network — is the first child of that column, which the rule reaches
+  - [+] Library › Manage's Scan renderers and Scan network > — Scan renderers — opens that column with the shared scan button
+  - [+] Library › Manage's Scan renderers and Scan network > — Scan Cast speakers — opens that column with the shared scan button
+  - [+] Library › Manage's Scan renderers and Scan network > — Scan AirPlay speakers — opens that column with the shared scan button
+  - [+] Library › Manage's Scan renderers and Scan network > the shared scan button is the first tag of its template, a compact action button
   - [+] the queue's Refresh and Clear > are framed as the source filters below them: they were words in a line of text
   - [+] the queue's Refresh and Clear > stand beside the track count with no dot between them
   - [+] the selectors that act as filters > — the log's levels — are squares as tall as a compact button, in its type
@@ -327,11 +323,12 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] colours — the browser's own controls take the theme's > lets no component set a colour of its own on them (0.02s)
   - [+] colours — components read roles, never values (règle 6) > declares no colour literal as a var() fallback (0.02s)
   - [+] colours — components read roles, never values (règle 6) > keeps the base semantic tokens out of JavaScript, whatever route they take (0.06s)
-  - [+] colours — components read roles, never values (règle 6) > explains every text colour still written as a value
+  - [+] colours — components read roles, never values (règle 6) > explains every text colour still written as a value (0.02s)
   - [+] colours — components read roles, never values (règle 6) > fades nothing that is read at rest
   - [+] colours — components read roles, never values (règle 6) > paints text with a text-safe token, never a base semantic one (0.02s)
   - [+] colours — components read roles, never values (règle 6) > paints text in the accent with its text variant, never --accent-primary (0.02s)
   - [+] colours — components read roles, never values (règle 6) > reads the accent as text where it is, and only there
+  - [+] an icon is never a picture written into a stylesheet > no stylesheet of the app holds one (0.02s)
 
 **js/common.test.js**
 
@@ -375,20 +372,21 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the controls' border > — System's RUNNING / STOPPED of the events — draw their outline with it
   - [+] the controls' border > — the log's refresh and Live — draw their outline with it
   - [+] the controls' border > — the log's levels — draw their outline with it
-  - [+] the controls' border > — the audio diagram's buttons — draw their outline with it (0.01s)
-  - [+] the controls' border > — the audio diagram's switches — draw their outline with it (0.01s)
+  - [+] the controls' border > — the audio diagram's buttons — draw their outline with it (0.04s)
+  - [+] the controls' border > — the audio diagram's switches — draw their outline with it (0.04s)
+  - [+] the controls' border > — the buttons that move a service in the audio diagram — draw their outline with it (0.04s)
   - [+] the controls' border > — the switches — draw their outline with it
   - [+] the controls' border > — Radio's country and genre lists — draw their outline with it
   - [+] the controls' border > — a UPnP server row's Play, Add to queue and Add to playlist — draw their outline with it
-  - [+] the controls' border > outline no other control in the cards' colour (0.03s)
+  - [+] the controls' border > outline no other control in the cards' colour (0.06s)
   - [+] the controls' border > outline no control of a template in the cards' colour through a style attribute
   - [+] the controls' border > reads the classes the templates put on their controls
   - [+] the controls' border > names only rules that exist and still draw an outline, so an exception cannot outlive its reason
 
 **js/date-names.test.js**
 
-  - [+] day and month names > are British English, asked of the browser nowhere but utils-lit.js (0.09s)
-  - [+] day and month names > are written nowhere else: every other date or number is digits, in the browser's way (0.08s)
+  - [+] day and month names > are British English, asked of the browser nowhere but utils-lit.js (0.10s)
+  - [+] day and month names > are written nowhere else: every other date or number is digits, in the browser's way (0.09s)
   - [+] day and month names > reads what it should refuse
   - [+] day and month names > are written in British English, a time beside them in the browser's own way (0.02s)
   - [+] a moment > carries its year when it is not this one's
@@ -408,7 +406,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/delete-color.test.js**
 
-  - [+] the controls that delete > are never written in the red variant, in any screen (0.03s)
+  - [+] the controls that delete > are never written in the red variant, in any screen (0.04s)
   - [+] the controls that delete > are never painted red, in any stylesheet (0.02s)
   - [+] the controls that delete > turn orange under the pointer when that is all the colour they have
   - [+] the controls that delete > carry the orange in their label, not in their border alone
@@ -459,7 +457,7 @@ Counted in the summary, not listed test by test: this repository is private.
 **js/halloween.test.js**
 
   - [+] the figures > the spider: one drawing, framed as the stylesheet frames it
-  - [+] the figures > the bat: one drawing, framed as the stylesheet frames it
+  - [+] the figures > the bat: one drawing, framed as the stylesheet frames it (0.01s)
   - [+] the figures > the ghost: one drawing, framed as the stylesheet frames it
   - [+] the figures > paints them in the page's ink, and no colour is written as a value
   - [+] the figures > lets no pointer land on a figure
@@ -469,7 +467,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the splash screen > login.html carries the spider and the day's line, and the name as everywhere
   - [+] the splash screen > shows them on that day only, and the everyday line every other day
   - [+] the splash screen > keeps them under the screen's exemption from the app's Animations setting
-  - [+] the empty pages a ghost haunts > a history with nothing in it (0.05s)
+  - [+] the empty pages a ghost haunts > a history with nothing in it (0.11s)
   - [+] the empty pages a ghost haunts > ag-system-page.js: <div class="history-empty ag-hw-haunt">No events recorded</div>
   - [+] the empty pages a ghost haunts > ag-library-queue.js: <div class="lib-empty ag-hw-haunt">Queue is empty</div>
   - [+] the empty pages a ghost haunts > ag-library-queue.js: <div class="lib-empty ag-hw-haunt">No upcoming ${originLabel(activeFilter)} tracks</div>
@@ -524,8 +522,8 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/hover-media.test.js**
 
-  - [+] every hover rule waits for a pointer that can hover > in the stylesheets (0.11s)
-  - [+] every hover rule waits for a pointer that can hover > in the CSS written by components (0.02s)
+  - [+] every hover rule waits for a pointer that can hover > in the stylesheets (0.13s)
+  - [+] every hover rule waits for a pointer that can hover > in the CSS written by components (0.03s)
   - [+] every hover rule waits for a pointer that can hover > in the pages
   - [+] every hover rule waits for a pointer that can hover > sees the hover rules it guards (0.07s)
   - [+] a touch screen shows the press instead > fades a button under the finger
@@ -544,18 +542,6 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the check > splits a selector list on its own commas, not on those nested inside it
   - [+] the check > reads a rule's queries and declarations
   - [+] the check > tells guarded rules from the others
-
-**js/keyless-client.test.js**
-
-  - [+] the probe: one request decides, instead of hundreds failing > locks after a single 403 and suppresses everything that follows (0.07s)
-  - [+] the probe: one request decides, instead of hundreds failing > marks the local refusal as final so the retry layer does not spin
-  - [+] the probe: one request decides, instead of hundreds failing > opens keyless traffic when the core proves it does not gate on a key
-  - [+] the probe: one request decides, instead of hundreds failing > remembers the verdict across a reload of the same tab
-  - [+] what stays open, and what never opens > lets the public endpoints through even when locked
-  - [+] what stays open, and what never opens > gives a leftover JWT no URL: the middleware gates on the key alone
-  - [+] what stays open, and what never opens > renders covers as empty while locked, and never serialises null
-  - [+] what stays open, and what never opens > opens no player SSE from the store while locked (0.02s)
-  - [+] what stays open, and what never opens > opens no dashboard worker, and keeps the caller sequence alive
 
 **js/layout-tokens.test.js**
 
@@ -585,7 +571,9 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] upnpPlay > always posts to /library/upnp-play — HQPlayer routing is the backend's call
   - [+] queueWithFeedback > calls queueFn and shows success toast on success
   - [+] queueWithFeedback > shows error toast when queueFn throws (0.02s)
-  - [+] queueWithFeedback > uses fallback label when label is empty
+  - [+] queueWithFeedback > needs no label, nor an answer with a body
+  - [+] queueWithFeedback > tells the tracks a speaker left out, in place of the plain success
+  - [+] queueWithFeedback > a speaker that took them all: the plain success
   - [+] playWithFeedback > returns true and stays silent when the play is accepted
   - [+] playWithFeedback > relays the server message verbatim rather than a generic one
   - [+] playWithFeedback > returns false on failure so the caller can skip opening the player
@@ -598,14 +586,30 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] playWithFeedback > still names the service when the titles are unknown
   - [+] playWithFeedback > says nothing when every track was kept
   - [+] playWithFeedback > says nothing on a path that reports no refusals at all
+  - [+] playWithFeedback > says what a speaker left out: DSD files, which it does not play
+  - [+] playWithFeedback > says what a speaker left out: one alone
+  - [+] playWithFeedback > says what a speaker left out: DSD files among others
+  - [+] playWithFeedback > says what a speaker left out: the end of a long list it refused
+  - [+] playWithFeedback > says nothing when the speaker took every track
   - [+] playWithFeedback > says it is working when the play takes longer than a moment
   - [+] playWithFeedback > stays silent for a play that comes back quickly
   - [+] playWithFeedback > does not leave the notice pending after a failure either
   - [+] playWithFeedback > turns the notice into the failure when the notice is on screen
   - [+] playWithFeedback > turns the notice into the skipped tracks too
+  - [+] playWithFeedback > and into the tracks a speaker left out
   - [+] playWithFeedback > never rethrows — the caller must not need its own catch
   - [+] playWithFeedback > falls back to a readable message when the error carries none
   - [+] playWithFeedback > survives a rejection that is not an Error object
+  - [+] tellTracksLeftBehind > left by the box: an info says they wait in its queue, and leaves by itself
+  - [+] tellTracksLeftBehind > left by a speaker: gone with its list, a warning that stays until closed
+  - [+] tellTracksLeftBehind > one track alone is not told as several
+  - [+] tellTracksLeftBehind > DSD files a speaker does not play: the message says why
+  - [+] tellTracksLeftBehind > DSD files among others: how many stayed because of it
+  - [+] tellTracksLeftBehind > a core that does not count the DSD apart: the tracks left alone are told
+  - [+] tellTracksLeftBehind > every track followed: nothing is told
+  - [+] tellTracksLeftBehind > a core that does not say: nothing is told
+  - [+] tellTracksLeftBehind > an answer without a body: nothing is told
+  - [+] tellTracksLeftBehind > no answer: nothing is told
   - [+] playlist helpers > reads a playlist's tracks, and an answer that is not a list as none
   - [+] playlist helpers > creates without retrying, and announces the playlist made
   - [+] playlist helpers > announces an add only when something went in
@@ -618,8 +622,9 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] moveQueueItem > moves the track by its song id beside the track named, for the source browsed
   - [+] moveQueueItem > escapes the source in the address
   - [+] playQueueItem > plays the track by its song id, for the source browsed
-  - [+] playOutputQueueItem > plays the track by its place in the list, naming the output it was read from
+  - [+] playOutputQueueItem > plays the track by its place in the list and its id, naming the output it was read from
   - [+] playOutputQueueItem > escapes the source in the address
+  - [+] moveRoonMusic > names the zone the music leaves and the one it goes to, and is never sent again by itself
 
 **js/library-store.favorites.test.js**
 
@@ -631,6 +636,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/library-store.test.js**
 
+  - [+] subscribeAirPlayRendererStatus > hears the AirPlay speaker's state, and nothing once unsubscribed
   - [+] subscribeRendererStatus > invokes callback when renderer-status-update event fires
   - [+] subscribeRendererStatus > stops invoking callback after unsubscribe
   - [+] subscribeRendererStatus > supports multiple independent subscribers
@@ -653,6 +659,10 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] notifyOutputError > ignores an error on an output that is not active
   - [+] getSnapshot > serves the cached value on a second call
   - [+] getSnapshot > refetches when forced, and returns the new list
+  - [+] the Roon zones the box sends > reach whoever follows them, until they leave
+  - [+] the Roon zones the box sends > take the place of those read before
+  - [+] the Roon zones the box sends > are not undone by an answer written before them
+  - [+] the Roon zones the box sends > do not stand for a reading: a list that opens later asks
   - [+] getHraCategories > asks the core again after an empty answer
   - [+] getHraCategories > serves the cached list once it has one
   - [+] getHraCategories > refetches when forced
@@ -697,14 +707,30 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the Tidal Explore tree > encodes the page path rather than pasting it into the query
   - [+] the Tidal Explore tree > normalises a page so the strips can read it without checking
   - [+] the Tidal Explore tree > normalises the shapes a malformed answer could take
-  - [+] the Tidal Explore tree > answers an empty page rather than throwing at a caller that did not await
+  - [+] the Tidal Explore tree > throws why a page did not come, rather than answering an empty one
   - [+] the Tidal Explore tree > is not cached — there are dozens of pages and each is one small request
+  - [+] a list that does not come > reads as empty, and says why — getHraCategories
+  - [+] a list that does not come > reads as empty, and says why — getHraGenres
+  - [+] a list that does not come > reads as empty, and says why — getHraLabels
+  - [+] a list that does not come > reads as empty, and says why — getQobuzShelves
+  - [+] a list that does not come > reads as empty, and says why — getQobuzGenres
+  - [+] a list that does not come > reads as empty, and says why — getQobuzPlaylistTags
+  - [+] a list that does not come > reads as empty, and says why — getTidalShelves
+  - [+] a list that does not come > reads as empty, and says why — getTidalGenres
+  - [+] a list that does not come > reads as empty, and says why — getTidalMoods
+  - [+] a list that does not come > reads as empty, and says why — getTidalExplore
+  - [+] a list that does not come > reads as empty, and says why — getHraPlaylistGroups
+  - [+] a list that does not come > tells everyone who waited on the one request
+  - [+] a list that does not come > says nothing of a list that came, an empty one included
   - [+] the player stream, when it drops > leaves a first transport error to the browser, which reconnects by itself
   - [+] the player stream, when it drops > closes the stream and backs off when the error comes again before it reopened
   - [+] the player stream, when it drops > backs off longer at each failed attempt while the box stays out of reach
   - [+] the player stream, when it drops > starts afresh once the stream reopened
   - [+] the player stream, when it drops > reopens a stream the server closed, after a delay
   - [+] the player stream, when it drops > opens nothing again once nobody listens
+  - [+] the player stream, given up — the session is asked about > when the server refused it
+  - [+] the player stream, given up — the session is asked about > when it failed twice before reopening
+  - [+] the player stream, given up — the session is asked about > not once nobody listens
   - [+] the player stream, joined while a reconnect waits > cancels the reconnect: one stream open, not two
   - [+] the player stream, for a subscriber that joins it late > gets the last state at once, then the live ones
   - [+] the player stream, for a subscriber that joins it late > gets nothing from a stream that has delivered nothing yet
@@ -793,7 +819,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] parseEnv > splits at the first "=" and ignores lines that assign nothing
   - [+] parseEnv > cuts a comment after a space off an unquoted value, as the core's python-dotenv does
   - [+] parseEnv > drops an export prefix
-  - [+] readSessionSecrets > returns the JWT secret and the API key of the dev core, and its admin's session
+  - [+] readSessionSecrets > returns the JWT secret of the dev core, and its admin's session
   - [+] readSessionSecrets > reads an admin from before versions and keys as the core does
   - [+] readSessionSecrets > names an accounts file without an admin
   - [+] readSessionSecrets > signs with the algorithm the core is set to
@@ -805,7 +831,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] forgeToken > depends on the secret
   - [+] forgeToken > signs with the core's algorithm when it is not HS256
   - [+] forgeToken > refuses an algorithm it cannot sign with
-  - [+] sessionStorageItems > holds what the app keeps once signed in: token, user, expiry and API key
+  - [+] sessionStorageItems > holds what the app keeps once signed in: token, user and expiry
   - [+] the machine's address > takes the first IPv4 address that is not a loopback
   - [+] the machine's address > reads the numeric family of some Node 18 releases
   - [+] the machine's address > finds none on a machine with a loopback only
@@ -846,12 +872,12 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the review page > says how each figure compares
   - [+] the review page > escapes an attribute's quotes on top of the app's own escaping
   - [+] the review page > embeds both images, and lists what failed with its reason
-  - [+] capture.js, run as a command > prints its usage (0.19s)
-  - [+] capture.js, run as a command > lists every figure it can take (0.12s)
-  - [+] capture.js, run as a command > refuses a figure it has no recipe for (0.08s)
-  - [+] capture.js, run as a command > refuses a figure taken from what plays now unless the lab is staged for it (0.08s)
+  - [+] capture.js, run as a command > prints its usage (0.09s)
+  - [+] capture.js, run as a command > lists every figure it can take (0.08s)
+  - [+] capture.js, run as a command > refuses a figure it has no recipe for (0.07s)
+  - [+] capture.js, run as a command > refuses a figure taken from what plays now unless the lab is staged for it (0.07s)
   - [+] capture.js, run as a command > refuses an option it does not know (0.07s)
-  - [+] capture.js, run as a command > never takes the next option for the output folder (0.08s)
+  - [+] capture.js, run as a command > never takes the next option for the output folder (0.07s)
   - [+] the DEV badge > is found by the id the app gives it
 
 **js/modal-paragraph-reset.test.js**
@@ -862,15 +888,15 @@ Counted in the summary, not listed test by test: this repository is private.
 **js/module-imports.test.js**
 
   - [+] every module comes from this server > finds the sources
-  - [+] every module comes from this server > imports nothing over http (0.05s)
-  - [+] every module comes from this server > mocks the specifier the code actually imports (0.03s)
-  - [+] every module comes from this server > keeps one copy of @lit/context, at the declared version (0.12s)
+  - [+] every module comes from this server > imports nothing over http (0.12s)
+  - [+] every module comes from this server > mocks the specifier the code actually imports (0.04s)
+  - [+] every module comes from this server > keeps one copy of @lit/context, at the declared version (0.04s)
   - [+] nothing else comes from another host either > finds the pages
   - [+] nothing else comes from another host either > no page loads a script or a stylesheet from another host
-  - [+] nothing else comes from another host either > the policy of each page allows no other host to run code or style it (0.02s)
-  - [+] nothing else comes from another host either > no code builds a script element (0.05s)
+  - [+] nothing else comes from another host either > the policy of each page allows no other host to run code or style it
+  - [+] nothing else comes from another host either > no code builds a script element (0.02s)
   - [+] nothing else comes from another host either > the service worker precaches nothing from another host
-  - [+] the libraries stay off the startup > js/main.js reaches none of them statically (0.07s)
+  - [+] the libraries stay off the startup > js/main.js reaches none of them statically (0.04s)
   - [+] the libraries stay off the startup > js/login.js reaches none of them statically
   - [+] the libraries stay off the startup > the precache keeps them, with the screens that need them
   - [+] the libraries stay off the startup > the screens that need them do import them
@@ -908,7 +934,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] isGatewayError > never claims a 502 the core worded itself (Could not start Qobuz sign-in: play.qobuz.com unreachable)
   - [+] isGatewayError > never claims a 502 the core worded itself (Favorite add failed)
   - [+] isGatewayError > never claims a 504 the core worded itself (HIGHRESAUDIO took too long to answer. It is not the box: the service is slow to reply.)
-  - [+] isGatewayError > never claims a 503 the core worded itself (Qobuz not connected. Please authenticate via Sources.)
+  - [+] isGatewayError > never claims a 503 the core worded itself (Qobuz not connected. Please authenticate in Library → Manage.)
   - [+] isGatewayError > never claims a 500, whatever its body
   - [+] isGatewayError > leaves a 400 alone
   - [+] isGatewayError > leaves a 401 alone
@@ -944,6 +970,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] signInFailureMessage — checked against what the servers really send > a refused field → a sentence, never the array
   - [+] signInFailureMessage — checked against what the servers really send > a wrong password keeps the form's own line over the core's "Invalid credentials"
   - [+] signInFailureMessage — checked against what the servers really send > a revoked passkey shows the core's sentence when the path asks for it
+  - [+] signInFailureMessage — checked against what the servers really send > a 403 names no API key, which no longer exists
+  - [+] signInFailureMessage — checked against what the servers really send > a 403 from a core older than the interface shows that core's own sentence
   - [+] signInFailureMessage — checked against what the servers really send > survives being handed nothing at all
   - [+] signInFailureMessage — checked against what the servers really send > never shows a bare status line for a status it has no sentence for
   - [+] signInFailureMessage — checked against what the servers really send > explains a WebAuthn SecurityError instead of quoting the engine
@@ -951,7 +979,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/no-tooltips.test.js**
 
-  - [+] no tooltip in the interface > no tag sets a title attribute (0.02s)
+  - [+] no tooltip in the interface > no tag sets a title attribute (0.03s)
   - [+] no tooltip in the interface > no script sets one
   - [+] the check > tells an attribute from a property binding
   - [+] the check > reads a whole tag, across lines and past the arrow of a listener
@@ -966,8 +994,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] each file is checked against its own platform, not against every platform > gives the build config Node and not the DOM
   - [+] each file is checked against its own platform, not against every platform > gives the application the DOM and not Node
   - [+] each file is checked against its own platform, not against every platform > knows the Storybook preview runs in a browser, unlike Storybook's own config
-  - [+] each file is checked against its own platform, not against every platform > knows the Storybook setup file runs in Chromium, despite looking like a test helper (0.02s)
-  - [+] each file is checked against its own platform, not against every platform > accepts the names the compatibility layer publishes, and still catches a typo
+  - [+] each file is checked against its own platform, not against every platform > knows the Storybook setup file runs in Chromium, despite looking like a test helper
+  - [+] each file is checked against its own platform, not against every platform > accepts the names the compatibility layer publishes, and still catches a typo (0.01s)
   - [+] each file is checked against its own platform, not against every platform > no longer accepts Chart or CodeMirror as globals
 
 **js/offline-banner.test.js**
@@ -988,6 +1016,40 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] applyOrientationLock > no Screen Orientation API (iOS): no-op on the API, still toggles the class
   - [+] applyOrientationLock > swallows a rejected lock()
   - [+] applyOrientationLock > swallows a SYNCHRONOUS throw from lock() (legacy engines)
+
+**js/output-switch.test.js**
+
+  - [+] confirmOutputSwitch > asks before a service that restarts is moved, whichever name it goes by: airplay
+  - [+] confirmOutputSwitch > asks before a service that restarts is moved, whichever name it goes by: shairport-sync
+  - [+] confirmOutputSwitch > asks before a service that restarts is moved, whichever name it goes by: shairport_sync
+  - [+] confirmOutputSwitch > asks before a service that restarts is moved, whichever name it goes by: hqplayerd
+  - [+] confirmOutputSwitch > says what is cut, and names the move on its button: airplay
+  - [+] confirmOutputSwitch > says what is cut, and names the move on its button: hqplayerd
+  - [+] confirmOutputSwitch > lets mpd move without a question
+  - [+] confirmOutputSwitch > lets upmpdcli move without a question
+  - [+] confirmOutputSwitch > lets roonbridge move without a question
+  - [+] confirmOutputSwitch > lets mono-sgen move without a question
+  - [+] confirmOutputSwitch > lets hqplayer move without a question
+  - [+] mayBePlaying > a service that runs
+  - [+] mayBePlaying > under its other name
+  - [+] mayBePlaying > its state not known
+  - [+] mayBePlaying > its file naming no device: it plays on the default one
+  - [+] mayBePlaying > stopped
+  - [+] mayBePlaying > failed
+  - [+] mayBePlaying > HQPlayer on a sound card
+  - [+] mayBePlaying > HQPlayer on none
+  - [+] mayBePlaying > HQPlayer stopped
+  - [+] tellSwitchFailed > says why, when the box gives a reason: Error: ALSA device not detected by system
+  - [+] tellSwitchFailed > says why, when the box gives a reason: Error
+  - [+] every place that moves an output > is found: the Outputs tab, the diagram, the list beside it and the Guided view
+  - [+] every place that moves an output > components/organisms/ag-audio-pipeline.js says so when it was not moved
+  - [+] every place that moves an output > components/organisms/ag-guided-config.js says so when it was not moved
+  - [+] every place that moves an output > components/organisms/ag-library-outputs.js says so when it was not moved
+  - [+] every place that moves an output > components/organisms/ag-mobile-pipeline.js says so when it was not moved
+  - [+] every place that moves an output > components/organisms/ag-audio-pipeline.js asks first
+  - [+] every place that moves an output > components/organisms/ag-guided-config.js asks first
+  - [+] every place that moves an output > components/organisms/ag-library-outputs.js asks first
+  - [+] every place that moves an output > components/organisms/ag-mobile-pipeline.js asks first
 
 **js/player-utils.test.js**
 
@@ -1023,9 +1085,27 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] activeOutput > picks the entry named by active_output_id
   - [+] activeOutput > falls back to the active flag when no id is given
   - [+] activeOutput > returns null when there are no outputs
+  - [+] shownOutput > is the output each plays on, beside a upnp_renderer that holds a paused track
+  - [+] shownOutput > is the output each plays on, beside a cast_renderer that holds a paused track
+  - [+] shownOutput > is the output each plays on, beside a airplay_renderer that holds a paused track
+  - [+] shownOutput > is the box's own for a player that does not say where it plays: a Roon zone of this box
+  - [+] shownOutput > is the active output while nothing is in the player: where the queue would play
+  - [+] shownOutput > is none for an output the state does not list: the name the core gives is read
+  - [+] Roon in another room > names its zone, and says nothing of it that is true of the box's DAC, idle and in error
+  - [+] Roon in another room > names its zone, and says nothing of it that is true of a speaker chosen for the queue, asleep
+  - [+] Roon in another room > names its zone, and says nothing of it that is true of no output yet
+  - [+] Roon in another room > is the box's own output as soon as Roon plays on the box
+  - [+] Roon in another room > leaves the box's own report to whoever asks for it: the toast of a blocked play
+  - [+] Roon in another room > names a zone Roon gives no name to
   - [+] outputLabel > names the active output
   - [+] outputLabel > names a selected output that is stopped, instead of claiming none is selected
   - [+] outputLabel > falls back to the flat label, then to a placeholder
+  - [+] outputHeading > heads the box's own converter as the DAC
+  - [+] outputHeading > heads a speaker of type upnp_renderer "Output": the name under it says which speaker it is
+  - [+] outputHeading > heads a speaker of type cast_renderer "Output": the name under it says which speaker it is
+  - [+] outputHeading > heads a speaker of type airplay_renderer "Output": the name under it says which speaker it is
+  - [+] outputHeading > heads a selected speaker that is stopped the same way
+  - [+] outputHeading > heads an unknown output as before
   - [+] isOutputStopped > is true for a selected output sitting idle
   - [+] isOutputStopped > is false while it plays or pauses
   - [+] isOutputStopped > is false when the state is unknown — never inferred from a missing item
@@ -1064,6 +1144,9 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] hiResLabel > labels DSD by its level, MQA, and a rate from 88.2 kHz
   - [+] hiResLabel > labels nothing under 88.2 kHz, or without a format
   - [+] hiResLabel > never labels a lossy stream, whatever its rate
+  - [+] playKey > is the source, and the zone Roon plays in
+  - [+] playKey > is the same from one track to the next, and through a pause
+  - [+] playKey > is null while nothing is in the player
   - [+] resolutionLabel > writes bits and rate as the signal path does, a decimal kept where there is one
   - [+] resolutionLabel > writes nothing when either is unknown
   - [+] playPauseIntent > pauses what the screen shows playing, plays everything else
@@ -1076,15 +1159,40 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] showsVolumeControl and showsDsdLock — the slider or the padlock > a player that cannot set a volume shows no slider, and still the lock on DSD
   - [+] isNetworkSpeakerOutput > { type: 'upnp_renderer' } → true
   - [+] isNetworkSpeakerOutput > { type: 'cast_renderer' } → true
+  - [+] isNetworkSpeakerOutput > { type: 'airplay_renderer' } → true
   - [+] isNetworkSpeakerOutput > { type: 'local' } → false
   - [+] isNetworkSpeakerOutput > { type: 'mpd_output' } → false
   - [+] isNetworkSpeakerOutput > null → false
   - [+] isNetworkSpeakerOutput > undefined → false
   - [+] isNetworkSpeakerOutput > a Cast speaker manages DSD and volume in its own chain, as a UPnP renderer does
+  - [+] isNetworkSpeakerOutput > so does an AirPlay speaker: every network speaker, as the core counts them
+  - [+] formatLabel > writes a PCM track as its codec, bit depth and rate
+  - [+] formatLabel > writes a DSD track as its level alone: its rate is in the name
+  - [+] formatLabel > writes a lossy stream as its codec and bitrate: it has no bit depth to give
+  - [+] formatLabel > says nothing of a format not known
+  - [+] sourceDiffusion > reads each engine by its own entry
+  - [+] sourceDiffusion > says nothing of an engine at rest, stopped, missing or unnamed
+  - [+] chainLine > names the two ends of the path, the state and the format
+  - [+] chainLine > follows the player paused too: it is still in the player
+  - [+] chainLine > names HQPlayer in between when the sound goes through it, by a short name
+  - [+] chainLine > names HQPlayer once when the path starts with it
+  - [+] chainLine > ends on HQPlayer when its sound comes out elsewhere
+  - [+] chainLine > ends on the network speaker or the Roon zone the sound reaches
+  - [+] chainLine > says "unreachable" while the output it plays on, or would, cannot be reached
+  - [+] chainLine > says nothing of the queue's output at rest when the page names a Roon zone instead
+  - [+] chainLine > says nothing of the queue's output either while Roon plays in another room
+  - [+] chainLine > names where the player plays, not the page's Roon zone, while something is in it
+  - [+] chainLine > with nothing in the player, names the source chosen and where the queue would play
+  - [+] chainLine > takes the output the page knows better at rest: a Roon zone
+  - [+] chainLine > names where the source chosen would play, not the Roon zone the state names at rest
+  - [+] chainLine > falls back on the flat output label, then on the source alone
+  - [+] chainLine > is null when there is nothing to name
+  - [+] chainLine > with something in the player and no path, names what the player names, in its state
+  - [+] chainLine > takes no name the player gives once it has stopped
 
 **js/private-members.test.js**
 
-  - [+] private members — each one a script uses is defined > in every script of the app (0.25s)
+  - [+] private members — each one a script uses is defined > in every script of the app (0.27s)
   - [+] private members — each one a script uses is defined > reads a call, a bound method and a listener whose method is missing — and nothing in a comment
   - [+] private members — each one a script uses is defined > counts what a class inherits from a module of the app, and its fields
 
@@ -1158,6 +1266,19 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] what acts as a button is a <button> > role="button" sits on the element that cannot be a button, and nowhere else (0.04s)
   - [+] the check > recognises an exception by the whole name of its class
 
+**js/service-focus.test.js**
+
+  - [+] service-focus > keeps the unit asked for, tells a page already built, and opens the Services tab (0.02s)
+  - [+] service-focus > keeps it already when the page is told: the event reads it
+  - [+] service-focus > hands it once: a tile is shown once
+  - [+] service-focus > keeps the last one asked for
+  - [+] service-focus > asks nothing without a unit
+  - [+] service-focus > keeps the request without a tab bar to open
+  - [+] service-focus — a request the page never took expires > still holds it at the end of the delay
+  - [+] service-focus — a request the page never took expires > drops it past the delay: a list that comes late shows no tile
+  - [+] service-focus — a request the page never took expires > counts the delay from the last request
+  - [+] service-focus — a request the page never took expires > leaves the page far more time than the 341 ms measured
+
 **js/session-boot.test.js**
 
   - [+] a launch with no session > leaves for the sign-in page, replacing this one in the history
@@ -1175,12 +1296,25 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] where it runs > a plain script — a module would run after the first paint
   - [+] where it runs > not on the sign-in page, which it leads to
 
+**js/session-client.test.js**
+
+  - [+] a request carries the session, and no key > sends the session as a bearer token (0.04s)
+  - [+] a request carries the session, and no key > sends nothing of the kind without a session
+  - [+] a request carries the session, and no key > uploads with the session, and no key
+  - [+] an event stream carries the session in its address > puts the session in the address, and no key
+  - [+] an event stream carries the session in its address > forwards the parameters it is given, the empty ones left out
+  - [+] an event stream carries the session in its address > gives no address without a session
+  - [+] an event stream carries the session in its address > opens no player stream from the store without a session (0.02s)
+  - [+] an event stream carries the session in its address > opens no dashboard worker without a session, and keeps the caller sequence alive
+  - [+] a cover carries no credential > is the cover path alone, session or not
+  - [+] a cover carries no credential > is empty without a cover
+
 **js/sizes.test.js**
 
   - [+] the type scale is one closed scale > declares seven steps, in one place
   - [+] the type scale is one closed scale > gives every step a different value
   - [+] the type scale is one closed scale > orders the steps by their names
-  - [+] the type scale is one closed scale > names no step it does not declare (0.02s)
+  - [+] the type scale is one closed scale > names no step it does not declare (0.03s)
   - [+] sizes come from the scale > finds the sources
   - [+] sizes come from the scale > writes no size as a value, unless it says why (0.03s)
   - [+] sizes come from the scale > is documented with the values it actually has
@@ -1231,7 +1365,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] once per opening of the app > a page about to leave for the other one marks the next as skipped, with the time
   - [+] once per opening of the app > a sign-out, on the way to the sign-in page
   - [+] once per opening of the app > a sign-in, on the way to the app
-  - [+] iOS's launch images > — index.html — one per declared screen, at that screen's size
+  - [+] iOS's launch images > — index.html — one per declared screen, at that screen's size (0.03s)
   - [+] iOS's launch images > — login.html — one per declared screen, at that screen's size
   - [+] iOS's launch images > are the plain ground the entrance starts from — the default theme's dark ground, nothing on it (0.07s)
   - [+] iOS's launch images > the script reads a screen's size from its media query, landscape included
@@ -1240,6 +1374,10 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/sse.test.js**
 
+  - [+] network speaker status routing > renderer_status reaches the page as renderer-status-update, payload untouched
+  - [+] network speaker status routing > cast_renderer_status reaches the page as cast-renderer-status-update, payload untouched
+  - [+] network speaker status routing > airplay_renderer_status reaches the page as airplay-renderer-status-update, payload untouched
+  - [+] Roon's zones routing > reach the page with every zone, none included
   - [+] services_metrics routing > emits the whole event, envelope included
   - [+] services_metrics routing > still emits one event per service, unchanged
   - [+] services_metrics routing > emits the envelope before the per-service events
@@ -1248,6 +1386,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] services_metrics routing > delivers one event per throttle window, not one per subscriber
   - [+] worker errors > routes nothing when the worker reports an error
   - [+] worker errors > names a dropped connection instead of logging undefined
+  - [+] worker errors > asks about the session when the stream fails
   - [+] the worker sends errors in the shape the page reads > sees every error path in the file
   - [+] the worker sends errors in the shape the page reads > never posts an error without an error field
   - [+] the worker sends errors in the shape the page reads > does not route an error through the generic forward helper
@@ -1261,6 +1400,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the worker and the page know the same events > has the worker listen to every event the page routes
   - [+] the worker and the page know the same events > has the page route every event the worker forwards
   - [+] usb_drive routing > shows the core's notice whatever page is open
+  - [+] hqplayer_queue routing > shows the core's notice whatever page is open, and tells an open queue
 
 **js/state-colours.test.js**
 
@@ -1284,7 +1424,6 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] colour kept for states > is set by Minimal, every role in a text colour, stated once for both modes
   - [+] colour kept for states > — the latency histogram under 200 µs — reads its roles, whose defaults are the colours it had
   - [+] colour kept for states > — the latency histogram — gets #rrggbb in every theme and mode: an alpha is appended
-  - [+] colour kept for states > — a latency and a buffer fill written as text, on the Pipeline — read their text roles, never a bar colour
   - [+] colour kept for states > is left to its semantic colour by every other theme
   - [+] the components wear the classes these rules read > — js/components/molecules/ag-service-card.js — tags a critical service with .critical-tag
   - [+] the components wear the classes these rules read > — js/components/molecules/ag-config-card.js — tags a critical service with .critical-tag
@@ -1329,6 +1468,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] no status dot glows > .lib-queue-lbl::before is green and flat
   - [+] no status dot glows > has no glow when orange either
   - [+] no status dot glows > is red, steady and flat when failed
+  - [+] no status dot glows > is orange, steady and flat when what was chosen does not answer
   - [+] no status dot glows > blinks by opacity alone
   - [+] no status dot glows > is flat in the pipeline node panel too
 
@@ -1345,13 +1485,11 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] immutable assets are served from the cache, whatever their hash spells > does not rewrite the precached entry for /assets/inter-latin-Dx4kXJAl.woff2 on every load
   - [+] immutable assets are served from the cache, whatever their hash spells > does not rewrite the precached entry for /assets/webauthn-Cg0gqqmA.css on every load
   - [+] immutable assets are served from the cache, whatever their hash spells > does not claim a third party's /assets/ as its own
-  - [+] the shell can start offline right after an update > precaches /ag-config.js
   - [+] the shell can start offline right after an update > precaches /js/sse-worker.js
   - [+] the shell can start offline right after an update > precaches /theme-boot.js
   - [+] the shell can start offline right after an update > precaches /session-boot.js
   - [+] the shell can start offline right after an update > precaches /splash-boot.js
   - [+] the shell can start offline right after an update > precaches /holiday-boot.js
-  - [+] the shell can start offline right after an update > still serves /ag-config.js when the network is gone
   - [+] the shell can start offline right after an update > still serves /js/sse-worker.js when the network is gone
   - [+] the shell can start offline right after an update > still serves /theme-boot.js when the network is gone
   - [+] the shell can start offline right after an update > still serves /session-boot.js when the network is gone
@@ -1397,8 +1535,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the interface's question about the version goes to the box > leaves it to the network, the box down included
   - [+] the interface's question about the version goes to the box > stores nothing of it
   - [+] the interface's question about the version goes to the box > still serves the page itself from the cache when the box is down
-  - [+] live streams go straight to the network > leaves /api/player/state?api_key=k&token=t to the network, without a call of its own
-  - [+] live streams go straight to the network > leaves /api/sse/dashboard?api_key=k&token=t to the network, without a call of its own
+  - [+] live streams go straight to the network > leaves /api/player/state?token=t to the network, without a call of its own
+  - [+] live streams go straight to the network > leaves /api/sse/dashboard?token=t to the network, without a call of its own
   - [+] live streams go straight to the network > still answers the rest of the API, with the offline marker when the box is gone
   - [+] dynamic data is never served from the cache > answers /api/player/state with the offline marker rather than a stale body
   - [+] dynamic data is never served from the cache > answers /sse/events with the offline marker rather than a stale body
@@ -1410,7 +1548,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/sync-manual.test.js**
 
-  - [+] syncManual > copies the chapters and their figures, and leaves the website's pages out (0.01s)
+  - [+] syncManual > copies the chapters and their figures, and leaves the website's pages out
   - [+] syncManual > replaces what the app held, so a chapter taken out of the manual leaves the app
   - [+] syncManual > updates the copy in place, as a running dev server needs
   - [+] syncManual > takes a figure out of the copy when the manual drops it
@@ -1419,12 +1557,48 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] syncManual > refuses a folder with no table of contents, and touches nothing
   - [+] syncManual > looks for the manual in the site repository beside this one
   - [+] syncManual > reads the manual from AG_MANUAL_SRC when it is set, as an absolute path
-  - [+] sync-manual, run as a command > stops a build that would ship without the manual (0.07s)
+  - [+] sync-manual, run as a command > stops a build that would ship without the manual (0.06s)
   - [+] sync-manual, run as a command > stops a build whose README lost the trademark notice, before copying anything (0.06s)
   - [+] sync-manual, run as a command > stops the build too when started through a symbolic link (0.06s)
   - [+] sync-manual, run as a command > only warns in development, where the window then says it cannot load (0.06s)
   - [+] the build scripts carry the manual > copies it before every build, and a missing manual stops the build
   - [+] the build scripts carry the manual > copies it before the development server starts
+
+**js/tab-transition-chrome.test.js**
+
+  - [+] the fixed controls stay above the content while a tab changes > animates the content as a named element, which is why the controls need names too
+  - [+] the fixed controls stay above the content while a tab changes > names 'topbar' in the rule of '.topbar'
+  - [+] the fixed controls stay above the content while a tab changes > names 'main-tabs' in the rule of '.tabs'
+  - [+] the fixed controls stay above the content while a tab changes > names 'tab-sidebar-toggle' in the rule of '.tab-sidebar-toggle'
+  - [+] the fixed controls stay above the content while a tab changes > names 'config-panel' in the rule of '.config-modal'
+  - [+] the fixed controls stay above the content while a tab changes > names 'config-panel-toggle' in the rule of '.config-panel-toggle'
+  - [+] the fixed controls stay above the content while a tab changes > names 'now-playing-bar' in the rule of '.now-playing-bar'
+  - [+] the fixed controls stay above the content while a tab changes > names 'offline-banner' in the rule of '.offline-banner'
+  - [+] the fixed controls stay above the content while a tab changes > names 'toast-container' in the rule of '.toast-container'
+  - [+] the fixed controls stay above the content while a tab changes > names 'pwa-install-banner' in the rule of '.pwa-install-banner'
+  - [+] the fixed controls stay above the content while a tab changes > names both buttons that stand for the folded mini-player
+  - [+] the fixed controls stay above the content while a tab changes > shows 'topbar' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'main-tabs' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'tab-sidebar-toggle' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'config-panel' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'config-panel-toggle' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'now-playing-bar' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'offline-banner' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'toast-container' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'pwa-install-banner' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'now-playing-pull-tab' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > shows 'now-playing-restore' live and still, with no picture from before the change
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'topbar' to one element only
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'main-tabs' to one element only
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'tab-sidebar-toggle' to one element only
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'config-panel' to one element only (0.01s)
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'config-panel-toggle' to one element only
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'now-playing-bar' to one element only
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'offline-banner' to one element only
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'toast-container' to one element only
+  - [+] the fixed controls stay above the content while a tab changes > gives the class of 'pwa-install-banner' to one element only
+  - [+] the fixed controls stay above the content while a tab changes > draws each component that holds one of them once
+  - [+] the fixed controls stay above the content while a tab changes > gives no two declarations the same name, anywhere in the app
 
 **js/text-selection.test.js**
 
@@ -1432,7 +1606,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] text selection is off by default > keeps the -webkit- prefix, since nothing prefixes for us
   - [+] text selection is off by default > also suppresses the iOS long-press callout, which is a separate mechanism
   - [+] text selection is off by default > re-enables selection everywhere the user has to copy or type
-  - [+] text selection is off by default > never grants the exception to .xterm (0.15s)
+  - [+] text selection is off by default > never grants the exception to .xterm (0.22s)
   - [+] components in a shadow root carry the rule themselves > declares user-select in every component the body rule cannot reach (0.01s)
 
 **js/theme-boot.test.js**
@@ -1468,7 +1642,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] theme layer — a palette applies before any script runs > leaves no colour on :root for a page to fall back to
   - [+] theme layer — no theme depends on another > minimal resolves every token without help from a sibling theme
   - [+] theme layer — no theme depends on another > slate resolves every token without help from a sibling theme (0.02s)
-  - [+] theme layer — no theme depends on another > gravity resolves every token without help from a sibling theme (0.02s)
+  - [+] theme layer — no theme depends on another > gravity resolves every token without help from a sibling theme (0.01s)
   - [+] theme layer — a token a script reads exists in every theme > finds the tokens scripts read
   - [+] theme layer — a token a script reads exists in every theme > minimal declares every one of them, light and dark (0.02s)
   - [+] theme layer — a token a script reads exists in every theme > slate declares every one of them, light and dark
@@ -1502,6 +1676,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] getUserFriendlyError > reads a gateway answer the same way net-errors does
   - [+] getUserFriendlyError > survives being handed nothing
   - [+] getUserFriendlyError > maps HTTP 401
+  - [+] getUserFriendlyError > shows a 401 the core words itself as it is, never as an API key
   - [+] getUserFriendlyError > maps HTTP 403
   - [+] getUserFriendlyError > maps HTTP 404
   - [+] getUserFriendlyError > maps HTTP 500
@@ -1511,11 +1686,11 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] showToast — the type comes first, and a wrong one is said aloud > coerces an unknown type and reports the call (0.05s)
   - [+] showToast — three at most, no twin, said once, a handle for the result > keeps three on screen: a fourth sends the oldest away (0.02s)
   - [+] showToast — three at most, no twin, said once, a handle for the result > sends away the toast said longest ago, not the first on the page (0.02s)
-  - [+] showToast — three at most, no twin, said once, a handle for the result > counts an update as said: an operation's result is not the first to go (0.01s)
+  - [+] showToast — three at most, no twin, said once, a handle for the result > counts an update as said: an operation's result is not the first to go (0.02s)
   - [+] showToast — three at most, no twin, said once, a handle for the result > does not add a toast identical to one on screen: that one starts its time over (0.01s)
   - [+] showToast — three at most, no twin, said once, a handle for the result > adds a toast that differs in its words or its type (0.01s)
   - [+] showToast — three at most, no twin, said once, a handle for the result > says each toast once, an error in the region that interrupts (0.02s)
-  - [+] showToast — three at most, no twin, said once, a handle for the result > says both of two toasts that come together — emptying the region dropped the first
+  - [+] showToast — three at most, no twin, said once, a handle for the result > says both of two toasts that come together — emptying the region dropped the first (0.01s)
   - [+] showToast — three at most, no twin, said once, a handle for the result > keeps the last three lines a region said, no more (0.02s)
   - [+] showToast — three at most, no twin, said once, a handle for the result > has the page say only the line added: its two regions are not atomic
   - [+] showToast — three at most, no twin, said once, a handle for the result > says a notice updated before it shows once, in its new words
@@ -1525,7 +1700,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] showToast — three at most, no twin, said once, a handle for the result > gives each of two calls that share a notice its own outcome
   - [+] showToast — three at most, no twin, said once, a handle for the result > lets a handle follow the toast its update had to show anew
   - [+] showToast — three at most, no twin, said once, a handle for the result > returns a handle that shows nothing on a page without a toast container
-  - [+] showPasswordConfirm — field styling contract > styles the field through .form-control, never an inline font-size (0.02s)
+  - [+] showPasswordConfirm — field styling contract > styles the field through .form-control, never an inline font-size (0.01s)
   - [+] showPasswordConfirm — field styling contract > keeps the password affordances the browser needs
   - [+] a confirmation that deletes — the option reaches the dialog > showConfirm: destructive only when asked
   - [+] a confirmation that deletes — the option reaches the dialog > showPasswordConfirm: destructive only when asked
@@ -1553,6 +1728,10 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] a tile of missing software > is never faded whole, not even under the pointer
   - [+] a tile of missing software > fades everything but its header and its footer
   - [+] a tile of missing software > fades a profile footer's list of critical services with its body
+  - [+] a critical tile of missing software > .service-tile gets back the left edge of its other sides
+  - [+] a critical tile of missing software > .profile-tile gets back the left edge of its other sides
+  - [+] a critical tile of missing software > .systemd-tile gets back the left edge of its other sides
+  - [+] a critical tile of missing software > .config-tile gets back the left edge of its other sides
 
 **js/validation.test.js**
 
@@ -1595,7 +1774,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/component-imports.test.js**
 
-  - [+] component import graph > every <ag-*> tag used in a component template is imported by that component (0.22s)
+  - [+] component import graph > every <ag-*> tag used in a component template is imported by that component (0.23s)
 
 **js/components/library-constants.test.js**
 
@@ -1662,6 +1841,14 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] canOpenPlaylist / canEditPlaylist / canCreatePlaylist — a playlist's page > does neither on a source whose playlists the core cannot open yet
   - [+] canOpenPlaylist / canEditPlaylist / canCreatePlaylist — a playlist's page > does neither without an id
   - [+] canOpenPlaylist / canEditPlaylist / canCreatePlaylist — a playlist's page > creates on the sources it writes
+  - [+] needsRoonZone — the one test of the browse, the search and the queue > src_mono-sgen with zone : true
+  - [+] needsRoonZone — the one test of the browse, the search and the queue > src_roon with zone null: true
+  - [+] needsRoonZone — the one test of the browse, the search and the queue > src_roon with zone undefined: true
+  - [+] needsRoonZone — the one test of the browse, the search and the queue > src_mono-sgen with zone z-box: false
+  - [+] needsRoonZone — the one test of the browse, the search and the queue > src_roon with zone z-box: false
+  - [+] needsRoonZone — the one test of the browse, the search and the queue > src_mpd with zone : false
+  - [+] needsRoonZone — the one test of the browse, the search and the queue > src_qobuz with zone null: false
+  - [+] needsRoonZone — the one test of the browse, the search and the queue > null with zone : false
 
 **js/components/stats-format.test.js**
 
@@ -1772,10 +1959,29 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] loadConnection > sets _connection on success and clears _loading
   - [+] loadConnection > sets _connection to null on fetch failure
   - [+] loadConnection > always clears _loading even on failure
+  - [+] loadConnection > quiet — a card already shown reads again > never shows the placeholder, and adopts the answer
+  - [+] loadConnection > quiet — a card already shown reads again > keeps what the card shows when the read fails
+  - [+] loadConnection > quiet — a card already shown reads again > leaves a first load in progress to clear its own placeholder
+  - [+] reloadCards — a view shown again has its cards read again > asks each card the selector names, and nothing else
+  - [+] reloadCards — a view shown again has its cards read again > asks nothing of a view that holds none of them
   - [+] catalogueErrorMessage > relays the core reason when an external catalogue refused the request
   - [+] catalogueErrorMessage > has its own wording when a 503 carries no reason
   - [+] catalogueErrorMessage > keeps the caller fallback for anything that is not a 503
   - [+] catalogueErrorMessage > does not throw on a null error
+  - [+] searchErrorMessage > relays the reason the core gives with its 503
+  - [+] searchErrorMessage > says that the box does not answer when nothing did
+  - [+] searchErrorMessage > shows no internal words, and never says that nothing was found
+  - [+] radioPlayErrorMessage > shows the core's words for a 403 the route answers on purpose
+  - [+] radioPlayErrorMessage > shows the core's words for a 404 the route answers on purpose
+  - [+] radioPlayErrorMessage > shows the core's words for a 409 the route answers on purpose
+  - [+] radioPlayErrorMessage > shows the core's words for a 501 the route answers on purpose
+  - [+] radioPlayErrorMessage > shows the core's words for a 503 the route answers on purpose
+  - [+] radioPlayErrorMessage > stays neutral for a 500 nobody worded
+  - [+] radioPlayErrorMessage > stays neutral for a 502 nobody worded
+  - [+] radioPlayErrorMessage > stays neutral for a 504 nobody worded
+  - [+] radioPlayErrorMessage > stays neutral for a undefined nobody worded
+  - [+] radioPlayErrorMessage > stays neutral for a refusal that came without words
+  - [+] radioPlayErrorMessage > never blames MPD, which was working
   - [+] fmtIsoDate > keeps the calendar day whatever the viewer timezone
   - [+] fmtIsoDate > formats the first of a month without slipping into the previous one
   - [+] fmtIsoDate > returns nothing for an absent date, so callers can fall back
@@ -1784,11 +1990,22 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] isPast > is true the day after
   - [+] isPast > compares in UTC, matching the core
   - [+] isPast > is false when there is no date at all
+  - [+] KEY_NOT_FOUND > keeps the sentence the manual quotes, then says who moves a licence
   - [+] planLabel > names a perpetual licence
   - [+] planLabel > does not call a paid term a trial
   - [+] planLabel > carries the end date, formatted without shifting the day
   - [+] planLabel > handles a term with no date rather than printing undefined
   - [+] planLabel > shows an unknown plan as given instead of inventing one
+  - [+] locationHost > reads the address alone from 'http://192.0.2.42:9791/a3f9/Upnp/device.xml'
+  - [+] locationHost > reads the address alone from 'http://renderer.local:8080/desc.xml'
+  - [+] locationHost > reads the address alone from 'http://[2001:db8::7]:49152/description.xml'
+  - [+] locationHost > reads the host a server answers on, port included, from 'http://192.0.2.42:9791/a3f9/Upnp/device.xml'
+  - [+] locationHost > reads the host a server answers on, port included, from 'http://192.0.2.42/a3f9/Upnp/device.xml'
+  - [+] locationHost > reads the host a server answers on, port included, from 'http://[2001:db8::7]:49152/description.xml'
+  - [+] locationHost > says nothing of a device without an address ('')
+  - [+] locationHost > says nothing of a device without an address (undefined)
+  - [+] locationHost > says nothing of a device without an address (null)
+  - [+] locationHost > says nothing of an address it cannot read, rather than take the list down
 
 **js/core/BodyPortalController.test.js**
 
@@ -1818,13 +2035,13 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] DragToReorderController > drops the last row moved up to the top at index 0, the others sliding down
   - [+] DragToReorderController > commits nothing for a row dropped where it was, and puts it back (0.01s)
   - [+] DragToReorderController > keeps the lift of a row taken while the one let go before still slides back (0.02s)
-  - [+] DragToReorderController > puts the rows sliding back at rest at once when the list leaves the page (0.01s)
+  - [+] DragToReorderController > puts the rows sliding back at rest at once when the list leaves the page
   - [+] DragToReorderController > commits nothing when the system takes the touch (pointercancel)
   - [+] DragToReorderController > holds one row at a time, and only the finger that took it moves it
   - [+] DragToReorderController > takes no secondary button, and no handle outside a row
   - [+] DragToReorderController > lets go when its handle stops being one, or the list leaves the page (0.01s)
-  - [+] DragToReorderController > scrolls the list by itself near its bottom edge, the held row along with it (0.02s)
-  - [+] DragToReorderController > scrolls the list from just above what covers its bottom, the finger in reach (0.02s)
+  - [+] DragToReorderController > scrolls the list by itself near its bottom edge, the held row along with it (0.01s)
+  - [+] DragToReorderController > scrolls the list from just above what covers its bottom, the finger in reach
   - [+] DragToReorderController > starts the list under a sticky header the host names
   - [+] DragToReorderController > stops its frames with the gesture
   - [+] dragHandle directive > wires the four pointer listeners and takes the touch whole
@@ -1910,6 +2127,19 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] LicenseController > reads a forgotten licence as none
   - [+] LicenseController > works on a host without controllers (a component built in a unit test)
 
+**js/core/PagedRowsController.test.js**
+
+  - [+] PagedRowsController — to the end of a level > adds the rows after those listed, page after page, then stops watching (0.28s)
+  - [+] PagedRowsController — to the end of a level > goes on after a page that came short, while the level holds more (0.19s)
+  - [+] PagedRowsController — to the end of a level > stops at an empty page, whatever count its server gave (0.07s)
+  - [+] PagedRowsController — to the end of a level > goes by full pages when its server gives no count (0.09s)
+  - [+] PagedRowsController — to the end of a level > waits for a tap on "Show more" once the level is long (0.83s)
+  - [+] PagedRowsController — from one level to another > drops the page of a level left meanwhile (0.08s)
+  - [+] PagedRowsController — from one level to another > goes on with the level it was on when the other could not be opened (0.24s)
+  - [+] PagedRowsController — from one level to another > asks for no page while another level is on its way (0.05s)
+  - [+] PagedRowsController — from one level to another > empties the list when it is given no level (0.05s)
+  - [+] PagedRowsController — a page that fails > is asked for again when the reader comes back to the end, not in a loop (0.10s)
+
 **js/core/PlayerChangeController.test.js**
 
   - [+] playingSignature > tells a track, its source and whether it plays
@@ -1951,6 +2181,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ScrollEdgesController > survives a browser without ResizeObserver
   - [+] ScrollEdgesController > does nothing at all when attached to nothing
   - [+] ScrollEdgesController > falls back to marking the strip itself when given no target
+
+**js/core/SectionInViewController.test.js**
+
+  - [+] SectionInViewController — the section asked for, under the bar > scrolls the section to the bar's bottom, less its own margin
+  - [+] SectionInViewController — the section asked for, under the bar > goes by the scroller's top when there is no bar
+  - [+] SectionInViewController — the section asked for, under the bar > scrolls back to the top when none is asked for, or it is not drawn yet
+  - [+] SectionInViewController — the section asked for, under the bar > does nothing when nothing scrolls
+  - [+] SectionInViewController — the section asked for, under the bar > leaves the page of the tab being left alone, and places the section once its own shows
+  - [+] SectionInViewController — kept there while the cards above fill in > aligns at once, and again each time the screen grows
+  - [+] SectionInViewController — kept there while the cards above fill in > lets go once the reader takes the page
+  - [+] SectionInViewController — kept there while the cards above fill in > lets go after SETTLE_MS, by itself
+  - [+] SectionInViewController — kept there while the cards above fill in > drops the previous placing when a section is asked for again
+  - [+] SectionInViewController — kept there while the cards above fill in > lets go when the screen is hidden, or leaves the page
+  - [+] SectionInViewController — kept there while the cards above fill in > still aligns once where there is no ResizeObserver
 
 **js/core/SwipeToDismissController.test.js**
 
@@ -2005,6 +2249,25 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the app tells the worker when it is looked at > is how both pages the app opens on start — the interface and the sign-in page
   - [+] the app tells the worker when it is looked at > does nothing, and throws nothing, with no worker in control
 
+**js/core/box-notice.test.js**
+
+  - [+] a notice of the box > is shown as the core words it
+  - [+] a notice of the box > keeps the kind success
+  - [+] a notice of the box > keeps the kind info
+  - [+] a notice of the box > keeps the kind warning
+  - [+] a notice of the box > keeps the kind error
+  - [+] a notice of the box > shows an unknown kind as info rather than not at all
+  - [+] a notice of the box > has a title even when the core sent none
+  - [+] a notice of the box > shows nothing for nothing
+  - [+] a notice of the box > shows nothing for null
+  - [+] a notice of the box > shows nothing for a string
+  - [+] a notice of the box > shows nothing for no words at all
+  - [+] a notice of the box > shows nothing for words that are not text
+  - [+] a notice the core sends again to every stream that opens > is shown once, and the next one too
+  - [+] a notice the core sends again to every stream that opens > is not shown again by a page opened later, nor by another tab
+  - [+] a notice the core sends again to every stream that opens > is shown once by a browser that stores nothing
+  - [+] a notice the core sends again to every stream that opens > leaves one without a name shown each time: a drive plugged in again
+
 **js/core/code-highlight.test.js**
 
   - [+] highlightCode > shell: "curl -fsSL https://x/install.sh | sudo bash"
@@ -2035,7 +2298,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] renderCodeBlock > flags a nocopy block whatever its language
   - [+] renderCodeBlock > renders an untagged block plainly
   - [+] renderCodeBlock > keeps a language that is not a word out of the attribute
-  - [+] parity with the site, on the real manual > colours every block exactly as the site pages do
+  - [+] parity with the site, on the real manual > colours every block exactly as the site pages do (0.02s)
 
 **js/core/codemirror.test.js**
 
@@ -2050,11 +2313,17 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/core/config.test.js**
 
-  - [+] API key resolution > prefers the key the installer injected over one kept in this browser
-  - [+] API key resolution > drops the leftover override so it cannot come back later
-  - [+] API key resolution > still uses a stored key when nothing is injected (development)
-  - [+] API key resolution > reports a missing key instead of throwing
-  - [+] API key resolution > no longer exposes a way to overwrite the key at runtime
+  - [+] the address of the core > is the page's own /api
+  - [+] the address of the core > is not taken from a runtime config any more
+  - [+] the address of the core > holds no key, and asks for none
+
+**js/core/copyright-year.test.js**
+
+  - [+] copyrightYear > turns at midnight on 1 January, by the clock of the device
+  - [+] copyrightYear > never goes back before 2026, on a device whose clock did
+  - [+] the copyright line, as 2027 begins > says 2027 under the app (0.16s)
+  - [+] the copyright line, as 2027 begins > says 2027 under the sign-in page (0.18s)
+  - [+] no source of the app writes a year by hand beside a copyright sign (0.10s)
 
 **js/core/credentials.test.js**
 
@@ -2084,12 +2353,19 @@ Counted in the summary, not listed test by test: this repository is private.
 
   - [+] keepInView > centres the item in its own strip (0.16s)
   - [+] keepInView > never touches an overflow-hidden ancestor — the page must not shift (0.01s)
-  - [+] keepInView > scrolls vertically only when the item is actually out of view (0.01s)
-  - [+] keepInView > animates by default, instantly on first or with animations off (0.01s)
+  - [+] keepInView > scrolls vertically only when the item is actually out of view (0.02s)
+  - [+] keepInView > animates by default, instantly on first or with animations off (0.02s)
   - [+] keepInView > is a no-op without an element or without a designed scroller
-  - [+] scrollParent — the container that really scrolls > skips a wrapper that grows with its content, and finds the one that scrolls
-  - [+] scrollParent — the container that really scrolls > answers null while nothing overflows (0.01s)
+  - [+] scrollParent — the container that really scrolls > skips a wrapper that grows with its content, and finds the one that scrolls (0.01s)
+  - [+] scrollParent — the container that really scrolls > answers null while nothing overflows (0.02s)
   - [+] scrollParent — the container that really scrolls > never answers a clipping container
+
+**js/core/latency-bands.test.js**
+
+  - [+] latencyBand > puts each threshold in the band it opens
+  - [+] latencyBand > puts what is not a latency in the first band
+  - [+] latencyBand > starts the bands where the legend says
+  - [+] the reader of the bands > writes no threshold of its own
 
 **js/core/latest-throttle.test.js**
 
@@ -2103,17 +2379,6 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] latestThrottle > a value of 0 is sent like any other
   - [+] latestThrottle > after a quiet interval, the next value goes at once again
   - [+] latestThrottle > a clock set back never holds a value longer than one interval
-
-**js/core/link-bands.test.js**
-
-  - [+] latencyBand > puts each threshold in the band it opens
-  - [+] latencyBand > puts what is not a latency in the first band, as the Pipeline drew it before
-  - [+] latencyBand > starts the bands where the legends say
-  - [+] bufferBand > puts each threshold in the band it opens
-  - [+] bufferBand > puts what is not a fill in the first band
-  - [+] the readers of the bands > — js/components/atoms/ag-pipeline-link.js — writes no threshold of its own
-  - [+] the readers of the bands > — js/components/organisms/ag-audio-pipeline.js — writes no threshold of its own
-  - [+] the readers of the bands > — js/components/organisms/ag-latency-test.js — writes no threshold of its own
 
 **js/core/manual-notice.test.js**
 
@@ -2150,6 +2415,17 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] describeAvailability > names blocked and explains it when no reason came
   - [+] describeAvailability > stays neutral about a verdict it does not know yet
 
+**js/core/page-in-view.test.js**
+
+  - [+] the page slides only when it is what the screen shows > is in view when the middle of the screen is part of the page (0.02s)
+  - [+] the page slides only when it is what the screen shows > is in view when the middle of the screen is the page itself
+  - [+] the page slides only when it is what the screen shows > is not in view under the full-screen player
+  - [+] the page slides only when it is what the screen shows > is not in view when nothing answers there
+  - [+] the page slides only when it is what the screen shows > is not in view in a document without the page
+  - [+] the page slides only when it is what the screen shows > looks at the middle of the screen
+  - [+] a tab change asks it before sliding > starts the transition only when the page is in view
+  - [+] a tab change asks it before sliding > says, in development, when the browser skips the slide
+
 **js/core/pipeline-state.test.js**
 
   - [+] the newer of two pipelines > is the one the core computed later
@@ -2164,6 +2440,18 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the pipeline now > keeps the reading when it is the newer of the two
   - [+] the pipeline now > sets aside an older live update — the offline replay of a saved pipeline
   - [+] the pipeline now > keeps no failure: the next caller reads the core again
+  - [+] where the services play > changes with a service's output, on any device
+  - [+] where the services play > changes between two outputs the audio chain does not describe, which no port names
+  - [+] where the services play > does not depend on the order the core lists them in
+  - [+] where the services play > is empty for a pipeline without services, or none
+  - [+] the output a service plays on > is the one the newest pipeline names, null for a service at rest
+  - [+] the output a service plays on > is unknown before the first pipeline, and for a service the chain does not have
+  - [+] an output switched > is told, and nothing else is: not the first pipeline, nor one published again (0.05s)
+  - [+] an output switched > is not told from an older pipeline: the offline replay puts nothing back
+  - [+] an output switched > is told to everyone who asked, until they ask no more
+  - [+] the pipeline read again > is told to every component, though one is held already
+  - [+] the pipeline read again > is one reading for the callers of the moment, told once, and another one later
+  - [+] the pipeline read again > rejects when the core cannot be read, and tells nothing
 
 **js/core/reload-guard.test.js**
 
@@ -2182,6 +2470,17 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] scrollBehavior > jumps when animations are off in the app
   - [+] scrollBehavior > jumps when the system asks for reduced motion, animations on in the app
   - [+] scrollBehavior > scrolls smoothly in a browser that cannot answer the query
+
+**js/core/services-here.test.js**
+
+  - [+] servicesHere > leaves out what the core says cannot run on this box
+  - [+] servicesHere > keeps each service with its definition, in the file's order
+  - [+] servicesHere > shows everything when the core names nothing
+  - [+] servicesHere > answers nothing for a missing configuration
+  - [+] profilesHere > leaves out a profile that cannot run on this box
+  - [+] profilesHere > keeps a profile the core says nothing about
+  - [+] profilesHere > keeps an unavailable profile that can be made available
+  - [+] profilesHere > answers nothing for a missing list
 
 **js/core/stage-badge.test.js**
 
@@ -2339,6 +2638,42 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] formatSupportReport — the facts a certificate incident turns on > explains no_license instead of letting it read as a refusal
   - [+] formatSupportReport — the facts a certificate incident turns on > dates the self-update, so "done" says when
   - [+] formatSupportReport — the facts a certificate incident turns on > marks MPD's last error as undated, since MPD keeps it until cleared
+  - [+] formatSupportReport — the journal says what it holds, and what it does not > announces errors and warnings, and shows the reason below the message
+  - [+] formatSupportReport — the journal says what it holds, and what it does not > says a silence is only that of the week when the journal covers it
+  - [+] formatSupportReport — the journal says what it holds, and what it does not > counts what did not fit, apart for the units and the kernel
+  - [+] formatSupportReport — the journal says what it holds, and what it does not > says when there was too much to read, apart for the units and the kernel
+  - [+] formatSupportReport — the journal says what it holds, and what it does not > shows what one reading brought when the other failed
+  - [+] formatSupportReport — the journal says what it holds, and what it does not > does not lend an older core what it never read
+  - [+] formatSupportReport — a library whose disk is not there > names what a folder in good order is served from
+  - [+] formatSupportReport — a library whose disk is not there > says a share is not mounted, which "exists, readable" hid
+  - [+] formatSupportReport — a library whose disk is not there > says a share does not answer, which is neither present nor missing
+  - [+] formatSupportReport — a library whose disk is not there > gives the reason a folder could not be read
+  - [+] formatSupportReport — a library whose disk is not there > gives the address of a share that would not mount, not the disk of the box: { no_answer: '5 s' }
+  - [+] formatSupportReport — a library whose disk is not there > gives the address of a share that would not mount, not the disk of the box: { error: 'No such device' }
+  - [+] formatSupportReport — a library whose disk is not there > does not name a disk for a folder that is not on it
+  - [+] formatSupportReport — a library whose disk is not there > reads as before from a core that says no more
+  - [+] formatSupportReport — a library whose disk is not there > gives MPD's state and its volume, zero included
+  - [+] formatSupportReport — services and packages > marks a failed service, and says a masked one is
+  - [+] formatSupportReport — services and packages > says what a failed unit is, once
+  - [+] formatSupportReport — services and packages > says what systemd did not answer, and shows what it did
+  - [+] formatSupportReport — services and packages > says a package installed and not running yet needs a restart
+  - [+] formatSupportReport — an output that is not there > says the chosen DAC is not detected
+  - [+] formatSupportReport — an output that is not there > says nothing of the kind when it is there, or when the core does not tell
+  - [+] formatSupportReport — an output that is not there > calls a file Audiogravity never generates its vendor's, whatever its output
+  - [+] formatSupportReport — an output that is not there > reads the service the selection comes from: AirPlay's when MPD has none
+  - [+] formatSupportReport — an output that is not there > says a source of music is not mounted
+  - [+] formatSupportReport — an output that is not there > does not present as running what a stopped service would run with
+  - [+] formatSupportReport — where the music goes, and what answers on the network > names the output the library plays on
+  - [+] formatSupportReport — where the music goes, and what answers on the network > lists the Cast and AirPlay speakers with their model
+  - [+] formatSupportReport — where the music goes, and what answers on the network > tells none found, not searched and could not search apart
+  - [+] formatSupportReport — where the music goes, and what answers on the network > gives Roon the state its card shows
+  - [+] formatSupportReport — where the music goes, and what answers on the network > names the machine, its processor and its memory
+  - [+] formatSupportReport — where the music goes, and what answers on the network > says which build of its version the core is, as for the interface
+  - [+] formatSupportReport — where the music goes, and what answers on the network > says "no carrier" only when the box was asked and has none
+  - [+] formatSupportReport — where the music goes, and what answers on the network > names the account that has no subscription, and lists it as nothing else
+  - [+] formatSupportReport — which program has the sound card > names the one that plays
+  - [+] formatSupportReport — which program has the sound card > names the one that keeps the card and plays nothing
+  - [+] formatSupportReport — which program has the sound card > says when nobody can tell, and nothing for a core that was not asked
 
 **js/core/sw-update.test.js**
 
@@ -2362,20 +2697,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the page > hands its registration over once registered, and tells a waiting worker at each check
   - [+] SKIP_WAITING > is the message sw.js answers with skipWaiting()
 
-**js/core/usb-drive-notice.test.js**
+**js/core/systemd-settings.test.js**
 
-  - [+] a USB drive notice > is shown as the core words it
-  - [+] a USB drive notice > keeps the kind success
-  - [+] a USB drive notice > keeps the kind info
-  - [+] a USB drive notice > keeps the kind warning
-  - [+] a USB drive notice > keeps the kind error
-  - [+] a USB drive notice > shows an unknown kind as info rather than not at all
-  - [+] a USB drive notice > has a title even when the core sent none
-  - [+] a USB drive notice > shows nothing for nothing
-  - [+] a USB drive notice > shows nothing for null
-  - [+] a USB drive notice > shows nothing for a string
-  - [+] a USB drive notice > shows nothing for no words at all
-  - [+] a USB drive notice > shows nothing for words that are not text
+  - [+] sameSettings > says so of two readings of the same settings
+  - [+] sameSettings > sees one field changed, set or removed
+  - [+] sameSettings > sees a switch turned on or off
+  - [+] sameSettings > takes unset, empty and switched off for the same, as the editor shows them
+  - [+] sameSettings > takes a number and its text for the same, and 0 for a value
+  - [+] sameSettings > sees a field that only one of them names, whichever it is
+  - [+] withOwnChanges > keeps what changed elsewhere, with what the user changed on top
+  - [+] withOwnChanges > shows the user's value for a field changed on both sides
+  - [+] withOwnChanges > keeps a field the user emptied empty, though the box still has it
+  - [+] withOwnChanges > keeps a box the user unticked unticked
+  - [+] withOwnChanges > follows the box for a field the user left alone, removed there included
+  - [+] withOwnChanges > changes neither set it is given
 
 **js/core/versions.test.js**
 
@@ -2469,7 +2804,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/atoms/ag-license-badge.test.js**
 
-  - [+] ag-license-badge > says Lifetime for a perpetual licence (0.02s)
+  - [+] ag-license-badge > says Lifetime for a perpetual licence (0.03s)
   - [+] ag-license-badge > does not say Lifetime for a licence bought with an end date
   - [+] ag-license-badge > names an ended term instead of falling through to "No license"
   - [+] ag-license-badge > paints an ended term as a warning, never as critical (0.01s)
@@ -2479,14 +2814,10 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/atoms/ag-pipeline-link.test.js**
 
-  - [+] the latency a link writes > — 35 µs — takes the text colour of its band, excellent (0.09s)
-  - [+] the latency a link writes > — 125 µs — takes the text colour of its band, good
-  - [+] the latency a link writes > — 350 µs — takes the text colour of its band, average
-  - [+] the latency a link writes > — 720 µs — takes the text colour of its band, critical
-  - [+] the latency a link writes > is never written in a bar colour (0.03s)
-  - [+] the buffer fill a link writes > — 45 % healthy — takes the text colour of its band, undefined (0.01s)
-  - [+] the buffer fill a link writes > — 85 % warning — takes the text colour of its band, undefined (0.01s)
-  - [+] the buffer fill a link writes > — 95 % critical — takes the text colour of its band, undefined
+  - [+] what a link writes > is the format it carries (0.07s)
+  - [+] what a link writes > is FULL RES above it when the cable carries it whole (0.01s)
+  - [+] what a link writes > is nothing when no sound flows, or its format is not known
+  - [+] what a link writes > leaves out the latency and the buffer fill an older core sends
 
 **js/components/atoms/ag-pipeline-node.test.js**
 
@@ -2494,8 +2825,28 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] serviceFormatLabel > writes the bitrate of a lossy stream, which has no bit depth
   - [+] serviceFormatLabel > keeps what it has when part of it is missing
   - [+] serviceFormatLabel > writes nothing when nothing is known
-  - [+] renderPipelineNode — the format a device node writes > writes a server's now-playing with the label a service row uses
+  - [+] serviceFormatLabel > writes the player's "ALAC | 16bit | 44.1kHz" as the other rows are written
+  - [+] serviceFormatLabel > writes the player's "FLAC | 24bit | 96kHz" as the other rows are written
+  - [+] serviceFormatLabel > writes the player's "MP3 | 44.1kHz" as the other rows are written
+  - [+] serviceFormatLabel > writes the player's "AAC | 256kbps | 48kHz" as the other rows are written
+  - [+] serviceFormatLabel > writes the player's "16bit | 44.1kHz" as the other rows are written
+  - [+] serviceFormatLabel > writes the player's "44.1kHz" as the other rows are written
+  - [+] serviceFormatLabel > writes the player's "ALAC" as the other rows are written
+  - [+] serviceFormatLabel > writes the player's "DSD | DSD64" as the other rows are written
+  - [+] serviceFormatLabel > writes the player's "DSD" as the other rows are written
+  - [+] renderPipelineNode — the format a device node writes > writes Roon's track on the server with the player's format: 44.1kHz
+  - [+] renderPipelineNode — the format a device node writes > writes Roon's track on the server with the player's format: 16bit | 44.1kHz
+  - [+] renderPipelineNode — the format a device node writes > writes Roon's track on the server with the player's format: ALAC | 16bit | 44.1kHz
+  - [+] renderPipelineNode — the format a device node writes > writes Roon's track on the server with the player's format: DSD | DSD64
+  - [+] renderPipelineNode — the format a device node writes > writes the format of what the box's Roon Server plays in another room on its row
+  - [+] renderPipelineNode — the format a device node writes > composes no format of its own for the server: a codec there was a guess
   - [+] renderPipelineNode — the format a device node writes > writes a lossy stream's bitrate on the service row that plays it
+  - [+] renderPipelineNode — a track stops before the format of its line > on the row of a service: mpd (0.08s)
+  - [+] renderPipelineNode — a track stops before the format of its line > on the row of a service: roonserver
+  - [+] renderPipelineNode — a track stops before the format of its line > on the server, both its lines: 16bit | 44.1kHz (0.02s)
+  - [+] renderPipelineNode — a track stops before the format of its line > on the server, both its lines: ALAC | 24bit | 192kHz
+  - [+] renderPipelineNode — a track stops before the format of its line > is written whole when it fits, its artist known or not: Miles D.
+  - [+] renderPipelineNode — a track stops before the format of its line > is written whole when it fits, its artist known or not: null
 
 **js/components/atoms/ag-sparkline.test.js**
 
@@ -2522,7 +2873,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] 'bars' variant > marks no bar as current when the newest slot is empty
   - [+] 'bars' variant > places its bars from the right of the window
   - [+] 'bars' variant > prints its captions above the bars
-  - [+] 'line' variant — unchanged for the charts that use it > keeps its 2px stroke and its gradient fill by default (0.13s)
+  - [+] 'line' variant — unchanged for the charts that use it > keeps its 2px stroke and its gradient fill by default (0.15s)
   - [+] 'line' variant — unchanged for the charts that use it > still honours an explicit width
   - [+] 'line' variant — unchanged for the charts that use it > is what a sparkline without a variant draws
 
@@ -2533,7 +2884,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/atoms/ag-switch-filter-bar.test.js**
 
-  - [+] ag-switch > names its checkbox with its label (0.04s)
+  - [+] ag-switch > names its checkbox with its label (0.03s)
   - [+] ag-switch > adds no name when it has no label
   - [+] ag-filter-bar > says which option is chosen (0.02s)
 
@@ -2541,11 +2892,87 @@ Counted in the summary, not listed test by test: this repository is private.
 
   - [+] ag-theme-toggle > takes its initial state from the document, not from a default (0.04s)
   - [+] ag-theme-toggle > offers the appearance you are not in
-  - [+] ag-theme-toggle > hands the click to the shared switch (0.01s)
+  - [+] ag-theme-toggle > hands the click to the shared switch (0.02s)
   - [+] ag-theme-toggle > follows the page when Automatic turns it dark under the form
   - [+] ag-theme-toggle > stops following once gone
   - [+] ag-theme-toggle > stores a palette of its own choosing, which leaves Automatic
   - [+] ag-theme-toggle > announces the change to whoever is listening
+
+**js/components/molecules/account-reload.test.js**
+
+  - [+] accountKey — what tells one state of an account from another > is the same for every answer that is not signed in
+  - [+] accountKey — what tells one state of an account from another > names the account: Qobuz and Tidal by user_id, HRA by username
+  - [+] accountKey — what tells one state of an account from another > reads an unknown subscription as one, as the library does
+  - [+] accountKey — what tells one state of an account from another > tells a plan that ended from a running one
+  - [+] accountKey — what tells one state of an account from another > leaves out the plan name and the quality asked for: the library offers the same
+  - [+] reloadAccount — read again, and tell the page of a change > reads quietly: the card keeps what it shows until the answer comes
+  - [+] reloadAccount — read again, and tell the page of a change > tells the page nothing when nothing changed
+  - [+] reloadAccount — read again, and tell the page of a change > tells the page when the account was signed out from another device
+  - [+] reloadAccount — read again, and tell the page of a change > and when another account was signed in, or the plan ended
+  - [+] reloadAccount — read again, and tell the page of a change > tells nothing on a failed read: the card kept what it showed
+  - [+] reloadAccount — read again, and tell the page of a change > lets the card adopt the change before the page is told
+
+**js/components/molecules/ag-airplay-access-dialog.test.js**
+
+  - [+] a code > is asked for as the dialog opens, once, and never retried
+  - [+] a code > typed and accepted, the box holds the pairing
+  - [+] a code > nothing typed, nothing is sent
+  - [+] a code > refused, the pairing has ended: the reason, and a new code on Try again
+  - [+] a code > not a code, the speaker still waits for one: the field stays
+  - [+] a code > a speaker that shows no code says why, and leaves nothing to end
+  - [+] dismissing > ends the pairing under way, so that the code leaves the speaker's screen
+  - [+] dismissing > drops the answer of an earlier opening
+  - [+] dismissing > a new opening starts from nothing
+  - [+] a password > is asked for with no request, then kept, never retried
+  - [+] a password > refused, the field stays with the reason
+  - [+] a password > a control character is said in words, not as the field list
+  - [+] a password > on its way, it is waited for: the box would keep it unannounced
+  - [+] render > a code: a numeric field, nothing to fill it from
+  - [+] render > while the speaker is asked, it says so, with no field
+  - [+] render > the code on its way: Pairing…
+  - [+] render > a password: hidden, never filled with the box's own sign-in, the core's limit
+  - [+] render > the main button waits for something typed
+  - [+] render > an error is announced
+  - [+] render > no speaker, nothing
+  - [+] render > closed by a parent that clears its speaker, the modal stays drawn, closed (0)
+  - [+] render > closed by a parent that clears its speaker, the modal stays drawn, closed (1)
+
+**js/components/molecules/ag-airplay-renderer-card.test.js**
+
+  - [+] what a speaker asks for > { access: 'open', access_granted: true } needs access: false
+  - [+] what a speaker asks for > { access: 'pin', access_granted: false } needs access: true
+  - [+] what a speaker asks for > { access: 'pin', access_granted: true } needs access: false
+  - [+] what a speaker asks for > { access: 'password', access_granted: false } needs access: true
+  - [+] what a speaker asks for > { access: 'password', access_granted: true } needs access: false
+  - [+] what a speaker asks for > { access: 'unsupported', access_granted: false } needs access: false
+  - [+] what a speaker asks for > null needs access: false
+  - [+] what a speaker asks for > the line says its AirPlay, what it asks for that the box does not hold, then its address
+  - [+] what a speaker asks for > says nothing of what the box already holds
+  - [+] what a speaker asks for > a speaker's AirPlay: AirPlay 2, or the first version
+  - [+] AgAirPlayRendererCard._load > keeps the AirPlay speakers, and reads the selected one
+  - [+] AgAirPlayRendererCard._load > hears its own kind's status event
+  - [+] AgAirPlayRendererCard selection > an open speaker: its id alone, then the change announced
+  - [+] AgAirPlayRendererCard selection > the tracks that did not follow are told
+  - [+] AgAirPlayRendererCard selection > the selected speaker: nothing sent
+  - [+] AgAirPlayRendererCard selection > a code the box does not hold: asked for first
+  - [+] AgAirPlayRendererCard selection > a password the box does not hold: asked for first
+  - [+] AgAirPlayRendererCard selection > once given, the speaker is selected
+  - [+] AgAirPlayRendererCard selection > given from the selected speaker's card, the list is read again, nothing selected
+  - [+] AgAirPlayRendererCard selection > held already: selected straight away
+  - [+] AgAirPlayRendererCard selection > a refusal is shown as the core words it, and announces nothing
+  - [+] AgAirPlayRendererCard selection > disconnect deselects the speaker through its own route, and enables no output of the box
+  - [+] AgAirPlayRendererCard render > nothing before the first load ends
+  - [+] AgAirPlayRendererCard render > in the Outputs tab: the selected speaker shows Disconnect, a tap on another plays there
+  - [+] AgAirPlayRendererCard render > in Manage: the selected speaker is only shown — no Pair there — the others are swipeable
+  - [+] AgAirPlayRendererCard render > a speaker not selected says its AirPlay, what it asks for and its address, never that it is offline
+  - [+] AgAirPlayRendererCard render > the selected speaker that has lost its pairing offers Pair, which asks for the code
+  - [+] AgAirPlayRendererCard render > a paired one offers nothing more
+  - [+] AgAirPlayRendererCard render > a password one always offers Password: a wrong one cannot be told from a busy receiver
+  - [+] AgAirPlayRendererCard render > a search lists only the speakers not known yet, with what each is and asks for
+  - [+] AgAirPlayRendererCard render > every speaker says its address: two of one name are told apart, and one alone says it too
+  - [+] AgAirPlayRendererCard render > a search that found nothing new says so
+  - [+] AgAirPlayRendererCard render > a search that failed says why, not that nothing was found
+  - [+] AgAirPlayRendererCard render > the dialog opens for the speaker asked about, and closes when dismissed
 
 **js/components/molecules/ag-announcement-banner.test.js**
 
@@ -2582,27 +3009,63 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/molecules/ag-cast-renderer-card.test.js**
 
-  - [+] AgCastRendererCard._load > keeps the Cast speakers and the box outputs, and reads the selected one
+  - [+] AgCastRendererCard._load > keeps the Cast speakers, and reads the selected one
   - [+] AgCastRendererCard._load > forgets a stale status when no speaker is selected
   - [+] AgCastRendererCard._load > a failed load leaves empty lists
+  - [+] AgCastRendererCard.reload — Manage shown again > reads the speakers again, the rows and the last search kept on screen
   - [+] AgCastRendererCard selection > selecting sends what the core connects with, and announces the change
+  - [+] AgCastRendererCard selection > the tracks that did not follow are told
   - [+] AgCastRendererCard selection > selecting the selected speaker sends nothing
   - [+] AgCastRendererCard selection > a failed selection announces nothing
-  - [+] AgCastRendererCard selection > disconnect sends the music back to the box first output
-  - [+] AgCastRendererCard selection > without a box output, disconnect deselects the speaker alone
+  - [+] AgCastRendererCard selection > a refusal is shown as the core words it: the music could not move there
+  - [+] AgCastRendererCard selection > a refusal without words names the speaker
+  - [+] AgCastRendererCard selection > disconnect deselects the speaker through its own route, and enables no output of the box
+  - [+] AgCastRendererCard selection > disconnect reads the list again and tells the other cards
+  - [+] AgCastRendererCard selection > a failed disconnect announces nothing, and lets the button go
   - [+] AgCastRendererCard selection > skips its own announcement, never the other card's
   - [+] AgCastRendererCard removal > a swipe removes nothing unless confirmed
   - [+] AgCastRendererCard removal > confirmed, the speaker is forgotten
+  - [+] AgCastRendererCard removal > forgotten in Manage, the other cards are told: the Outputs tab drops it too
+  - [+] AgCastRendererCard removal > refused by the core, tells no one and reads the list back
   - [+] AgCastRendererCard._onStatusEvent > keeps the state and the volume, and the reachability in the list
   - [+] AgCastRendererCard._onStatusEvent > a speaker selected from another phone becomes the selected one here
   - [+] AgCastRendererCard._onStatusEvent > a speaker it does not know yet reloads the list
   - [+] AgCastRendererCard._onStatusEvent > no speaker any more while one is shown selected reloads the list
   - [+] AgCastRendererCard._onStatusEvent > the volume slider sends the selected speaker its volume
   - [+] AgCastRendererCard render > nothing before the first load ends
-  - [+] AgCastRendererCard render > a reload keeps the rows and the search button in place
-  - [+] AgCastRendererCard render > the selected speaker shows Disconnect, the others are swipeable
+  - [+] AgCastRendererCard render > a reload keeps the rows and, in Manage, the search button in place
+  - [+] AgCastRendererCard render > in the Outputs tab: the selected speaker shows Disconnect, a tap on another plays there
+  - [+] AgCastRendererCard render > the Outputs tab is the default, for a card mounted without a mode
+  - [+] AgCastRendererCard render > in Manage: the selected speaker is only shown, the others are swipeable, and searched for
   - [+] AgCastRendererCard render > a search lists only the speakers not known yet
+  - [+] AgCastRendererCard render > says "Google Cast" and its address under its name, selected or not, as the other speakers do
+  - [+] AgCastRendererCard render > says of one found what it says of one known: "Google Cast" and its address, not its model
+  - [+] AgCastRendererCard render > says "Google Cast" alone when the core holds no address for it
   - [+] AgCastRendererCard render > a search that found nothing new says so
+  - [+] AgCastRendererCard render > a search that failed says why, not that nothing was found
+  - [+] AgCastRendererCard render > a search that works again no longer shows the failure
+
+**js/components/molecules/ag-chain-line.test.js**
+
+  - [+] ag-chain-line > draws nothing before the first state: the chosen source, then the chain, would read as a change (0.02s)
+  - [+] ag-chain-line > is a real button, naming both ends, the state and the format (0.04s)
+  - [+] ag-chain-line > says Playing in green, the colour of the sound coming out
+  - [+] ag-chain-line > says Paused while the player is paused, in grey
+  - [+] ag-chain-line > with nothing in the player, names the source chosen and the queue's output, greyed
+  - [+] ag-chain-line > names the Roon zone the page knows, at rest
+  - [+] ag-chain-line > follows the source chosen while nothing plays
+  - [+] ag-chain-line > says Unreachable in orange when the output chosen does not answer, the line greyed at rest
+  - [+] ag-chain-line > says Unreachable in orange while something plays to an output that stopped answering
+  - [+] ag-chain-line > does not say Unreachable of a Roon zone, at rest, for the queue's output
+  - [+] ag-chain-line > keeps both ends whole and lets HQPlayer, in between, give way
+  - [+] ag-chain-line > re-renders nothing for a tick that changes nothing it says
+  - [+] ag-chain-line > takes a lossy stream's new bitrate: the line writes it
+  - [+] ag-chain-line > takes a change of the source the player names
+  - [+] ag-chain-line > takes a change of the output the player plays on
+  - [+] ag-chain-line > takes a Roon zone of another room, the output named in the box's place
+  - [+] ag-chain-line > opens the full-screen player on what plays now, on a tap
+  - [+] ag-chain-line > leaves the shared stream when it leaves the page
+  - [+] ag-chain-line > has a word for every state the line can be in
 
 **js/components/molecules/ag-config-card.test.js**
 
@@ -2641,17 +3104,25 @@ Counted in the summary, not listed test by test: this repository is private.
 
   - [+] ag-format-strip — the hi-res highlight > highlights the format and the rate of a hi-res file (0.04s)
   - [+] ag-format-strip — the hi-res highlight > highlights nothing for a lossy stream, whatever its rate
-  - [+] ag-format-strip — how a DSD track reaches the DAC > says nothing more when the DAC receives DSD (0.01s)
-  - [+] ag-format-strip — how a DSD track reaches the DAC > warns under the format when the DSD was converted to PCM (0.02s)
+  - [+] ag-format-strip — how a DSD track reaches the DAC > says nothing more when the DAC receives DSD (0.04s)
+  - [+] ag-format-strip — how a DSD track reaches the DAC > warns under the format when the DSD was converted to PCM (0.06s)
   - [+] ag-format-strip — how a DSD track reaches the DAC > tags DoP under the format
+  - [+] ag-format-strip — from one track to the next > is drawn for a format alone (0.03s)
+  - [+] ag-format-strip — from one track to the next > is drawn for a sample_rate alone
+  - [+] ag-format-strip — from one track to the next > is drawn for a bitrate alone
+  - [+] ag-format-strip — from one track to the next > is drawn for a codec alone
+  - [+] ag-format-strip — from one track to the next > keeps its place while the format of the next track is not known yet
+  - [+] ag-format-strip — from one track to the next > is not drawn for a source that has named no format
+  - [+] ag-format-strip — from one track to the next > is not drawn once nothing plays
+  - [+] ag-format-strip — from one track to the next > goes by the format alone when it is told no source
 
 **js/components/molecules/ag-governor-card.test.js**
 
-  - [+] the THROTTLED badge > shows when the core says the core was throttled (0.06s)
-  - [+] the THROTTLED badge > stays away otherwise, whatever the count (0.02s)
+  - [+] the THROTTLED badge > shows when the core says the core was throttled (0.05s)
+  - [+] the THROTTLED badge > stays away otherwise, whatever the count (0.01s)
   - [+] the frequency > gives the speed the box reported
   - [+] the frequency > says "Slowed down" on a Raspberry Pi short of power, not the speed Linux asked for
-  - [+] the frequency > keeps an Intel core's measured speed while it is throttled for heat (0.01s)
+  - [+] the frequency > keeps an Intel core's measured speed while it is throttled for heat
   - [+] the header > holds the CPU number and its socket and core on one line, the badge after the number
   - [+] the load chart > draws bars on a 0–100 % scale shared by every core, over the page window
   - [+] the load chart > writes the time the bars cover beside "Load"
@@ -2663,27 +3134,90 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgHighresaudioConnection render > shows connected card with name and username when connected
   - [+] AgHighresaudioConnection render > says next to the account that it can play its purchases only
   - [+] AgHighresaudioConnection render > reads an absent flag as a subscription — a core that predates the field
+  - [+] AgHighresaudioConnection render > says "Signed in" of the account signed in
+  - [+] AgHighresaudioConnection render > offers "Sign in", and says it is signing in once pressed
   - [+] AgHighresaudioConnection keeps the store honest about the account > a sign-in seeds the store with the POST body — the GET the browse would pay is already answered
   - [+] AgHighresaudioConnection keeps the store honest about the account > not after a sign-in that failed — nothing changed
   - [+] AgHighresaudioConnection keeps the store honest about the account > a sign-out forgets the whole account, not just the connection
   - [+] AgHighresaudioConnection._connect > sets an error when fields are empty (no API call)
   - [+] AgHighresaudioConnection._connect > posts credentials and fires event on success
   - [+] AgHighresaudioConnection._connect > surfaces the error message on failed login
+  - [+] AgHighresaudioConnection.reload — Manage shown again > reads the connection again, without the Loading… placeholder
+  - [+] AgHighresaudioConnection.reload — Manage shown again > signed out from another device: the store forgets the account, then the page is told
+  - [+] AgHighresaudioConnection.reload — Manage shown again > another account signed in: the store takes it, as after a sign-in here
+  - [+] AgHighresaudioConnection.reload — Manage shown again > nothing changed: neither the store nor the page is touched
+
+**js/components/molecules/ag-hqplayer-connection.test.js**
+
+  - [+] AgHqplayerConnection._scan > lists what the network answered
+  - [+] AgHqplayerConnection._scan > says that no HQPlayer was found when none answers
+  - [+] AgHqplayerConnection._scan > says that the scan failed, not that no HQPlayer was found, until the next one
+  - [+] AgHqplayerConnection._scan > runs one scan at a time
+  - [+] AgHqplayerConnection._connect > sends the address, shows what the core took, and tells the other card and the page
+  - [+] AgHqplayerConnection._connect > says why when the core refuses, and changes nothing
+  - [+] AgHqplayerConnection._connect > sends nothing while a choice or a Forget is under way
+  - [+] AgHqplayerConnection._connectManual — an address the scan cannot reach > sends the address typed, on HQPlayer's port, and empties the field once taken
+  - [+] AgHqplayerConnection._connectManual — an address the scan cannot reach > keeps the address for a correction when the core refuses it
+  - [+] AgHqplayerConnection._connectManual — an address the scan cannot reach > sends nothing for an empty field
+  - [+] AgHqplayerConnection._forget — what forgetting leaves > keeps showing this box's HQPlayer, which the core still plays through
+  - [+] AgHqplayerConnection._forget — what forgetting leaves > clears the card when nothing remains, back to the search
+  - [+] AgHqplayerConnection._forget — what forgetting leaves > shows what the core kept when the call fails, rather than a card cleared on a guess
+  - [+] AgHqplayerConnection._forget — what forgetting leaves > sends nothing while a choice or a Forget is under way
+  - [+] AgHqplayerConnection render > says it is loading until the connection is read
+  - [+] AgHqplayerConnection render > with none chosen: the search, an address field, and why one would type it
+  - [+] AgHqplayerConnection render > lists what the search found, with what each instance is
+  - [+] AgHqplayerConnection render > keeps Connect pressable only with an address, and not while busy
+  - [+] AgHqplayerConnection render > an HQPlayer on the network: its name, its address, and Forget
+  - [+] AgHqplayerConnection render > this box's own: shown as this box, and not forgotten — it is the one while it runs
+  - [+] AgHqplayerConnection render > this box's own hiding another: names it, and offers to forget that one
+  - [+] AgHqplayerConnection — this box's own settings page > is built on the host the browser reached this box with
+  - [+] AgHqplayerConnection — this box's own settings page > is offered on the card, in a new tab
+  - [+] AgHqplayerConnection — this box's own settings page > is still offered while HQPlayer does not answer
+  - [+] AgHqplayerConnection — this box's own settings page > is not offered for an HQPlayer on the network
+  - [+] AgHqplayerConnection — this box's own settings page > is not offered when the instance declares none
+
+**js/components/molecules/ag-hqplayer-left-off.test.js**
+
+  - [+] ag-hqplayer-left-off — shown only when there is something to turn back on > says that it runs without a sound, and what turning it back on does (0.04s)
+  - [+] ag-hqplayer-left-off — shown only when there is something to turn back on > shows nothing when none runs on this box
+  - [+] ag-hqplayer-left-off — shown only when there is something to turn back on > shows nothing when it is the output
+  - [+] ag-hqplayer-left-off — shown only when there is something to turn back on > shows nothing when another, on the network, was chosen
+  - [+] ag-hqplayer-left-off — shown only when there is something to turn back on > shows nothing when the core does not answer, nor before it does
+  - [+] ag-hqplayer-left-off — shown only when there is something to turn back on > asks the core the one route it answers without Pro
+  - [+] ag-hqplayer-left-off — turned back on > says so while it goes, takes one tap, then is gone
+  - [+] ag-hqplayer-left-off — turned back on > refused, stays and says why (0.01s)
+  - [+] ag-hqplayer-left-off — turned back on > done but wanting something, is gone and says what
+  - [+] ag-hqplayer-left-off — turned back on > from another device, or before the app was opened again: says so until it is
+  - [+] ag-hqplayer-left-off — HQPlayer stopping, and starting > is read again then
+
+**js/components/molecules/ag-hqplayer-marker.test.js**
+
+  - [+] ag-hqplayer-marker > shows HQPlayer's logo while it is the output, and says so to who cannot see it (0.03s)
+  - [+] ag-hqplayer-marker > opens the library's Outputs on HQPlayer's card at a tap
+  - [+] ag-hqplayer-marker > goes and comes with the switch
+  - [+] ag-hqplayer-marker > draws nothing before the first state
+  - [+] ag-hqplayer-marker > draws nothing for a core that does not know the field
+  - [+] ag-hqplayer-marker > draws nothing when there is no state
+  - [+] ag-hqplayer-marker > joins the shared player stream once, and leaves it once removed
 
 **js/components/molecules/ag-hqplayer-output.test.js**
 
   - [+] AgHqplayerOutput._renderCard — connection state display > fully connected (available + naa_available) > adds "connected" CSS class to the card
-  - [+] AgHqplayerOutput._renderCard — connection state display > fully connected (available + naa_available) > shows "Connected" status label
+  - [+] AgHqplayerOutput._renderCard — connection state display > fully connected (available + naa_available) > says nothing at rest — it said "Connected", playing or not
+  - [+] AgHqplayerOutput._renderCard — connection state display > fully connected (available + naa_available) > says "Playing" while HQPlayer plays, and "Paused" while it is paused
+  - [+] AgHqplayerOutput._renderCard — connection state display > fully connected (available + naa_available) > says "Applying…" while a setting goes to HQPlayer, whatever it plays
   - [+] AgHqplayerOutput._renderCard — connection state display > fully connected (available + naa_available) > renders the "Use as output" toggle
   - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer reachable but NAA offline (available + !naa_available) > does not add "connected" CSS class
   - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer reachable but NAA offline (available + !naa_available) > shows "NAA offline" status label
+  - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer reachable but NAA offline (available + !naa_available) > says it in the steady orange of what blocks the sound, as "Unreachable"
   - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer reachable but NAA offline (available + !naa_available) > hides the "Use as output" toggle
   - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer offline (!available) > does not add "connected" CSS class
-  - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer offline (!available) > shows "Offline" status label
+  - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer offline (!available) > says "Unreachable", the word of the line and the full-screen player, in steady orange
+  - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer offline (!available) > says it whatever a stale player state says it plays
   - [+] AgHqplayerOutput._renderCard — connection state display > HQPlayer offline (!available) > hides the "Use as output" toggle
   - [+] AgHqplayerOutput._renderCard — connection state display > setting is ON but HQPlayer cannot be reached > keeps the toggle visible when HQPlayer is offline
   - [+] AgHqplayerOutput._renderCard — connection state display > setting is ON but HQPlayer cannot be reached > keeps the toggle visible when the NAA is offline
-  - [+] AgHqplayerOutput._renderCard — connection state display > setting is ON but HQPlayer cannot be reached > still reports the connection as offline — visibility is not connectivity
+  - [+] AgHqplayerOutput._renderCard — connection state display > setting is ON but HQPlayer cannot be reached > still reports the connection as unreachable — visibility is not connectivity
   - [+] AgHqplayerOutput — a view must not mutate the shared setting > no longer defines an updated() hook that writes the setting
   - [+] AgHqplayerOutput — a view must not mutate the shared setting > keeps the setting untouched when the NAA goes offline
   - [+] AgHqplayerOutput — a view must not mutate the shared setting > leaves the toggle reachable so the user can turn it off themselves
@@ -2738,36 +3272,58 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgHqplayerOutput — which HQPlayer this is, and whether it pairs > warns when the two major lines do not match, naming both
   - [+] AgHqplayerOutput — which HQPlayer this is, and whether it pairs > stays quiet when the pairing is fine
   - [+] AgHqplayerOutput — which HQPlayer this is, and whether it pairs > stays quiet when the pairing is unknown — unknown is not broken
+  - [+] AgHqplayerOutput._renderCard — the box's own HQPlayer with no output yet > says it has no output, and where to choose one
+  - [+] AgHqplayerOutput._renderCard — the box's own HQPlayer with no output yet > does not call it connected
+  - [+] AgHqplayerOutput._renderCard — the box's own HQPlayer with no output yet > says "No output" in the steady orange of what blocks the sound, as "Unreachable"
+  - [+] AgHqplayerOutput._renderCard — the box's own HQPlayer with no output yet > stays as before once an output is chosen
+  - [+] AgHqplayerOutput._renderCard — the box's own HQPlayer with no output yet > never says it of an HQPlayer on the network
+  - [+] AgHqplayerOutput._renderCard — the box's own HQPlayer with no output yet > takes a core from before the field for one with an output
+  - [+] the HQPlayer card's warnings — read in the text's own colour > .lib-hqp-pairing
+  - [+] the HQPlayer card's warnings — read in the text's own colour > .lib-hqp-no-output
   - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > shows it as this box, by the name it reports
   - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > is connected with no NAA — it plays straight to the DAC
-  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > says offline when it runs without answering
-  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > locks the output switch on, and says why
-  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > names the instance chosen in the card, which comes back when it stops
-  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > labels the button Forget, and keeps the address in its accessible name
-  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > offers nothing to disconnect when no other instance was chosen
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > says unreachable when it runs without answering
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > offers its switch, on, and says where the music plays
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > off, says it runs on without a sound, Roon included, and where the music plays
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > off, gives no rate: the one it plays to nothing at is no DAC's
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > off while MPD is stopped, says nothing plays on the DAC and what to do
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > keeps the switch while it does not answer (on: true)
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > keeps the switch while it does not answer (on: false)
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > names the instance chosen in Manage, which comes back when it stops (on: true)
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > names the instance chosen in Manage, which comes back when it stops (on: false) (0.01s)
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > says nothing of a return when no other instance was chosen
+  - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > forgets nothing itself, whichever HQPlayer it shows: that is Manage's
   - [+] AgHqplayerOutput._renderCard — this box's own HQPlayer > leaves the card of another HQPlayer as it was
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > says "Applying…" and takes nothing else until it is done
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > shows the switch as it was put at once, and the note once it is so
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > reads the connection again, the card kept on screen, and the volume
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > refused, goes back and says why
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > done but wanting something, stays as it was put and says what
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > keeps what the core answered when it cannot be read again
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > is not flipped back by a connection read meanwhile
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > does not follow the service meanwhile: the core may restart it
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > asks nothing more of an HQPlayer on the network, and follows this box's own meanwhile
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > its answer lost with the network, or switched from another device > keeps saying "Applying…" until the core is done, then shows what it did
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > its answer lost with the network, or switched from another device > opened while the core switches it: says so, takes nothing, then how it ended
+  - [+] AgHqplayerOutput._toggleOutput — this box's own HQPlayer > its answer lost with the network, or switched from another device > follows a second switch, begun elsewhere as its own ended
   - [+] AgHqplayerOutput._renderDsp — this box's own HQPlayer > offers no reset while it runs
   - [+] AgHqplayerOutput._renderDsp — this box's own HQPlayer > keeps the reset for the HQPlayer chosen in the card
-  - [+] AgHqplayerOutput._disconnect — what forgetting leaves > keeps showing this box's HQPlayer, which the core still plays through
-  - [+] AgHqplayerOutput._disconnect — what forgetting leaves > clears the card when nothing remains
-  - [+] AgHqplayerOutput._disconnect — what forgetting leaves > clears the card when the call fails, as before
+  - [+] AgHqplayerOutput — what Manage chose or forgot > keeps showing this box's HQPlayer, which the core still plays through, switch on
+  - [+] AgHqplayerOutput — what Manage chose or forgot > with none chosen any more, closes the DSP menu and turns the switch off
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > reloads the connection when it starts
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > reloads the connection when it stops
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > with nothing loaded, takes the first event as where it stands
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > sees a start that comes between its load and the first event
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > sees a stop that comes between its load and the first event
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > asks nothing when the first event says what it loaded
-  - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > asks once, not on every event, when the core does not see it running (0.01s)
+  - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > asks once, not on every event, when the core does not see it running
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > asks nothing while its state stays put
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > ignores the other services
   - [+] AgHqplayerOutput — following this box's HQPlayer as it starts and stops > listens from the moment it is shown, and stops when it goes
   - [+] AgHqplayerOutput._setMode — the lists follow the mode > re-reads the filters and shapers after the mode changed
   - [+] AgHqplayerOutput._setMode — the lists follow the mode > does not re-read them for a filter, a shaper or the volume
-  - [+] AgHqplayerOutput._webInterfaceUrl — the box's own settings page > builds it on the host the browser reached this box with
-  - [+] AgHqplayerOutput._webInterfaceUrl — the box's own settings page > offers it on the card
-  - [+] AgHqplayerOutput._webInterfaceUrl — the box's own settings page > offers nothing for an HQPlayer on the network
-  - [+] AgHqplayerOutput._webInterfaceUrl — the box's own settings page > offers nothing when the instance declares no web interface
-  - [+] AgHqplayerOutput._webInterfaceUrl — the box's own settings page > still offers it while HQPlayer does not answer
+  - [+] AgHqplayerOutput — the box's own settings page is Manage's > is not offered on this card
+  - [+] AgHqplayerOutput — none chosen > says so, and leads to Manage where one is found
   - [+] AgHqplayerOutput — action row > wraps its buttons rather than letting the card cut the last one
   - [+] AgHqplayerOutput — action row > is never told not to wrap by a later rule
 
@@ -2794,28 +3350,34 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/molecules/ag-lib-tabbar.test.js**
 
-  - [+] ag-lib-tabbar — a source is only offered what it can serve > shows the six tabs when no restriction is given (0.08s)
+  - [+] ag-lib-tabbar — a source is only offered what it can serve > shows the seven tabs when no restriction is given (0.07s)
   - [+] ag-lib-tabbar — a source is only offered what it can serve > drops the tabs a radio cannot answer (0.01s)
   - [+] ag-lib-tabbar — a source is only offered what it can serve > keeps the declared order, not the order it was asked in
-  - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > marks the bar when its last tab sits below its first
+  - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > marks the bar when its last tab sits below its first (0.01s)
   - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > leaves a bar that fits on one line unmarked, and unmarks one that fits again (0.01s)
   - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > only the copy in the tab menu watches its size: the page's bars never wrap (0.02s)
-  - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > looks again when its tabs change — the radio offers four (0.02s)
-  - [+] ag-lib-tabbar > renders one labelled tab per destination, radio and the history included
+  - [+] ag-lib-tabbar — a bar whose tabs ran onto a new line says so > looks again when its tabs change — the radio offers five (0.03s)
+  - [+] ag-lib-tabbar > renders one labelled tab per destination, radio and the history included (0.01s)
   - [+] ag-lib-tabbar > names the sources view Sources — Library is the tab it lives in (0.01s)
   - [+] ag-lib-tabbar > sizes its icons by attributes, which a stylesheet can override (0.01s)
-  - [+] ag-lib-tabbar > tells a screen reader which view is shown, and only that one (0.03s)
-  - [+] ag-lib-tabbar > marks only the active tab
+  - [+] ag-lib-tabbar > tells a screen reader which view is shown, and only that one (0.02s)
+  - [+] ag-lib-tabbar > marks only the active tab (0.01s)
   - [+] ag-lib-tabbar > announces every tap, including one on the tab already highlighted (0.01s)
   - [+] ag-lib-tabbar > keeps the newly active tab in view, animated after the first render (0.01s)
-  - [+] ag-lib-tabbar > does not scroll when a re-render is not a tab change
+  - [+] ag-lib-tabbar > does not scroll when a re-render is not a tab change (0.02s)
   - [+] ag-lib-tabbar > syncScroll repositions instantly — for a bar that just became visible (0.01s)
   - [+] ag-lib-tabbar > is wired: the page resyncs the visible bar on every view switch
   - [+] ag-lib-tabbar > gives the custom element itself the flex properties, not just .lib-nav
 
+**js/components/molecules/ag-library-browser-topbar.test.js**
+
+  - [+] AgLibraryBrowserTopbar > offers back, the level, and refresh — a browser reads its level again
+  - [+] AgLibraryBrowserTopbar > offers no refresh with no-refresh: Manage has nothing to read again, its cards do
+  - [+] AgLibraryBrowserTopbar > takes no-refresh from its attribute, and refreshes by default
+
 **js/components/molecules/ag-library-list-row.test.js**
 
-  - [+] ag-library-list-row — the cover cell > keeps the row height and doubles the width for a banner (0.04s)
+  - [+] ag-library-list-row — the cover cell > keeps the row height and doubles the width for a banner (0.05s)
   - [+] ag-library-list-row — the cover cell > is a square cell of the usual size otherwise
   - [+] ag-library-list-row — the cover cell > gives the cover column no width of its own, so the cell decides
   - [+] ag-library-list-row — the trailing controls > puts the star and the + in one cell, so the row stays on three items (0.03s)
@@ -2826,8 +3388,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-list-row — "Add to playlist" > opens the action cell on its own, for a row with nothing else to offer
   - [+] ag-library-list-row — "Add to playlist" > reports playlist-add to the row's owner, and never plays the row
   - [+] ag-library-list-row — a playlist's buttons > opens a playlist from its row, ahead of the "+ add" (0.01s)
-  - [+] ag-library-list-row — a playlist's buttons > reports playlist-open to the row's owner, and never plays the row
-  - [+] ag-library-list-row — a playlist's buttons > takes a track out of a playlist, without playing it (0.01s)
+  - [+] ag-library-list-row — a playlist's buttons > reports playlist-open to the row's owner, and never plays the row (0.01s)
+  - [+] ag-library-list-row — a playlist's buttons > takes a track out of a playlist, without playing it
   - [+] ag-library-list-row — a playlist's buttons > offers neither unless asked for
   - [+] ag-library-list-row — a track of a playlist page > shows its position ahead of the cover, and its duration ahead of the controls
   - [+] ag-library-list-row — a track of a playlist page > opens the trailing cell for a duration alone
@@ -2849,19 +3411,39 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgLibrarySourceCard — who names the source > shows the name the core sends
   - [+] AgLibrarySourceCard — who names the source > does not substitute a name of its own for a known id
   - [+] AgLibrarySourceCard — who names the source > shows a name for a source the interface has never heard of
-  - [+] AgLibrarySourceCard — an input switched off says so > reads "Off" when its software is stopped, with an empty ring and a faded card
-  - [+] AgLibrarySourceCard — an input switched off says so > reads "Idle" when running, with the filled grey dot and nothing faded
-  - [+] AgLibrarySourceCard — an input switched off says so > reads "Idle" when state unknown, with the filled grey dot and nothing faded
-  - [+] AgLibrarySourceCard — an input switched off says so > reads "Idle" when a core that does not send it, with the filled grey dot and nothing faded
-  - [+] AgLibrarySourceCard — an input switched off says so > reads "Active" while it plays, whatever an old reading says
+  - [+] AgLibrarySourceCard — an input switched off says so > reads "Off" when its software is stopped, with an empty ring and a faded tile
+  - [+] AgLibrarySourceCard — an input switched off says so > reads "On" at rest while its software runs, in the filled grey dot, unfaded
+  - [+] AgLibrarySourceCard — an input switched off says so > says nothing when state unknown, and nothing is faded
+  - [+] AgLibrarySourceCard — an input switched off says so > says nothing when a core that does not send it, and nothing is faded
+  - [+] AgLibrarySourceCard — an input switched off says so > never says "On" of a catalogue, nor of an input that diffuses
+  - [+] AgLibrarySourceCard — an input switched off says so > reads "Playing" while it plays, whatever an old reading says, and is framed
+  - [+] AgLibrarySourceCard — an input switched off says so > reads "Paused" in grey while it is paused: the green dot is the sound coming out
   - [+] AgLibrarySourceCard — an input switched off says so > never says "Off" of a catalogue
+  - [+] AgLibrarySourceCard — an input, a tile under "Received by the box" > is a real button, not a card with a header
+  - [+] AgLibrarySourceCard — an input, a tile under "Received by the box" > switched off, leads to the Services tab on the tile of its service
+  - [+] AgLibrarySourceCard — an input, a tile under "Received by the box" > names the unit after the input's id, the UPnP Bridge too
+  - [+] AgLibrarySourceCard — an input, a tile under "Received by the box" > switched off, leads nowhere for a guest, whose tile has no START
+  - [+] AgLibrarySourceCard — an input, a tile under "Received by the box" > at rest and on, a tap has nothing to answer
+  - [+] AgLibrarySourceCard — an input, a tile under "Received by the box" > while it diffuses (active), a tap opens the player on it
+  - [+] AgLibrarySourceCard — an input, a tile under "Received by the box" > while it diffuses (paused), a tap opens the player on it
+  - [+] AgLibrarySourceCard — a catalogue says a word only while it diffuses > says nothing at rest: the frame of the card chosen says it is chosen
+  - [+] AgLibrarySourceCard — a catalogue says a word only while it diffuses > says "Playing" while it plays, "Paused" in grey while it is paused
   - [+] AgLibrarySourceCard — how "Off" is drawn > fades the icon and the name as an unavailable tile, the state left out
+  - [+] AgLibrarySourceCard — how "Off" is drawn > hands the row's height down to each tile, whatever lines it has
+  - [+] AgLibrarySourceCard — how "Off" is drawn > cuts a long name short rather than push its tile out of its cell
   - [+] AgLibrarySourceCard — how "Off" is drawn > draws an empty ring in the grey of the filled dot at rest
   - [+] AgLibrarySourceCard — a Pro source on a Starter box > shows the Pro padlock in place of its state
-  - [+] AgLibrarySourceCard — a Pro source on a Starter box > shows its state when it is not locked
+  - [+] AgLibrarySourceCard — a Pro source on a Starter box > shows its state when it is not locked, while it plays
   - [+] AgLibrarySourceCard — a Pro source on a Starter box > wears the Pro tint when locked, and only then
   - [+] AgLibrarySourceCard — a Pro source on a Starter box > opens the licence panel on a tap, and selects nothing (0.01s)
-  - [+] AgLibrarySourceCard — a Pro source on a Starter box > does not unfold Roon's zones: Roon is Pro
+  - [+] AgLibrarySourceCard — a Pro source on a Starter box > selects nothing of Roon either: Roon is Pro
+  - [+] AgLibrarySourceCard — Roon is selected straight away > a tap selects Roon, without a zone
+  - [+] AgLibrarySourceCard — Roon is selected straight away > unfolds nothing: no chevron, no zone
+  - [+] AgLibrarySourceCard — Roon is selected straight away > names the zone the player shows under the active card, the source until it is known
+  - [+] AgLibrarySourceCard — a streaming service not signed in yet > says "Sign in" in place of its state
+  - [+] AgLibrarySourceCard — a streaming service not signed in yet > opens Manage on its account on a tap, and selects nothing
+  - [+] AgLibrarySourceCard — a streaming service not signed in yet > keeps its padlock on a Starter box, which leads to the licence and not to Manage
+  - [+] AgLibrarySourceCard — a streaming service not signed in yet > is never said of a source the box lists
 
 **js/components/molecules/ag-license-activation.test.js**
 
@@ -2872,6 +3454,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the pending key survives a transient licence-server failure > does NOT keep the key when the licence is already used elsewhere
   - [+] the pending key survives a transient licence-server failure > clears the key once the activation succeeds
   - [+] step 1 says what the licence server said > relays the reason rather than claiming it could not be reached
+  - [+] step 1 says what the licence server said > says who moves a key tied to another box
   - [+] step 1 says what the licence server said > still says "could not reach" when nothing answered
   - [+] the stepper > marks the step in progress, the ones before it done
   - [+] the stepper > marks all three done once the licence is active
@@ -2891,22 +3474,46 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] _priceDisplay — price formatting > hands back null unchanged
   - [+] the purchase sentence — price as text node > embeds a valid price string correctly
   - [+] the purchase sentence when the licence server gives no price > keeps a whole sentence — no dangling comma (0.10s)
-  - [+] the purchase sentence when the licence server gives no price > states the price when there is one (0.01s)
+  - [+] the purchase sentence when the licence server gives no price > states the price when there is one (0.02s)
   - [+] the purchase sentence when the licence server gives no price > states the price once, not again in the steps (0.02s)
-  - [+] the purchase sentence when the licence server gives no price > renders a hostile price as inert text (0.03s)
-  - [+] the purchase sentence when the licence server gives no price > states the price in the steps once the trial has ended (0.02s)
-  - [+] the purchase sentence on a Starter box > says a licence brings the Pro features back, not that the box stops (0.01s)
+  - [+] the purchase sentence when the licence server gives no price > renders a hostile price as inert text (0.04s)
+  - [+] the purchase sentence when the licence server gives no price > states the price in the steps once the trial has ended (0.01s)
+  - [+] the purchase sentence on a Starter box > says a licence brings the Pro features back, not that the box stops (0.02s)
   - [+] the panel's header > offers the licence key alone on a running trial (0.02s)
-  - [+] the panel's header > offers the licence key alone on Starter (0.02s)
-  - [+] the panel's header > offers the licence key alone on a lifetime licence (0.04s)
-  - [+] the button that deletes the licence > is orange on a lifetime licence (0.02s)
+  - [+] the panel's header > offers the licence key alone on Starter (0.01s)
+  - [+] the panel's header > offers the licence key alone on a lifetime licence (0.01s)
+  - [+] the button that deletes the licence > is orange on a lifetime licence (0.01s)
   - [+] the button that deletes the licence > is orange on a licence that has ended (0.04s)
-  - [+] the trial tile says the day count once > keeps the badge and the bar caption, drops the relayed sentence (0.01s)
-  - [+] the trial tile says the day count once > still relays the message for a state the tile does not otherwise explain (0.02s)
-  - [+] the portal link > is offered for an https address (0.01s)
+  - [+] deleting the licence > names the key tied to this box, then the ways back and who moves it
+  - [+] deleting the licence > keeps a whole sentence for a licence the core gives no order id for
+  - [+] deleting the licence > names support without an address when the licence server gave none
+  - [+] deleting the licence > does not promise that an ended licence comes back (0.01s)
+  - [+] deleting the licence > says what the box became: trial
+  - [+] deleting the licence > says what the box became: starter
+  - [+] deleting the licence > asks nothing of the core when the window is cancelled
+  - [+] the trial tile says the day count once > keeps the badge and the bar caption, drops the relayed sentence
+  - [+] the trial tile says the day count once > still relays the message for a state the tile does not otherwise explain
+  - [+] the portal link > is offered for an https address (0.02s)
   - [+] the portal link > is dropped for a javascript: address (0.01s)
   - [+] importing a licence file > tells the app the licence changed, so the padlocks follow without a reload
   - [+] importing a licence file > says nothing when the file is refused
+  - [+] restoring the licence tied to this box > is offered on a running trial
+  - [+] restoring the licence tied to this box > is offered on Starter
+  - [+] restoring the licence tied to this box > is offered on a trial file that was altered (0.01s)
+  - [+] restoring the licence tied to this box > is not offered over a licence: lifetime
+  - [+] restoring the licence tied to this box > is not offered over a licence: expired (0.02s)
+  - [+] restoring the licence tied to this box > is not offered over a licence: version_expired (0.02s)
+  - [+] restoring the licence tied to this box > asks the core, shows the licence that came back and tells the app (0.03s)
+  - [+] restoring the licence tied to this box > says until when a licence with a term runs (0.07s)
+  - [+] restoring the licence tied to this box > shows the core's own words for a refusal: 404 (0.02s)
+  - [+] restoring the licence tied to this box > shows the core's own words for a refusal: 403 (0.01s)
+  - [+] restoring the licence tied to this box > shows the core's own words for a refusal: 503 (0.01s)
+  - [+] restoring the licence tied to this box > uses the app's own line when nothing answered (0.01s)
+  - [+] restoring the licence tied to this box > cannot be clicked twice while the answer is on its way (0.03s)
+
+**js/components/molecules/ag-license-verify.test.js**
+
+  - [+] a key the licence server does not know for this box > gets the sentence of the activation window: only support moves a licence
 
 **js/components/molecules/ag-metric-detail.test.js**
 
@@ -2948,13 +3555,13 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-package-card — availability > marks a genuinely unsupported package as an error
   - [+] ag-package-card — availability > does not repeat itself: no bare "Not Supported" badge next to the banner (0.01s)
   - [+] ag-package-card — availability > keeps the plain badge when the architecture alone is the reason
-  - [+] ag-package-card — availability > draws Not Supported and Test Package as tints, beside the buttons of the same row (0.01s)
+  - [+] ag-package-card — availability > draws Not Supported as a tint, beside the buttons of the same row (0.01s)
   - [+] ag-package-card — availability > falls back to a generic sentence when the core sends no reason
   - [+] ag-package-card — availability > does not blame the vendor for a local conflict with no reason attached (0.01s)
   - [+] ag-package-card — availability > stays neutral for a state it does not know yet
   - [+] ag-package-card — availability > keeps a compact signal on an installed package the box cannot install (0.02s)
-  - [+] ag-package-card — availability > says nothing on an installed package, whatever the verdict (0.05s)
-  - [+] ag-package-card — availability > never calls a source that could not be asked "Not Supported" (0.03s)
+  - [+] ag-package-card — availability > says nothing on an installed package, whatever the verdict (0.03s)
+  - [+] ag-package-card — availability > never calls a source that could not be asked "Not Supported" (0.06s)
   - [+] ag-package-card — availability > lists no architecture as Unknown rather than as nothing
   - [+] ag-package-card — availability > lists the architectures it knows
   - [+] ag-package-card — actions > offers a disabled INSTALL for something unavailable and not installed
@@ -2962,20 +3569,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-package-card — actions > offers REPAIR when a required package failed while installed
   - [+] ag-package-card — actions > offers no REPAIR on a required package that is simply installed
   - [+] ag-package-card — actions > still offers UNINSTALL on everything else
-  - [+] ag-package-card — actions > keeps UPDATE and UNINSTALL on an installed package the core marks unavailable (0.01s)
-  - [+] ag-package-card — actions > offers a retry after a failed install, not actions on absent software (0.01s)
-  - [+] ag-package-card — actions > leaves a way out after a failed operation (0.02s)
+  - [+] ag-package-card — actions > keeps UPDATE and UNINSTALL on an installed package the core marks unavailable
+  - [+] ag-package-card — actions > offers a retry after a failed install, not actions on absent software
+  - [+] ag-package-card — actions > leaves a way out after a failed operation
   - [+] ag-package-card — actions > still offers INSTALL normally when everything is fine
-  - [+] ag-package-card — UPDATE only when it would do something > is not offered on a package already at the version available (0.01s)
-  - [+] ag-package-card — UPDATE only when it would do something > is offered when a newer version exists (0.01s)
+  - [+] ag-package-card — UPDATE only when it would do something > is not offered on a package already at the version available
+  - [+] ag-package-card — UPDATE only when it would do something > is offered when a newer version exists
   - [+] ag-package-card — UPDATE only when it would do something > is offered for the older version the core proposes, to bring a held package back in line
-  - [+] ag-package-card — UPDATE only when it would do something > waits for a check when the version available is not known yet (0.02s)
+  - [+] ag-package-card — UPDATE only when it would do something > waits for a check when the version available is not known yet (0.01s)
   - [+] ag-package-card — UPDATE only when it would do something > stays for a vendor that publishes no version — its installer is run again
   - [+] ag-package-card — UPDATE only when it would do something > leaves a required package that is up to date with no action at all
   - [+] ag-package-card — configuration state > says so when AG has not written the configuration
   - [+] ag-package-card — configuration state > says it as a tint, unlike the badges beside it that are buttons (0.01s)
   - [+] ag-package-card — configuration state > says nothing once it is configured
-  - [+] ag-package-card — configuration state > says nothing when the state could not be read
+  - [+] ag-package-card — configuration state > says nothing when the state could not be read (0.02s)
   - [+] ag-package-card — configuration state > says nothing about a package that is not installed
   - [+] ag-package-card — configuration state > says nothing about a package AG does not drive
   - [+] ag-package-card — Restart required > asks to restart the unit, not the package's key (0.01s)
@@ -3006,7 +3613,7 @@ Counted in the summary, not listed test by test: this repository is private.
 **js/components/molecules/ag-package-install-dialog.test.js**
 
   - [+] ag-package-install-dialog > what it asks the core for > reads the notices of any package (0.05s)
-  - [+] ag-package-install-dialog > what it asks the core for > does not ask for versions when the package offers no choice
+  - [+] ag-package-install-dialog > what it asks the core for > does not ask for versions when the package offers no choice (0.01s)
   - [+] ag-package-install-dialog > what it asks the core for > asks for versions when the package offers the choice (0.02s)
   - [+] ag-package-install-dialog > accepting the licence > keeps Install out of reach until the terms are accepted (0.02s)
   - [+] ag-package-install-dialog > accepting the licence > allows Install once they are (0.02s)
@@ -3016,26 +3623,26 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-package-install-dialog > choosing a version > preselects the newest line when nothing is installed (0.02s)
   - [+] ag-package-install-dialog > choosing a version > preselects the line already installed
   - [+] ag-package-install-dialog > choosing a version > reads the major through a Debian epoch
-  - [+] ag-package-install-dialog > choosing a version > falls back to the newest when the installed line is gone
+  - [+] ag-package-install-dialog > choosing a version > falls back to the newest when the installed line is gone (0.01s)
   - [+] ag-package-install-dialog > choosing a version > sends the version that is selected (0.02s)
   - [+] ag-package-install-dialog > choosing a version > sends no version for a package that offers no choice
   - [+] ag-package-install-dialog > choosing a version > names the chosen version on the button
   - [+] ag-package-install-dialog > when the terms cannot be read > says the terms could not be read
-  - [+] ag-package-install-dialog > when the terms cannot be read > still asks for acceptance before Install (0.02s)
-  - [+] ag-package-install-dialog > when the terms cannot be read > treats a request that failed outright the same way (0.01s)
+  - [+] ag-package-install-dialog > when the terms cannot be read > still asks for acceptance before Install
+  - [+] ag-package-install-dialog > when the terms cannot be read > treats a request that failed outright the same way
   - [+] ag-package-install-dialog > when the terms cannot be read > points at where the vendor publishes them (0.01s)
   - [+] ag-package-install-dialog > lines this box cannot install > names them with what they lack (0.02s)
   - [+] ag-package-install-dialog > lines this box cannot install > does not offer them as a choice
-  - [+] ag-package-install-dialog > lines this box cannot install > sits in the version section, under the choices
-  - [+] ag-package-install-dialog > lines this box cannot install > keeps a section of its own when no line can be installed
-  - [+] ag-package-install-dialog > when the version list cannot be fetched > says so (0.01s)
-  - [+] ag-package-install-dialog > dismisses without installing
+  - [+] ag-package-install-dialog > lines this box cannot install > sits in the version section, under the choices (0.02s)
+  - [+] ag-package-install-dialog > lines this box cannot install > keeps a section of its own when no line can be installed (0.02s)
+  - [+] ag-package-install-dialog > when the version list cannot be fetched > says so
+  - [+] ag-package-install-dialog > dismisses without installing (0.01s)
   - [+] ag-package-install-dialog > the web interface password > comes prefilled with a random password, shown in clear (0.02s)
-  - [+] ag-package-install-dialog > the web interface password > names the user and where to sign in
+  - [+] ag-package-install-dialog > the web interface password > names the user and where to sign in (0.01s)
   - [+] ag-package-install-dialog > the web interface password > sends the password that is in the field (0.01s)
   - [+] ag-package-install-dialog > the web interface password > keeps Install out of reach while the password is unusable, and says why (0.01s)
   - [+] ag-package-install-dialog > the web interface password > asks for nothing when the box already has credentials
-  - [+] ag-package-install-dialog > the web interface password > draws a new one each time it opens (0.04s)
+  - [+] ag-package-install-dialog > the web interface password > draws a new one each time it opens (0.02s)
   - [+] ag-package-install-dialog > the web interface password > is not asked for a package without a web interface
   - [+] ag-package-install-dialog > keeps its buttons in the footer, out of the part that scrolls
   - [+] ag-package-install-dialog — a vendor trial limit > says it before anything is installed
@@ -3048,7 +3655,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
   - [+] ag-package-uninstall-dialog > asks the question and says what the uninstall interrupts (0.05s)
   - [+] ag-package-uninstall-dialog > offers to delete the settings, unticked, and says they are kept otherwise (0.02s)
-  - [+] ag-package-uninstall-dialog > makes Uninstall orange, as the tile's UNINSTALL and every confirmation that deletes
+  - [+] ag-package-uninstall-dialog > makes Uninstall orange, as the tile's UNINSTALL and every confirmation that deletes (0.01s)
   - [+] ag-package-uninstall-dialog > a plain confirmation keeps the settings (0.01s)
   - [+] ag-package-uninstall-dialog > ticked, it asks for the deletion and says what it costs (0.01s)
   - [+] ag-package-uninstall-dialog > never carries the choice over to the next package (0.01s)
@@ -3069,7 +3676,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/molecules/ag-passkey-manager.test.js**
 
-  - [+] removing a passkey > shows the device name as text in the question (0.03s)
+  - [+] removing a passkey > shows the device name as text in the question (0.02s)
   - [+] removing a passkey > removes nothing when the question is declined
 
 **js/components/molecules/ag-playback-controls.test.js**
@@ -3081,23 +3688,29 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] a live broadcast > played alone, greys a mode once it is off
   - [+] a live broadcast > with entries behind it, lights the modes that act on them
   - [+] a live broadcast > last in the queue, lights the modes too: Repeat would go round
-  - [+] the row never changes, whatever plays > a track: the same five buttons, in the same order
+  - [+] a source that takes no Repeat or Shuffle > greys both, and nothing else
+  - [+] a source that takes no Repeat or Shuffle > greys Repeat alone when it takes the other
+  - [+] a source that takes no Repeat or Shuffle > greys Shuffle alone when it takes the other
+  - [+] a source that takes no Repeat or Shuffle > lights them once it does
+  - [+] the row never changes, whatever plays > a track: the same five buttons, in the same order (0.01s)
+  - [+] the row never changes, whatever plays > a network speaker: the same five buttons, in the same order
   - [+] the row never changes, whatever plays > the last track: the same five buttons, in the same order
   - [+] the row never changes, whatever plays > a station alone: the same five buttons, in the same order
   - [+] the row never changes, whatever plays > a station with tracks behind: the same five buttons, in the same order
   - [+] the row never changes, whatever plays > draws a greyed button as inert, its hover included
-  - [+] what the buttons send > emits the action of the button pressed (0.03s)
+  - [+] what the buttons send > emits the action of the button pressed
   - [+] what the buttons send > sends the mode to set from Repeat and Shuffle
-  - [+] what the buttons send > sends nothing from a greyed button
+  - [+] what the buttons send > sends nothing from a greyed button, on a station alone
+  - [+] what the buttons send > sends nothing from a greyed button, where the source takes neither mode
 
 **js/components/molecules/ag-playlist-details.test.js**
 
-  - [+] ag-playlist-details — a new playlist > asks for a name and an optional description, and says it starts empty (0.08s)
+  - [+] ag-playlist-details — a new playlist > asks for a name and an optional description, and says it starts empty (0.09s)
   - [+] ag-playlist-details — a new playlist > creates it with both fields, never retried, and says where it is (0.03s)
   - [+] ag-playlist-details — a new playlist > creates on Enter, from either field (0.02s)
   - [+] ag-playlist-details — a new playlist > stays open on a failure, with the core's reason, and can be tried again (0.02s)
   - [+] ag-playlist-details — a new playlist > belongs to its write until the service has answered (0.03s)
-  - [+] ag-playlist-details — renaming > opens on the playlist's name and description (0.02s)
+  - [+] ag-playlist-details — renaming > opens on the playlist's name and description (0.01s)
   - [+] ag-playlist-details — renaming > sends the description back with the new name, since the service replaces both (0.02s)
   - [+] ag-playlist-details — renaming > says "saved" when only the description changed (0.02s)
   - [+] ag-playlist-details — renaming > writes nothing when nothing changed (0.02s)
@@ -3109,31 +3722,31 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] describeTracks / describeDeletion > counts the tracks and sums their minutes
   - [+] describeTracks / describeDeletion > leaves the duration out when no track carries one, and never says 0 min
   - [+] describeTracks / describeDeletion > says what a deletion takes and what it leaves
-  - [+] ag-playlist-page — what it shows > reads the tracks of its playlist and numbers them, with their durations (0.15s)
+  - [+] ag-playlist-page — what it shows > reads the tracks of its playlist and numbers them, with their durations (0.16s)
   - [+] ag-playlist-page — what it shows > draws the music note at its head when the playlist has no artwork (0.05s)
-  - [+] ag-playlist-page — what it shows > heads the page with the playlist, counted from its tracks (0.05s)
+  - [+] ag-playlist-page — what it shows > heads the page with the playlist, counted from its tracks (0.06s)
   - [+] ag-playlist-page — what it shows > names a track's album, unless it is only the playlist's own name (0.05s)
-  - [+] ag-playlist-page — what it shows > says the playlist is being read, then why it could not be, with a retry (0.07s)
+  - [+] ag-playlist-page — what it shows > says the playlist is being read, then why it could not be, with a retry (0.06s)
   - [+] ag-playlist-page — what it shows > says an empty playlist is empty, and offers nothing to play (0.02s)
-  - [+] ag-playlist-page — what it shows > goes back when asked (0.05s)
-  - [+] ag-playlist-page — playing > plays the playlist from the track tapped, and opens the player (0.06s)
-  - [+] ag-playlist-page — playing > plays the whole of it from Play, and queues the whole of it from Queue (0.12s)
+  - [+] ag-playlist-page — what it shows > goes back when asked (0.04s)
+  - [+] ag-playlist-page — playing > plays the playlist from the track tapped, and opens the player (0.05s)
+  - [+] ag-playlist-page — playing > plays the whole of it from Play, and queues the whole of it from Queue (0.11s)
   - [+] ag-playlist-page — playing > does not open the player when the play was refused (0.07s)
-  - [+] ag-playlist-page — the account's own playlist > renders its dialogs on <body>, where the tab's stacking cannot bury them (0.04s)
+  - [+] ag-playlist-page — the account's own playlist > renders its dialogs on <body>, where the tab's stacking cannot bury them (0.03s)
   - [+] ag-playlist-page — the account's own playlist > offers Rename, Delete, and a removal on every track (0.04s)
   - [+] ag-playlist-page — the account's own playlist > takes a track out at once — every copy of it, as the service does (0.05s)
   - [+] ag-playlist-page — the account's own playlist > says so when the track had already gone, and takes it off the page all the same (0.03s)
-  - [+] ag-playlist-page — the account's own playlist > keeps the track when the removal failed, and says why (0.04s)
-  - [+] ag-playlist-page — the account's own playlist > sends one removal for a track tapped twice while the first is on its way (0.04s)
+  - [+] ag-playlist-page — the account's own playlist > keeps the track when the removal failed, and says why (0.05s)
+  - [+] ag-playlist-page — the account's own playlist > sends one removal for a track tapped twice while the first is on its way (0.05s)
   - [+] ag-playlist-page — the account's own playlist > opens the rename dialog on the playlist, and shows the new name once saved (0.05s)
   - [+] ag-playlist-page — the account's own playlist > asks with an orange Delete, like every button that deletes (0.03s)
   - [+] ag-playlist-page — the account's own playlist > deletes it once confirmed, never retried, and goes back (0.05s)
-  - [+] ag-playlist-page — the account's own playlist > stays on the page when the deletion failed, with the reason (0.04s)
+  - [+] ag-playlist-page — the account's own playlist > stays on the page when the deletion failed, with the reason (0.05s)
   - [+] ag-playlist-page — the service's own selection > offers no writes of its own, and each track to one of the account's playlists (0.03s)
   - [+] ag-playlist-page — the service's own selection > hands a track to the picker, with what it shows (0.03s)
   - [+] ag-playlist-page — changes made elsewhere > reads its tracks again, without blanking them, after a change to its playlist (0.03s)
-  - [+] ag-playlist-page — changes made elsewhere > ignores a change to another playlist, or on another source (0.04s)
-  - [+] ag-playlist-page — changes made elsewhere > stops listening once it is gone (0.04s)
+  - [+] ag-playlist-page — changes made elsewhere > ignores a change to another playlist, or on another source (0.03s)
+  - [+] ag-playlist-page — changes made elsewhere > stops listening once it is gone (0.03s)
 
 **js/components/molecules/ag-playlist-picker.test.js**
 
@@ -3142,15 +3755,15 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-playlist-picker — the list > says when the account has no playlist yet (0.01s)
   - [+] ag-playlist-picker — the list > says why the list could not be read, and reads it again on Retry (0.03s)
   - [+] ag-playlist-picker — the list > never shows the list answered for a previous item (0.03s)
-  - [+] ag-playlist-picker — adding > adds to the playlist picked, never retried behind the person's back, and says so (0.03s)
+  - [+] ag-playlist-picker — adding > adds to the playlist picked, never retried behind the person's back, and says so (0.02s)
   - [+] ag-playlist-picker — adding > says when the track was already there (0.02s)
-  - [+] ag-playlist-picker — adding > announces an add that changed the playlist, and only that one (0.04s)
-  - [+] ag-playlist-picker — adding > keeps the dialog open on a failure, with the core's reason (0.02s)
+  - [+] ag-playlist-picker — adding > announces an add that changed the playlist, and only that one (0.03s)
+  - [+] ag-playlist-picker — adding > keeps the dialog open on a failure, with the core's reason (0.03s)
   - [+] ag-playlist-picker — adding > belongs to its item until the service has answered (0.03s)
   - [+] ag-playlist-picker — a new playlist > offers "Create and add" only once a name is typed (0.03s)
   - [+] ag-playlist-picker — a new playlist > creates the playlist, then adds the item to it — neither retried automatically (0.03s)
-  - [+] ag-playlist-picker — a new playlist > shows the core's list as it is, in its order — no copy of its own (0.03s)
-  - [+] ag-playlist-picker — a new playlist > writes nothing else when the creation fails (0.02s)
+  - [+] ag-playlist-picker — a new playlist > shows the core's list as it is, in its order — no copy of its own (0.02s)
+  - [+] ag-playlist-picker — a new playlist > writes nothing else when the creation fails (0.03s)
   - [+] ag-playlist-picker — a new playlist > lists the new playlist when the add after it fails, so one tap retries (0.04s)
   - [+] describeAdd — the words for what the core answered > track { added: 1, already: +0 } → success
   - [+] describeAdd — the words for what the core answered > track { added: +0, already: 1 } → info
@@ -3170,7 +3783,8 @@ Counted in the summary, not listed test by test: this repository is private.
 **js/components/molecules/ag-profile-card.test.js**
 
   - [+] profileStatus > reads FAILED, in red, for a profile in error
-  - [+] profileStatus > keeps the three readings it had
+  - [+] profileStatus > reads ACTIVE, PENDING or IDLE for the others
+  - [+] profileStatus > names the profile in use and the others as the filter above the tiles does
   - [+] the badges beside ACTIVATE > says UNAVAILABLE as a tint
   - [+] the badges beside ACTIVATE > counts the failed services as a tint
   - [+] the badges beside ACTIVATE > shows neither for an available profile with nothing failed
@@ -3205,6 +3819,10 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] a bar created again > picks the track up where the last bar left it
   - [+] a bar created again > sees that the source went back while no bar showed it
   - [+] a bar created again > remembers one track per source: the one it played last
+  - [+] the knob held > asks once for where it is let go
+  - [+] the knob held > does not move in the next track
+  - [+] the knob held > stays under the finger when the source reports where the music is
+  - [+] the knob held > is no longer held once the bar is gone
 
 **js/components/molecules/ag-prov-dop-switch.test.js**
 
@@ -3261,11 +3879,16 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgQobuzConnection connected description > reads an unknown answer as subscribed
   - [+] AgQobuzConnection connected description > falls back to Active when the plan carries no name
   - [+] AgQobuzConnection connected description > names an unknown format id rather than hiding it
+  - [+] AgQobuzConnection words > says "Signed in" of the account signed in
+  - [+] AgQobuzConnection words > offers "Sign in", and says it is waiting once pressed
   - [+] AgQobuzConnection sign-in window > opens the window on the click, before the box has answered
   - [+] AgQobuzConnection sign-in window > closes the window and says why, in the core's words, when the sign-in cannot start
   - [+] AgQobuzConnection sign-in window > reads an answer without an address as a failure, not as a wait
   - [+] AgQobuzConnection sign-in window > falls back to a tab when the window was blocked even on the click
   - [+] AgQobuzConnection sign-in window > stops when the window was closed while the box was answering
+  - [+] AgQobuzConnection.reload — Manage shown again > reads the connection again, without the Loading… placeholder
+  - [+] AgQobuzConnection.reload — Manage shown again > leaves a sign-in under way to its polling
+  - [+] AgQobuzConnection.reload — Manage shown again > tells the page when the account was signed out from another device
 
 **js/components/molecules/ag-radio-card.test.js**
 
@@ -3276,8 +3899,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the actions a row shows > in My Live Radio: star and more, no plus and no check mark
   - [+] the actions a row shows > a search result not saved yet: plus and star, nothing to fold
   - [+] the actions a row shows > a search result already in My Live Radio: more offers only the removal (0.02s)
-  - [+] the actions a row shows > a favourite outside My Live Radio: plus, and more offers only Edit (0.02s)
-  - [+] the unfolded actions > say whether they are open, and point at them only while they exist (0.01s)
+  - [+] the actions a row shows > a favourite outside My Live Radio: plus, and more offers only Edit (0.01s)
+  - [+] the unfolded actions > say whether they are open, and point at them only while they exist (0.02s)
   - [+] the unfolded actions > can be shown open from the first render
   - [+] the unfolded actions > fold when "more" has nothing left to offer, and do not unfold on their own (0.01s)
   - [+] the unfolded actions > fold back on a second tap on "more"
@@ -3289,7 +3912,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the unfolded actions > stay open when the same station is handed again
   - [+] what a row says of the stream > gives the catalogue codec and bitrate when nothing was read in the stream
   - [+] what a row says of the stream > gives what the stream says where the catalogue lists FLAC as OGG, and its resolution
-  - [+] what a row says of the stream > keeps the catalogue bitrate for a lossy stream found in an Ogg wrapper (0.01s)
+  - [+] what a row says of the stream > keeps the catalogue bitrate for a lossy stream found in an Ogg wrapper
 
 **js/components/molecules/ag-roon-status.test.js**
 
@@ -3311,6 +3934,60 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] while the box is still trying > starts looking again when the owner asks
   - [+] while the box is still trying > arms nothing once the card has been collapsed mid-request
   - [+] while the box is still trying > stops looking when the card goes away
+
+**js/components/molecules/ag-roon-zone-list.test.js**
+
+  - [+] the zones > checks the zone chosen, and only it
+  - [+] the zones > says the state of each zone in the library's words
+  - [+] the zones > marks only the zone the sound goes through as playing, for its green
+  - [+] the zones > says nothing of a stopped zone: the check mark says which one is chosen
+  - [+] the zones > paints Playing green and leaves the other words grey
+  - [+] the zones > draws each zone as a real button
+  - [+] the zones > names the zone tapped, by id and name
+  - [+] the zones > names the zone already chosen too: the player may show another since
+  - [+] Move here: the music goes on in another zone > stands on every zone but the one the music is in, beside the button that chooses it
+  - [+] Move here: the music goes on in another zone > is on none when there is no music to move
+  - [+] Move here: the music goes on in another zone > asks the box, then chooses the zone: the check mark and the player go with the music
+  - [+] Move here: the music goes on in another zone > says "Moving…" meanwhile, whatever Roon says of the two zones, and nothing else can be asked
+  - [+] Move here: the music goes on in another zone > chooses the zone all the same when the check mark came to it first
+  - [+] Move here: the music goes on in another zone > leaves the player where the reader has gone meanwhile: tapped here, the box not having heard of it yet
+  - [+] Move here: the music goes on in another zone > leaves the player where the reader has gone meanwhile: on another screen, as the box says
+  - [+] Move here: the music goes on in another zone > leaves the player where the reader has gone meanwhile: tapped here, as the box says too
+  - [+] Move here: the music goes on in another zone > asks first when the zone plays music of its own, and once
+  - [+] Move here: the music goes on in another zone > tells why the music did not move, chooses nothing, and can be pressed again
+  - [+] zoneToMove: the music that is heard > the one chosen, while it plays
+  - [+] zoneToMove: the music that is heard > the only one that plays, when it is not the one chosen
+  - [+] zoneToMove: the music that is heard > one about to play
+  - [+] zoneToMove: the music that is heard > the one chosen, paused, when nothing plays
+  - [+] zoneToMove: the music that is heard > none when several play, and not the one chosen
+  - [+] zoneToMove: the music that is heard > none when nothing plays and the one chosen is stopped
+  - [+] zoneToMove: the music that is heard > none when nothing plays and none is chosen
+  - [+] zoneToMove: the music that is heard > Roon's word whatever its case
+  - [+] zoneToMove: the music that is heard > none without zones
+  - [+] no zone > says "Loading zones…" while the first reading runs
+  - [+] no zone > gives the Roon status panel the place, not a dead end
+  - [+] no zone > keeps the status panel in place while the zones are read again
+  - [+] no zone > keeps the zones on screen while they are read again
+  - [+] no zone > answers a status panel that says "connected" by reading the zones past the cache
+  - [+] reading them > takes what Roon lists, and nothing from a failed reading
+  - [+] reading them > counts a failed first reading as read: the status panel says why
+  - [+] reading them > reads past the cache when the list comes back on screen, not at its first render
+  - [+] reading them > reads them on mount
+  - [+] what the box sends > puts a zone started since on "Playing", with no question (0.05s)
+  - [+] what the box sends > gives the place to the status panel once Roon is gone, and back to the zones (0.05s)
+  - [+] what the box sends > stands for the first reading, when it comes first
+  - [+] what the box sends > is left while the list is hidden: the status panel would look for Roon for nobody (0.05s)
+  - [+] what the box sends > is no longer followed once the list has left the page (0.05s)
+  - [+] zoneStateWord > playing reads as "Playing"
+  - [+] zoneStateWord > paused reads as "Paused"
+  - [+] zoneStateWord > loading reads as "Loading…"
+  - [+] zoneStateWord > PLAYING reads as "Playing"
+  - [+] zoneStateWord > stopped reads as ""
+  - [+] zoneStateWord > unknown reads as ""
+  - [+] zoneStateWord > buffering reads as ""
+  - [+] zoneStateWord > null reads as ""
+  - [+] zoneStateWord > undefined reads as ""
+  - [+] zoneStateWord >  reads as ""
 
 **js/components/molecules/ag-rt-monitor.test.js**
 
@@ -3339,7 +4016,16 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the badges beside START and RESTART > says FAILED as a tint
   - [+] the badges beside START and RESTART > says NOT INSTALLED as a tint
   - [+] a failed service > reads FAILED in red, as a failed profile does
-  - [+] a failed service > keeps the readings it had
+  - [+] a failed service > leaves RUNNING, STOPPED and PENDING to the others
+  - [+] a failed service > is named as the filter above the tiles names it, as running and stopped ones are
+  - [+] a service on its way from one state to another > reads PENDING while activating, and its buttons wait
+  - [+] a service on its way from one state to another > reads PENDING while deactivating, and its buttons wait
+  - [+] a service on its way from one state to another > reads PENDING while reloading, and its buttons wait
+  - [+] for how long a service has run > 45 s reads 45s
+  - [+] for how long a service has run > 8700 s reads 2h 25m
+  - [+] for how long a service has run > 266400 s reads 3d 2h
+  - [+] for how long a service has run > never reads the date the box gives, which is on another clock
+  - [+] for how long a service has run > is not written under a service that does not run
   - [+] CRITICAL sits at the right edge of the tile > is pushed to the end of the row of actions
   - [+] CRITICAL sits at the right edge of the tile > in a row that takes the footer's width
   - [+] CRITICAL sits at the right edge of the tile > is the last of the row, after the buttons and the other tags
@@ -3354,7 +4040,7 @@ Counted in the summary, not listed test by test: this repository is private.
 **js/components/molecules/ag-sleep-timer.test.js**
 
   - [+] the header button > shows the clock alone while no timer is set (0.04s)
-  - [+] the header button > keeps the clock and shows the time left beside it while counting (0.01s)
+  - [+] the header button > keeps the clock and shows the time left beside it while counting
   - [+] the header button > counts the time left down
   - [+] the header button > goes back to the clock alone once the timer is cleared
   - [+] the popover > offers the presets and sends the one chosen (0.02s)
@@ -3365,16 +4051,16 @@ Counted in the summary, not listed test by test: this repository is private.
 
   - [+] ag-stats-bars > draws a bar per day, as tall as its time against a round top (0.08s)
   - [+] ag-stats-bars > each bar is a button saying its day and its time (0.02s)
-  - [+] ag-stats-bars > a tap puts the bar in the readout and fades the others (0.03s)
+  - [+] ag-stats-bars > a tap puts the bar in the readout and fades the others (0.02s)
   - [+] ag-stats-bars > the keyboard reads a bar as a tap does (0.02s)
-  - [+] ag-stats-bars > another period picks nothing (0.02s)
+  - [+] ag-stats-bars > another period picks nothing (0.03s)
   - [+] ag-stats-bars > draws nothing without bars
-  - [+] ag-stats-shares > writes each row's time and share, its bar against the largest (0.03s)
+  - [+] ag-stats-shares > writes each row's time and share, its bar against the largest (0.01s)
   - [+] ag-stats-shares > greys a row said to name nothing
   - [+] ag-stats-quality > cuts the bar in the classes heard, best first, and names them all in the legend (0.02s)
   - [+] ag-stats-quality > draws nothing when nothing was heard
   - [+] ag-stats-headline > leads with the time, then the listens, albums and days with music (0.01s)
-  - [+] ag-stats-top > ranks the artists first, and switches to albums and tracks (0.03s)
+  - [+] ag-stats-top > ranks the artists first, and switches to albums and tracks (0.02s)
   - [+] ag-stats-top > the selector is the system's filter bar
   - [+] ag-stats-top > says when there is nothing to rank
   - [+] ag-stats-top > reads each kind's lines
@@ -3385,16 +4071,16 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-stats-recent > a track shows its cover, a station its logo, else the note or the radio (0.02s)
   - [+] ag-stats-recent > marks a listen still going where the others say when they started (0.02s)
   - [+] ag-stats-hours > draws seven rows of 24 squares, each a button saying its day, hour and time (0.10s)
-  - [+] ag-stats-hours > the busiest hour is the strongest step, any time at all at least the first, nothing the pale tint (0.06s)
-  - [+] ag-stats-hours > a tap puts the square in the readout, a new week clears it (0.10s)
+  - [+] ag-stats-hours > the busiest hour is the strongest step, any time at all at least the first, nothing the pale tint (0.08s)
+  - [+] ag-stats-hours > a tap puts the square in the readout, a new week clears it (0.08s)
   - [+] ag-stats-hours > the keyboard reaches a square as a tap does (0.05s)
   - [+] ag-stats-hours > a week of nothing, or none at all, draws nothing
-  - [+] ag-stats-hours > a short or damaged week reads its missing hours as nothing (0.05s)
+  - [+] ag-stats-hours > a short or damaged week reads its missing hours as nothing (0.04s)
   - [+] ag-stats-hours > its legend runs from nothing to the strongest step (0.06s)
 
 **js/components/molecules/ag-system-actions.test.js**
 
-  - [+] reconnect polling after a restart > asks the core for /health and reloads once it answers (0.06s)
+  - [+] reconnect polling after a restart > asks the core for /health and reloads once it answers (0.07s)
   - [+] reconnect polling after a restart > keeps polling while the core is away (0.01s)
 
 **js/components/molecules/ag-system-tile.test.js**
@@ -3423,51 +4109,51 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/molecules/ag-tabs-layout.test.js**
 
-  - [+] ag-tabs — the layout the screen gives > gives a computer the bar (0.09s)
+  - [+] ag-tabs — the layout the screen gives > gives a computer the bar (0.10s)
   - [+] ag-tabs — the layout the screen gives > gives a computer the bar even where the column had been chosen (0.01s)
   - [+] ag-tabs — the layout the screen gives > gives a phone the column, in either orientation (0.02s)
   - [+] ag-tabs — the layout the screen gives > counts a screen whose short side is 768 px as a phone (0.01s)
   - [+] ag-tabs — the layout the screen gives > ends the bar on Manual, so its automatic margin pushes Manual alone to the right (0.01s)
-  - [+] ag-tabs — the layout the screen gives > offers no Switch button, on a computer or a phone (0.04s)
-  - [+] ag-tabs — the layout follows the screen > goes to the column on a small screen, and back to the bar on a large one (0.02s)
-  - [+] ag-tabs — the layout follows the screen > shows the bar it comes back to, though the column had been closed (0.02s)
-  - [+] ag-tabs — the layout follows the screen > stops following once gone (0.03s)
+  - [+] ag-tabs — the layout the screen gives > offers no Switch button, on a computer or a phone (0.03s)
+  - [+] ag-tabs — the layout follows the screen > goes to the column on a small screen, and back to the bar on a large one (0.01s)
+  - [+] ag-tabs — the layout follows the screen > shows the bar it comes back to, though the column had been closed (0.01s)
+  - [+] ag-tabs — the layout follows the screen > stops following once gone (0.01s)
   - [+] ag-tabs — the layout follows the screen > brings the column back as it was left: closed (0.01s)
   - [+] ag-tabs — the layout follows the screen > brings the column back as it was left: open, when it was left open (0.01s)
   - [+] ag-tabs — the layout follows the screen > keeps an open column open through a resize that keeps the screen a phone
-  - [+] ag-tabs — the layout follows the screen > keeps a column set on a computer through a resize that keeps the screen a computer (0.02s)
-  - [+] ag-tabs — the layout follows the screen > drops an auto-close pending when the layout changes: the bar is not marked hidden (0.02s)
+  - [+] ag-tabs — the layout follows the screen > keeps a column set on a computer through a resize that keeps the screen a computer
+  - [+] ag-tabs — the layout follows the screen > drops an auto-close pending when the layout changes: the bar is not marked hidden (0.04s)
 
 **js/components/molecules/ag-tabs-library-row.test.js**
 
-  - [+] ag-tabs — the library's tab bar in the column > sits right under the Library entry, once a tap has unfolded it (0.12s)
+  - [+] ag-tabs — the library's tab bar in the column > sits right under the Library entry, once a tap has unfolded it (0.13s)
   - [+] ag-tabs — the library's tab bar in the column > is folded until Library is tapped — even with Library shown (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > a tap on Library unfolds it, without opening the page nor closing the column (0.04s)
-  - [+] ag-tabs — the library's tab bar in the column > a second tap folds it (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > a tap on Library unfolds it, without opening the page nor closing the column (0.05s)
+  - [+] ag-tabs — the library's tab bar in the column > a second tap folds it (0.03s)
   - [+] ag-tabs — the library's tab bar in the column > folds whenever the column closes, so the column opens on Library folded (0.03s)
-  - [+] ag-tabs — the library's tab bar in the column > folds by every path that closes the column: a tab chosen, the toggle, the pointer leaving (0.10s)
+  - [+] ag-tabs — the library's tab bar in the column > folds by every path that closes the column: a tab chosen, the toggle, the pointer leaving (0.09s)
   - [+] ag-tabs — the library's tab bar in the column > folds when the tabs change layout, and comes back folded (0.03s)
   - [+] ag-tabs — the library's tab bar in the column > folds while Library cannot unfold, and does not come back unfolded with no tap (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > keeps a state set before its first render: that render is no change of layout (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > brings the unfolded views into view: Library is the last tab, on a short screen they land below (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > keeps a state set before its first render: that render is no change of layout (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > brings the unfolded views into view: Library is the last tab, on a short screen they land below (0.02s)
   - [+] ag-tabs — the library's tab bar in the column > says what it unfolds to a screen reader (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > from another tab, the view the page was left on brings the page back as it was left (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > another view from another tab, or the same view with Library shown, goes to the page as a tab (0.08s)
-  - [+] ag-tabs — the library's tab bar in the column > offers the six tabs before the page has said anything (0.05s)
-  - [+] ag-tabs — the library's tab bar in the column > leaves the horizontal bar alone — the page's own bar sits under the Library tab there (0.01s)
-  - [+] ag-tabs — the library's tab bar in the column > is offered on a Starter box: Library is open on every edition (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > nor when the Library tab is hidden, even left unfolded
-  - [+] ag-tabs — the library's tab bar in the column > shows what the page's bar shows: four tabs for the radio (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > from another tab, the view the page was left on brings the page back as it was left (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > another view from another tab, or the same view with Library shown, goes to the page as a tab (0.13s)
+  - [+] ag-tabs — the library's tab bar in the column > offers the seven tabs before the page has said anything (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > leaves the horizontal bar alone — the page's own bar sits under the Library tab there (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > is offered on a Starter box: Library is open on every edition (0.03s)
+  - [+] ag-tabs — the library's tab bar in the column > nor when the Library tab is hidden, even left unfolded (0.01s)
+  - [+] ag-tabs — the library's tab bar in the column > shows what the page's bar shows: five tabs for the radio (0.02s)
   - [+] ag-tabs — the library's tab bar in the column > highlights nothing while another tab is shown (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > reads the page's bar on connecting, when the page was there first (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > a tap hands the page a tab, not a view (0.01s)
-  - [+] ag-tabs — the library's tab bar in the column > and closes the column, even with Library already shown — folded for next time (0.03s)
-  - [+] ag-tabs — the library's tab bar in the column > an arrow key moves the app nowhere, wherever it is pressed (0.02s)
-  - [+] ag-tabs — the library's tab bar in the column > stops listening to the page once removed (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > reads the page's bar on connecting, when the page was there first (0.01s)
+  - [+] ag-tabs — the library's tab bar in the column > a tap hands the page a tab, not a view (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > and closes the column, even with Library already shown — folded for next time (0.02s)
+  - [+] ag-tabs — the library's tab bar in the column > an arrow key moves the app nowhere, wherever it is pressed (0.04s)
+  - [+] ag-tabs — the library's tab bar in the column > stops listening to the page once removed
   - [+] ag-tabs — what a screen reader is told > is a navigation named Main navigation, with no tablist nor tab inside — the column, Library unfolded (0.02s)
   - [+] ag-tabs — what a screen reader is told > is a navigation named Main navigation, with no tablist nor tab inside — the horizontal bar
   - [+] ag-tabs — what a screen reader is told > marks the page shown, and only it (0.02s)
-  - [+] ag-tabs — what a screen reader is told > lets Tab reach every entry, not the page shown alone
+  - [+] ag-tabs — what a screen reader is told > lets Tab reach every entry, not the page shown alone (0.03s)
 
 **js/components/molecules/ag-tabs.test.js**
 
@@ -3504,7 +4190,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] what the terminal says when the core closes it > code 4003, open false
   - [+] what the terminal says when the core closes it > code 4003, open true
   - [+] what the terminal says when the core closes it > code 1000, open true
-  - [+] where the terminal library comes from > loads xterm.js and the fit addon from the npm packages (0.24s)
+  - [+] where the terminal library comes from > loads xterm.js and the fit addon from the npm packages (0.19s)
   - [+] where the terminal library comes from > gives every terminal the same classes
   - [+] a library that could not be loaded > sends the user to a reload, and opens no connection
   - [+] a terminal left while its library loads > opens no connection once the panel is gone
@@ -3520,6 +4206,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgTidalConnection connected description > replaces the tier when the plan has ended
   - [+] AgTidalConnection connected description > says it without a country when the core reports none
   - [+] AgTidalConnection connected description > reads an unknown answer as subscribed
+  - [+] AgTidalConnection words > says "Signed in" of the account signed in
+  - [+] AgTidalConnection words > offers "Sign in"
   - [+] tidalSignInCode — the rule of the core > reads the code of Tidal's return address
   - [+] tidalSignInCode — the rule of the core > accepts a bare code, as the core does
   - [+] tidalSignInCode — the rule of the core > does not mistake the sign-in page for the return page
@@ -3576,10 +4264,14 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgTidalConnection — Reopen Tidal page > tells the hint whether the browser will pick the address up
   - [+] AgTidalConnection waiting card > has no Finish button: the connection completes on its own
   - [+] AgTidalConnection waiting card > says it is connecting while the request runs
+  - [+] AgTidalConnection.reload — Manage shown again > reads the connection again, without the Loading… placeholder
+  - [+] AgTidalConnection.reload — Manage shown again > keeps a sign-in under way, and the address pasted with it
+  - [+] AgTidalConnection.reload — Manage shown again > ends the wait when the account turns out connected, and tells the page
+  - [+] AgTidalConnection.reload — Manage shown again > tells the page nothing while it is still waiting
 
 **js/components/molecules/ag-toast-notification.test.js**
 
-  - [+] the close button > is a real button, named for a screen reader (0.06s)
+  - [+] the close button > is a real button, named for a screen reader (0.05s)
   - [+] the close button > closes the toast once, and takes it off the page after its animation (0.01s)
   - [+] the time a toast stays > — success — leaves after its duration
   - [+] the time a toast stays > — info — leaves after its duration
@@ -3593,7 +4285,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] setMessage — an operation's result in place of its notice > keeps the same toast and shows the new words and type
   - [+] setMessage — an operation's result in place of its notice > gives the result its own time: a success leaves, an error stays
   - [+] setMessage — an operation's result in place of its notice > keeps its own duration when the update names none
-  - [+] the words of a toast > are written once: no hidden copy for screen readers, no live region of its own
+  - [+] the words of a toast > are written once: no hidden copy for screen readers, no live region of its own (0.01s)
   - [+] the words of a toast > are said with their type, for what the colour and the icon show
   - [+] the words of a toast > show an error with a circled X, not the bare X of the close button
   - [+] the stylesheet > starts the toasts of a computer below the tab bar, or the title bar beside a column of tabs
@@ -3614,24 +4306,24 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-update-banner — updateFailureText > follows the label with the reason the box gave
   - [+] ag-update-banner — updateFailureText > is the label alone when the box gave no reason
   - [+] ag-update-banner — mounted > puts the offered version raw in the confirm question (0.09s)
-  - [+] ag-update-banner — mounted > the Admin-tab badge (update-badge event) > says an update is available (0.01s)
+  - [+] ag-update-banner — mounted > the Admin-tab badge (update-badge event) > says an update is available (0.02s)
   - [+] ag-update-banner — mounted > the Admin-tab badge (update-badge event) > clears when there is none
   - [+] ag-update-banner — mounted > the Admin-tab badge (update-badge event) > flags a mandatory update (0.01s)
   - [+] ag-update-banner — mounted > the Admin-tab badge (update-badge event) > says none when available but latest is missing
   - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is starting (0.02s)
-  - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is downloading (0.01s)
-  - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is installing (0.01s)
-  - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is verifying (0.03s)
-  - [+] ag-update-banner — mounted > the progress polling > stops at rolled_back and offers the update again (0.04s)
-  - [+] ag-update-banner — mounted > the progress polling > stops at failed and offers the update again (0.02s)
+  - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is downloading (0.02s)
+  - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is installing (0.02s)
+  - [+] ag-update-banner — mounted > the progress polling > keeps polling while the update is verifying (0.04s)
+  - [+] ag-update-banner — mounted > the progress polling > stops at rolled_back and offers the update again (0.03s)
+  - [+] ag-update-banner — mounted > the progress polling > stops at failed and offers the update again (0.03s)
   - [+] ag-update-banner — mounted > the progress polling > stops at done and says so before reloading (0.02s)
-  - [+] ag-update-banner — mounted > an update that does not go through says why > says nothing before an attempt (0.01s)
-  - [+] ag-update-banner — mounted > an update that does not go through says why > leaves the reason under the banner, which still offers the update (0.03s)
-  - [+] ag-update-banner — mounted > an update that does not go through says why > sets the brand in the reason as the interface sets it (0.04s)
+  - [+] ag-update-banner — mounted > an update that does not go through says why > says nothing before an attempt (0.02s)
+  - [+] ag-update-banner — mounted > an update that does not go through says why > leaves the reason under the banner, which still offers the update (0.02s)
+  - [+] ag-update-banner — mounted > an update that does not go through says why > sets the brand in the reason as the interface sets it (0.03s)
   - [+] ag-update-banner — mounted > an update that does not go through says why > says only what happened when the box gave no reason (0.03s)
   - [+] ag-update-banner — mounted > an update that does not go through says why > gives the next failure its own words, not the previous reason (0.03s)
-  - [+] ag-update-banner — mounted > an update that does not go through says why > does not show the previous reason after an attempt that never ended (0.04s)
-  - [+] ag-update-banner — mounted > opened after an attempt > reads back why the last attempt at this version did not go through (0.01s)
+  - [+] ag-update-banner — mounted > an update that does not go through says why > does not show the previous reason after an attempt that never ended (0.03s)
+  - [+] ag-update-banner — mounted > opened after an attempt > reads back why the last attempt at this version did not go through
   - [+] ag-update-banner — mounted > opened after an attempt > takes "v0.9.65" on offer and "0.9.65" attempted for the same version
   - [+] ag-update-banner — mounted > opened after an attempt > takes "0.9.65" on offer and "v0.9.65-dev" attempted for the same version
   - [+] ag-update-banner — mounted > opened after an attempt > takes "0.9.65" on offer and "0.9.65+build.7" attempted for the same version
@@ -3657,7 +4349,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] upnpFallback — the kind of entry named to the cover > keeps the folder for what is opened rather than played
   - [+] upnpFallback — the kind of entry named to the cover > keeps the folder for a container whose class the server left out
   - [+] upnpFallback — the kind of entry named to the cover > goes by the hint first: an entry that is not a container is a track
-  - [+] ag-upnp-item — a row on screen > draws the music note behind a track sent without artwork (0.05s)
+  - [+] ag-upnp-item — a row on screen > draws the music note behind a track sent without artwork (0.06s)
   - [+] ag-upnp-item — a row on screen > draws the music note behind an album sent without artwork
   - [+] ag-upnp-item — a row on screen > offers Play, then Add to queue drawn as the library's "+" (0.02s)
   - [+] isPlayableContainer — what plays whole from its row > is an album or a playlist of the server
@@ -3681,28 +4373,37 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgUpnpRendererCard._onStatusEvent() > clears active flag in _known when connected=false
   - [+] AgUpnpRendererCard._onStatusEvent() > does not change other renderers reachable when connected=false
   - [+] AgUpnpRendererCard._onStatusEvent() > clears active on all other renderers when connected=true (prevents double-active)
-  - [+] AgUpnpRendererCard._renderMpdRow() > shows Active indicator when MPD output is the active output
-  - [+] AgUpnpRendererCard._renderMpdRow() > shows Idle indicator when MPD output is not active
-  - [+] AgUpnpRendererCard._renderMpdRow() > shows Switching label while switching to this output
-  - [+] AgUpnpRendererCard._renderMpdRow() > shows the output name
+  - [+] AgUpnpRendererCard — the box is not one of its rows > lists the renderers, and no MPD output
+  - [+] AgUpnpRendererCard — the Outputs tab chooses, Manage finds and forgets > in the Outputs tab: no search and nothing to swipe; a tap on a renderer plays there
+  - [+] AgUpnpRendererCard — the Outputs tab chooses, Manage finds and forgets > in the Outputs tab: a renderer being switched to takes no second tap
+  - [+] AgUpnpRendererCard — the Outputs tab chooses, Manage finds and forgets > in Manage: the search, and the renderers swiped away; a tap on one sends nothing there
+  - [+] AgUpnpRendererCard — Disconnect > deselects the renderer through its own route, and enables no output of the box
+  - [+] AgUpnpRendererCard — Disconnect > is what the selected renderer's Disconnect button calls
   - [+] AgUpnpRendererCard._renderRendererRow() > shows renderer name
-  - [+] AgUpnpRendererCard._renderRendererRow() > shows Active indicator when active and reachable
-  - [+] AgUpnpRendererCard._renderRendererRow() > shows Reconnecting indicator when active but not reachable
-  - [+] AgUpnpRendererCard._renderRendererRow() > shows Idle indicator when not active
+  - [+] AgUpnpRendererCard._renderRendererRow() > says Playing, or Paused, while the selected renderer plays or is paused
+  - [+] AgUpnpRendererCard._renderRendererRow() > says nothing of the selected renderer at rest: its frame says it is chosen
+  - [+] AgUpnpRendererCard._renderRendererRow() > says Unreachable of the selected renderer the box no longer joins, in steady orange
+  - [+] AgUpnpRendererCard._renderRendererRow() > says nothing of a renderer not selected
+  - [+] AgUpnpRendererCard._renderRendererRow() > says nothing of whether a renderer not selected is on: the box does not know
   - [+] AgUpnpRendererCard._renderRendererRow() > shows Disconnect button when active
   - [+] AgUpnpRendererCard._renderRendererRow() > does not show Disconnect button when idle
   - [+] AgUpnpRendererCard._renderRendererRow() > shows volume popover when active and volume available
   - [+] AgUpnpRendererCard._renderRendererRow() > does not show volume popover when volume is null
   - [+] AgUpnpRendererCard._renderRendererRow() > shows Switching label while switching
-  - [+] AgUpnpRendererCard._renderRendererRow() > shows transport state description when active
+  - [+] AgUpnpRendererCard._renderRendererRow() > no longer writes its transport under the name: the word says it
+  - [+] AgUpnpRendererCard._renderRendererRow() > says "UPnP" and its address under its name, selected or not, as the other speakers do
+  - [+] AgUpnpRendererCard._renderRendererRow() > says "UPnP" alone when the core holds no address for it
   - [+] AgUpnpRendererCard._renderScanSection() > shows Scan renderers button when not scanning
   - [+] AgUpnpRendererCard._renderScanSection() > shows Scanning… while scanning
   - [+] AgUpnpRendererCard._renderScanSection() > shows discovered renderers not in known list
+  - [+] AgUpnpRendererCard._renderScanSection() > says of one found what it says of one known: "UPnP" and its address, not its maker and model
   - [+] AgUpnpRendererCard._renderScanSection() > filters out renderers already in known list
   - [+] AgUpnpRendererCard._renderScanSection() > shows "No new renderer found" when all discovered are already known
   - [+] AgUpnpRendererCard._renderScanSection() > shows "No UPnP renderer found" when known list is empty and nothing discovered
   - [+] AgUpnpRendererCard._renderScanSection() > shows nothing when discovered is null (before first scan)
+  - [+] AgUpnpRendererCard._renderScanSection() > says that the search failed, not that no renderer was found
   - [+] AgUpnpRendererCard._renderScanSection() > renders a co-located (is_local) renderer as a non-selectable info row
+  - [+] AgUpnpRendererCard._renderScanSection() > says what the box's own renderer is even when the search brought no address for it
   - [+] AgUpnpRendererCard._renderScanSection() > still offers remote renderers as selectable alongside a local one
   - [+] AgUpnpRendererCard — a swiped renderer is removed only once confirmed > asks by the name the row shows, under the section the screen names
   - [+] AgUpnpRendererCard — a swiped renderer is removed only once confirmed > keeps the renderer when the user cancels
@@ -3710,6 +4411,41 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgUpnpRendererCard — a swiped renderer is removed only once confirmed > finishes only once the removal has
   - [+] AgUpnpRendererCard — a swiped renderer is removed only once confirmed > asks nothing for a renderer no longer listed
   - [+] AgUpnpRendererCard — a swiped renderer is removed only once confirmed > wires the swipe to the question, not straight to the removal
+  - [+] AgUpnpRendererCard selected > a known renderer: the change announced, the tracks that did not follow told
+  - [+] AgUpnpRendererCard selected > one the search found: the change announced, the tracks that did not follow told
+  - [+] AgUpnpRendererCard selection refused > a known renderer: the core's reason shown, nothing announced
+  - [+] AgUpnpRendererCard selection refused > a renderer the search found: the same
+
+**js/components/molecules/ag-upnp-servers-card.test.js**
+
+  - [+] AgUpnpServersCard._load > lists the servers the box knows
+  - [+] AgUpnpServersCard._load > keeps what is shown when the read fails
+  - [+] AgUpnpServersCard.reload — Manage shown again > reads the servers again, and keeps what the last search said
+  - [+] AgUpnpServersCard.reload — Manage shown again > tells the page when the list changed meanwhile: Sources lists the servers
+  - [+] AgUpnpServersCard.reload — Manage shown again > tells it when a server answers at another address: Sources would keep the old one
+  - [+] AgUpnpServersCard.reload — Manage shown again > tells it when a server has another name: Sources would keep the old one
+  - [+] AgUpnpServersCard.reload — Manage shown again > tells it nothing when the list is the same, in another order too
+  - [+] AgUpnpServersCard._scan > sends the address typed with the search, as the core reads it
+  - [+] AgUpnpServersCard._scan > sends no address when none is typed
+  - [+] AgUpnpServersCard._scan > reads back what the core kept, and tells the page when that moved
+  - [+] AgUpnpServersCard._scan > says when it found nothing new, and tells the page nothing when nothing moved
+  - [+] AgUpnpServersCard._scan > tells the page when a server it knew has moved, though none is new
+  - [+] AgUpnpServersCard._scan > says when it found nothing at all
+  - [+] AgUpnpServersCard._scan > says that the search failed, not that nothing was found, and lets the button go (0.01s)
+  - [+] AgUpnpServersCard._scan > forgets the failure at the next search
+  - [+] AgUpnpServersCard._scan > runs one search at a time
+  - [+] a swiped UPnP server is removed only once confirmed > asks by the name the row shows, under the list the screen names
+  - [+] a swiped UPnP server is removed only once confirmed > keeps the server when the user cancels
+  - [+] a swiped UPnP server is removed only once confirmed > removes it once confirmed, and only it
+  - [+] a swiped UPnP server is removed only once confirmed > finishes only once the removal has, then tells the page
+  - [+] a swiped UPnP server is removed only once confirmed > reads the list back when the core refused, and tells the page nothing
+  - [+] a swiped UPnP server is removed only once confirmed > names a server that announced no name by its id, so the question still says which
+  - [+] a swiped UPnP server is removed only once confirmed > asks nothing for a server no longer listed
+  - [+] a swiped UPnP server is removed only once confirmed > wires the swipe to the question, not straight to the removal
+  - [+] AgUpnpServersCard render > says it is loading until the first read ends
+  - [+] AgUpnpServersCard render > lists each server by its name and the host it answers on, to be swiped away
+  - [+] AgUpnpServersCard render > offers the search, with a field for an address the network search does not reach
+  - [+] AgUpnpServersCard render > keeps the button from a second search while one runs
 
 **js/components/molecules/ag-user-card.test.js**
 
@@ -3735,20 +4471,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-volume-popover live-value release > falls back to the prop after the hold — a refused volume snaps back (0.01s)
   - [+] ag-volume-popover live-value release > is invisible when the change was confirmed before the release
   - [+] ag-volume-popover live-value release > rearms on every interaction — no snap-back mid-drag
-  - [+] ag-volume-popover live-value release > step buttons hold and release the same way (0.02s)
+  - [+] ag-volume-popover live-value release > step buttons hold and release the same way
   - [+] ag-volume-popover live-value release > closing releases immediately and cancels the timer
   - [+] ag-volume-popover volume-change damping > sends the first value of a drag at once
   - [+] ag-volume-popover volume-change damping > sends one value per interval while the slider moves — the latest (0.02s)
   - [+] ag-volume-popover volume-change damping > lifting the finger sends the value it stops on at once, and nothing after (0.02s)
   - [+] ag-volume-popover volume-change damping > a touch ending inside the popover is seen, though the popover stops touch events
   - [+] ag-volume-popover volume-change damping > a touch the browser takes back sends the value reached
-  - [+] ag-volume-popover volume-change damping > a touch cancelled sends the value reached (0.01s)
+  - [+] ag-volume-popover volume-change damping > a touch cancelled sends the value reached
   - [+] ag-volume-popover volume-change damping > a tap on the track sends its value once
-  - [+] ag-volume-popover volume-change damping > a drag down to 0 ends on 0 (0.02s)
+  - [+] ag-volume-popover volume-change damping > a drag down to 0 ends on 0 (0.01s)
   - [+] ag-volume-popover volume-change damping > the keyboard sends each step at once, as before
   - [+] ag-volume-popover volume-change damping > a pointer pressed without a release leaves nothing held — a right click
   - [+] ag-volume-popover volume-change damping > step buttons send each tap at once
-  - [+] ag-volume-popover volume-change damping > nothing is sent once a gesture has ended — it could reach another source (0.01s)
+  - [+] ag-volume-popover volume-change damping > nothing is sent once a gesture has ended — it could reach another source
   - [+] ag-volume-popover volume-change damping > closing the popover mid-drag sends the value reached at once
   - [+] ag-volume-popover volume-change damping > listens on the window only while open
   - [+] ag-volume-popover volume-change damping > a value still waiting when the popover goes away is dropped, not sent later
@@ -3762,16 +4498,16 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-vu-meter > draws a left and a right dial (0.07s)
   - [+] ag-vu-meter > says its layout to the stylesheet (0.01s)
   - [+] ag-vu-meter > says when its dials must fit the box it is given (0.03s)
-  - [+] ag-vu-meter > hands the stylesheet its drawing's proportions, from the drawing itself (0.04s)
-  - [+] ag-vu-meter > follows the stream while it is in the page, and leaves it when it goes (0.02s)
-  - [+] ag-vu-meter > leaves the stream while the page is hidden: the box turns the copy off (0.02s)
-  - [+] ag-vu-meter > fed by hand, follows nothing (0.03s)
+  - [+] ag-vu-meter > hands the stylesheet its drawing's proportions, from the drawing itself (0.03s)
+  - [+] ag-vu-meter > follows the stream while it is in the page, and leaves it when it goes (0.01s)
+  - [+] ag-vu-meter > leaves the stream while the page is hidden: the box turns the copy off (0.01s)
+  - [+] ag-vu-meter > fed by hand, follows nothing (0.01s)
   - [+] ag-vu-meter > turns its needles with the levels, without rendering (0.02s)
   - [+] ag-vu-meter > turns its needles without looking for them in the page at each frame (0.01s)
-  - [+] ag-vu-meter > draws nothing through digital silence once its needles rest (0.03s)
-  - [+] ag-vu-meter > lets its needles fall when the levels stop, then asks for no more frames (0.03s)
+  - [+] ag-vu-meter > draws nothing through digital silence once its needles rest (0.01s)
+  - [+] ag-vu-meter > lets its needles fall when the levels stop, then asks for no more frames (0.02s)
   - [+] ag-vu-meter > lights its peak lamp when a level goes into the red (0.01s)
-  - [+] ag-vu-meter > says why when the box cannot measure (0.03s)
+  - [+] ag-vu-meter > says why when the box cannot measure (0.02s)
   - [+] ag-vu-meter — the dials' layout > gives a dial no flex basis of its own: stacked, it takes its drawing's height
   - [+] ag-vu-meter — the dials' layout > shares the width between the dials side by side
   - [+] ag-vu-meter — the dials' layout > fitted, sizes each dial by the box's height as well as its width
@@ -3796,19 +4532,84 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] webPasswordProblem > accepts "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
   - [+] webPasswordProblem > accepts "a!b#c$d%e&f*g"
 
+**js/components/molecules/hqplayer-card.test.js**
+
+  - [+] HqplayerCard — each card follows the other > reads the connection on mount, and again when the other card changed it
+  - [+] HqplayerCard — each card follows the other > does not read it again for its own change: it already shows it
+  - [+] HqplayerCard — each card follows the other > stops listening when it goes
+  - [+] HqplayerCard — each card follows the other > announces a change to the other card, naming itself, and to the page
+  - [+] HqplayerCard._loadConnection — what the card did show > hands the card the instance it showed before the read
+  - [+] HqplayerCard._loadConnection — what the card did show > names no instance before any was read
+  - [+] HqplayerCard._loadConnection — what the card did show > does nothing more by default once it is read
+  - [+] HqplayerCard.reload — a view shown again > reads the connection again, without the Loading… placeholder, and the card adopts it
+  - [+] HqplayerCard.reload — a view shown again > tells of another HQPlayer as of one chosen here: the other card, and the page
+  - [+] HqplayerCard.reload — a view shown again > tells nothing when it is the same one
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is waited for once a second, by requests that are not sent twice
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is waited for through a network that is not back yet
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is not waited for more than a minute: a core that does not answer any more (0.01s)
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is not waited for more than a minute: one that never ends
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is waited for no longer once the card is gone
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is followed when another device asked for it: the card reads how it ended
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is followed again when a second one began as the first ended
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is not asked about for ever once the box is off (0.01s)
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is left alone by a card gone from the page, and followed again when it is back
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > asks nothing when there is none to follow, and follows it once
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > done though its answer was lost: shown so, and nothing said (0.02s)
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > never got, the box answering again: says it is unchanged, and to try again
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > with no word of the box since: does not say it is unchanged (0.01s)
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > answered for by the relay, the core gone on: waited for as well
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > refused in the core's words: they are shown at once
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > refused by a core that broke on it: no number is shown at once
+  - [+] HqplayerCard — the core switching this box's own HQPlayer > is not waited for when the HQPlayer is one on the network
+
+**js/components/molecules/manage-link.test.js**
+
+  - [+] openManage > asks the page for Manage on a section, from where the request starts
+  - [+] openManage > asks for the top of the screen when no section is named
+  - [+] openManage > is named as the page listens for it
+  - [+] manageLink > says what is missing, then where it is done
+  - [+] manageLink > is a real button, its icon hidden from a screen reader
+  - [+] manageLink > opens Manage on its section when pressed
+
 **js/components/molecules/network-speaker-rows.test.js**
 
-  - [+] speakerRowState > { active: true, reachable: true, transportState: 'PAUSED_PLAYBACK' } reads as { desc: 'paused playback', state: 'up', label: 'Active' }
-  - [+] speakerRowState > { active: true, reachable: true, transportState: null } reads as { desc: 'idle', state: 'up', label: 'Active' }
-  - [+] speakerRowState > { active: true, reachable: false, transportState: 'PLAYING' } reads as { desc: 'reconnecting…', state: 'pending', label: 'Reconnecting' }
-  - [+] speakerRowState > { active: false, reachable: true, transportState: null } reads as { desc: 'available', state: 'down', label: 'Idle' }
-  - [+] speakerRowState > { active: false, reachable: false, transportState: null } reads as { desc: 'offline', state: 'down', label: 'Idle' }
+  - [+] speakerRowState > { active: true, reachable: true, transportState: 'PLAYING' } reads as { state: 'up', label: 'Playing' }
+  - [+] speakerRowState > { active: true, reachable: true, transportState: 'PAUSED_PLAYBACK' } reads as { state: 'down', label: 'Paused' }
+  - [+] speakerRowState > { active: true, reachable: true, transportState: 'TRANSITIONING' } reads as { state: 'up', label: 'Playing' }
+  - [+] speakerRowState > { active: true, reachable: true, transportState: 'STOPPED' } reads as { state: '', label: '' }
+  - [+] speakerRowState > { active: true, reachable: true, transportState: 'NO_MEDIA_PRESENT' } reads as { state: '', label: '' }
+  - [+] speakerRowState > { active: true, reachable: true, transportState: null } reads as { state: '', label: '' }
+  - [+] speakerRowState > { active: true, reachable: false, transportState: 'PLAYING' } reads as { state: 'warning', label: 'Unreachable' }
+  - [+] speakerRowState > { active: false, reachable: true, transportState: null } reads as { state: '', label: '' }
+  - [+] speakerRowState > { active: false, reachable: false, transportState: 'PLAYING' } reads as { state: '', label: '' }
+  - [+] speakerLine > says what the speaker is, then its address
+  - [+] speakerLine > puts what a card adds between the two
+  - [+] speakerLine > holds each dot to the part before it, so a line that wraps never starts with one
+  - [+] speakerLine > leaves out a part it does not have, with its separator: [ 'Google Cast', '' ]
+  - [+] speakerLine > leaves out a part it does not have, with its separator: [ 'Google Cast', undefined ]
+  - [+] speakerLine > leaves out a part it does not have, with its separator: [ 'AirPlay', '', '192.0.2.88' ]
+  - [+] speakerLine > leaves out a part it does not have, with its separator: [ 'AirPlay', 'not supported', null ]
   - [+] the rows > a header names the speaker, or says it is switching
+  - [+] the rows > a header has the line under the name only when there is something to say
+  - [+] the rows > a header has a status only when there is a word to say
+  - [+] the rows > a speaker a search found carries no word: the list is the result of the search
   - [+] the rows > the volume shows only for a reachable speaker that has one
   - [+] the rows > Disconnect does not reach the card under it
+  - [+] the rows > the selected speaker in Manage is shown, and offers nothing: Disconnect is the Outputs tab's
+  - [+] the rows > a known speaker in the Outputs tab is a row a tap selects, with nothing to swipe
+  - [+] the rows > a speaker being switched to takes no second tap
+  - [+] the rows > a known speaker in Manage is swiped away, and a tap sends nothing there
+  - [+] the rows > the end of a swipe is not taken for a tap
   - [+] the rows > the search button says what it searches, or that it is searching
-  - [+] the rows > nothing found is one line
+  - [+] the rows > a search that lists no speaker leaves one line
   - [+] announceOutputChange > dispatches the event both cards listen to
+
+**js/components/molecules/upnp-server-rows.test.js**
+
+  - [+] upnpServerHeader > names the server, and the host it answers on
+  - [+] upnpServerHeader > shows MinimServer's mark, and two letters for any other server
+  - [+] upnpServerHeader > names a server that announced no name by its id
+  - [+] upnpServerHeader > ends on what the screen says of it, and on nothing by default
 
 **js/components/organisms/ag-admin-page.test.js**
 
@@ -3839,7 +4640,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the lines a change records > nothing either when a playing one does
   - [+] the lines a change records > a start for a player that appears playing, its report or not
   - [+] the lines a change records > still a start and a stop for a player that never reports — the NAA
-  - [+] the diagram records > nothing on its first pipeline, its own reading having failed
+  - [+] the diagram records > nothing on its first pipeline, its own reading having failed (0.01s)
   - [+] the diagram records > the changes after that first pipeline
   - [+] the diagram records > nothing for its own first reading, and the changes from it
   - [+] the diagram records > nothing for an older pipeline — the offline replay of a saved one — and keeps the newer
@@ -3853,16 +4654,43 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the steering pop-up renders > while a service is being steered
   - [+] the steering pop-up renders > with no service at all
   - [+] the steering pop-up renders > when the node has gone from the pipeline since the pop-up opened
+  - [+] the steering pop-up moves a service > back on the box from a speaker: the tracks that did not follow are told
+  - [+] the steering pop-up moves a service > refused by the box: the pop-up says why, and nothing else does
+  - [+] the steering pop-up moves a service > left while the box answers > closed, it stays closed (0.13s)
+  - [+] the steering pop-up moves a service > left while the box answers > opened for another output, it is not touched (0.10s)
+  - [+] the steering pop-up moves a service > AirPlay, asked first > says nothing to the core until the answer, then moves it once
+  - [+] the steering pop-up moves a service > AirPlay, asked first > declined: nothing is sent, and the pop-up is as it was
+  - [+] the steering pop-up moves a service > without a question where it cuts nothing: AirPlay stopped
+  - [+] the steering pop-up moves a service > without a question where it cuts nothing: HQPlayer stopped
+  - [+] the steering pop-up moves a service > without a question where it cuts nothing: HQPlayer off as the output: its file names no sound card
+  - [+] the steering pop-up moves a service > HQPlayer on a sound card no port of the chain stands for is asked first
+  - [+] the steering pop-up moves a service > onto the output it is on already > nothing is asked nor sent, and the pop-up says why
+  - [+] the steering pop-up moves a service > onto the output it is on already > one that is on another is asked, and sent
+  - [+] the steering pop-up moves a service > onto the output it is on already > MPD is sent all the same: it takes the music back from a network speaker
   - [+] the steering pop-up lists the services the core can move > leaves out a service whose output AG cannot change — the NAA
   - [+] the steering pop-up lists the services the core can move > lists every service when the core does not say (an older core)
   - [+] the steering pop-up lists the services the core can move > renders without the NAA
   - [+] the node detail panel renders > for an active node — the branch that threw
   - [+] the node detail panel renders > for an inactive node
   - [+] the node detail panel renders > for a node with no manufacturer or model
+  - [+] the node detail panel renders > writes Roon's track on the server in the player's own words
+  - [+] the node detail panel renders > writes the format of what the box's Roon Server plays in another room beside its track
+  - [+] the node detail panel renders > writes a resolution as the signal path does, its decimal kept
+  - [+] a network connection's figures, at the click > are read again over Wi-Fi: the core sends no pipeline for a rate that fell (0.05s)
+  - [+] a network connection's figures, at the click > are read again for the device's panel too, as it opens and not as it closes (0.05s)
+  - [+] a network connection's figures, at the click > are those held for a wired one: the core sends the pipeline when its speed changes
+  - [+] a network connection's figures, at the click > stay as clicked when the connection has gone since (0.05s)
+  - [+] a network connection's figures, at the click > stay as they were when the core cannot be read (0.05s)
+  - [+] the window that moves a service can be read in every theme > takes every one of its colours from the theme
+  - [+] the window that moves a service can be read in every theme > and the dot of a service, but for the colour of its own that the core gives it
+  - [+] the window that moves a service can be read in every theme > says how it went in the app's own colours: success
+  - [+] the window that moves a service can be read in every theme > says how it went in the app's own colours: error
   - [+] the press on a touch screen reaches the diagram's buttons > carries css/components/press.css as is
   - [+] the small buttons' box reaches the diagram's buttons > carries css/components/compact-box.css as is, before its own rules, so its corners win
-  - [+] a network speaker in the diagram > is told apart by the mark the core puts on it
-  - [+] a network speaker in the diagram > sits under the converters, apart from the chain you described
+  - [+] an output outside your chain in the diagram: a network speaker, a Roon zone > is told apart by the mark the core puts on it
+  - [+] an output outside your chain in the diagram: a network speaker, a Roon zone > sits under the converters, apart from the chain you described (network_speaker)
+  - [+] an output outside your chain in the diagram: a network speaker, a Roon zone > sits under the converters, apart from the chain you described (roon_zone)
+  - [+] an output outside your chain in the diagram: a network speaker, a Roon zone > leaves room for both: Roon in another room, a speaker chosen for the queue
 
 **js/components/organisms/ag-audio-software-logs.test.js**
 
@@ -3891,7 +4719,7 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/organisms/ag-audio-software-page.dialog.test.js**
 
-  - [+] the install dialog of the audio software page > lives on <body>, outside the content area (0.07s)
+  - [+] the install dialog of the audio software page > lives on <body>, outside the content area (0.06s)
   - [+] the install dialog of the audio software page > opens on the package whose install was asked for
   - [+] the install dialog of the audio software page > is told what a REPAIR interrupts: the install of a package still there
   - [+] the install dialog of the audio software page > closes when the dialog is dismissed
@@ -3901,8 +4729,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the uninstall dialog of the audio software page > lives on <body>, outside the content area
   - [+] the uninstall dialog of the audio software page > opens on the package, told what the uninstall interrupts
   - [+] the uninstall dialog of the audio software page > uninstalls what the dialog confirmed, deleting the settings when ticked
-  - [+] the uninstall dialog of the audio software page > closes when the dialog is dismissed (0.01s)
-  - [+] the uninstall dialog of the audio software page > takes the dialog away with the page, and never leaves two
+  - [+] the uninstall dialog of the audio software page > closes when the dialog is dismissed
+  - [+] the uninstall dialog of the audio software page > takes the dialog away with the page, and never leaves two (0.02s)
 
 **js/components/organisms/ag-audio-software-page.install.test.js**
 
@@ -3997,7 +4825,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] Playback warning in the confirmation > leaves the label raw: the confirmation shows its message as text
   - [+] Playback warning in the confirmation > gives the uninstall dialog plain text, which Lit escapes itself
   - [+] Reading which services AG has configured > does not ask when the session is not an admin
-  - [+] Reading which services AG has configured > reads it for an admin, and says nothing when the read fails (3.04s)
+  - [+] Reading which services AG has configured > reads it for an admin, and says nothing when the read fails (3.07s)
   - [+] the INSTALLED filter > keeps what is on the box, a failed update included
   - [+] the INSTALLED filter > shows everything unfiltered
 
@@ -4064,19 +4892,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgConfigEditor — a service with no form (HQPlayer Embedded) > leaves Structured to a service that has a form
   - [+] AgConfigEditor — a service with no form (HQPlayer Embedded) > without a guided view, opens in the raw editor with nothing to switch to (0.03s)
   - [+] AgConfigEditor — a service with no form (HQPlayer Embedded) > tells the guided view whether to offer Reset to default (0.01s)
-  - [+] AgConfigEditor — the Expert editor is loaded on demand > builds the editor on the textarea, in the file's mode, once the library has loaded (0.01s)
+  - [+] AgConfigEditor — the Expert editor is loaded on demand > builds the editor on the textarea, in the file's mode, once the library has loaded (0.02s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > refuses to save when the library could not be loaded (0.02s)
-  - [+] AgConfigEditor — the Expert editor is loaded on demand > says the editor is loading while it loads (0.02s)
-  - [+] AgConfigEditor — the Expert editor is loaded on demand > refuses to save while the library is still loading (0.01s)
+  - [+] AgConfigEditor — the Expert editor is loaded on demand > says the editor is loading while it loads (0.01s)
+  - [+] AgConfigEditor — the Expert editor is loaded on demand > refuses to save while the library is still loading
   - [+] AgConfigEditor — the Expert editor is loaded on demand > builds nothing for a view left while the library was loading (0.02s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > builds nothing once the editor has left the page
   - [+] AgConfigEditor — the Expert editor is loaded on demand > leaves a call made during a load to the load under way (0.01s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > shows the file read-only until the editor takes over (0.01s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > says a retry is loading, not that the previous attempt failed (0.02s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > tries again when Expert is opened again after a failure in another view (0.02s)
-  - [+] AgConfigEditor — the Expert editor is loaded on demand > builds the editor again when it comes back to the page in Expert mode (0.02s)
+  - [+] AgConfigEditor — the Expert editor is loaded on demand > builds the editor again when it comes back to the page in Expert mode (0.01s)
   - [+] AgConfigEditor — the Expert editor is loaded on demand > says so when the editor fails to build, rather than loading for ever
   - [+] AgConfigEditor — the backup name in the restore question > puts the file name raw
+  - [+] AgConfigEditor — whether the service may be playing > is handed to the guided view, and follows the tile
   - [+] AgConfigEditor — whether MPD's volume acts on DSD > is handed to the guided view
 
 **js/components/organisms/ag-config-page.test.js**
@@ -4092,12 +4921,22 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] HQPlayer Embedded: its output alone is set up here > leaves Reset to default to the services Audiogravity generates
   - [+] HQPlayer Embedded: its output alone is set up here > reads a status that does not say as one that generates what it lists
   - [+] HQPlayer Embedded: its output alone is set up here > does not count toward the first-time setup
+  - [+] the output the guided view starts from > is the one in use, and not the one last chosen there
+  - [+] the output the guided view starts from > is the one chosen there with an older core, which does not tell the one in use
   - [+] a Pro service on a Starter box keeps its tile, behind the padlock > carries the core's word on each service
   - [+] a Pro service on a Starter box keeps its tile, behind the padlock > locks it on a Starter box
   - [+] a Pro service on a Starter box keeps its tile, behind the padlock > locks it on a box with Pro
   - [+] a Pro service on a Starter box keeps its tile, behind the padlock > locks it on a licence not read yet
   - [+] a Pro service on a Starter box keeps its tile, behind the padlock > follows the licence as it is read
-  - [+] after a guided change, the tiles are read again > reloads the list the tiles are drawn from, with the status
+  - [+] a configuration changed: all that shows it is read again > the file, the output in use and the tiles: after a guided change
+  - [+] a configuration changed: all that shows it is read again > the file, the output in use and the tiles: after a save
+  - [+] a configuration changed: all that shows it is read again > the file, the output in use and the tiles: after a copy put back
+  - [+] a configuration changed: all that shows it is read again > a box that does not answer then is said, and the change is not called a failure: a guided change
+  - [+] a configuration changed: all that shows it is read again > a box that does not answer then is said, and the change is not called a failure: a save
+  - [+] a configuration changed: all that shows it is read again > a box that does not answer then is said, and the change is not called a failure: a copy put back
+  - [+] a configuration changed: all that shows it is read again > the editor left while it is saved
+  - [+] a configuration changed: all that shows it is read again > the editor left for another service while it is saved
+  - [+] a configuration changed: all that shows it is read again > a file that comes once another one is open is not shown in its place
   - [+] the backup name in the restore question > puts the file name raw
   - [+] whether MPD's volume acts on DSD reaches its guided view > is handed MPD's status value
   - [+] whether MPD's volume acts on DSD reaches its guided view > is null from a core that does not say it
@@ -4105,9 +4944,9 @@ Counted in the summary, not listed test by test: this repository is private.
 **js/components/organisms/ag-config-panel.device-settings.test.js**
 
   - [+] Settings — Top Bar Metrics > is offered, on by default (0.09s)
-  - [+] Settings — Top Bar Metrics > switched off, is remembered on this device and announced (0.02s)
+  - [+] Settings — Top Bar Metrics > switched off, is remembered on this device and announced (0.03s)
   - [+] Settings — Top Bar Metrics > takes the top bar with it, without a reload (0.05s)
-  - [+] Settings — Top Bar Metrics > shows the state of this device when the panel opens (0.02s)
+  - [+] Settings — Top Bar Metrics > shows the state of this device when the panel opens (0.01s)
   - [+] Settings — Animations > switched off, is remembered on this device and stops the motion (0.02s)
   - [+] Settings — Animations > is announced to what animates on its own (0.02s)
   - [+] Settings — Animations > takes the log viewer with it, without a reload (0.04s)
@@ -4124,17 +4963,17 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/organisms/ag-config-panel.passkeys.test.js**
 
-  - [+] Settings — Face ID / Touch ID devices > the X of a device removes its passkey, says which device, and the chip goes (0.10s)
-  - [+] Settings — Face ID / Touch ID devices > a refusal says why, and the device stays (0.03s)
+  - [+] Settings — Face ID / Touch ID devices > the X of a device removes its passkey, says which device, and the chip goes (0.11s)
+  - [+] Settings — Face ID / Touch ID devices > a refusal says why, and the device stays (0.04s)
 
 **js/components/organisms/ag-config-panel.push.test.js**
 
-  - [+] Settings — Notifications > turned on, says a test notification is on its way (0.10s)
+  - [+] Settings — Notifications > turned on, says a test notification is on its way (0.09s)
   - [+] Settings — Notifications > on a core too old to send a test, says so — and stays on (0.02s)
   - [+] Settings — Notifications > a failure says why, and the switch goes back off (0.03s)
-  - [+] Settings — Notifications > a failure to turn them off leaves the switch on (0.03s)
+  - [+] Settings — Notifications > a failure to turn them off leaves the switch on (0.02s)
   - [+] Settings — Notifications > a second turn while the first is on its way is not acted on (0.02s)
-  - [+] Settings — Notifications > an error with no words of its own still says something (0.02s)
+  - [+] Settings — Notifications > an error with no words of its own still says something (0.01s)
 
 **js/components/organisms/ag-config-panel.test.js**
 
@@ -4147,10 +4986,10 @@ Counted in the summary, not listed test by test: this repository is private.
 
 **js/components/organisms/ag-confirm-dialog.test.js**
 
-  - [+] the confirm dialog's buttons > are the dialogs' buttons: Cancel outlined, OK filled (0.06s)
-  - [+] the confirm dialog's buttons > make OK orange when the action deletes or removes
-  - [+] the confirm dialog's buttons > show OK alone in an information dialog
-  - [+] the confirm dialog's buttons > no longer wear .btn-action
+  - [+] the confirm dialog's buttons > are the dialogs' buttons: Cancel outlined, OK filled (0.07s)
+  - [+] the confirm dialog's buttons > make OK orange when the action deletes or removes (0.01s)
+  - [+] the confirm dialog's buttons > show OK alone in an information dialog (0.01s)
+  - [+] the confirm dialog's buttons > no longer wear .btn-action (0.01s)
   - [+] what the confirm dialog focuses once shown > OK, so that Enter confirms (0.02s)
   - [+] what the confirm dialog focuses once shown > Cancel when OK deletes, so that Enter does not
   - [+] what the confirm dialog focuses once shown > OK in an information dialog, destructive or not: there is no Cancel
@@ -4172,7 +5011,7 @@ Counted in the summary, not listed test by test: this repository is private.
 **js/components/organisms/ag-docs-modal.test.js**
 
   - [+] ag-docs-modal — the frame > is not in the page while the window has nothing to show (0.04s)
-  - [+] ag-docs-modal — the frame > comes with the document the window is opened on (0.07s)
+  - [+] ag-docs-modal — the frame > comes with the document the window is opened on (0.09s)
   - [+] ag-docs-modal — the frame > stays while the window fades out, then goes with the address (0.02s)
   - [+] ag-docs-modal — the frame > loads the document afresh at the next opening (0.04s)
   - [+] ag-docs-modal — the frame > closes on Escape (0.03s)
@@ -4191,9 +5030,24 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] HQPlayer Embedded — its output alone > is offered no Reset to default
   - [+] HQPlayer Embedded — its output alone > leaves Reset to default to the services Audiogravity generates
   - [+] HQPlayer Embedded — its output alone > keeps Reset to default when nothing says otherwise
-  - [+] _initialOutputId > matches the pinned output
-  - [+] _initialOutputId > falls back to the recommended output when no pin
+  - [+] _initialOutputId > is the output in use, the recommended one or not
+  - [+] _initialOutputId > falls back to the recommended output when none is known, else to the first
   - [+] _initialOutputId > tells apart two outputs of one card by their device
+  - [+] an output in use that is not detected > nothing is ticked nor applied in its place, and the form says why
+  - [+] an output in use that is not detected > is named by its USB id when that is all that is known of it
+  - [+] an output in use that is not detected > is ticked once detected again, and nothing more is said
+  - [+] an output in use that is not detected > says nothing of an output that is there, nor when none is known
+  - [+] an output in use that is not detected > another one can still be chosen for the service
+  - [+] an output in use that is not detected > a reset waits for one to be chosen, rather than take the first of the list
+  - [+] the output in use changes while the form is open > the tick follows it: the next change applied does not send the music back
+  - [+] the output in use changes while the form is open > after one was applied here too
+  - [+] the output in use changes while the form is open > an output picked here stays ticked, still to be applied
+  - [+] the output in use changes while the form is open > a switch flipped for the DAC left is not for the next one
+  - [+] the output in use changes while the form is open > the same one read again leaves the form as it is
+  - [+] the output in use changes while the form is open > its DAC switched off, then on: nothing ticked, then it again
+  - [+] the output in use changes while the form is open > known at last (null before), it takes the place of the recommended one
+  - [+] the output in use changes while the form is open > known at last (undefined before), it takes the place of the recommended one
+  - [+] the output in use changes while the form is open > the output the user agreed to is the one sent, whatever is read meanwhile
   - [+] the DoP switch (mpd) > shows what MPD applies until it is flipped
   - [+] the DoP switch (mpd) > a flip back to what MPD applies is no change
   - [+] the DoP switch (mpd) > is applied on its own route, and forgotten once applied
@@ -4218,8 +5072,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] what MPD does with DSD, said under DSD (mpd) > says nothing when MPD does not, or when the status cannot say
   - [+] what MPD does with DSD, said under DSD (mpd) > is said for mpd only
   - [+] what MPD does with DSD, said under DSD (mpd) > says only what holds whoever set the conversion
-  - [+] _outputChanged > false when selection equals the pin
-  - [+] _outputChanged > true when selection differs from the pin
+  - [+] _outputChanged > false when the selection is the output in use
+  - [+] _outputChanged > true when the selection is another
   - [+] _canApply > false with no changes
   - [+] _canApply > true when the output changed
   - [+] _canApply > true when a library is chosen
@@ -4228,8 +5082,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] _apply > patches output AND library for mpd, and clears the library choice
   - [+] _apply > does nothing when there is no change
   - [+] _apply > reports an error and does not emit on failure
+  - [+] an output changed under the music > is asked first, then applied once: airplay
+  - [+] an output changed under the music > is asked first, then applied once: hqplayerd
+  - [+] an output changed under the music > declined: nothing is sent, and the choice is still there to apply
+  - [+] an output changed under the music > is applied without a question where it cuts nothing: a service that is stopped
+  - [+] an output changed under the music > is applied without a question where it cuts nothing: one that failed: another output may be what it needs
+  - [+] an output changed under the music > is applied without a question where it cuts nothing: HQPlayer with no output yet
+  - [+] an output changed under the music > is applied without a question where it cuts nothing: MPD, which moves without restarting
+  - [+] an output changed under the music > AirPlay is asked where it may play: its state is not known
+  - [+] an output changed under the music > AirPlay is asked where it may play: its file names no device: it plays on the default one
   - [+] _reset > regenerates with the admin password and emits guided-changed
   - [+] _reset > aborts when the password prompt is cancelled
+  - [+] _reset > says what it cuts: mpd
+  - [+] _reset > says what it cuts: airplay
+  - [+] _reset > says nothing is cut where nothing is: a service that is stopped, and UPnP
   - [+] _onMountCreated > selects the freshly mounted share via the manual path (index-proof)
   - [+] _onMountCreated > ignores a malformed event
   - [+] _onMountRemoved > clears the selection when it pointed at the removed share
@@ -4319,8 +5185,15 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-browse — artist drill-down > _fetchPage hits /library/albums?artist_id=… when an artist is set
   - [+] ag-library-browse — artist drill-down > _fetchPage bypasses the streaming pill routing in artist mode (Tidal)
   - [+] ag-library-browse — artist drill-down > _fetchPage carries the name-as-id for HRA (name-based backend)
+  - [+] ag-library-browse — artist drill-down > _fetchPage asks a Roon artist's albums through the zone, by the id the search gave
   - [+] ag-library-browse — artist drill-down > _sectionLabel shows "Albums by <name>" in artist mode
   - [+] ag-library-browse — artist drill-down > _sectionLabel falls back to "artist" when the name is missing
+  - [+] ag-library-browse — artist drill-down > _sectionLabel over someone else's albums
+  - [+] ag-library-browse — artist drill-down > _sectionLabel over albums of their own
+  - [+] ag-library-browse — artist drill-down > _sectionLabel over one of their own among others
+  - [+] ag-library-browse — artist drill-down > _sectionLabel over no album
+  - [+] ag-library-browse — artist drill-down > _sectionLabel over records Roon signs with others too
+  - [+] ag-library-browse — artist drill-down > _sectionLabel over a service's spelling of the name
   - [+] ag-library-browse — HIGHRESAUDIO category pills > keeps the categories off the filter bar, which is the seven shelves and fixed
   - [+] ag-library-browse — HIGHRESAUDIO category pills > is the same bar before the categories have arrived
   - [+] ag-library-browse — HIGHRESAUDIO category pills > shows the label but keys the strip on the title HRA answers with
@@ -4487,14 +5360,45 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-browse — Tidal Explore > pages the grid through the section key
   - [+] ag-library-browse — Tidal Explore > asks for nothing until a section is chosen
   - [+] ag-library-browse — Tidal Explore > names the grid with the page and the section
-  - [+] ag-library-browse — Tidal Explore > opens a page on its first section
-  - [+] ag-library-browse — Tidal Explore > goes back to the entries without asking the core again
-  - [+] ag-library-browse — Tidal Explore > drops a page that lands after the reader left the shelf
   - [+] ag-library-browse — Tidal Explore > keeps the level when a linked page is opened
   - [+] ag-library-browse — Tidal Explore > queues a shelf of playlists as playlists, because the core says so
   - [+] ag-library-browse — Tidal Explore > leaves a shelf of albums alone
   - [+] ag-library-browse — Tidal Explore > reads the same statement on an Explore section
-  - [+] ag-library-browse — Tidal Explore > drops a page that lands after the reader moved on
+  - [+] ag-library-browse — opening a page of Tidal Explore > says it is loading, then opens on the first section (0.02s)
+  - [+] ag-library-browse — opening a page of Tidal Explore > offers no section of the page before under the new one
+  - [+] ag-library-browse — opening a page of Tidal Explore > puts the pages a page leads to on the strip, and asks for no albums
+  - [+] ag-library-browse — opening a page of Tidal Explore > says why a page did not open, and keeps the level it was reached from
+  - [+] ag-library-browse — opening a page of Tidal Explore > asks again on a tap on it, and shows that it does
+  - [+] ag-library-browse — opening a page of Tidal Explore > asks again on Refresh, and shows that it does
+  - [+] ag-library-browse — opening a page of Tidal Explore > is not undone by a first try that fails once the second has opened it
+  - [+] ag-library-browse — opening a page of Tidal Explore > drops a page that lands after another was tapped
+  - [+] ag-library-browse — opening a page of Tidal Explore > leaves alone the shelf the reader moved to when it comes, and asks again when they are back
+  - [+] ag-library-browse — opening a page of Tidal Explore > leaves alone the shelf the reader moved to when it fails, and asks again when they are back
+  - [+] ag-library-browse — opening a page of Tidal Explore > goes back to the entries without asking the core for anything
+  - [+] ag-library-browse — opening a page of Tidal Explore > reads again only the section of a page that is open
+  - [+] ag-library-browse — a strip whose list does not come says why > shelves of src_tidal
+  - [+] ag-library-browse — a strip whose list does not come says why > moods of src_tidal
+  - [+] ag-library-browse — a strip whose list does not come says why > explore of src_tidal
+  - [+] ag-library-browse — a strip whose list does not come says why > genres of src_tidal
+  - [+] ag-library-browse — a strip whose list does not come says why > genres of src_qobuz
+  - [+] ag-library-browse — a strip whose list does not come says why > shelves of src_qobuz
+  - [+] ag-library-browse — a strip whose list does not come says why > genres of src_highresaudio
+  - [+] ag-library-browse — a strip whose list does not come says why > categories of src_highresaudio
+  - [+] ag-library-browse — a strip whose list does not come says why > labels of src_highresaudio
+  - [+] ag-library-browse — a strip whose list does not come says why > playlists of src_highresaudio
+  - [+] ag-library-browse — a strip whose list does not come says why > shelves of src_tidal, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > moods of src_tidal, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > explore of src_tidal, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > genres of src_tidal, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > genres of src_qobuz, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > shelves of src_qobuz, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > genres of src_highresaudio, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > categories of src_highresaudio, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > labels of src_highresaudio, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > playlists of src_highresaudio, but not to a reader who has left it
+  - [+] ag-library-browse — a strip whose list does not come says why > not to a reader on another of the shelf's own strips
+  - [+] ag-library-browse — a strip whose list does not come says why > not over a grid that does not wait for it
+  - [+] ag-library-browse — a strip whose list does not come says why > from the tap to the reason, then from Refresh to the shelf
   - [+] ag-library-browse — every source with a Genres pill renders its strip > src_highresaudio
   - [+] ag-library-browse — every source with a Genres pill renders its strip > src_qobuz
   - [+] ag-library-browse — every source with a Genres pill renders its strip > src_tidal
@@ -4539,7 +5443,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-browse — Refresh has MPD read the music folder first > says when it starts and when it ends, even when the scan fails
   - [+] ag-library-browse — Refresh has MPD read the music folder first > stops waiting, and reloads nothing, once the reader moves to another source
   - [+] ag-library-browse — Refresh has MPD read the music folder first > a source switch frees the new source at once, before the old request returns
-  - [+] ag-library-browse — Refresh has MPD read the music folder first > gives up waiting after ten minutes, reloads, and stops turning (0.01s)
+  - [+] ag-library-browse — Refresh has MPD read the music folder first > gives up waiting after ten minutes, reloads, and stops turning
   - [+] ag-library-browse — Refresh has MPD read the music folder first > the section title's Refresh says when it is at work
   - [+] ag-library-browse — Refresh has MPD read the music folder first > the section title's Refresh goes through refresh(), not a bare reload
   - [+] ag-library-browse — the next page, as the reader nears the end > watches its sentinel while more albums remain
@@ -4549,25 +5453,150 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-browse — _loadMore tells whether a page landed > answers false for a page that a reload made stale, and keeps it out
   - [+] ag-library-browse — _loadMore tells whether a page landed > answers false when the page failed, so nothing asks again in a loop
   - [+] ag-library-browse — _loadMore tells whether a page landed > answers false with nothing left to load
+  - [+] ag-library-browse — where a shelf ends > src_highresaudio: a page short of an album does not end the shelf
+  - [+] ag-library-browse — where a shelf ends > src_qobuz: a page short of an album does not end the shelf
+  - [+] ag-library-browse — where a shelf ends > src_tidal: a page short of an album does not end the shelf
+  - [+] ag-library-browse — where a shelf ends > src_mono-sgen: a page short of an album does not end the shelf
+  - [+] ag-library-browse — where a shelf ends > nor does a first page short of one
+  - [+] ag-library-browse — where a shelf ends > an empty shelf is asked for once
+  - [+] ag-library-browse — where a shelf ends > an album handed again by the next page is shown once
+  - [+] ag-library-browse — where a shelf ends > a page of nothing but albums already shown does not end the shelf
+  - [+] ag-library-browse — where a shelf ends > a service that answers the same page for ever is not asked for ever
+  - [+] ag-library-browse — where a shelf ends > only pages in a row count: a shelf that keeps moving is read to its end
+  - [+] ag-library-browse — where a shelf ends > a shelf loaded again is counted from its start
+  - [+] ag-library-browse — where a shelf ends > the box's own library: a short page is the end, and nothing past it is asked
+  - [+] ag-library-browse — where a shelf ends > the box's own albums are all kept, two of one name included (0.01s)
+  - [+] ag-library-browse — where a shelf ends > a page that fails can be asked for again, where it was
+  - [+] ag-library-browse — where a shelf ends > says "Loading…" for a page to come, not for the check that nothing follows
+  - [+] ag-library-browse — Roon goes through a zone > names the album it plays or adds: its id dies when Roon opens the list again
+  - [+] ag-library-browse — Roon goes through a zone > another zone is asked for the albums the one before did not give
+  - [+] ag-library-browse — Roon goes through a zone > albums listed stay, and the reader among them: they are the same through every zone (0.01s)
+  - [+] ag-library-browse — Roon goes through a zone > a zone change on another source reloads nothing
+  - [+] ag-library-browse — Roon goes through a zone > a source and its zone arriving together load once
+  - [+] ag-library-browse — Roon goes through a zone > without a zone nothing is asked, and the grid is emptied
+  - [+] ag-library-browse — Roon goes through a zone > with a zone the albums are asked through it
+  - [+] ag-library-browse — Roon goes through a zone > a page still out for the zone left is dropped when it answers
+  - [+] ag-library-browse — Roon goes through a zone > the grid says to pick a zone, rather than showing the refusal
+  - [+] ag-library-browse — Roon goes through a zone > with a zone the grid draws as before
+
+**js/components/organisms/ag-library-manage.test.js**
+
+  - [+] AgLibraryManage — its sections on each edition > with Pro: the accounts, the media servers, HQPlayer and the speakers, in that order
+  - [+] AgLibraryManage — its sections on each edition > wraps each account in the key a "Sign in" card opens Manage on
+  - [+] AgLibraryManage — its sections on each edition > on a Starter box: the same sections, the Pro ones behind padlocks, no card that calls the core
+  - [+] AgLibraryManage — its sections on each edition > gives the accounts' padlocks the services' own marks
+  - [+] AgLibraryManage — its sections on each edition > shows nothing of the Pro sections until the licence is read, the speakers at once
+  - [+] AgLibraryManage — its sections on each edition > lists the speakers the box knows in their Manage mode: found and forgotten here
+  - [+] AgLibraryManage — its sections on each edition > has no section for the connector of each engine: Outputs and Config set it
+  - [+] AgLibraryManage — its head > is titled Manage, with nothing to refresh
+  - [+] AgLibraryManage — its head > its back arrow asks the page to return to the tab it came from
+  - [+] AgLibraryManage — the section asked for, brought under the bar > finds it by its key, and none when none is asked for
+  - [+] AgLibraryManage — the section asked for, brought under the bar > is a block, whose growth the observer can see
+  - [+] AgLibraryManage — the section asked for, brought under the bar > places on opening and when the section changes, not on every update
+  - [+] AgLibraryManage — the section asked for, brought under the bar > places again each time it comes back on screen, on the same section too
+  - [+] AgLibraryManage — the section asked for, brought under the bar > places nothing off screen, and lets go when it leaves the screen
+  - [+] AgLibraryManage — kept mounted once opened, its cards read again when shown again > has its cards read their state again each time it comes back on screen
+  - [+] AgLibraryManage — kept mounted once opened, its cards read again when shown again > not on its first showing, when mounting them has just read it
+  - [+] AgLibraryManage — kept mounted once opened, its cards read again when shown again > nor when another section is asked for while it is on screen
+  - [+] AgLibraryManage — kept mounted once opened, its cards read again when shown again > nor when it leaves the screen
+  - [+] AgLibraryManage — kept mounted once opened, its cards read again when shown again > asks each card it holds that reads the core
+  - [+] AgLibraryManage — kept mounted once opened, its cards read again when shown again > names every card it draws that reads the core, and only those
 
 **js/components/organisms/ag-library-outputs.test.js**
 
-  - [+] ag-library-outputs _activate > success → posts, dispatches change, re-fetches, no toast
-  - [+] ag-library-outputs _activate > not applied (backend raises) → surfaces the backend message, no dispatch, still re-fetches (0.01s)
+  - [+] ag-library-outputs _activate > success → posts, re-fetches, no toast
+  - [+] ag-library-outputs _activate > back on the box from a speaker: the tracks that did not follow are told
+  - [+] ag-library-outputs _activate > not applied (backend raises) → surfaces the backend message, still re-fetches (0.03s)
   - [+] ag-library-outputs _activate > network error → toast with fallback message, re-fetch runs in finally
   - [+] ag-library-outputs _activate > clicking the already-active output is a no-op
   - [+] ag-library-outputs _activate > ignores clicks while a switch is already in flight
-  - [+] ag-library-outputs _activate > derives the roonbridge service from a roon source
   - [+] ag-library-outputs _activate > MPD switch does not prompt for confirmation
   - [+] ag-library-outputs _activate > AirPlay switch confirms first, then posts when accepted
   - [+] ag-library-outputs _activate > AirPlay switch is aborted when the user cancels the confirm
+  - [+] ag-library-outputs _activate > HQPlayer as the output > the box's own restarts to move: asked first, then posted when accepted
+  - [+] ag-library-outputs _activate > HQPlayer as the output > declined: nothing is sent, and the connectors can be tapped again
+  - [+] ag-library-outputs _activate > HQPlayer as the output > one on the network restarts nothing here: no question, the core answers
+  - [+] ag-library-outputs _activate > tells the speakers' cards when MPD took the music back from one of them
+  - [+] ag-library-outputs _activate > leaves the speakers alone when an input's receiver moves
+  - [+] the engine the connectors steer, read from the source's kind > AG's queue (src_mpd) plays over MPD
+  - [+] the engine the connectors steer, read from the source's kind > AG's queue (src_qobuz) plays over MPD
+  - [+] the engine the connectors steer, read from the source's kind > AG's queue (src_radio) plays over MPD
+  - [+] the engine the connectors steer, read from the source's kind > AG's queue (upnp:uuid:minim) plays over MPD
+  - [+] the engine the connectors steer, read from the source's kind > AG's queue (upnp_renderer) plays over MPD
+  - [+] the engine the connectors steer, read from the source's kind > AG's queue () plays over MPD
+  - [+] the engine the connectors steer, read from the source's kind > an input steers its own receiver, by its steering name, and is named
+  - [+] the engine the connectors steer, read from the source's kind > HQPlayer as the output steers HQPlayer, and is AG's queue
+  - [+] the engine the connectors steer, read from the source's kind > Roon is offered its zones, whichever id names it
+  - [+] the engine the connectors steer, read from the source's kind > waits for the sources' kinds before steering anything for src_shairport-sync
+  - [+] the engine the connectors steer, read from the source's kind > waits for the sources' kinds before steering anything for src_qobuz
+  - [+] the engine the connectors steer, read from the source's kind > waits for the sources' kinds before steering anything for upnp:uuid:minim
+  - [+] the engine the connectors steer, read from the source's kind > waits for the sources' kinds before steering anything for 
+  - [+] the engine the connectors steer, read from the source's kind > knows Roon and HQPlayer by their ids, before the kinds come
+  - [+] the engine the connectors steer, read from the source's kind > posts the service of a streaming source as MPD's
+  - [+] the player whose connectors they are, for AG's queue > is at rest the one the next play goes to, whatever the tab was opened for
+  - [+] the player whose connectors they are, for AG's queue > is HQPlayer, the output, while the player shows its music or another source's
+  - [+] the player whose connectors they are, for AG's queue > is the box's player while the player shows its music, HQPlayer switched on beside it
+  - [+] the player whose connectors they are, for AG's queue > stays HQPlayer for the music it plays for another program, without being AG's output
+  - [+] the player whose connectors they are, for AG's queue > names that player's own entry, which says PLAYING or PAUSED
+  - [+] the player whose connectors they are, for AG's queue > leaves Roon, an input, and the wait for the kinds as they are
+  - [+] the player whose connectors they are, for AG's queue > is as before with a core that does not say which is the output
+  - [+] HQPlayer turned on or off, the tab open > off: the frame passes to the box's player, and a tap moves that one
+  - [+] HQPlayer turned on or off, the tab open > on: where HQPlayer is set is read then, not before the core could say it
+  - [+] HQPlayer turned on or off, the tab open > asks nothing more as states come, nor while hidden, nor during a switch asked for here
+  - [+] HQPlayer turned on or off, the tab open > on, an HQPlayer on the network beside the box's player: the connectors stay the player's until it stops
+  - [+] HQPlayer turned on or off, the tab open > stays with the box's player while a network speaker is chosen too: its switch lets the speaker go
+  - [+] This box: the connectors > names a connector by the device it feeds, the connector under the name
+  - [+] This box: the connectors > names one that feeds no device by its own label, its type and card under it
+  - [+] This box: the connectors > frames the connector MPD is set on at rest, not only while a stream runs, with no word
+  - [+] This box: the connectors > marks the connector of the input it is for
+  - [+] This box: the connectors > marks the connector the box's own HQPlayer is set on, for HQPlayer as the output
+  - [+] This box: the connectors > marks where a stream runs for HQPlayer through the NAA, not the idle hqplayerd's output
+  - [+] This box: the connectors > marks none for that HQPlayer at rest, whoever plays on the box: AirPlay, Roon
+  - [+] This box: the connectors > beside another program, which plays on the optical output > marks the one HQPlayer plays on, which its NAA holds, paused too
+  - [+] This box: the connectors > beside another program, which plays on the optical output > marks none once HQPlayer has stopped, still shown paused for a while
+  - [+] This box: the connectors > marks none while a network speaker plays AG's queue, and a tap brings it back
+  - [+] This box: the connectors > keeps an input's mark while a network speaker plays AG's queue: it is not AG's
+  - [+] This box: the connectors > follows whether a network speaker is the player's output
+  - [+] This box: the connectors > reads where each engine plays with the connectors, in one request
+  - [+] This box: the connectors > reads them again when the tab comes back on screen, not on its first render
+  - [+] This box: the connectors > has its cards read their state again with them, at the same moments only
+  - [+] opened from HQPlayer's logo in the top bar > brings HQPlayer's section under the bar, once its own outputs are drawn
+  - [+] opened from HQPlayer's logo in the top bar > finds that section by the key it is drawn with
+  - [+] opened from HQPlayer's logo in the top bar > leaves the page where it is when the tab is opened by itself, and lets go of it once hidden
+  - [+] opened from HQPlayer's logo in the top bar > is a block, whose growth the observer can see, and lands it where Manage lands its own
+  - [+] an output switched from another device, the tab open > moves the frame to it, with one reading (0.11s)
+  - [+] an output switched from another device, the tab open > asks nothing while hidden, or while a switch asked for here runs: both read after (0.05s)
+  - [+] an output switched from another device, the tab open > keeps the last reading asked for, when an older one answers after it (0.11s)
+  - [+] an output switched from another device, the tab open > is no longer followed once the tab has left the page (0.05s)
+  - [+] the word of the connector chosen: only while something plays through it > says PLAYING on the connector MPD is set on while MPD plays, and nothing on the others
+  - [+] the word of the connector chosen: only while something plays through it > says PAUSED there while MPD is paused
+  - [+] the word of the connector chosen: only while something plays through it > says nothing while another engine plays: AirPlay on the box is not AG's queue
+  - [+] the word of the connector chosen: only while something plays through it > says nothing of a stopped engine, nor of an entry that names no state
+  - [+] the word of the connector chosen: only while something plays through it > says PLAYING on an input's own connector while it receives
+  - [+] the word of the connector chosen: only while something plays through it > says SWITCHING on the connector asked for, whatever plays
+  - [+] the word of the connector chosen: only while something plays through it > hands HQPlayer's card what HQPlayer is doing
+  - [+] what the tab holds besides the box > AG's queue: HQPlayer and the network speakers, moved from the Sources tab
+  - [+] what the tab holds besides the box > names every card it draws for AG's queue among those it has read again
+  - [+] what the tab holds besides the box > only chooses: no Re-scan, no Reload, and a line to Manage for a new speaker
+  - [+] what the tab holds besides the box > the line under the speakers opens Manage on them
+  - [+] what the tab holds besides the box > an input: its connectors only — a speaker plays AG's queue, not what a phone sends
+  - [+] what the tab holds besides the box > HQPlayer behind its padlock on a Starter box, and nothing before the licence is read
+  - [+] what the tab holds besides the box > under that padlock, the way to turn back on this box's own HQPlayer left off
+  - [+] Roon: its zones > lists Roon's zones in place of the connectors, the chosen one passed on
+  - [+] Roon: its zones > selects the zone chosen through the page, which stays on this tab
+  - [+] Roon: its zones > shows Roon behind its padlock on a Starter box
   - [+] the outputs of a Pro source on a Starter box > leads a tap to the licence panel, and switches nothing
-  - [+] the outputs of a Pro source on a Starter box > puts the padlock where READY stood, and keeps ACTIVE
+  - [+] the outputs of a Pro source on a Starter box > puts a padlock on each connector not chosen, none on the chosen one
+  - [+] the outputs of a Pro source on a Starter box > says PLAYING on the chosen one, padlocked or not, while its engine plays
   - [+] the outputs of a Pro source on a Starter box > gives the cards that show the padlock the Pro tint, not the active one
-  - [+] the outputs of a Pro source on a Starter box > shows READY and no padlock when the source is free
+  - [+] the outputs of a Pro source on a Starter box > lets the box's own player's connectors go free once HQPlayer plays no more
+  - [+] the outputs of a Pro source on a Starter box > shows no padlock, and no word at rest, when the source is free
   - [+] the outputs of a Pro source on a Starter box > defaults to unlocked
   - [+] the outputs read again > says "Loading…" only while there is nothing to show
-  - [+] the output asked for, while the list is read again > says SWITCHING until the list has come back, and READY nowhere meanwhile (0.05s)
+  - [+] before the sources' kinds have come > says "Loading…", with no connector and no speaker to tap
+  - [+] before the sources' kinds have come > steers nothing on a tap
+  - [+] before the sources' kinds have come > shows the connectors once they have come
+  - [+] the output asked for, while the list is read again > says SWITCHING until the list has come back (0.05s)
 
 **js/components/organisms/ag-library-page.test.js**
 
@@ -4580,9 +5609,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-page — one home for the view mapping > _navigate reloads without asking the core to walk the source again
   - [+] ag-library-page — one home for the view mapping > the ↻ button is the one caller that does ask for it
   - [+] ag-library-page — one home for the view mapping > the ↻ handler ignores an event handed to it as its argument
+  - [+] ag-library-page — one home for the view mapping > src_roon: an artist found opens on their page
+  - [+] ag-library-page — one home for the view mapping > src_mono-sgen: an artist found opens on their page
+  - [+] ag-library-page — one home for the view mapping > src_mpd: an artist found opens on their page
+  - [+] ag-library-page — one home for the view mapping > src_qobuz: an artist found opens on their page
+  - [+] ag-library-page — one home for the view mapping > a media server has no page for an artist
   - [+] ag-library-page — one home for the view mapping > a tab switch leaves artist mode
   - [+] ag-library-page — the sources-changed funnel > reloads the browse when the source list changes — the one signal an account change sends
   - [+] ag-library-page — the sources-changed funnel > after the source list is current, so the browse reads the new state, not the old
+  - [+] ag-library-page — the browser of Roon's tree > is told whether it is on screen: mounted all along, it asks Roon nothing before
+  - [+] ag-library-page — a media server opened again > has its browser ask again: it stays mounted, and may be showing an error
+  - [+] ag-library-page — a media server opened again > not at a new address, which the browser asks for of itself
+  - [+] ag-library-page — a media server opened again > nor when the view has not just been entered, or is another
+  - [+] ag-library-page — a media server opened again > is browsed where it answers now, under the name it gives, once a scan has found it
+  - [+] ag-library-page — a media server opened again > while no server is opened, another source is browsed, or the list has no address for it, nothing moves
   - [+] ag-library-page — switching to a media server from the banner > fetches the address and opens the browser, without posting a source
   - [+] ag-library-page — switching to a media server from the banner > leaves the view alone when the server is no longer known
   - [+] ag-library-page — adopting the source the CONTENT comes from > adopts the content source, not the transport carrying it
@@ -4612,12 +5652,59 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-page — the list views keep to a reading width > leaves the tab bar where every view has it, so it does not move between views
   - [+] ag-library-page — the outputs view is bound to the transport > the template hands ag-library-outputs the transport, not the browsed source
   - [+] ag-library-page — the outputs view is bound to the transport > falls back to the browsed source before any state has arrived
+  - [+] ag-library-page — the Outputs tab > its tab opens it
+  - [+] ag-library-page — the Outputs tab > no button leads to it or out of it any more
+  - [+] ag-library-page — the Outputs tab > is given the zone, the source list, and whether it is on screen
+  - [+] ag-library-page — the Outputs tab > a Roon zone chosen there goes to the player, and the reader stays on the tab
+  - [+] ag-library-page — the Outputs tab > a source picked in Sources still opens its browse
+  - [+] ag-library-page — the Outputs tab > a switch of output leaves the reader on the tab: nothing sends them back to Sources
+  - [+] ag-library-page — the Outputs tab > takes a zone chosen there through the picker's own handler
   - [+] ag-library-page — the outputs of a Pro source, on a Starter box > locks them while Roon is the source
   - [+] ag-library-page — the outputs of a Pro source, on a Starter box > leaves the box's own player free
   - [+] ag-library-page — the outputs of a Pro source, on a Starter box > leaves Roon free on a box with Pro, and while the licence is not read
-  - [+] ag-library-page — what the third review caught > picking Roon steers roonbridge, not the engine of whatever plays
+  - [+] ag-library-page — what the third review caught > picking Roon offers Roon's zones, not the engine of whatever plays
   - [+] ag-library-page — what the third review caught > the same holds when the zone has to be fetched first
   - [+] ag-library-page — what the third review caught > a refresh does not replace the media server the reader is browsing
+  - [+] ag-library-page — the Roon zone the reader picks goes to the player > a zone picked with Roon is posted with it
+  - [+] ag-library-page — the Roon zone the reader picks goes to the player > under the other id Roon goes by too
+  - [+] ag-library-page — the Roon zone the reader picks goes to the player > Roon picked without a zone names none, not the first one Roon lists (0.06s)
+  - [+] ag-library-page — the Roon zone the reader picks goes to the player > another source carries no zone
+  - [+] ag-library-page — the zone the page takes when the reader named none > the zone the player shows comes first, ahead of the first one listed
+  - [+] ag-library-page — the zone the page takes when the reader named none > the zone chosen in AG comes ahead of the one the player shows
+  - [+] ag-library-page — the zone the page takes when the reader named none > the player's zone is taken even before Roon's list holds it
+  - [+] ag-library-page — the zone the page takes when the reader named none > its name comes from the list when the player state names none
+  - [+] ag-library-page — the zone the page takes when the reader named none > without a zone in the player, a zone that plays comes first
+  - [+] ag-library-page — the zone the page takes when the reader named none > a paused zone is no zone that plays: the first one listed stays the last resort
+  - [+] ag-library-page — the zone the page takes when the reader named none > no zone at all when Roon lists none and the player shows none
+  - [+] ag-library-page — the zone the page takes when the reader named none > a store that fails leaves no zone, and the switch still happens
+  - [+] ag-library-page — the zone the page takes when the reader named none > the player's zone stays unposted: the reader did not pick it
+  - [+] ag-library-page — the zone the page takes when the reader named none > the fullscreen player opening the outputs takes the same zone
+  - [+] ag-library-page — the zone the page takes when the reader named none > the zones are asked afresh, not read from the store's list a minute old
+  - [+] ag-library-page — the zone the page takes when the reader named none > arriving while Roon plays and the player names no zone, the page takes the one that plays
+  - [+] ag-library-page — the zone the page takes when the reader named none > an arrival keeps a zone the reader picked
+  - [+] ag-library-page — the zone the page takes when the reader named none > an arrival takes the zone the player names, without asking Roon's list
+  - [+] ag-library-page — the zone the page takes when the reader named none > an arrival takes the zone chosen in AG, whatever the player shows
+  - [+] ag-library-page — the zone the page takes when the reader named none > an arrival on another source takes no Roon zone: none chosen
+  - [+] ag-library-page — the zone the page takes when the reader named none > an arrival on another source takes no Roon zone: one chosen before
+  - [+] ag-library-page — a Roon zone chosen on another screen > is gone through here too, under its name, and chosen by nobody again
+  - [+] ag-library-page — a Roon zone chosen on another screen > leaves the reader where they are
+  - [+] ag-library-page — a Roon zone chosen on another screen > is the one that counts, not the one the player shows
+  - [+] ag-library-page — a Roon zone chosen on another screen > followed where Roon is on screen: the library alone is Roon's
+  - [+] ag-library-page — a Roon zone chosen on another screen > followed where Roon is on screen: the outputs alone are
+  - [+] ag-library-page — a Roon zone chosen on another screen > followed where Roon is on screen: neither is
+  - [+] ag-library-page — a Roon zone chosen on another screen > followed where Roon is on screen: nothing is browsed yet
+  - [+] ag-library-page — a Roon zone chosen on another screen > no zone is chosen: the library keeps the one it goes through
+  - [+] ag-library-page — a Roon zone chosen on another screen > a core that does not say: the library keeps the one it goes through
+  - [+] ag-library-page — a Roon zone chosen on another screen > a zone tapped here is not undone by the states that still name the one before
+  - [+] ag-library-page — a Roon zone chosen on another screen > nor the second of two taps by the state that names the first
+  - [+] ag-library-page — a Roon zone chosen on another screen > nor a tap back on the zone left a moment ago
+  - [+] ag-library-page — a Roon zone chosen on another screen > once the tap was heard, the next choice of another screen is followed
+  - [+] ag-library-page — a Roon zone chosen on another screen > a tap heard, the zone goes by the name Roon gives it since: one tap
+  - [+] ag-library-page — a Roon zone chosen on another screen > a tap heard, the zone goes by the name Roon gives it since: two, the last alone named by a state
+  - [+] ag-library-page — a Roon zone chosen on another screen > a zone nobody tapped here ends the wait for a tap
+  - [+] ag-library-page — a Roon zone chosen on another screen > the zone chosen already, tapped again, holds nothing back
+  - [+] ag-library-page — a Roon zone chosen on another screen > a tap the core never heard of holds, until a zone is chosen
+  - [+] ag-library-page — a Roon zone chosen on another screen > chosen again after another source, the same zone is a new choice
   - [+] ag-library-page — what the fourth review caught > a glance at the radio screen does not undo a Dismiss
   - [+] ag-library-page — what the fourth review caught > the refusal still lapses when the browsed source catches up
   - [+] ag-library-page — what the fifth review caught > the fullscreen Switch moves the outputs view, not the browsed source
@@ -4631,13 +5718,17 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-page — what the seventh review caught > still refuses when the transport is a handle too
   - [+] ag-library-page — what the seventh review caught > the banner Switch leaves the outputs view where it was
   - [+] ag-library-page — what the seventh review caught > and the Dismiss button next to it still records the refusal
+  - [+] ag-library-page — the outputs opened on a section, from HQPlayer's logo in the top bar > shows AG's outputs on that section, with Roon as the library's source too, and keeps that source
+  - [+] ag-library-page — the outputs opened on a section, from HQPlayer's logo in the top bar > once the page shows them, not before
+  - [+] ag-library-page — the outputs opened on a section, from HQPlayer's logo in the top bar > leaves the page where it is for the full-screen player, which names no section
+  - [+] ag-library-page — the outputs opened on a section, from HQPlayer's logo in the top bar > closes the tab menu, open over the page when Library was already shown
   - [+] ag-library-page — the copy of its tab bar in the tab menu > a tab sent from the menu opens the library there
   - [+] ag-library-page — the copy of its tab bar in the tab menu > as the page's own bar would: the browse is not reloaded
   - [+] ag-library-page — the copy of its tab bar in the tab menu > the banner is left as it stands
   - [+] ag-library-page — the copy of its tab bar in the tab menu > and artist mode is left, as on the page's bar
   - [+] ag-library-page — the copy of its tab bar in the tab menu > a view still navigates as it did — the fullscreen player's buttons
   - [+] ag-library-page — the copy of its tab bar in the tab menu > says which tab its bar highlights, whatever the view
-  - [+] ag-library-page — the copy of its tab bar in the tab menu > and which tabs the browsed source offers — four for the radio, the history kept
+  - [+] ag-library-page — the copy of its tab bar in the tab menu > and which tabs the browsed source offers — five for the radio, the history and outputs kept
   - [+] ag-library-page — the copy of its tab bar in the tab menu > tells the menu when its bar changes, and only then
   - [+] ag-library-page — the copy of its tab bar in the tab menu > a change of source moves it too: the radio takes Browse and Search away
   - [+] ag-library-page — the copy of its tab bar in the tab menu > its styles keep the copy to its own height, sharing the width, and wrapping
@@ -4658,6 +5749,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-page — Refresh has MPD read the music folder first > only a source the core publishes as MPD has a folder to read again
   - [+] ag-library-page — Refresh has MPD read the music folder first > tells the browse whether its source reads a folder
   - [+] ag-library-page — Refresh has MPD read the music folder first > the top bar's ↻ turns, and says it is busy, while the browse refreshes
+  - [+] ag-library-page — the sources-changed funnel reaches the Sources tab > has the Sources tab read its list again
+  - [+] ag-library-page — the sources-changed funnel reaches the Sources tab > reaches the Sources tab mounted in the page, and nothing when there is none
+  - [+] ag-library-page — Manage > is offered in the top bar of Sources and of Outputs, and nowhere else
+  - [+] ag-library-page — Manage > opened from Sources, keeps Sources highlighted, and its back arrow returns there
+  - [+] ag-library-page — Manage > opened from Outputs, keeps Outputs highlighted, and returns there
+  - [+] ag-library-page — Manage > opens on the section a card or a line asks for
+  - [+] ag-library-page — Manage > opens at its top from the top bar
+  - [+] ag-library-page — Manage > asked again while open, keeps where it came from and moves to the section
+  - [+] ag-library-page — Manage > stays Manage whatever the source browsed: the mappings are the browse's
+  - [+] ag-library-page — Manage > mounts its cards on its first opening only: they ask the core for their state on mounting
+  - [+] ag-library-page — Manage > keeps them once opened, hidden: a sign-in under way survives leaving it
+  - [+] ag-library-page — Manage > is kept whichever way it was opened: every way in goes through _setView
+  - [+] ag-library-page — Manage > is left by a tab of the bar, the highlighted one included
+  - [+] ag-library-page — Manage > hears the requests of Sources and Outputs, and hands Sources the media servers
 
 **js/components/organisms/ag-library-queue.test.js**
 
@@ -4708,7 +5813,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-queue — up next is what comes after the track playing > lists every other track in random order, any of which can come next
   - [+] ag-library-queue — up next is what comes after the track playing > lists the whole queue when nothing is current
   - [+] ag-library-queue — up next is what comes after the track playing > goes on, when the queue repeats, with the tracks before the current one: they play again after the last
-  - [+] ag-library-queue — up next is what comes after the track playing > lists the queue in its own order when it repeats in random order, or with nothing current
+  - [+] ag-library-queue — up next is what comes after the track playing > lists the queue in its own order when it repeats in random order, or with nothing current (0.01s)
   - [+] ag-library-queue — up next is what comes after the track playing > still offers Clear when only played tracks are left, and Clear takes them
   - [+] ag-library-queue — moving a track by its handle > gives each row of the box's queue a handle — a real button
   - [+] ag-library-queue — moving a track by its handle > greys the handles in random order
@@ -4755,6 +5860,9 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-queue — the play/pause button of the track playing > takes the finger over 44px while drawn at 36, without moving anything
   - [+] ag-library-queue — the play/pause button of the track playing > sends the intent it shows, to the player of the queue
   - [+] ag-library-queue — the play/pause button of the track playing > turns at once, and holds until the box tells a change
+  - [+] ag-library-queue — the play/pause button of the track playing > once the box has taken a tap that changes nothing > goes back to what the box says, after as long as the players believe one (Paused)
+  - [+] ag-library-queue — the play/pause button of the track playing > once the box has taken a tap that changes nothing > goes back to what the box says, after as long as the players believe one (Playing)
+  - [+] ag-library-queue — the play/pause button of the track playing > once the box has taken a tap that changes nothing > leaves the next tap its own time
   - [+] ag-library-queue — the play/pause button of the track playing > a second tap while the first is on its way does nothing
   - [+] ag-library-queue — the play/pause button of the track playing > refused for want of Pro: back to what the box says, with the reason
   - [+] ag-library-queue — the play/pause button of the track playing > declined by the device: back to what the box says, silently
@@ -4775,11 +5883,34 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > a tap on a track plays it there > says the output's reason when it did not take the track, and reads the queue again
   - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > a tap on a track plays it there > plays nothing at a tap made while the previous one is on its way (0.05s)
   - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > a tap on a track plays it there > takes taps again after a refusal
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > knows a row by its id: a track that leaves takes its own row away, not the last one
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > tracks leave it without the music changing > reads the queue again
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > tracks leave it without the music changing > not while it is not shown
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > tracks leave it without the music changing > not for another queue
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > tracks leave it without the music changing > hears of it for as long as it is in the page
   - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > says when it cannot list what the output holds, rather than "Queue is empty"
   - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > names a track the output lists with no title "Unknown track", never a blank line
   - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > says "Queue is empty" for a list it knows to be empty
   - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > turns its play/pause button on the output that holds it
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > finds the speaker that holds the list whatever its kind (cast_renderer)
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > finds the speaker that holds the list whatever its kind (airplay_renderer)
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > the play button of a network speaker stopped with its list > plays it again (upnp_renderer)
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > the play button of a network speaker stopped with its list > plays it again (cast_renderer)
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > the play button of a network speaker stopped with its list > plays it again (airplay_renderer)
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > the play button of a network speaker stopped with its list > plays it again while the box plays something else
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > the play button of a network speaker stopped with its list > is greyed, and does nothing, while the speaker does not answer
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > the play button of a network speaker stopped with its list > is drawn again once the speaker answers, or no longer does
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > the play button of a network speaker stopped with its list > is not for a queue the speaker does not hold
+  - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > the play button of a network speaker stopped with its list > leaves the cover to open the full-screen player on what it shows by itself
   - [+] ag-library-queue — a queue that plays elsewhere (HQPlayer, a network speaker) > reads HQPlayer's queue too when the library names HQPlayer's handle
+  - [+] ag-library-queue — Roon without a zone > says to pick a zone rather than drawing an empty queue
+  - [+] ag-library-queue — Roon without a zone > under the other id Roon goes by too
+  - [+] ag-library-queue — Roon without a zone > with a zone, the queue is drawn as before
+  - [+] ag-library-queue — Roon without a zone > src_roon: the core is asked nothing
+  - [+] ag-library-queue — Roon without a zone > src_mono-sgen: the core is asked nothing
+  - [+] ag-library-queue — Roon without a zone > with a zone, the queue is asked through it
+  - [+] ag-library-queue — Roon without a zone > src_roon: the queue shown is the zone's, not the box's
+  - [+] ag-library-queue — Roon without a zone > src_mono-sgen: the queue shown is the zone's, not the box's
 
 **js/components/organisms/ag-library-radio.test.js**
 
@@ -4796,11 +5927,12 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] leaving the Search tab > tears the pending search down in the component itself
   - [+] leaving the Search tab > guards the search result write by view, as the sibling loaders do
   - [+] catalogue failures on membership actions > surfaces the catalogue reason when an add fails
-  - [+] catalogue failures on membership actions > does not blame MPD when a station will not start
-  - [+] ag-library-radio — announcing a station that actually started > stays quiet when the station does not start (0.06s)
+  - [+] catalogue failures on membership actions > words a station that will not start with the radio play helper
+  - [+] ag-library-radio — announcing a station that actually started > stays quiet when the station does not start (0.03s)
   - [+] ag-library-radio — announcing a station that actually started > shows the core's words when the start is refused for want of Pro: the box's own HQPlayer holding the DAC
   - [+] ag-library-radio — announcing a station that actually started > shows the core's words when the start is refused for want of Pro: a station that plays a streaming service's relay
-  - [+] ag-library-radio — announcing a station that actually started > keeps an output failure in HQPlayer's own words neutral
+  - [+] ag-library-radio — announcing a station that actually started > shows the core's words when the output cannot play: HQPlayer Embedded with no output chosen
+  - [+] ag-library-radio — announcing a station that actually started > shows the core's words when the output cannot play: HQPlayer failing to start it, said first by the core
   - [+] ag-library-radio — announcing a station that actually started > announces the station once it plays
   - [+] ag-library-radio — asking before a station leaves a list > keeps a swiped station in My Live Radio when the user cancels
   - [+] ag-library-radio — asking before a station leaves a list > removes a swiped station from My Live Radio once confirmed
@@ -4835,8 +5967,60 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-radio — Edit station, from Favorites too, and in sight > lets a save that ends after the reader moved on leave the next form, and that tab, alone
   - [+] ag-library-radio — Edit station, from Favorites too, and in sight > closes the form it saved, and shows its failure, when the reader stayed
 
+**js/components/organisms/ag-library-roon-browser.test.js**
+
+  - [+] ag-library-roon-browser — a list longer than a page > is listed to its end as the reader nears it (1.83s)
+  - [+] ag-library-roon-browser — a list longer than a page > opens a row of its first page once the rest is listed (0.55s)
+  - [+] ag-library-roon-browser — a list longer than a page > drops the page that lands once the reader has opened a row (0.46s)
+  - [+] ag-library-roon-browser — a list longer than a page > goes on in the list on screen when the answer to a move was lost (0.84s)
+  - [+] ag-library-roon-browser — a place of its own in Roon's tree > asks Roon nothing before it is on screen, then once (0.05s)
+  - [+] ag-library-roon-browser — a place of its own in Roon's tree > stays where the reader left it when it is shown again (0.14s)
+  - [+] ag-library-roon-browser — a place of its own in Roon's tree > stays there for another zone too, on screen, and goes on through it (0.52s)
+  - [+] ag-library-roon-browser — a place of its own in Roon's tree > stays there for another zone too, hidden, and goes on through it (0.57s)
+  - [+] ag-library-roon-browser — a place of its own in Roon's tree > goes back to the top when Roon is chosen again after another source (0.06s)
+  - [+] ag-library-roon-browser — a place of its own in Roon's tree > two browsers walk each its own way (0.11s)
+  - [+] ag-library-roon-browser — where it says it is > follows the way in, back, and to the root (0.09s)
+  - [+] ag-library-roon-browser — where it says it is > shows the top of the tree under its own name after Refresh (0.05s)
+  - [+] ag-library-roon-browser — where it says it is > goes back from the list on screen, whatever Roon did of a move whose answer was lost (0.10s)
+  - [+] ag-library-roon-browser — where it says it is > sends one move at a time: each starts from where the one before it ended (0.04s)
+  - [+] ag-library-roon-browser — what Roon refuses > is said, and the list stays to try again from (0.91s)
+  - [+] ag-library-roon-browser — what Roon refuses > a list Roon has closed: the tree is opened again from its top, with why (0.09s)
+  - [+] ag-library-roon-browser — what Roon refuses > a list with nothing in it, closed too: Back is not a dead end (0.04s)
+  - [+] ag-library-roon-browser — what Roon refuses > takes the place of a list there is none of yet, and lets the reader try again or leave (0.05s)
+  - [+] ag-library-roon-browser — what Roon refuses > is asked for again when the browser is shown again (0.03s)
+  - [+] ag-library-roon-browser — what Roon refuses > for a zone Roon no longer has, is asked again through the next one chosen (0.03s)
+  - [+] ag-library-roon-browser — what Roon refuses > a list that comes once the tree was asked again, for another zone, changes nothing (0.03s)
+  - [+] ag-library-roon-browser — what Roon refuses > a refusal that comes once the tree was asked again, for another zone, changes nothing (0.03s)
+  - [+] ag-library-roon-browser — what Roon refuses > says a box that does not answer in the app's own words (0.03s)
+  - [+] ag-library-roon-browser — its actions > plays, and opens the player (0.08s)
+  - [+] ag-library-roon-browser — its actions > "Queue" says what was added, and goes back to the album as Roon does (0.08s)
+  - [+] ag-library-roon-browser — its actions > "Add Next" says what was added, and goes back to the album as Roon does (0.08s)
+  - [+] ag-library-roon-browser — its actions > takes one after the other, and Back then leaves the album (0.14s)
+  - [+] ag-library-roon-browser — its actions > run without the phone hearing of it, is not run again by the next tap (0.12s)
+  - [+] ag-library-roon-browser — its actions > leaves the reader where they went while it was on its way (0.09s)
+  - [+] ag-library-roon-browser — its actions > refused once the reader has gone elsewhere, leaves them there too (0.09s)
+  - [+] ag-library-roon-browser — its actions > are opened again for another zone: those of an album give way to its page (0.10s)
+  - [+] ag-library-roon-browser — its actions > are opened again for another zone: those of a track give way to its page (0.10s)
+  - [+] ag-library-roon-browser — its actions > wait for the browser to be shown again, and stay if their zone is the one chosen again (0.12s)
+  - [+] ag-library-roon-browser — its actions > stay when Roon does not say where they came from: asked once (0.11s)
+  - [+] ag-library-roon-browser — its actions > that come once another zone was chosen give way as well (0.08s)
+  - [+] ag-library-roon-browser — its actions > are left all the same when the reader was leaving them, and Roon refused (0.10s)
+  - [+] ag-library-roon-browser — its actions > running when another zone is chosen, end as ever: Roon is asked nothing more (0.09s)
+  - [+] ag-library-roon-browser — its actions > names a track by its title, and an album whose title starts with "Play" too (0.15s)
+  - [+] ag-library-roon-browser — its actions > starts a radio without opening the player, as before (0.08s)
+  - [+] ag-library-roon-browser — its actions > refused, says why and opens no player (0.08s)
+  - [+] ag-library-roon-browser — its actions > no longer there, brings the reader back to the top with why (0.08s)
+  - [+] ag-library-roon-browser — its actions > runs one at a time (0.08s)
+  - [+] ag-library-roon-browser — rows that open on nothing > "No Results" shows no chevron, and leaves the list as it is (0.04s)
+  - [+] ag-library-roon-browser — rows that open on nothing > a title in the list, which Roon says is not to be tapped, asks nothing (0.02s)
+
+**js/components/organisms/ag-library-search-source.test.js**
+
+  - [+] ag-library-search — another source, on screen > is empty from the first drawing under the new source (0.12s)
+
 **js/components/organisms/ag-library-search.test.js**
 
+  - [+] ag-library-search — what a result is asked for by > sends the words that found it, not those typed since
   - [+] ag-library-search — where a HIGHRESAUDIO search goes > uses the ordinary search while no filter is set
   - [+] ag-library-search — where a HIGHRESAUDIO search goes > uses the filtered endpoint as soon as one is set
   - [+] ag-library-search — where a HIGHRESAUDIO search goes > answers with albums only, and empties the other two sections
@@ -4860,11 +6044,50 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-library-search — "Add to playlist" on an album result > marks a Qobuz album row too
   - [+] ag-library-search — "Add to playlist" on an album result > not on a source whose playlists the core cannot write
   - [+] ag-library-search — "Add to playlist" on an album result > asks the picker for the album, with what the row shows
+  - [+] ag-library-search — a search that fails > shows the reason alone, not the rows found before — src_tidal
+  - [+] ag-library-search — a search that fails > shows the reason alone, not the rows found before — src_highresaudio
+  - [+] ag-library-search — a search that fails > leaves the rows of a newer search when an older one fails late
+  - [+] ag-library-search — a search that fails > lets go of a search still out when there is nothing to ask — an order alone
+  - [+] ag-library-search — a search that fails > lets go of a search still out when there is nothing to ask — an account without a subscription
+  - [+] ag-library-search — a search that fails > lets go of a search still out when there is nothing to ask — Roon left without a zone
+  - [+] ag-library-search — a search that fails > takes its reason with it on Cancel
+  - [+] ag-library-search — a search that fails > takes its reason with it on emptying the box
+  - [+] ag-library-search — a search that fails > takes its reason with it on clearing the advanced form
+  - [+] ag-library-search — a search that fails > takes its reason with it on another source
+  - [+] ag-library-search — another source is picked elsewhere > empties the search: src_tidal left for src_mpd
+  - [+] ag-library-search — another source is picked elsewhere > empties the search: src_mpd left for src_qobuz
+  - [+] ag-library-search — another source is picked elsewhere > empties the search: src_highresaudio left for src_tidal
+  - [+] ag-library-search — another source is picked elsewhere > empties the search: src_tidal left for src_highresaudio
+  - [+] ag-library-search — another source is picked elsewhere > empties the search: upnp:one left for upnp:two
+  - [+] ag-library-search — another source is picked elsewhere > empties the search: src_mono-sgen left for src_mpd
+  - [+] ag-library-search — another source is picked elsewhere > empties the search: src_mpd left for src_mono-sgen
+  - [+] ag-library-search — another source is picked elsewhere > lets go of a search still out: nothing shows when it answers
+  - [+] ag-library-search — another source is picked elsewhere > lets go of a search still out: nothing shows when it fails
+  - [+] ag-library-search — another source is picked elsewhere > lets go of a filtered search still out — tens of seconds, on a cold one
+  - [+] ag-library-search — another source is picked elsewhere > does not take the search made since for the one let go
+  - [+] ag-library-search — another source is picked elsewhere > does not send what was typed for the source left
+  - [+] ag-library-search — another source is picked elsewhere > keeps what was typed before the first source is known
+  - [+] ag-library-search — another source is picked elsewhere > keeps the search when the source stays: the list of sources read again
+  - [+] ag-library-search — another source is picked elsewhere > keeps the search for a zone picked under Roon's other name, rather than emptying
+  - [+] ag-library-search — another source is picked elsewhere > asks nothing of Roon for a search made on another source
   - [+] ag-library-search — the Pro sources on a Starter box > marks the Pro sources with the padlock, and only them
   - [+] ag-library-search — the Pro sources on a Starter box > gives the locked chips the Pro tint, and only them
   - [+] ag-library-search — the Pro sources on a Starter box > marks nothing with Pro
   - [+] ag-library-search — the Pro sources on a Starter box > keeps the search when a Pro source is tapped, and opens the licence panel instead
   - [+] ag-library-search — the Pro sources on a Starter box > switches to a free source as before
+  - [+] ag-library-search — Roon is searched through a zone > without a zone nothing is asked, and the search says to pick one
+  - [+] ag-library-search — Roon is searched through a zone > with a zone the search goes through it
+  - [+] ag-library-search — Roon is searched through a zone > a search refused for want of a zone is asked again once one is picked
+  - [+] ag-library-search — Roon is searched through a zone > what was found stays for another zone, which a play then goes to
+  - [+] ag-library-search — Roon is searched through a zone > typing over what was found is still asked, once
+  - [+] ag-library-search — Roon is searched through a zone > a zone change disarms the typing still pending: the search is asked once
+  - [+] ag-library-search — Roon is searched through a zone > nothing is asked on a zone change with no search standing
+  - [+] ag-library-search — Roon is searched through a zone > a zone change on another source asks nothing
+  - [+] ag-library-search — Roon is searched through a zone > src_roon: an artist found opens their albums
+  - [+] ag-library-search — Roon is searched through a zone > src_mono-sgen: an artist found opens their albums
+  - [+] ag-library-search — Roon is searched through a zone > src_mpd: an artist found opens their albums
+  - [+] ag-library-search — Roon is searched through a zone > an artist found on a media server stays inert: it lists no albums by artist
+  - [+] ag-library-search — Roon is searched through a zone > a search still out when the zone goes is dropped when it answers
 
 **js/components/organisms/ag-library-sources.test.js**
 
@@ -4885,7 +6108,11 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] several sources can diffuse at once > names each stream by its own content, not by the engine carrying it
   - [+] _withStatus — the status is derived, never stored > marks every playing card and no other
   - [+] _withStatus — the status is derived, never stored > keeps the node it was given
+  - [+] _withStatus — the status is derived, never stored > marks a card paused when every entry naming it is
   - [+] _withStatus — the status is derived, never stored > reads the key back as a set, so a quiet tick re-renders nothing
+  - [+] _pausedKeyFrom — in the player, paused > names a source whose entry is paused, by its content
+  - [+] _pausedKeyFrom — in the player, paused > names none that plays on another engine at the same time: one playing is enough
+  - [+] _pausedKeyFrom — in the player, paused > names none that is not in the player
   - [+] a core that does not send the type must not empty the screen > falls back to what the old filter meant, without its list of names
   - [+] a core that does not send the type must not empty the screen > keeps a routing handle out of both halves
   - [+] a core that does not send the type must not empty the screen > carries the two fields the fallback reads
@@ -4901,39 +6128,40 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the list is split by type, not by a list of names > offers every browsable kind, including the radio
   - [+] the list is split by type, not by a list of names > keeps inputs out of the browsable half
   - [+] the list is split by type, not by a list of names > lists no routing handle: a renderer and HQPlayer carry no kind
-  - [+] a swiped UPnP server is removed only once confirmed > asks by the name the row shows, under the list the screen names
-  - [+] a swiped UPnP server is removed only once confirmed > keeps the server when the user cancels
-  - [+] a swiped UPnP server is removed only once confirmed > removes it once confirmed, and only it
-  - [+] a swiped UPnP server is removed only once confirmed > finishes only once the removal has
-  - [+] a swiped UPnP server is removed only once confirmed > names a server that announced no name by its id, so the question still says which
-  - [+] a swiped UPnP server is removed only once confirmed > asks nothing for a server no longer listed
-  - [+] a swiped UPnP server is removed only once confirmed > wires the swipe to the question, not straight to the removal
   - [+] AgLibrarySources — the Pro sections on each edition > shows nothing of them, and asks nothing, until the licence is read
-  - [+] AgLibrarySources — the Pro sections on each edition > shows what Pro offers on a Starter box, without the cards that call the core
-  - [+] AgLibrarySources — the Pro sections on each edition > gives the streaming services' cards the source cards' own marks
-  - [+] AgLibrarySources — the Pro sections on each edition > shows the real cards with Pro
-  - [+] AgLibrarySources — the Pro sections on each edition > asks for the media servers once the licence opens them, not on a Starter box
+  - [+] AgLibrarySources — the Pro sections on each edition > shows what Pro offers on a Starter box: the padlocks, and no card that calls the core
+  - [+] AgLibrarySources — the Pro sections on each edition > with Pro, a streaming service not signed in is a card that says so, in the order of the list
+  - [+] AgLibrarySources — the Pro sections on each edition > with every service signed in, no card asks for it
+  - [+] AgLibrarySources — the Pro sections on each edition > lists the media servers the page hands it, as cards to browse
+  - [+] AgLibrarySources — the Pro sections on each edition > with no media server, says where one is added
+  - [+] AgLibrarySources — the Pro sections on each edition > only chooses: no search, no Re-scan, nothing to swipe away
+  - [+] AgLibrarySources — the Pro sections on each edition > asks the core nothing for the media servers: they are the page's
   - [+] AgLibrarySources — the Pro sections on each edition > keeps whether each source is Pro, as the core publishes it
+  - [+] AgLibrarySources.reload — a change made in Manage > reads the list again past the cache: a cached answer is from before the change
   - [+] the screen read again after a connection changed > says "Loading…" only while there is nothing to show
+  - [+] the screen read again after a connection changed > lists what plays, not where it plays: the outputs have a tab of their own
+  - [+] the screen read again after a connection changed > names the source chosen "Selected source", and puts what the box receives last
+  - [+] the screen read again after a connection changed > leaves out "Received by the box" when the box receives nothing
+  - [+] the screen read again after a connection changed > hands the active card the zone to name, and no zone to choose
 
 **js/components/organisms/ag-library-stats.test.js**
 
-  - [+] ag-library-stats — with Pro > reads the summary of 30 days when shown, and draws its sections (0.28s)
-  - [+] ag-library-stats — with Pro > the week is drawn from the summary, and left out when it brings none (0.23s)
-  - [+] ag-library-stats — with Pro > asks the routes of the history, and nothing else (0.13s)
-  - [+] ag-library-stats — with Pro > reads nothing while hidden, its settings included (0.01s)
+  - [+] ag-library-stats — with Pro > reads the summary of 30 days when shown, and draws its sections (0.31s)
+  - [+] ag-library-stats — with Pro > the week is drawn from the summary, and left out when it brings none (0.22s)
+  - [+] ag-library-stats — with Pro > asks the routes of the history, and nothing else (0.12s)
+  - [+] ag-library-stats — with Pro > reads nothing while hidden, its settings included (0.02s)
   - [+] ag-library-stats — with Pro > while shown, reads again when what plays changes, and stops following once hidden (0.10s)
-  - [+] ag-library-stats — with Pro > another period reads its own summary (0.08s)
-  - [+] ag-library-stats — with Pro > an older answer never replaces a newer one (0.07s)
-  - [+] ag-library-stats — with Pro > a period with nothing says so, and keeps the switch (0.02s)
-  - [+] ag-library-stats — with Pro > a refused read is said, not drawn as an empty history (0.02s)
-  - [+] ag-library-stats — with Pro > the switch or the erase reads the summary again (0.07s)
-  - [+] ag-library-stats — with Pro > says at the top when the recording is off, and leads to the switch (0.07s)
+  - [+] ag-library-stats — with Pro > another period reads its own summary (0.09s)
+  - [+] ag-library-stats — with Pro > an older answer never replaces a newer one (0.08s)
+  - [+] ag-library-stats — with Pro > a period with nothing says so, and keeps the switch (0.01s)
+  - [+] ag-library-stats — with Pro > a refused read is said, not drawn as an empty history (0.01s)
+  - [+] ag-library-stats — with Pro > the switch or the erase reads the summary again (0.06s)
+  - [+] ag-library-stats — with Pro > says at the top when the recording is off, and leads to the switch (0.08s)
   - [+] ag-library-stats — with Pro > says nothing while the box records (0.07s)
   - [+] ag-library-stats — with Pro > the genres that name nothing are named and greyed
-  - [+] ag-library-stats — on a Starter box > reads no summary, shows the padlock, and keeps the recording (0.04s)
-  - [+] ag-library-stats — on a Starter box > reads the summary as soon as a licence opens Pro, and follows the player from then (0.09s)
-  - [+] ag-library-stats — before the licence is read > reads nothing and shows no padlock (0.01s)
+  - [+] ag-library-stats — on a Starter box > reads no summary, shows the padlock, and keeps the recording (0.01s)
+  - [+] ag-library-stats — on a Starter box > reads the summary as soon as a licence opens Pro, and follows the player from then (0.07s)
+  - [+] ag-library-stats — before the licence is read > reads nothing and shows no padlock
   - [+] ag-stats-recording > shows the switch as the core has it, with what the history holds
   - [+] ag-stats-recording > switching writes, and announces it
   - [+] ag-stats-recording > a refused switch goes back, and says why — tapped for real
@@ -4946,20 +6174,23 @@ Counted in the summary, not listed test by test: this repository is private.
 
   - [+] ag-library-upnp-browser — an album or a playlist, whole > plays an album whole from its row, and opens the player (0.12s)
   - [+] ag-library-upnp-browser — an album or a playlist, whole > queues an album whole with "+", and says so, without leaving the list (0.04s)
-  - [+] ag-library-upnp-browser — an album or a playlist, whole > names a playlist of the server a playlist (0.03s)
-  - [+] ag-library-upnp-browser — an album or a playlist, whole > still opens the album on a tap of its row, playing nothing (0.06s)
-  - [+] ag-library-upnp-browser — a track inside an album > plays the album from the track tapped: the ones after it follow (0.07s)
-  - [+] ag-library-upnp-browser — a track inside an album > does the same from the track's Play button (0.09s)
-  - [+] ag-library-upnp-browser — a track inside an album > adds that track alone with "+" (0.05s)
-  - [+] ag-library-upnp-browser — a track inside an album > starts at the copy tapped when a playlist holds a track twice under one id (0.05s)
-  - [+] ag-library-upnp-browser — a track inside an album > plays a track alone where the level is not an album — "[untagged]", a folder (0.05s)
-  - [+] ag-library-upnp-browser — a level longer than a page > lists the rest as the reader nears the end, page after page (1.41s)
-  - [+] ag-library-upnp-browser — a level longer than a page > lists the next pages on a tap of "Show more" past the rows that load on their own (5.29s)
+  - [+] ag-library-upnp-browser — an album or a playlist, whole > names a playlist of the server a playlist (0.04s)
+  - [+] ag-library-upnp-browser — an album or a playlist, whole > still opens the album on a tap of its row, playing nothing (0.05s)
+  - [+] ag-library-upnp-browser — a track inside an album > plays the album from the track tapped: the ones after it follow (0.11s)
+  - [+] ag-library-upnp-browser — a track inside an album > does the same from the track's Play button (0.07s)
+  - [+] ag-library-upnp-browser — a track inside an album > adds that track alone with "+" (0.06s)
+  - [+] ag-library-upnp-browser — a track inside an album > starts at the copy tapped when a playlist holds a track twice under one id (0.04s)
+  - [+] ag-library-upnp-browser — a track inside an album > plays a track alone where the level is not an album — "[untagged]", a folder (0.04s)
+  - [+] ag-library-upnp-browser — a level longer than a page > lists the rest as the reader nears the end, page after page (1.39s)
+  - [+] ag-library-upnp-browser — a level longer than a page > lists the next pages on a tap of "Show more" past the rows that load on their own (5.23s)
   - [+] ag-library-upnp-browser — a level longer than a page > shows no sentinel for a level that fits in one page (0.05s)
-  - [+] ag-library-upnp-browser — a level longer than a page > reads on while a server that gives no count hands out full pages (0.50s)
-  - [+] ag-library-upnp-browser — a level longer than a page > drops a page that lands once the reader has opened something else (0.78s)
+  - [+] ag-library-upnp-browser — a level longer than a page > reads on while a server that gives no count hands out full pages (0.52s)
+  - [+] ag-library-upnp-browser — a level longer than a page > drops a page that lands once the reader has opened something else (0.39s)
   - [+] ag-library-upnp-browser — a level longer than a page > asks a failing server again only when the reader scrolls, not in a loop (0.43s)
-  - [+] ag-library-upnp-browser — two levels asked for in quick succession > keeps the level opened last when the one opened before answers after it (0.04s)
+  - [+] ag-library-upnp-browser — a level that could not be read > is asked for again: the server may be on by now (0.07s)
+  - [+] ag-library-upnp-browser — a level that could not be read > is the one asked for, however deep (0.08s)
+  - [+] ag-library-upnp-browser — a level that could not be read > nothing is asked for while a level is on screen, or on its way (0.06s)
+  - [+] ag-library-upnp-browser — two levels asked for in quick succession > keeps the level opened last when the one opened before answers after it (0.13s)
 
 **js/components/organisms/ag-logs-escaping.test.js**
 
@@ -4974,24 +6205,20 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] closing the logs modal > does not close the modal element instead of itself
   - [+] closing the logs modal > still asks its host to close, for hosts that drive it themselves
 
-**js/components/organisms/ag-manual-modal.base.test.js**
-
-  - [+] MANUAL_BASE > follows AG_CONFIG.manualBase when a box sets it
-
 **js/components/organisms/ag-manual-modal.test.js**
 
   - [+] ag-manual-modal > fallback chapters are structurally sound (unique ids, NN-prefix order, labels) (0.03s)
   - [+] ag-manual-modal > parseToc (live TOC from README.md) > parses numbered contents entries, including chapter 0, stripping label markup
   - [+] ag-manual-modal > parseToc (live TOC from README.md) > returns empty for markdown with no contents list
-  - [+] ag-manual-modal > the trademark notice, once under each chapter > shows it under the chapter on screen (0.13s)
-  - [+] ag-manual-modal > the trademark notice, once under each chapter > shows nothing when a chapter could not load (0.03s)
+  - [+] ag-manual-modal > the trademark notice, once under each chapter > shows it under the chapter on screen (0.11s)
+  - [+] ag-manual-modal > the trademark notice, once under each chapter > shows nothing when a chapter could not load (0.02s)
   - [+] ag-manual-modal > _loadToc (sidebar derived from the published README) > replaces the fallback with the parsed live TOC
   - [+] ag-manual-modal > _loadToc (sidebar derived from the published README) > keeps the fallback (and allows a retry) when the fetch fails
   - [+] ag-manual-modal > _loadToc (sidebar derived from the published README) > keeps the fallback when the README has no parsable contents list
   - [+] ag-manual-modal > starts closed
-  - [+] ag-manual-modal > open() shows the modal and loads the default (first) chapter (0.02s)
-  - [+] ag-manual-modal > open(id) loads the requested chapter (0.03s)
-  - [+] ag-manual-modal > auto-loads a chapter when opened via the is-open property (not open()) (0.02s)
+  - [+] ag-manual-modal > open() shows the modal and loads the default (first) chapter (0.01s)
+  - [+] ag-manual-modal > open(id) loads the requested chapter (0.02s)
+  - [+] ag-manual-modal > auto-loads a chapter when opened via the is-open property (not open()) (0.01s)
   - [+] ag-manual-modal > does not double-load: open() sets _loading so updated() skips the auto-load (0.02s)
   - [+] ag-manual-modal > fetches the right URL, renders via marked, and caches (no refetch)
   - [+] ag-manual-modal > de-duplicates concurrent loads of the same uncached chapter (single fetch)
@@ -5028,10 +6255,10 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-manual-modal > code blocks (colour, frame, copy button) > colours a block and frames it for its button (0.02s)
   - [+] ag-manual-modal > code blocks (colour, frame, copy button) > leaves a nocopy block coloured but unframed, so it never gets a button (0.02s)
   - [+] ag-manual-modal > code blocks (colour, frame, copy button) > is idempotent — re-enhancing does not nest a second frame
-  - [+] ag-manual-modal > code blocks (colour, frame, copy button) > puts one named button with both icons on each framed block, once (0.02s)
-  - [+] ag-manual-modal > code blocks (colour, frame, copy button) > routes a click anywhere on the button to the copy (0.02s)
-  - [+] ag-manual-modal > code blocks (colour, frame, copy button) > copies the block without its trailing newline, then confirms (0.03s)
-  - [+] ag-manual-modal > code blocks (colour, frame, copy button) > says so when the clipboard refuses, instead of confirming (0.03s)
+  - [+] ag-manual-modal > code blocks (colour, frame, copy button) > puts one named button with both icons on each framed block, once (0.04s)
+  - [+] ag-manual-modal > code blocks (colour, frame, copy button) > routes a click anywhere on the button to the copy (0.04s)
+  - [+] ag-manual-modal > code blocks (colour, frame, copy button) > copies the block without its trailing newline, then confirms (0.02s)
+  - [+] ag-manual-modal > code blocks (colour, frame, copy button) > says so when the clipboard refuses, instead of confirming (0.02s)
 
 **js/components/organisms/ag-mobile-pipeline.test.js**
 
@@ -5057,20 +6284,61 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] a card names where the audio comes from, not just what carries it > joins HQPlayer across the two ids the sides use for it
   - [+] a card names where the audio comes from, not just what carries it > joins a network speaker across its two ids too (src_cast_renderer)
   - [+] a card names where the audio comes from, not just what carries it > joins a network speaker across its two ids too (src_upnp_renderer)
+  - [+] a card names where the audio comes from, not just what carries it > joins a network speaker across its two ids too (src_airplay_renderer)
+  - [+] a card names where the audio comes from, not just what carries it > draws a speaker AG sends to apart from the box's own receiver (src_airplay_renderer)
+  - [+] a card names where the audio comes from, not just what carries it > draws a speaker AG sends to apart from the box's own receiver (src_upnp_renderer)
+  - [+] a card names where the audio comes from, not just what carries it > draws a speaker AG sends to apart from the box's own receiver (src_cast_renderer)
   - [+] a card names where the audio comes from, not just what carries it > stays quiet when the provider would only repeat the transport
   - [+] a card names where the audio comes from, not just what carries it > stays quiet when the two pills merely word the same thing differently
   - [+] a card names where the audio comes from, not just what carries it > stays quiet for an origin that names no provider at all
   - [+] a card names where the audio comes from, not just what carries it > says nothing rather than guessing when the player knows no origin
+  - [+] HQPlayer's card names its track, which only the player knows > the track, where it comes from, and the line the player shows: the box's own
+  - [+] HQPlayer's card names its track, which only the player knows > the track, where it comes from, and the line the player shows: one that streams to its NAA
+  - [+] HQPlayer's card names its track, which only the player knows > follows the track, the pause and the volume
+  - [+] HQPlayer's card names its track, which only the player knows > driven from its own remote, it tells no title: its format and its volume are said
+  - [+] HQPlayer's card names its track, which only the player knows > a service the pipeline names a track of keeps that one
   - [+] reading the player stream costs the box nothing > joins the stream the mini player already holds open, without a request
   - [+] reading the player stream costs the box nothing > ignores a tick that changes nothing, instead of re-rendering the tab
+  - [+] reading the player stream costs the box nothing > ignores the bitrate of a radio, which moves at every read
   - [+] reading the player stream costs the box nothing > does take the change when the track moves to another provider
   - [+] reading the player stream costs the box nothing > lets go of the stream when the tab is left
-  - [+] where the services play > changes with a service's output, on any device
-  - [+] where the services play > does not depend on the order the core lists them in
-  - [+] where the services play > is empty for a pipeline without services, or none
+  - [+] a service moved to another output > back on the box from a speaker: the tracks that did not follow are told
+  - [+] a service moved to another output > AirPlay, asked first > says nothing to the core until the answer, then moves it once
+  - [+] a service moved to another output > AirPlay, asked first > declined: nothing is sent, and the outputs can be tapped again
+  - [+] a service moved to another output > AirPlay, asked first > and the box's own HQPlayer, which restarts too, in its own words
+  - [+] a service moved to another output > onto the output it is on already > the tap is ignored: airplay
+  - [+] a service moved to another output > onto the output it is on already > the tap is ignored: hqplayerd
+  - [+] a service moved to another output > onto the output it is on already > one marked while the service's own is not known is taken: it may be elsewhere
+  - [+] a service moved to another output > onto the output it is on already > MPD's is sent as before: it moves without a cut
+  - [+] a service moved to another output > refused by the box: the reason is told, and the outputs are read again (0.02s)
   - [+] a card writes the format MPD plays > shows the line the core composed, the one the player shows
   - [+] a card writes the format MPD plays > names a CD, which the streamer block could not: it has no codec
-  - [+] a card writes the format MPD plays > writes it from the streamer block when the core composed none
+  - [+] a card writes the format MPD plays > writes it from the streamer block when the core composed none: 24 bits, 96000 Hz
+  - [+] a card writes the format MPD plays > writes it from the streamer block when the core composed none: 16 bits, 44100 Hz
+  - [+] a card writes the format MPD plays > writes it from the streamer block when the core composed none: undefined bits, 44100 Hz
+  - [+] a card writes the format Roon plays, the player's line > writes what the player does: 44.1kHz
+  - [+] a card writes the format Roon plays, the player's line > writes what the player does: 16bit | 44.1kHz
+  - [+] a card writes the format Roon plays, the player's line > writes what the player does: ALAC | 16bit | 44.1kHz
+  - [+] a card writes the format Roon plays, the player's line > writes a DSD as the player does
+  - [+] a card writes the format Roon plays, the player's line > writes nothing while the core names nothing
+  - [+] a card writes the format Roon plays, the player's line > leaves the other players written from their block
+  - [+] the line under a card's track > says what is known: {"state":"playing","format":"ALAC | 16bit | 44.1kHz","volume":35}
+  - [+] the line under a card's track > says what is known: {"state":"playing","format":null,"volume":35}
+  - [+] the line under a card's track > says what is known: {"state":"paused","format":null,"volume":null}
+  - [+] the line under a card's track > says what is known: {"format":"44.1kHz","volume":null}
+  - [+] the line under a card's track > says what is known: {"format":null,"volume":0}
+  - [+] the line under a card's track > is not drawn with nothing to say
+  - [+] the line under a card's track > marks what plays, and dims what is paused
+  - [+] each stream has its own track and its own chain > shows what Roon plays in another room, and its way there
+  - [+] each stream has its own track and its own chain > keeps the line of a track whose format Roon has not named yet
+  - [+] each stream has its own track and its own chain > offers none of the box's outputs for it: it plays on none
+  - [+] each stream has its own track and its own chain > starts it from the server your chain describes, when Roon runs there
+  - [+] each stream has its own track and its own chain > shows the room alone when nothing says where Roon plays from
+  - [+] each stream has its own track and its own chain > keeps two streams apart: the box's hi-fi for one, the other room for the other
+  - [+] each stream has its own track and its own chain > shows what Roon plays on the box, through the service that receives it there
+  - [+] each stream has its own track and its own chain > keeps Roon's two streams apart: the zone chosen, and what this box plays beside it
+  - [+] each stream has its own track and its own chain > gives a network speaker its own chain too, and not to what plays on the box
+  - [+] each stream has its own track and its own chain > leaves the box out of the way of a speaker that fetches its track itself
 
 **js/components/organisms/ag-modal.test.js**
 
@@ -5159,10 +6427,10 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgNowPlayingFullscreen — volume in flight (real _control) > an older command failing does not undo a newer one
   - [+] the badge agrees with the mini player it is opened from > never resolves a badge with the name thrown away
   - [+] the badge agrees with the mini player it is opened from > uses the shared resolver, so both screens answer from one rule
-  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is offered for a HIGHRESAUDIO track the box can name (0.18s)
-  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is offered for a Qobuz track the box can name (0.03s)
+  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is offered for a HIGHRESAUDIO track the box can name (0.03s)
+  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is offered for a Qobuz track the box can name
   - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for a purchase
-  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for a track the box cannot name (0.02s)
+  - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for a track the box cannot name
   - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for another service
   - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > is not offered for the music on the box
   - [+] AgNowPlayingFullscreen — "Add to playlist" for the track playing now > keeps the title lines stacked beside the button
@@ -5182,17 +6450,25 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgNowPlayingFullscreen — two columns on a wide screen > puts everything else in one block in the right column, the format strip included
   - [+] AgNowPlayingFullscreen — two columns on a wide screen > centres that column on the cover whatever it holds — no count of rows
   - [+] AgNowPlayingFullscreen — two columns on a wide screen > leaves a phone held upright as it was: the block is no box
-  - [+] AgNowPlayingFullscreen — two columns on a wide screen > holds every part beside the cover in that block, and not the cover (0.10s)
+  - [+] AgNowPlayingFullscreen — two columns on a wide screen > holds every part beside the cover in that block, and not the cover (0.08s)
   - [+] AgNowPlayingFullscreen — a live station has no progress to show > turns the bar into a Live marker for a radio station
   - [+] AgNowPlayingFullscreen — a live station has no progress to show > keeps the bar for a track
-  - [+] AgNowPlayingFullscreen — a live station has no progress to show > tells the transport controls a station plays live (0.02s)
-  - [+] AgNowPlayingFullscreen — a live station has no progress to show > leaves the transport controls as they were for a track (0.01s)
+  - [+] AgNowPlayingFullscreen — a live station has no progress to show > tells the transport controls a station plays live (0.01s)
+  - [+] AgNowPlayingFullscreen — a live station has no progress to show > leaves the transport controls as they were for a track (0.02s)
   - [+] AgNowPlayingFullscreen — a live station has no progress to show > does not tell them a stopped station is live (0.02s)
+  - [+] AgNowPlayingFullscreen — Repeat and Shuffle where they act > offers them as the core says: false, false
+  - [+] AgNowPlayingFullscreen — Repeat and Shuffle where they act > offers them as the core says: true, true
+  - [+] AgNowPlayingFullscreen — Repeat and Shuffle where they act > offers them as the core says: true, false
+  - [+] AgNowPlayingFullscreen — Repeat and Shuffle where they act > offers them as the core says: false, true (0.02s)
+  - [+] AgNowPlayingFullscreen — Repeat and Shuffle where they act > greys neither before the first state
+  - [+] AgNowPlayingFullscreen — Repeat and Shuffle where they act > greys neither told by nothing
+  - [+] AgNowPlayingFullscreen — Repeat and Shuffle where they act > carries them from the bar it is opened from (0.01s)
   - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > starts the next track at 0:00 when it starts at 0 (0.06s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > keeps counting through a 0 on the same track (0.04s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, picks the track up where its bar left it (0.04s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, sees the track restarted while it was closed (0.06s)
-  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, does not hand its bar the position it kept from its close (0.06s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > keeps counting through a 0 on the same track (0.05s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > locks its bar while the track cannot be moved in, and frees it as soon as it can (0.08s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, picks the track up where its bar left it (0.07s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, sees the track restarted while it was closed (0.04s)
+  - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > reopened, does not hand its bar the position it kept from its close (0.05s)
   - [+] AgNowPlayingFullscreen — its bar after Next, through a 0, reopened > tells its bar the source, and no position as none (0.02s)
   - [+] AgNowPlayingFullscreen — a play/pause tap sends the intent (real _control) > the screen showing playing=true sends pause, then flips
   - [+] AgNowPlayingFullscreen — a play/pause tap sends the intent (real _control) > the screen showing playing=false sends play, then flips
@@ -5206,8 +6482,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgNowPlayingFullscreen — on each edition > leads to the licence panel for HQPlayer on a Starter box, and sends nothing
   - [+] AgNowPlayingFullscreen — on each edition > controls HQPlayer with Pro
   - [+] AgNowPlayingFullscreen — on each edition > does not ask a Roon zone's queue of a Starter box
-  - [+] AgNowPlayingFullscreen — "Add to playlist" on a Starter box > carries the padlock and leads to the licence panel, not to the picker (0.03s)
-  - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > shows its words for a queue of streaming tracks alone, and the button returns to Play (0.03s)
+  - [+] AgNowPlayingFullscreen — "Add to playlist" on a Starter box > carries the padlock and leads to the licence panel, not to the picker
+  - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > shows its words for a queue of streaming tracks alone, and the button returns to Play
   - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > shows its words for the box's own HQPlayer holding the DAC, and the button returns to Play
   - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > says nothing of a refusal met by another control than Play
   - [+] AgNowPlayingFullscreen — a Play the core refuses for want of Pro > keeps a device that declined silent
@@ -5219,11 +6495,11 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgNowPlayingFullscreen — a next track the box will skip > marks a network speaker's next track as the core marks it
   - [+] AgNowPlayingFullscreen — a next track the box will skip > leads its padlock to the licence panel
   - [+] AgNowPlayingFullscreen — follows the box's licence > starts from the licence already read, and takes each new reading
-  - [+] AgNowPlayingFullscreen — the panel stays in place once open > does not play the entry slide-in again when the inset cover swaps the covers (0.02s)
+  - [+] AgNowPlayingFullscreen — the panel stays in place once open > does not play the entry slide-in again when the inset cover swaps the covers (0.03s)
   - [+] AgNowPlayingFullscreen — the panel stays in place once open > does not either when a new track brings another cover after a touch (0.02s)
-  - [+] AgNowPlayingFullscreen — the panel stays in place once open > still tints the panel from its cover, and drops the tint for another source (0.03s)
-  - [+] AgNowPlayingFullscreen — the panel stays in place once open > drops the entry slide-in once played, and a new render does not bring it back (0.02s)
-  - [+] AgNowPlayingFullscreen — the panel stays in place once open > keeps it at another animation's end: one inside the panel, or another name (0.02s)
+  - [+] AgNowPlayingFullscreen — the panel stays in place once open > still tints the panel from its cover, and drops the tint for another source (0.02s)
+  - [+] AgNowPlayingFullscreen — the panel stays in place once open > drops the entry slide-in once played, and a new render does not bring it back (0.01s)
+  - [+] AgNowPlayingFullscreen — the panel stays in place once open > keeps it at another animation's end: one inside the panel, or another name (0.01s)
   - [+] AgNowPlayingFullscreen — the panel stays in place once open > puts the panel back when the system cancels a drag, and closes nothing (0.02s)
   - [+] the slider or the DSD padlock comes from the shared helpers > shows them as showsVolumeControl and showsDsdLock say
   - [+] the slider or the DSD padlock comes from the shared helpers > decides nothing of its own about DSD and the volume
@@ -5239,17 +6515,31 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgNowPlayingFullscreen — the level meter is Pro > leads a box without Pro to the licence panel
   - [+] AgNowPlayingFullscreen — the level meter is Pro > opens it for a box with Pro
   - [+] AgNowPlayingFullscreen — the level meter is Pro > shows neither the meter nor its padlock while the licence is not read
-  - [+] AgNowPlayingFullscreen — the Queue button wears the Queue tab's drawing > draws the Queue tab's icon (0.16s)
+  - [+] AgNowPlayingFullscreen — the Queue button wears the Queue tab's drawing > draws the Queue tab's icon (0.18s)
   - [+] AgNowPlayingFullscreen — the Queue button wears the Queue tab's drawing > no longer draws the Browse tab's (0.02s)
   - [+] AgNowPlayingFullscreen — HQPlayer's "Up next" (real _applyState) > takes it from the state: HQPlayer plays on the box's DAC yet holds its own list
   - [+] AgNowPlayingFullscreen — HQPlayer's "Up next" (real _applyState) > clears it at HQPlayer's last entry
   - [+] AgNowPlayingFullscreen — HQPlayer's "Up next" (real _applyState) > leaves the box's own player reading its queue
-  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws the network before a speaker the box relays to (0.01s)
+  - [+] AgNowPlayingFullscreen — the output bar calls only a DAC the DAC > heads the box's own converter "Output → DAC" (0.02s)
+  - [+] AgNowPlayingFullscreen — the output bar calls only a DAC the DAC > heads an AirPlay speaker "Output", no longer "Output → DAC"
+  - [+] AgNowPlayingFullscreen — the format strip keeps its place between two tracks > is told what the format is of (0.01s)
+  - [+] AgNowPlayingFullscreen — the output bar names the output of what it shows > names Roon's zone of another room, and says nothing of it that is true of the box's DAC at rest (0.02s)
+  - [+] AgNowPlayingFullscreen — the output bar names the output of what it shows > names Roon's zone of another room, and says nothing of it that is true of the box's DAC, taken by another player
+  - [+] AgNowPlayingFullscreen — the output bar names the output of what it shows > names Roon's zone of another room, and says nothing of it that is true of a speaker chosen for the queue, asleep (0.01s)
+  - [+] AgNowPlayingFullscreen — the output bar names the output of what it shows > names that zone from the first frame, opened from the mini player (0.01s)
+  - [+] AgNowPlayingFullscreen — the output bar names the output of what it shows > says what the box's output reports as soon as Roon plays on the box (0.02s)
+  - [+] AgNowPlayingFullscreen — the output bar names the output of what it shows > names the DAC for what plays on it while a upnp_renderer holds a paused track, and the speaker for that track (0.02s)
+  - [+] AgNowPlayingFullscreen — the output bar names the output of what it shows > names the DAC for what plays on it while a cast_renderer holds a paused track, and the speaker for that track (0.01s)
+  - [+] AgNowPlayingFullscreen — the output bar names the output of what it shows > names the DAC for what plays on it while a airplay_renderer holds a paused track, and the speaker for that track (0.02s)
+  - [+] AgNowPlayingFullscreen — the output bar says Unreachable in steady orange, Stopped in grey > marks a speaker that does not answer as unreachable
+  - [+] AgNowPlayingFullscreen — the output bar says Unreachable in steady orange, Stopped in grey > leaves a stopped speaker the plain grey word
+  - [+] AgNowPlayingFullscreen — the output bar says Unreachable in steady orange, Stopped in grey > paints Unreachable in the warning text colour and keeps Stopped grey
+  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws the network before a speaker the box relays to
   - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws it straight after a media server the speaker reads itself
-  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws it between another computer's HQPlayer and the box's NAA (0.02s)
+  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws it between another computer's HQPlayer and the box's NAA
   - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > says what the drawing means to a screen reader, once, and shows no tooltip
   - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > draws nothing before a first step, even one reached over the network
-  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > keeps the arrows of a path with no network in it
+  - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > keeps the arrows of a path with no network in it (0.02s)
   - [+] AgNowPlayingFullscreen — a hop over the network in the signal path (issue #17) > centres the drawing on the line, sized by the arrow it replaces
 
 **js/components/organisms/ag-now-playing.test.js**
@@ -5266,16 +6556,15 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgNowPlaying — auto-follow (_onState) > clamping also lifts override when items shrink below user index
   - [+] AgNowPlaying — auto-follow (_onState) > prevShownId uses old items — override is lifted when chosen source disappears even after clamp
   - [+] AgNowPlaying — auto-follow (_onState) > dot-click sets userOverride — next auto-follow tick respects it
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > rendererActive: true when an active renderer output is present
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > rendererActive: false when the renderer entry is inactive (unreachable)
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > rendererActive: false with local-only outputs
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > rendererActive: false when no outputs yet
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > renderer badge name comes from the outputs entry
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > connector badge hidden when a renderer is active (renderer = own DAC stack)
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > connector badge visible when no renderer
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > connector badge hidden when output_connector absent (no renderer)
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > connector badge hidden when output_connector absent (renderer active)
-  - [+] AgNowPlaying — _rendererActive + connector badge (outputs[]-based) > connector badge visible with TOSLINK when renderer entry inactive
+  - [+] AgNowPlaying — the output each card names > names the zone Roon plays in, in another room (0.08s)
+  - [+] AgNowPlaying — the output each card names > names that zone, not the speaker chosen for the queue
+  - [+] AgNowPlaying — the output each card names > names the box's own output by its connector (0.01s)
+  - [+] AgNowPlaying — the output each card names > names the network speaker, whose DAC is not behind the box's connector
+  - [+] AgNowPlaying — the output each card names > names each card's own output when several sources are in the player, one on a upnp_renderer (0.02s)
+  - [+] AgNowPlaying — the output each card names > names each card's own output when several sources are in the player, one on a cast_renderer (0.01s)
+  - [+] AgNowPlaying — the output each card names > names each card's own output when several sources are in the player, one on a airplay_renderer
+  - [+] AgNowPlaying — the output each card names > names a card's output and another room's zone side by side (0.01s)
+  - [+] AgNowPlaying — the output each card names > names nothing it is not told (0.01s)
   - [+] AgNowPlaying — control body routing handle > sends control_id from the item alongside source_id
   - [+] AgNowPlaying — control body routing handle > omits control_id when the item has none (legacy fallback)
   - [+] AgNowPlaying — control body routing handle > seek still maps to seek_position with the handle present
@@ -5292,20 +6581,21 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the playback bar leaves the playback modes to the fullscreen player > keeps the bar at the height it had with the buttons
   - [+] a narrow bar gives the title its room > keeps every transport button, Previous included, and the volume
   - [+] a narrow bar gives the title its room > gives title and artist a line each, cut with an ellipsis
+  - [+] a narrow bar gives the title its room > leaves the row above to the output's name, the source shown by its logo
   - [+] a narrow bar gives the title its room > switches the marquee off, whatever was decided for a wider bar
   - [+] AgNowPlaying — a play/pause tap sends the intent (real _sendControl) > an item shown Playing sends pause, then flips
   - [+] AgNowPlaying — a play/pause tap sends the intent (real _sendControl) > an item shown Paused sends play, then flips
   - [+] AgNowPlaying — a play/pause tap sends the intent (real _sendControl) > still undoes the flip when the core refuses
-  - [+] the bar greys Previous / Next rather than dropping them > keeps both where they can go (0.08s)
+  - [+] the bar greys Previous / Next rather than dropping them > keeps both where they can go (0.02s)
   - [+] the bar greys Previous / Next rather than dropping them > greys Next on the last track of an album, in its place
   - [+] the bar greys Previous / Next rather than dropping them > greys both on a station played alone, each in its place
-  - [+] the bar greys Previous / Next rather than dropping them > lights Next on a station another entry follows (0.01s)
+  - [+] the bar greys Previous / Next rather than dropping them > lights Next on a station another entry follows
   - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a track in the middle of an album (0.03s)
-  - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on the last track of an album (0.01s)
+  - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on the last track of an album
   - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a station played alone (0.01s)
-  - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a station another entry follows (0.01s)
-  - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a station after another one (0.01s)
-  - [+] the bar greys Previous / Next rather than dropping them > draws a progress bar for a track only when it is no broadcast (0.01s)
+  - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a station another entry follows
+  - [+] the bar greys Previous / Next rather than dropping them > greys Previous / Next as the full player does, on a station after another one
+  - [+] the bar greys Previous / Next rather than dropping them > draws a progress bar for a track only when it is no broadcast
   - [+] the bar greys Previous / Next rather than dropping them > draws a progress bar for a broadcast whose player reports a length only when it is no broadcast
   - [+] the bar greys Previous / Next rather than dropping them > draws a progress bar for a broadcast with no length only when it is no broadcast
   - [+] the bar greys Previous / Next rather than dropping them > tells its bar the source, and no position as none
@@ -5317,6 +6607,11 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] AgNowPlaying — follows the box's licence > starts from the licence already read, and takes each new reading
   - [+] the slider or the DSD padlock comes from the shared helpers > shows them as showsVolumeControl and showsDsdLock say
   - [+] the slider or the DSD padlock comes from the shared helpers > decides nothing of its own about DSD and the volume
+  - [+] the format line keeps its place from one track to the next > stays blank between two formats of the same source (0.02s)
+  - [+] the format line keeps its place from one track to the next > stays while the next track is paused
+  - [+] the format line keeps its place from one track to the next > is not drawn for a source that named none
+  - [+] the format line keeps its place from one track to the next > is not drawn for another room of Roon, which may never name one (0.01s)
+  - [+] the format line keeps its place from one track to the next > starts with nothing named
   - [+] the bar shows the position, and moving in the track is the full player's > gives its bar no seek, even on a source that can seek
   - [+] the bar shows the position, and moving in the track is the full player's > moves nothing when a finger presses and drags along its bar (0.02s)
   - [+] the bar shows the position, and moving in the track is the full player's > does nothing on a tap of its bar
@@ -5337,8 +6632,8 @@ Counted in the summary, not listed test by test: this repository is private.
 **js/components/organisms/ag-orientation-gate.test.js**
 
   - [+] ag-orientation-gate > tags itself with the .orientation-gate CSS hook on connect (0.18s)
-  - [+] ag-orientation-gate > renders the rotate prompt and a landscape escape hatch (0.01s)
-  - [+] ag-orientation-gate > _dismiss turns the lock off (state + persisted) and applies it (0.01s)
+  - [+] ag-orientation-gate > renders the rotate prompt and a landscape escape hatch (0.02s)
+  - [+] ag-orientation-gate > _dismiss turns the lock off (state + persisted) and applies it
   - [+] ag-orientation-gate > _setBackgroundInert inerts sibling top-level elements but never itself
 
 **js/components/organisms/ag-perf-monitor.test.js**
@@ -5358,7 +6653,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] Apply All > offers the governor just chosen on a card
   - [+] Apply All > offers the first core's governor when none was chosen
   - [+] Apply All > falls back to performance when nothing is known
-  - [+] Apply All > does not offer a choice the box refused
+  - [+] Apply All > does not offer a choice the box refused (0.01s)
   - [+] Apply All > puts the governor the box reports raw
   - [+] the load of each core > keeps the newest samples of the window, per core
   - [+] the load of each core > opens a gap in every core after a pause in the stream
@@ -5398,6 +6693,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-profiles-page — the device that switches is not notified of its own switch > says it has none when this device is not subscribed
   - [+] ag-profiles-page — the device that switches is not notified of its own switch > sends nothing of the kind with a deactivation, which notifies nobody
   - [+] profile names in the confirm question > puts the name raw, critical profile or not
+  - [+] ag-profiles-page — a profile this box cannot run has no tile > leaves it out of the tiles and of the active ones
+  - [+] ag-profiles-page — a profile this box cannot run has no tile > keeps every profile when the core says nothing of it
 
 **js/components/organisms/ag-pull-tab.test.js**
 
@@ -5440,6 +6737,16 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] the detail window follows the live figures > hands the window the service as it stands after a new sample, not as clicked
   - [+] the detail window follows the live figures > closes on a service that is no longer listed
   - [+] service names in the confirm questions > puts the name raw when asking to restart, toggle and start/stop
+  - [+] software this box cannot run has no tile > leaves out what the core names, and does not ask for its state
+  - [+] software this box cannot run has no tile > shows every service when the core names none
+  - [+] since when a service runs > counts back from now what the box counted, whatever the date it gives
+  - [+] since when a service runs > knows nothing of a service that does not run, or that the box could not date
+  - [+] the tile asked for from the library > shows it: the filter back on ALL, scrolled into view, marked a moment (0.02s)
+  - [+] the tile asked for from the library > takes the request once: coming back to the tab later shows nothing again
+  - [+] the tile asked for from the library > keeps the request while the list is not in: the tab may have been built for it (0.05s)
+  - [+] the tile asked for from the library > moves the mark from a tile shown before
+  - [+] the tile asked for from the library > drops a unit this box does not list, and leaves the page as it is
+  - [+] the tile asked for from the library > shows it on the event when the page is already built, and no longer once it is gone (0.05s)
 
 **js/components/organisms/ag-support-report.test.js**
 
@@ -5456,6 +6763,7 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] download > does nothing when there is no report yet
   - [+] download > names the file after the day it was taken
   - [+] the template itself > renders while collecting
+  - [+] the template itself > says the licence key does not go out whole, beside the secrets that are removed
   - [+] the template itself > renders a loaded report
   - [+] the template itself > renders a failure
   - [+] the template itself > renders an untouched component
@@ -5502,22 +6810,57 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-systemd-override-editor — a new form on each opening > each opening draws the form under a new key, so a cancelled edit does not survive
   - [+] ag-systemd-override-editor — a new form on each opening > the key sits inside the body's template, where it acts
   - [+] ag-systemd-override-editor — a new form on each opening > a re-render while editing keeps the same form, so the typing stays
+  - [+] ag-systemd-override-editor — drawn again over settings changed elsewhere > shows the settings in place, with what the form holds of the user's on top (0.01s)
+  - [+] ag-systemd-override-editor — drawn again over settings changed elsewhere > keeps the user's changes when it is drawn again a second time
+  - [+] ag-systemd-override-editor — drawn again over settings changed elsewhere > follows the box for a limit set to infinity, which its number field showed as nothing
+  - [+] ag-systemd-override-editor — drawn again over settings changed elsewhere > keeps a field the user emptied empty, one that says infinity in words included
+  - [+] ag-systemd-override-editor — drawn again over settings changed elsewhere > shows the settings in place at the next opening, applied at once by default
+  - [+] ag-systemd-override-editor — drawn again over settings changed elsewhere > warns of a priority above the sound threads that only the user's changes hold
+  - [+] ag-systemd-override-editor — drawn again over settings changed elsewhere > compares with the settings in place before saving, and saves over them
+  - [+] ag-systemd-override-editor — closing > says so once cancelled
+  - [+] ag-systemd-override-editor — closing > says so once saved
+  - [+] ag-systemd-override-editor — closing > stays open during a save
 
 **js/components/organisms/ag-systemd-page.test.js**
 
   - [+] ag-systemd-page — what the editor is handed > carries the priority a program gives its own sound threads, null for the others
-  - [+] ag-systemd-page — saving a service's properties > reads the services again when the core refuses the save (0.01s)
+  - [+] ag-systemd-page — what the editor is handed > has no card for software this box cannot run
+  - [+] ag-systemd-page — saving a service's properties > reads the services again when the core refuses the save (0.02s)
   - [+] ag-systemd-page — saving a service's properties > reads them again after a save that went through, as before
   - [+] ag-systemd-page — saving a service's properties > closes its notice when a dialog answers instead
   - [+] ag-systemd-page — a refused validation > asks with a template: the field and the core's message are values, shown as text
   - [+] ag-systemd-page — a refused validation > does the same for a refusal that is not a field list
+  - [+] ag-systemd-page — the settings another device may have changed > Edit > opens the window on the settings in place, not on those of the card
+  - [+] ag-systemd-page — the settings another device may have changed > Edit > says when they cannot be read and opens nothing, then tries again
+  - [+] ag-systemd-page — the settings another device may have changed > Edit > opens the last card tapped, whichever answers first
+  - [+] ag-systemd-page — the settings another device may have changed > Edit > reads a card tapped twice only once
+  - [+] ag-systemd-page — the settings another device may have changed > Edit > opens nothing over another tab, and says nothing there
+  - [+] ag-systemd-page — the settings another device may have changed > a save over settings changed since the window opened > writes nothing, and draws the window again over the new settings
+  - [+] ag-systemd-page — the settings another device may have changed > a save over settings changed since the window opened > sees a change made while the warnings waited for an answer
+  - [+] ag-systemd-page — the settings another device may have changed > a save over settings changed since the window opened > writes when nothing changed, over the settings read last
+  - [+] ag-systemd-page — the settings another device may have changed > a save over settings changed since the window opened > writes nothing when the settings in place cannot be read
+  - [+] ag-systemd-page — the settings another device may have changed > a save over settings changed since the window opened > takes its notice off the screen with the window, which the notice speaks of
+  - [+] ag-systemd-page — the settings another device may have changed > a refused save, corrected in the same window > is sent again, and closes the window once it goes through
+  - [+] ag-systemd-page — the settings another device may have changed > a refused save, corrected in the same window > is sent once, however many windows were opened before
+  - [+] ag-systemd-page — the settings another device may have changed > a refused save, corrected in the same window > takes its notice off the screen: refused by the core
+  - [+] ag-systemd-page — the settings another device may have changed > a refused save, corrected in the same window > takes its notice off the screen: changed elsewhere
+  - [+] ag-systemd-page — the settings another device may have changed > a refused save, corrected in the same window > starts from the settings the core kept
+  - [+] ag-systemd-page — the settings another device may have changed > a refused save, corrected in the same window > is left alone when the core put the previous settings back: the user may be typing in it
+  - [+] ag-systemd-page — the settings another device may have changed > a refused save, corrected in the same window > keeps the core's word on the screen once closed: it is still true
+  - [+] ag-systemd-page — the settings another device may have changed > the cards > are read again each time the tab is shown, not on another change of the context
+  - [+] ag-systemd-page — the settings another device may have changed > the cards > are read again when the app is shown again, on this tab only
+  - [+] ag-systemd-page — the settings another device may have changed > the cards > stay as they are when one of them cannot be read
+  - [+] ag-systemd-page — the settings another device may have changed > the cards > keep what a window read meanwhile, which is more recent
+  - [+] ag-systemd-page — the settings another device may have changed > the cards > are all asked for when there is none yet, or when an error stands in their place
+  - [+] ag-systemd-page — the settings another device may have changed > the cards > are read once when the app opens on this tab: the context has told the tab: it started the reading
+  - [+] ag-systemd-page — the settings another device may have changed > the cards > are read once when the app opens on this tab: it has not
 
 **js/components/organisms/ag-top-bar.test.js**
 
   - [+] ag-top-bar — machine metrics > shows the four figures of a reading (0.07s)
-  - [+] ag-top-bar — machine metrics > does not show an unknown temperature as a hot one
-  - [+] ag-top-bar — machine metrics > gives no colour to any figure it does not know
-  - [+] ag-top-bar — machine metrics > colours each figure by its own bands
+  - [+] ag-top-bar — machine metrics > does not show an unknown temperature as a hot one (0.01s)
+  - [+] ag-top-bar — machine metrics > gives no colour to any figure it does not know (0.01s)
+  - [+] ag-top-bar — machine metrics > colours each figure by its own bands (0.01s)
   - [+] ag-top-bar — machine metrics > names each figure, in words short enough for a phone (0.01s)
   - [+] ag-top-bar — how the figures read (layout.css) > gives a figure in its normal range no colour — it comes past a threshold
   - [+] ag-top-bar — how the figures read (layout.css) > lays each name on its figure's line, not centred against it
@@ -5525,27 +6868,32 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-top-bar — how the figures read (layout.css) > keeps two pairs further apart than a name from its figure, at every inline width
   - [+] ag-top-bar — how the figures read (layout.css) > keeps the stacked phone layout's spacing
   - [+] ag-top-bar — how the figures read (layout.css) > reads each name inline on a computer: "CPU: 12%"
-  - [+] ag-top-bar — how the figures read (layout.css) > puts each name over its figure on a phone under 430px, without the colon
+  - [+] ag-top-bar — how the figures read (layout.css) > puts each name over its figure where they do not fit inline, without the colon
+  - [+] ag-top-bar — how the figures read (layout.css) > judges that by the room left between the ends of the bar, not by the screen
+  - [+] ag-top-bar — how the figures read (layout.css) > has them share what the logo leaves on the narrowest phones
   - [+] ag-top-bar — how the figures read (layout.css) > reads them inline wherever there is room: a large phone, a tablet, a computer
   - [+] ag-top-bar — how the figures read (layout.css) > keeps the dot without its words on a phone layout, and neither under 481px
   - [+] ag-top-bar — how the figures read (layout.css) > leaves the connection dot to the column wherever the tabs are one, while the box answers
   - [+] ag-top-bar — how the figures read (layout.css) > never hides it in a column while the box does not answer: no other place says so
   - [+] ag-top-bar — how the figures read (layout.css) > keeps it on the horizontal bar, which has no other
   - [+] ag-top-bar — how the figures read (layout.css) > keeps on a phone the three figures that can call for attention
-  - [+] ag-top-bar — the connection state, as an attribute > carries the state on the indicator's attribute, and follows the stream (0.01s)
+  - [+] ag-top-bar — HQPlayer's logo, while it is the output > stands right before the Library button (0.01s)
+  - [+] ag-top-bar — HQPlayer's logo, while it is the output > is as large as the glyphs of the buttons, and as far from them as they are apart
+  - [+] ag-top-bar — HQPlayer's logo, while it is the output > takes the finger over 44px while drawn at 24, without moving anything
+  - [+] ag-top-bar — the connection state, as an attribute > carries the state on the indicator's attribute, and follows the stream (0.02s)
   - [+] ag-top-bar — the "Top Bar Metrics" setting > shows nothing on a device where it is off, and handles no reading
   - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the middle of the bar, so its buttons stay at the right-hand end
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > hides the figures and stops handling readings when switched off
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > shows the last reading of the stream at once when switched back on, and asks the core nothing (0.01s)
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > never shows a figure from before it was switched off
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > shows dashes, not old figures, when the stream closed in between
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > hides the figures and stops handling readings when switched off (0.01s)
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > shows the last reading of the stream at once when switched back on, and asks the core nothing (0.03s)
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > never shows a figure from before it was switched off (0.02s)
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > shows dashes, not old figures, when the stream closed in between (0.02s)
   - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps nothing of the core's own answer, only the stream's readings (0.02s)
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the reading as sent, whatever a view does to the one it is handed (0.01s)
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > does the same when the property itself is switched, not only the setting (0.01s)
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the reading as sent, whatever a view does to the one it is handed
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > does the same when the property itself is switched, not only the setting
   - [+] ag-top-bar — the "Top Bar Metrics" setting > keeps the figures it is given before its first render
   - [+] ag-top-bar — the "Top Bar Metrics" setting > takes no order from an attribute: a Boolean attribute is true whatever it says
   - [+] ag-top-bar — the "Top Bar Metrics" setting > hands the other views nothing extra when switched back on
-  - [+] ag-top-bar — the "Top Bar Metrics" setting > follows the readings again once switched back on (0.02s)
+  - [+] ag-top-bar — the "Top Bar Metrics" setting > follows the readings again once switched back on
   - [+] ag-top-bar — the "Top Bar Metrics" setting > listens once, however often the same value is applied
   - [+] ag-top-bar — the "Top Bar Metrics" setting > leaves nothing listening once removed
 
@@ -5572,7 +6920,8 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-vu-showcase > gives back the screen and the portrait lock on exit, as the device says
   - [+] ag-vu-showcase > asks for the screen again when the page comes back: the browser dropped it
   - [+] ag-vu-showcase > shows what plays (0.02s)
-  - [+] ag-vu-showcase > says so when what plays is not the box's own player, and follows no level (0.01s)
+  - [+] ag-vu-showcase > keeps the format's place from one track to the next (0.04s)
+  - [+] ag-vu-showcase > says so when what plays is not the box's own player, and follows no level
   - [+] ag-vu-showcase > draws the dials once the box's player plays again (0.02s)
   - [+] ag-vu-showcase > says when it opens and closes, for the player under it to pause its own meter
   - [+] ag-vu-showcase > closes when the licence stops being Pro: its dials would be refused
@@ -5582,3 +6931,21 @@ Counted in the summary, not listed test by test: this repository is private.
   - [+] ag-vu-showcase — a phone on its side > moves Exit to the end of the track's line
   - [+] ag-vu-showcase — a phone on its side > keeps clear of the notch
   - [+] ag-vu-showcase — Pro > leads a box without Pro to the licence panel instead of opening
+
+**js/components/organisms/reload-cards.test.js**
+
+  - [+] Manage — each card it asks to read again can be asked > names its 8 cards that read the core
+  - [+] Manage — each card it asks to read again can be asked > ag-qobuz-connection has reload()
+  - [+] Manage — each card it asks to read again can be asked > ag-tidal-connection has reload()
+  - [+] Manage — each card it asks to read again can be asked > ag-highresaudio-connection has reload()
+  - [+] Manage — each card it asks to read again can be asked > ag-upnp-servers-card has reload()
+  - [+] Manage — each card it asks to read again can be asked > ag-hqplayer-connection has reload()
+  - [+] Manage — each card it asks to read again can be asked > ag-upnp-renderer-card has reload()
+  - [+] Manage — each card it asks to read again can be asked > ag-cast-renderer-card has reload()
+  - [+] Manage — each card it asks to read again can be asked > ag-airplay-renderer-card has reload()
+  - [+] the Outputs tab — each card it asks to read again can be asked > names its 5 cards that read the core
+  - [+] the Outputs tab — each card it asks to read again can be asked > ag-hqplayer-output has reload()
+  - [+] the Outputs tab — each card it asks to read again can be asked > ag-hqplayer-left-off has reload()
+  - [+] the Outputs tab — each card it asks to read again can be asked > ag-upnp-renderer-card has reload()
+  - [+] the Outputs tab — each card it asks to read again can be asked > ag-cast-renderer-card has reload()
+  - [+] the Outputs tab — each card it asks to read again can be asked > ag-airplay-renderer-card has reload()

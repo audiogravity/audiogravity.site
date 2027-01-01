@@ -253,7 +253,11 @@
 [data-theme="dark"] .pwa-visual { --pwa-grid: rgba(255, 255, 255, .05) }
 
 html {
-    scroll-behavior: smooth
+    scroll-behavior: smooth;
+
+    /* The bar stays over the top of the page (nav): what the keyboard or a link brings into view
+       stops under it. 61px is its height once its links take a second row, 60px before that. */
+    scroll-padding-top: calc(61px + env(safe-area-inset-top, 0px))
 }
 
 body {
@@ -298,6 +302,13 @@ sup {
 
 .mono {
     font-family: var(--mono)
+}
+
+/* What is typed is drawn sign by sign. JetBrains Mono joins some pairs into one: the "--" of a
+   command would read as a single long dash, here and in the manual. */
+code,
+.rt-config {
+    font-variant-ligatures: none
 }
 
 /* Inline code inside a sentence: a command, a file name. Sized in em so it follows the
@@ -593,6 +604,11 @@ nav {
     }
 }
 
+/* A section has 100px of its own above its first words: it starts behind the bar, not under it. */
+.section[id] {
+    scroll-margin-top: calc(-61px - env(safe-area-inset-top, 0px))
+}
+
 /* Below this the links used to be hidden outright, which left a phone with no navigation at
    all: eight sections and no way to reach any of them but scrolling the whole page. They now
    take a row of their own under the lockup and scroll sideways, the same answer the licence
@@ -636,11 +652,10 @@ nav {
         display: none
     }
 
-    /* The bar is sticky and now two rows tall, so a section scrolled to the very top would sit
-       underneath it. */
+    /* Narrower, it starts 43px below the bar: its own air shrinks with the screen. */
     .section[id],
     .hero {
-        scroll-margin-top: 104px
+        scroll-margin-top: 43px
     }
 }
 
@@ -1169,8 +1184,16 @@ nav {
     color: var(--text3)
 }
 
-.section-note a {
+/* A link inside a sentence takes the colour of the words around it: only the line under it tells
+   the two apart. */
+.section-sub a,
+.detail-col p a {
     text-decoration: underline
+}
+
+/* The paragraph that follows a list stands clear of it: its last item brings 11px alone. */
+.rt-list + .section-sub {
+    margin-top: 32px
 }
 
 /* NOW PLAYING STRIP
@@ -1881,6 +1904,10 @@ nav {
         border-right: 0;
         border-bottom: 1px solid var(--border)
     }
+
+    .rt-col:last-child {
+        border-bottom: 0
+    }
 }
 
 .rt-col h3 {
@@ -1978,10 +2005,6 @@ nav {
     color: #fff
 }
 
-.rt-config .ok {
-    color: var(--ok)
-}
-
 /* STATS DETAIL */
 .detail-cols {
     display: grid;
@@ -2009,6 +2032,10 @@ nav {
     .detail-col {
         border-right: 0;
         border-bottom: 1px solid var(--border)
+    }
+
+    .detail-col:last-child {
+        border-bottom: 0
     }
 }
 
@@ -2187,17 +2214,24 @@ nav {
     letter-spacing: .12em
 }
 
+/* One command per frame, after its comments: a frame pasted whole runs that command and nothing
+   else. The top padding holds the label and the copy button (manual-copy.js), so that no line
+   runs under them. */
 .terminal {
     background: var(--inv);
-    padding: 28px 28px 24px;
+    padding: 48px 28px 24px;
     position: relative
+}
+
+.terminal + .terminal {
+    margin-top: 18px
 }
 
 .terminal::before {
     content: "INSTALL";
     position: absolute;
     top: 16px;
-    right: 20px;
+    left: 28px;
     font-family: var(--font);
     font-size: var(--font-size-xs);
     font-weight: 600;
@@ -2215,7 +2249,9 @@ nav {
        be written with &nbsp;, which survives a copy-paste as U+00A0 — a character
        the shell does not treat as whitespace, so the pasted command failed. */
     white-space: pre-wrap;
-    word-break: break-all
+    /* A line breaks between words, and inside one only when it is wider than the frame: an option
+       is read whole. */
+    overflow-wrap: anywhere
 }
 
 .terminal .cmt {
@@ -2227,12 +2263,109 @@ nav {
     font-weight: 600
 }
 
+/* An address or an option goes to the next line whole: a browser breaks "your-domain" at its
+   hyphen. An address wider than the frame still breaks inside. */
 .terminal .url {
-    color: var(--ok)
+    color: var(--ok);
+    display: inline-block
 }
 
 .terminal .flag {
-    color: var(--warn)
+    color: var(--warn);
+    white-space: nowrap
+}
+
+/* On a phone the sides give way, so that the installer's address holds on one line down to
+   360px. */
+@media(max-width:480px) {
+    .terminal {
+        padding: 48px 20px 20px
+    }
+
+    .terminal::before {
+        left: 20px
+    }
+}
+
+/* COPY BUTTON
+   Added by manual-copy.js to the manual's code blocks and to the landing's install frames: the
+   manual's pages load this sheet too. */
+.man-copy {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text3);
+    cursor: pointer;
+    transition: color var(--ease), border-color var(--ease);
+
+    /* A coat of the block's own ground over the gap to the button's right, up to the block's
+       1px border: a long line scrolled under the button otherwise shows through that gap as
+       stray fragments of letters. */
+    box-shadow: 7px 0 0 var(--bg2)
+}
+
+.man-copy:hover,
+.man-copy.is-copied {
+    color: var(--text);
+    border-color: var(--border2)
+}
+
+.man-copy:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px
+}
+
+.man-copy-icon {
+    display: inline-flex
+}
+
+.man-copy-done,
+.man-copy.is-copied .man-copy-icon {
+    display: none
+}
+
+.man-copy.is-copied .man-copy-done {
+    display: inline-flex
+}
+
+/* The clipboard was refused and the text selected instead (see manual-copy.js): the button says
+   so in red for a moment — its label says what to do. */
+.man-copy.is-failed {
+    color: var(--err);
+    border-color: var(--err)
+}
+
+/* On the landing's black frame, which stays dark in both themes: greys of its own, each passing
+   3:1 for a drawing on #1a1a1a, the lighter of the two grounds. Nothing scrolls under it. */
+.terminal .man-copy {
+    background: transparent;
+    border-color: #6b6b6b;
+    color: #bcbcbc;
+    box-shadow: none
+}
+
+.terminal .man-copy:hover,
+.terminal .man-copy.is-copied {
+    color: #fff;
+    border-color: #bcbcbc
+}
+
+.terminal .man-copy.is-failed {
+    color: var(--err);
+    border-color: var(--err)
+}
+
+.terminal .man-copy:focus-visible {
+    outline-color: #fff
 }
 
 .platforms {
@@ -2613,6 +2746,18 @@ nav {
     }
 }
 
+/* One under the other, a line between two steps and none against the frame. */
+@media(max-width:480px) {
+    .howto-step {
+        border-right: 0;
+        border-bottom: 1px solid var(--border)
+    }
+
+    .howto-step:last-child {
+        border-bottom: 0
+    }
+}
+
 .howto-step .n {
     font-family: var(--font);
     font-size: var(--font-size-xs);
@@ -2844,11 +2989,31 @@ footer {
 /* FAQ */
 .faq { max-width: 720px; margin: 0 auto; }
 
-.faq-item { border-bottom: 1px solid var(--border); }
+.faq-item {
+    position: relative;
+    border-bottom: 1px solid var(--border);
+}
 
 .faq-item:first-child { border-top: 1px solid var(--border); }
 
-.faq-item input[type="checkbox"] { display: none; }
+/* The box that opens an answer is hidden from the eye alone: display:none would take it from the
+   keyboard too, and an answer would open to a mouse or a finger only. It takes the place of its
+   question, so that a browser bringing it into view brings the question. */
+.faq-item input[type="checkbox"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.faq-item input:focus-visible ~ .faq-label {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
 
 .faq-label {
     display: flex;
@@ -2887,10 +3052,16 @@ footer {
     line-height: 1.7;
     color: var(--text3);
     padding-bottom: 0;
-    transition: padding-bottom .22s ease;
+    /* A closed answer keeps its links out of the Tab key's way: folded to nothing, they would still
+       take the focus, with nothing on screen to show it. */
+    visibility: hidden;
+    transition: padding-bottom .22s ease, visibility .22s;
 }
 
-.faq-item input:checked ~ .faq-body .faq-body-inner { padding-bottom: 20px; }
+.faq-item input:checked ~ .faq-body .faq-body-inner {
+    padding-bottom: 20px;
+    visibility: visible;
+}
 
 /* Hero carousel */
 .hero-carousel {
@@ -3096,10 +3267,12 @@ footer {
     .hero-note { display: none }
 }
 
-/* PWA screenshot */
+/* PWA screenshot. Its width is a length: the box around it is as wide as the picture, so a share of
+   that box is nothing until the picture is loaded, and its height neither — the page would then grow
+   by 552px under a link of the menu on its way to a section below. */
 .pwa-screenshot {
-    width: 100%;
-    max-width: 280px;
+    width: 280px;
+    max-width: 100%;
     height: auto;
     display: block;
     margin: 0 auto;

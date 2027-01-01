@@ -90,11 +90,12 @@ core runs only what is pinned to it: reserve it without pinning anything, and it
 
 ## What it changes, measured
 
-On my x86 test box: Debian 13 with its standard kernel (6.12, not a real-time one), two of its four
-cores reserved at boot (`isolcpus=2-3 nohz_full=2-3 rcu_nocbs=2-3 irqaffinity=0-1`). The other two
-run everything else, device interrupts included, so the *Ordinary core* column describes this box,
-not one that reserves no core; I have not measured one. Each run is one minute of `cyclictest` at
-priority 99, waking every 100 µs; the figure is the worst delay seen (2026-10-17).
+On my x86 test box: Debian 13 with its standard kernel (6.12, not a real-time one), on a processor
+with two cores that Linux counts as four logical cores, two of them reserved at boot
+(`isolcpus=2-3 nohz_full=2-3 rcu_nocbs=2-3 irqaffinity=0-1`). The other two run everything else,
+device interrupts included, so the *Ordinary core* column describes this box, not one that reserves
+no core; I have not measured one. Each run is one minute of `cyclictest` at priority 99, waking
+every 100 µs; the figure is the worst delay seen (2026-10-17).
 
 | Situation | Reserved core | Ordinary core |
 |---|---|---|

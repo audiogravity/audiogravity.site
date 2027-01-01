@@ -166,11 +166,18 @@ Roon zone, <strong>Move here</strong> does. When you turn on an HQPlayer of your
 plays goes on until you start something on HQPlayer: from version 1.1.0, it stops then.
 <strong>Before 1.1.0</strong>, stop it yourself first, or you will not hear HQPlayer.</p>
 <p>Switching is designed to be seamless. <strong>MPD's output flips gapless</strong> — no silence, and
-a cast already playing keeps going on the new output. <strong>AirPlay</strong> is the exception: its
-receiver has to restart to change output, so the tab warns you first that it will
-interrupt any AirPlay session in progress. And when a switch does not take, the tab
-tells you instead of pretending it worked — it shows the reason and rolls back to the
-real state.</p>
+a cast already playing keeps going on the new output. <strong>AirPlay</strong> and <strong>HQPlayer Embedded</strong>
+are the exceptions: they restart to change output, and what plays through them stops. From
+version 1.1.0, the app asks you first wherever you change it — here, on the <strong>Pipeline</strong> tab or
+in <strong>Config</strong> —, and nothing moves if you cancel. <strong>Before 1.1.0</strong>, it asks only here, and only
+for AirPlay. And when a switch does not take, the app tells you instead of pretending it
+worked — it shows the reason and rolls back to the real state.</p>
+<p><strong>The box starts again on the output you chose.</strong> From version 1.1.0, its player comes back on
+the last one you picked, here, on the <strong>Pipeline</strong> tab or in <strong>Config</strong> — or, if you wrote MPD's
+configuration yourself, on the one it turns on. <strong>Before 1.1.0</strong>, a box with several outputs
+could come back with none of them on, and play did nothing: pick your output again here, and the
+music comes back. And from version 1.1.0, a player you had stopped stays stopped when you choose
+its output: it plays there once you start it.</p>
 <h2 id="local-dac">Local DAC</h2>
 <p>The default: audio goes straight from MPD to the DAC attached to the box (USB, HAT,
 HDMI, S/PDIF), bit-perfect with the volume at 100, and with no network round-trip.
@@ -631,8 +638,9 @@ click <strong>Apply changes</strong>.</li>
 <p>The tile then shows <strong>CONFIGURED</strong> and the output. Only the output changes: HQPlayer's
 other settings stay as they are, which is why there is no <em>Reset to default</em> for it. If
 HQPlayer Embedded is running, it restarts to take the new output. That takes a few seconds and
-stops what is playing. From version 1.1.0, its volume and its filters come back as they were;
-and if another program is using that output, a message names it, and nothing changes.</p>
+stops what is playing. From version 1.1.0, the app asks you first; its volume and its filters
+come back as they were; and if another program is using that output, a message names it, and
+nothing changes.</p>
 <p><strong>Its web page.</strong> HQPlayer's own settings, its filters, modulators and DSD rate among them,
 are set on its web page. The quickest way there: open <strong>Manage</strong>, at the top right of
 <strong>Library → Sources</strong>, and under <strong>HQPlayer</strong> click <strong>WEB UI</strong> — it opens in a new tab. The

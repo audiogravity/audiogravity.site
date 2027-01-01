@@ -180,10 +180,11 @@ Safely edit the real configuration files of your audio services (see also
   and for MPD the music library, DoP for DSD and your DAC's volume during DSD
   ([6. Outputs & engines → DSD](06-outputs-engines.md#dsd-as-dsd-as-dop-or-converted-to-pcm)),
   in a couple of clicks; only the changed setting is rewritten. UPnP has nothing to
-  choose there, because it plays through MPD. *Reset to default* regenerates a minimal
-  config (current file backed up first), keeping the output, DoP and your DAC's volume
-  setting chosen — except for
-  HQPlayer Embedded, whose settings are its own: only its output is chosen here.
+  choose there, because it plays through MPD. From version 1.1.0, this view opens on the
+  output in use, wherever you chose it. *Reset to default* regenerates a minimal config
+  (current file backed up first), keeping the output, DoP and your DAC's volume setting
+  chosen — except for HQPlayer Embedded, whose settings are its own: only its output is
+  chosen here.
 - **Form mode** (called *Structured* next to *Guided*) — edit common settings through a
   friendly interface, with a description for each field. HQPlayer Embedded has none: its
   file is edited in Expert mode.
@@ -201,7 +202,7 @@ Safely edit the real configuration files of your audio services (see also
 Each tile carries the state of its service — **RUNNING**, **STOPPED** or **FAILED** —
 and, for admins, whether a service Audiogravi<sup>ty</sup> can set up itself is
 **CONFIGURED** or still on its package defaults. HQPlayer Embedded is **CONFIGURED** once
-its output has been chosen here.
+its output has been chosen here — or, from version 1.1.0, on its own web page.
 
 <img src="images/ios-config-editor.webp" alt="The Config tab: one tile per audio service with its file path, its output, its RUNNING or STOPPED state, its CONFIGURED badge and the Edit config button" width="360">
 

@@ -178,6 +178,12 @@ setting you touch is rewritten — the rest of your config is preserved. A **Res
 default** action regenerates a clean minimal config (admin password required; your
 current file is backed up first).
 
+From version 1.1.0, **Guided** opens on the output in use, even when you chose it elsewhere — in
+**Library → Outputs** or on the **Pipeline** tab. If that output is not there — a DAC switched
+off or unplugged —, none is ticked, and a line names it. And you are told before the music
+stops: when another output restarts AirPlay or HQPlayer Embedded, and when a reset restarts MPD
+or AirPlay.
+
 Choosing another **USB drive** as the library takes the previous one out of use when you
 apply. If something still reads it — a terminal open in its folder, a renderer playing from
 it — Guided says so: close it, then apply again.

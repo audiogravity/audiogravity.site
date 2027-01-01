@@ -38,6 +38,23 @@ Next, another album — goes with it, to the output you chose. A UPnP renderer y
 where it could play its track to the end in the room you had left; and an AirPlay speaker handed
 a Qobuz track at its place starts it in under two seconds, where it took up to fifteen.
 
+**The box starts again on the output you chose.** On a box with several outputs, the one you had
+picked in the app held only until the next restart: the box could come back silent, and pressing
+play did nothing. Its player now starts again on the last one you chose, and a box left silent that
+way has an output on again once it runs this version. Choose an output for a player you had stopped
+— MPD while Roon plays, say —, and it stays stopped, ready to play there.
+
+**Before the music stops, the app asks you.** AirPlay and HQPlayer Embedded have to restart to change
+output, and what plays through them stops. The app now asks you first wherever you change it — in
+**Library › Outputs**, on the **Pipeline** tab, in **Config** —, where some screens cut the music
+without a word. Pressing the output already in use no longer cuts it either, and when the box refuses
+an output, a phone now says why too.
+
+**Config starts from the output in use.** In the **Config** tab, **Guided** opens on the output your
+player uses, wherever you chose it, and follows it when you change it on another screen: applying
+another setting no longer risks sending the music elsewhere. A DAC that is switched off is named,
+rather than another one ticked in its place.
+
 **Roon, from room to room.** Pick a zone in **Library › Outputs**, and the player goes to it at
 once, playing or not: its track, its buttons, and the name of its room — in the mini-player, in
 the full-screen player, and at the end of the Pipeline, which stayed empty until now. **Move
@@ -138,7 +155,8 @@ that DAC, the app says so and changes nothing.
 
 **The player keeps up with HQPlayer.** An album launched on HQPlayer could stay on *Paused* for a quarter of a
 minute while its music was playing, and each of its next tracks showed up to eleven seconds late. The title,
-the cover and the play button now follow the music within a second or two.
+the cover and the play button now follow the music within a second or two. And on the **Pipeline**
+tab, HQPlayer's card in the list names what it plays, where it only said that a stream was active.
 
 **HQPlayer's logo, when it is the output.** While **Use as output** is on, HQPlayer's logo stands in the
 top bar, on every page, even when nothing plays: you know where your next album goes. A tap on it opens

@@ -24,6 +24,10 @@ answer is usually on screen:
 - *"… is using the DAC"* — you turned HQPlayer Embedded back on as the output, or gave it
   another output, while another program holds that DAC; the message names it. Stop that
   program in **Services**, then try again.
+- *"Output unavailable"* — the box's player could not use its output. Check that your DAC is
+  switched on and plugged in, then play again. **Before version 1.1.0**, a box with several
+  outputs could also start again with none of them on: pick yours again in the
+  [output selector](06-outputs-engines.md#the-output-selector).
 - *"Track could not be reached"* — the box could not get the track from where it comes
   from: an internet radio that is off the air, a box that has lost its internet
   connection, or — for Qobuz, Tidal and HIGHRESAUDIO, whose tracks come through

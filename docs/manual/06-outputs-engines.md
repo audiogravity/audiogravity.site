@@ -61,11 +61,19 @@ plays goes on until you start something on HQPlayer: from version 1.1.0, it stop
 **Before 1.1.0**, stop it yourself first, or you will not hear HQPlayer.
 
 Switching is designed to be seamless. **MPD's output flips gapless** — no silence, and
-a cast already playing keeps going on the new output. **AirPlay** is the exception: its
-receiver has to restart to change output, so the tab warns you first that it will
-interrupt any AirPlay session in progress. And when a switch does not take, the tab
-tells you instead of pretending it worked — it shows the reason and rolls back to the
-real state.
+a cast already playing keeps going on the new output. **AirPlay** and **HQPlayer Embedded**
+are the exceptions: they restart to change output, and what plays through them stops. From
+version 1.1.0, the app asks you first wherever you change it — here, on the **Pipeline** tab or
+in **Config** —, and nothing moves if you cancel. **Before 1.1.0**, it asks only here, and only
+for AirPlay. And when a switch does not take, the app tells you instead of pretending it
+worked — it shows the reason and rolls back to the real state.
+
+**The box starts again on the output you chose.** From version 1.1.0, its player comes back on
+the last one you picked, here, on the **Pipeline** tab or in **Config** — or, if you wrote MPD's
+configuration yourself, on the one it turns on. **Before 1.1.0**, a box with several outputs
+could come back with none of them on, and play did nothing: pick your output again here, and the
+music comes back. And from version 1.1.0, a player you had stopped stays stopped when you choose
+its output: it plays there once you start it.
 
 ## Local DAC
 
@@ -544,8 +552,9 @@ tells you so when you start an album or a station, and its card in **Library ›
 The tile then shows **CONFIGURED** and the output. Only the output changes: HQPlayer's
 other settings stay as they are, which is why there is no *Reset to default* for it. If
 HQPlayer Embedded is running, it restarts to take the new output. That takes a few seconds and
-stops what is playing. From version 1.1.0, its volume and its filters come back as they were;
-and if another program is using that output, a message names it, and nothing changes.
+stops what is playing. From version 1.1.0, the app asks you first; its volume and its filters
+come back as they were; and if another program is using that output, a message names it, and
+nothing changes.
 
 **Its web page.** HQPlayer's own settings, its filters, modulators and DSD rate among them,
 are set on its web page. The quickest way there: open **Manage**, at the top right of

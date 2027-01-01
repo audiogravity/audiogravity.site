@@ -9,6 +9,9 @@ and this landing) are documented here. Format based on
 
 ## [Unreleased]
 
+### Fixed
+- **[ops] GitHub dates a release the day it goes out, as the landing does.** GitHub keeps the day a release was first published, be it as a prerelease: 1.1.0 went out on 1 January 2027 and its page read 29 November 2026. `release.sh verify` now has GitHub date it the day it promotes it, with the same files at the same addresses. It asks again when GitHub does not answer, takes over from a promotion cut short, refuses to run twice at once, and stops when it cannot read which release is the latest, rather than put an older one in its place.
+
 ## [1.1.0] - 2027-01-01
 
 ### Added

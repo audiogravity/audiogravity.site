@@ -5,12 +5,12 @@ its fact sheet and screenshots of the app at full size. For a question, a detail
 screen that is not in a set, write to me at
 [contact@audiogravity.app](mailto:contact@audiogravity.app).
 
-## Audiogravi<sup>ty</sup> 1.1 — 30 December 2026
+## Audiogravi<sup>ty</sup> 1.1 — 1 January 2027
 
 *Audiogravi<sup>ty</sup> 1.1 plays to AirPlay and Google Cast speakers.*
 
 - [The press release, in English](../../press/Audiogravity-1.1-press-release.pdf) — PDF, 3 pages,
-  0.6 MB.
+  0.7 MB.
 - <a href="../../press/Audiogravity-1.1-communique-de-presse.pdf" hreflang="fr" lang="fr">Le communiqué de presse, en français</a>
   — PDF, 3 pages, 0.7 MB.
 - [The four screenshots](../../press/audiogravity-1.1-screenshots.zip) — a ZIP of PNG files,

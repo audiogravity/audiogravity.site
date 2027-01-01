@@ -4,12 +4,12 @@ Audiogravi<sup>ty</sup> 1.1 plays to AirPlay and Google Cast speakers. Its press
 in English and in French, for anyone who writes about hi-fi and streaming: a page on what 1.1
 brings, the fact sheet brought up to 1.1, and four screenshots of the app.
 
-<img src="images/audiogravity-1-1-press-kit-dec-30.webp" alt="The first page of the Audiogravity 1.1 press release, beside two screenshots of the app: the player playing to an AirPlay speaker, the AD HomePod, and the list of network speakers" width="1500" height="1000">
+<img src="images/audiogravity-1-1-press-kit-jan-1.webp" alt="The first page of the Audiogravity 1.1 press release, beside two screenshots of the app: the player playing to an AirPlay speaker, the AD HomePod, and the list of network speakers" width="1500" height="1000">
 
 ## Download
 
 - [The press release, in English](../../press/Audiogravity-1.1-press-release.pdf) — PDF, 3 pages,
-  0.6 MB.
+  0.7 MB.
 - <a href="../../press/Audiogravity-1.1-communique-de-presse.pdf" hreflang="fr" lang="fr">Le communiqué de presse, en français</a>
   — PDF, 3 pages, 0.7 MB.
 - [The four screenshots, full size](../../press/audiogravity-1.1-screenshots.zip) — a ZIP of PNG
@@ -24,9 +24,9 @@ Audiogravi<sup>ty</sup> 1.1 adds two outputs to the box: AirPlay speakers and Go
 speakers. A HomePod, an Apple TV, a Google Nest speaker, a speaker or an amplifier with AirPlay or
 Chromecast built-in: the box finds them on the network, and a tap makes one the output. An album,
 a playlist or a station then plays there as usual, with the queue, the controls and the speaker's
-own volume. The sound arrives without loss: up to 24 bits on Apple's own speakers, CD quality on
-the other AirPlay speakers. And the music follows the output you choose: it goes on in the other
-room, at the same place in the track.
+own volume. An AirPlay speaker receives CD quality, or up to 24-bit / 48 kHz if it is Apple's own.
+And the music follows the output you choose: it goes on in the other room, at the same place in the
+track.
 
 Version 1.1 also works far better with Roon: you choose the room it plays in, **Move here** takes
 the music there, and what Roon plays shows in the player at once, with its format when Roon Server

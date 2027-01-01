@@ -11,7 +11,7 @@ _Nothing yet._
 
 ---
 
-## 1.1.0 — coming soon
+## 1.1.0 — 2027-01-01
 
 ### Outputs
 
@@ -100,8 +100,8 @@ In Starter as in Pro.
 **Play to your AirPlay speakers.** A HomePod, an Apple TV, an amplifier or a speaker that
 supports AirPlay, even another Audiogravi<sup>ty</sup> box: under **Network speakers**, **Scan
 AirPlay speakers** finds them, and a tap makes one the output. The box plays there itself, from
-any of its sources, and the sound arrives without loss — up to 24 bits on Apple's own speakers,
-CD quality on the others; DSD stays out, and the app says how many tracks were left out. An
+any of its sources, and the sound arrives in CD quality, or up to 24-bit / 48 kHz on Apple's own
+speakers; DSD stays out, and the app says how many tracks were left out. An
 Apple TV that asks for a code is paired once, from the code it shows on screen, and a speaker's
 password is given once: the box keeps them. Up next, the Queue and the transport work as they do
 with your other network speakers, and when an iPhone takes the speaker, a press on play takes it

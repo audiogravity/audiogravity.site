@@ -338,6 +338,10 @@ shows the errors and warnings your programs have written lately, without the nam
 files, your passwords or your keys. A share that no longer answers no longer holds it up. And beside
 the version, it gives the build your box runs.
 
+**In the manual, a link takes you to its section.** In Safari, a link could stop short of the
+section it names, pushed further down by the pictures loaded on the way. It now stops at it, in the
+app as on audiogravity.app.
+
 ### Security and updates
 
 **Signing in is what protects your box.** Everything you do on the box needs your signed-in
@@ -381,6 +385,23 @@ to AirPlay speakers with, whose complete source code comes with every release th
 
 **The landing names AirPlay speakers**, beside UPnP renderers and Google Cast speakers, in the
 comparison table too.
+
+**The comparison table shows what this version brings**: the music that follows you from one speaker
+to another, and Roon from the same app, with its library, its zones and its music moved from room to
+room. It also gives HQPlayer its due: HQPlayer is a UPnP renderer, and plays a radio station by its
+address.
+
+**One frame, one command, one press.** On the landing, each install command stands in a frame of its
+own, with a copy button like the manual's. A frame pasted whole runs that command, and nothing else.
+
+**What the landing says, you can check.** The latency it gives comes from the guide on CPU cores,
+with the machine it was measured on and a link to the table. The settings file it shows is one to
+follow. And it says how to move the music to another output as the app does it: **⇄** beside the
+output, or a tap on it on a phone.
+
+**Easier from a keyboard, and on a phone.** The questions of the FAQ open with Tab, then Space or
+Enter. What the keyboard reaches no longer hides under the top bar, on the landing as in the manual,
+the guides and the blog. And on a phone, the landing's menu goes to the section it names.
 
 **In the manual, a speaker that cannot be found.** *Troubleshooting* says what to check when a
 scan finds no Google Cast or AirPlay speaker, and what to do when one refuses to play: a code to

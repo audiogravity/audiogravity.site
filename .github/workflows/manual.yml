@@ -21,6 +21,9 @@ on:
       # The guides and the blog are rendered by the same script, on the same shell.
       - 'docs/guides/*.md'
       - 'docs/blog/*.md'
+      # A picture replaced alone: its size is written in the Markdown, and a test compares the two.
+      - 'docs/manual/images/*'
+      - 'docs/blog/images/*'
       # So are the documents kept at the root (LEGAL_DOCS, RELEASE_DOCS).
       - 'EDITIONS.md'
       - 'EULA.md'

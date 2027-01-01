@@ -38,7 +38,7 @@ Settings too, and this button flips that look's palette. The appearance is appli
 the page is drawn, so a box you left in dark opens dark, with no white flash — which
 matters on a box you start at night.
 
-<img src="images/ios-login.webp" alt="The login screen: username and password, or one-tap sign-in with a passkey" width="360">
+<img src="images/ios-login.webp" alt="The login screen: username and password, or one-tap sign-in with a passkey" width="360" height="780">
 
 ## 3. Install the audio engines
 
@@ -68,7 +68,7 @@ has a card, with an **INSTALL** button until it is installed.
 
 Install what you need now — you can always come back for the rest later.
 
-<img src="images/ios-software.webp" alt="The Audio Software tab: one card per engine with its installed and available versions — here three engines installed and up to date" width="360">
+<img src="images/ios-software.webp" alt="The Audio Software tab: one card per engine with its installed and available versions — here three engines installed and up to date" width="360" height="831">
 
 ## 4. Configure the audio stack (guided)
 
@@ -85,7 +85,7 @@ stack** panel, which:
 Once at least one service is set up, the banner disappears and each MPD / AirPlay /
 UPnP tile shows a **CONFIGURED** badge.
 
-<img src="images/ios-provisioning.webp" alt="The Initialize audio stack panel: detected DAC outputs and music library sources" width="360">
+<img src="images/ios-provisioning.webp" alt="The Initialize audio stack panel: detected DAC outputs and music library sources" width="360" height="936">
 
 > **Bit-perfect, at full volume.** MPD's configuration sends your music to the DAC
 > without resampling or converting it: with the volume at 100, what your DAC receives
@@ -161,7 +161,7 @@ reopen the panel: each one it created is listed with its state (mounted /
 on-demand) and a **trash** button — removing one it isn't currently using takes
 effect immediately; if the share is MPD's active library, it warns you first.
 
-<img src="images/ios-network-mount.webp" alt="The Add network share panel: existing AG shares with their state, and the CIFS form" width="360">
+<img src="images/ios-network-mount.webp" alt="The Add network share panel: existing AG shares with their state, and the CIFS form" width="360" height="451">
 
 > **Prefer the terminal, or need NFS?** Any share you mount yourself at the OS
 > level (CIFS or NFS) under `/mnt` is detected exactly the same way — see
@@ -188,7 +188,7 @@ Choosing another **USB drive** as the library takes the previous one out of use 
 apply. If something still reads it — a terminal open in its folder, a renderer playing from
 it — Guided says so: close it, then apply again.
 
-<img src="images/ios-guided.webp" alt="The Guided editor: pick the audio output, how DSD reaches your DAC and its volume during DSD, and the music library in a couple of clicks" width="360">
+<img src="images/ios-guided.webp" alt="The Guided editor: pick the audio output, how DSD reaches your DAC and its volume during DSD, and the music library in a couple of clicks" width="360" height="806">
 
 ## 6. Find your way around
 
@@ -212,7 +212,7 @@ is the app's map:
 - **Manual** — this manual, readable inside the app; it stands apart from the tabs, at
   the far end of the bar or the foot of the sidebar.
 
-<img src="images/ios-tab-menu.webp" alt="The tab menu on a phone: the app's tabs, and Library unfolded into its views — Browse, Search, Queue, Sources, Outputs, Radio and Stats — the one shown marked" width="216">
+<img src="images/ios-tab-menu.webp" alt="The tab menu on a phone: the app's tabs, and Library unfolded into its views — Browse, Search, Queue, Sources, Outputs, Radio and Stats — the one shown marked" width="216" height="594">
 
 On a **Starter** licence, what Pro adds carries a padlock — the Pipeline, Systemd and
 Performance tabs, Library's Pro sources — and tapping one takes you to the licence panel, with
@@ -220,7 +220,7 @@ the *License activation* window open. **Config stays open**: editing a service's
 file and the guided setup are available on every edition — configuring the machine is part of
 owning it; only HQPlayer Embedded's, the NAA's and Roon's files come with Pro.
 
-<img src="images/ios-tab-menu-starter.webp" alt="The tab menu on a Starter box: the Starter badge at the top, and a padlock on Systemd, Performance and Pipeline" width="216">
+<img src="images/ios-tab-menu-starter.webp" alt="The tab menu on a Starter box: the Starter badge at the top, and a padlock on Systemd, Performance and Pipeline" width="216" height="594">
 
 The sticky **Now Playing bar** sits above the footer whatever the tab, and the **gear** in the
 top bar opens [Settings](07-administration.md#the-settings-panel).

@@ -1513,9 +1513,10 @@ def share_head(section: Section, title: str, description: str, url: str,
 
     Two parts. The Open Graph tags, read by forums, messengers and social networks to draw a
     link's preview: a post shows its first figure, wide; a guide, which has none, the site's mark,
-    small (SITE_MARK). A figure is shown only when the page gives its size and it lies wide: the
-    manual's are mostly a phone's screenshots, standing tall, which a wide preview would cut to a
-    strip; such a page takes the mark. And the page described in JSON-LD (schema.org): an
+    small (SITE_MARK). A figure is shown only when the page gives its size and it lies wide. A
+    chapter of the manual takes the mark too, and none is given for it: its figures are parts of a
+    phone's screen, standing tall or thin as a bar, which a wide preview would cut to a strip. And
+    the page described in JSON-LD (schema.org): an
     article — a post dated, both with the day they were last checked —, then its path from the
     site's home, which a result can show in place of the address.
 
@@ -1524,7 +1525,8 @@ def share_head(section: Section, title: str, description: str, url: str,
         title: The page's title, plain text.
         description: What a search result says of it, plain text.
         url: Its canonical address.
-        figure: The attributes of its first figure, as first_image() reads them.
+        figure: The attributes of its first figure, as first_image() reads them; None for a page
+            shown with the site's mark.
         published: The day it was published, YYYY-MM-DD: a post's.
         modified: The latest day it was published or checked on, YYYY-MM-DD.
         front: Whether it is the section's front page, the list of its pages.
@@ -1790,7 +1792,7 @@ def build() -> dict[Path, str]:
         # Canonical without the suffix: that is the address Pages actually serves.
         out[MANUAL_DIR / f"{cid}.html"] = page(
             label, body, toc, cid, cid, MANUAL, description, sections=sections,
-            head=share_head(MANUAL, plain_text(label), description, page_url(cid), first_image(body)))
+            head=share_head(MANUAL, plain_text(label), description, page_url(cid)))
 
     # The README becomes the manual's front page, on the same shell as the chapters. Its
     # canonical address is the directory: that is what a visitor reaches, and what the landing

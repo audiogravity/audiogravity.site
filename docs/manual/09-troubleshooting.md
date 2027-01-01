@@ -89,7 +89,7 @@ answer is usually on screen:
 > under the output shortly after, not at the moment of the tap. It clears on its own
 > as soon as the music plays.
 
-<img src="images/ios-output-busy.webp" alt="The fullscreen player showing, under the output, the reason playback will not start: the output is in use by another player" width="360">
+<img src="images/ios-output-busy.webp" alt="The fullscreen player showing, under the output, the reason playback will not start: the output is in use by another player" width="360" height="780">
 
 If nothing is displayed:
 
@@ -560,7 +560,7 @@ See [5. Library & streaming → Listening history](05-library-streaming.md#liste
   [Network test](07-administration.md#network-test) (Performance tab, Pro) to check
   jitter/loss.
 
-<img src="images/ios-network-test.webp" alt="The network stability test after a ping run: an EXCELLENT verdict with min, average, max latency, jitter and packet loss" width="360">
+<img src="images/ios-network-test.webp" alt="The network stability test after a ping run: an EXCELLENT verdict with min, average, max latency, jitter and packet loss" width="360" height="702">
 
 ## A UPnP renderer or media server isn't discovered
 

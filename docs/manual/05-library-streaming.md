@@ -32,7 +32,7 @@ The Library tab holds several views, one per tab of its bar:
 - **Stats** — what the box has played: time listened and when, sources, sound quality,
   most played (see [Listening history](#listening-history) below).
 
-<img src="images/ios-sources.webp" alt="The Sources view: the line Qobuz to Heed Abacus, playing, in FLAC 24-bit / 96 kHz; Qobuz selected and playing; the other sources; the UPnP server the box knows; and, received by the box, AirPlay and the UPnP Bridge, both off" width="360">
+<img src="images/ios-sources.webp" alt="The Sources view: the line Qobuz to Heed Abacus, playing, in FLAC 24-bit / 96 kHz; Qobuz selected and playing; the other sources; the UPnP server the box knows; and, received by the box, AirPlay and the UPnP Bridge, both off" width="360" height="828">
 
 ### What plays, and where
 
@@ -72,7 +72,7 @@ listen to, and where. From top to bottom:
 The arrow at its top left takes you back to the tab you opened it from. On Starter, the
 streaming accounts, the media servers and HQPlayer carry a padlock here too.
 
-<img src="images/ios-manage.webp" alt="Manage: the streaming accounts — Qobuz, Tidal and HIGHRESAUDIO, each signed in, with Disconnect — then the UPnP server the box knows, and the address field and Scan button that look for more" width="360">
+<img src="images/ios-manage.webp" alt="Manage: the streaming accounts — Qobuz, Tidal and HIGHRESAUDIO, each signed in, with Disconnect — then the UPnP server the box knows, and the address field and Scan button that look for more" width="360" height="710">
 
 ## Your local library
 
@@ -131,7 +131,7 @@ Browse any server's tree, with each entry's titles and cover art:
 - A long list goes on as you scroll down. Past 1,000 entries, **Show more** at its foot
   lists the next ones.
 
-<img src="images/ios-media-server.webp" alt="A media server's albums: MinimServer's 474 albums, each row with its cover, title and artist, and the Play and + buttons that play or queue it whole" width="360">
+<img src="images/ios-media-server.webp" alt="A media server's albums: MinimServer's 474 albums, each row with its cover, title and artist, and the Play and + buttons that play or queue it whole" width="360" height="470">
 
 An album or a playlist of more than 5,000 tracks does not play, whole or from one of its
 tracks: the message says how many it holds. A track's **+** still adds it alone.
@@ -328,7 +328,7 @@ grid and on search results — adds the album to (or removes it from) **your fav
 on that service**, with one tap. The star is filled when the album is already a
 favorite, updates instantly, and stays in sync between browsing and search.
 
-<img src="images/ios-browse.webp" alt="The streaming browse grid: category pills, album covers, the favorite star, add-to-playlist and add-to-queue" width="360">
+<img src="images/ios-browse.webp" alt="The streaming browse grid: category pills, album covers, the favorite star, add-to-playlist and add-to-queue" width="360" height="424">
 
 ### Adding to your playlists
 
@@ -446,7 +446,7 @@ station from the current list. Both ask you to confirm first. If the station is 
 added by hand and no other list keeps it, the question warns that its address will be
 lost — and in that case only, the star asks too.
 
-<img src="images/ios-radio.webp" alt="My Live Radio: the three sub-tabs, the Add custom station button, and station rows with their logo, country, bitrate, codec badge and favourite star" width="360">
+<img src="images/ios-radio.webp" alt="My Live Radio: the three sub-tabs, the Add custom station button, and station rows with their logo, country, bitrate, codec badge and favourite star" width="360" height="369">
 
 ### Where the stations come from, and what is sent back
 
@@ -498,7 +498,7 @@ The figures come with **Pro**; on Starter, the tab shows them behind a padlock.
    **Recently played** lists your latest listens, whatever the period, a station with its
    logo. Older listens may show a music note until you play the same track or album again.
 
-<img src="images/ios-stats.webp" alt="The Stats view over 30 days: the time listened with its listens, albums and days with music, a bar per day, and the week's hours, Saturday 21:00 tapped" width="360">
+<img src="images/ios-stats.webp" alt="The Stats view over 30 days: the time listened with its listens, albums and days with music, a bar per day, and the week's hours, Saturday 21:00 tapped" width="360" height="763">
 
 What counts as a listen:
 

@@ -27,7 +27,7 @@ itself is not one of them:
 Tapping the **cover art** does something else: it opens the album's details —
 Album, Artist, Year, Genre, Format, Position, Source — and its tracklist.
 
-<img src="images/ios-nowplaying-bar.webp" alt="The Now Playing bar on a phone: cover art, the stream-origin and output badges, the title and the artist on a line each, and the transport — previous, play/pause, next and volume" width="360">
+<img src="images/ios-nowplaying-bar.webp" alt="The Now Playing bar on a phone: cover art, the stream-origin and output badges, the title and the artist on a line each, and the transport — previous, play/pause, next and volume" width="360" height="68">
 
 ## The fullscreen player
 
@@ -64,7 +64,7 @@ Album, Artist, Year, Genre, Format, Position, Source — and its tracklist.
 > first is still being applied. See
 > [9. Troubleshooting](09-troubleshooting.md).
 
-<img src="images/ios-fullscreen.webp" alt="The fullscreen player: cover art, the Cover | VU meter switch, signal path, the track with its add-to-playlist button, hi-fi format strip, transport, next track and output bar" width="360">
+<img src="images/ios-fullscreen.webp" alt="The fullscreen player: cover art, the Cover | VU meter switch, signal path, the track with its add-to-playlist button, hi-fi format strip, transport, next track and output bar" width="360" height="780">
 
 ## The level meter
 
@@ -89,9 +89,9 @@ you hear it.
   only.
 - Without Pro, the switch shows a padlock that opens the licence panel.
 
-<img src="images/ios-vu-meter.webp" alt="The fullscreen player with the two VU meters, left above right, in the cover's place, the Cover | VU meter switch and the showcase button under them" width="360">
+<img src="images/ios-vu-meter.webp" alt="The fullscreen player with the two VU meters, left above right, in the cover's place, the Cover | VU meter switch and the showcase button under them" width="360" height="780">
 
-<img src="images/ios-vu-showcase.webp" alt="The showcase on a phone held on its side: the left and right VU meters side by side, the track and its format below, and the Exit button" width="560">
+<img src="images/ios-vu-showcase.webp" alt="The showcase on a phone held on its side: the left and right VU meters side by side, the track and its format below, and the Exit button" width="560" height="259">
 
 
 ## The Queue
@@ -100,7 +100,7 @@ The **Queue** view shows the current track and what's coming up — for every so
 including **Qobuz, Tidal and HIGHRESAUDIO** albums, with their real titles and artists
 (they survive a restart of the box, too).
 
-<img src="images/ios-queue-mixed.webp" alt="A mixed queue: Qobuz, radio and local-library tracks with per-source badges and the source filter bar" width="360">
+<img src="images/ios-queue-mixed.webp" alt="A mixed queue: Qobuz, radio and local-library tracks with per-source badges and the source filter bar" width="360" height="514">
 
 
 - The header names the **actual source** — playing internet radio reads "Radio" and
@@ -147,7 +147,7 @@ including **Qobuz, Tidal and HIGHRESAUDIO** albums, with their real titles and a
   the list has ended in HQPlayer or on a UPnP renderer, or when another app changed it — it
   says so.
 
-<img src="images/ios-cast-renderer.webp" alt="A Qobuz album cast to a network speaker: the cover is badged Qobuz, the signal path reads Qobuz, then the box, then the network's icon before the speaker's name, and the output bar names the speaker" width="360">
+<img src="images/ios-cast-renderer.webp" alt="A Qobuz album cast to a network speaker: the cover is badged Qobuz, the signal path reads Qobuz, then the box, then the network's icon before the speaker's name, and the output bar names the speaker" width="360" height="780">
 
 Casting hands the audio over: what was playing on your DAC stops, and the speaker
 becomes the output. Choosing another output while the music plays takes it there, at its
@@ -194,7 +194,7 @@ Qobuz, HIGHRESAUDIO, your UPnP server (by name), a radio station (by name), a lo
 file, or AirPlay. You see it in the Now Playing bar, on the full-screen player and on
 the **Pipeline** tab's Now Playing card. No guessing which source is live.
 
-<img src="images/ios-origin-badge.webp" alt="The Pipeline tab's Now Playing card: the MPD transport pill beside the stream-origin badge, which names the radio station rather than the engine" width="360">
+<img src="images/ios-origin-badge.webp" alt="The Pipeline tab's Now Playing card: the MPD transport pill beside the stream-origin badge, which names the radio station rather than the engine" width="360" height="81">
 
 The transport pill on the left names the **engine** carrying the audio — here MPD.
 On its own it would tell you nothing about the music: MPD plays local files, Qobuz,

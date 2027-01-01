@@ -454,11 +454,16 @@ says to pick one.</p>
 <p><strong>Only what your box can run.</strong> The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which
 Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already
-contains it. Software you could still install stays listed, greyed out, until you do.</p>
+contains it. Software you could still install stays listed, greyed out, until you do. And the
+figures beside Services and Profiles in the menu count what these tabs show.</p>
 <p><strong>Tiles that say what their filter says.</strong> In the Services tab, a tile now reads <strong>RUNNING</strong>,
 <strong>STOPPED</strong> or <strong>FAILED</strong>, the words of the filter above it, where it said <em>UP</em> or <em>IDLE</em>; in the
 Profiles tab, the profile in use reads <strong>ACTIVE</strong>. And a service that is starting or stopping
 reads <strong>PENDING</strong> until it is done: just after <strong>START</strong>, its tile could read as stopped.</p>
+<p><strong>For how long a service has run, even after a power cut.</strong> A Raspberry Pi does not keep the time
+while it is off, nor does a mini-PC whose battery is flat: the Services tab then counted the hours
+spent switched off as hours run. It now gives the time each service has really run, whatever the
+box's clock said when it started, and whatever the time zone of your phone.</p>
 <p><strong>Systemd settings, from two devices.</strong> A phone left open on the Systemd tab could undo, without a
 word, what another device had changed there since: a save sends every setting of the service, and the
 phone still had the former ones. <em>Edit Properties</em> now opens on the settings in place, and if they
@@ -531,9 +536,13 @@ app as on audiogravity.app.</p>
 <h3 id="security-and-updates">Security and updates</h3>
 <p><strong>Signing in is what protects your box.</strong> Everything you do on the box needs your signed-in
 session. A session lasts 12 hours, and a screen left open past it asks you to sign in again.</p>
+<p><strong>The Admin tab saves everything you change there.</strong> Some of the changes were refused, with an
+error. Updating is recommended.</p>
 <p><strong>A failed update puts your box back as it was.</strong> When an update cannot finish, the box returns
 to the version it had. That return could leave a box without its core, the settings written by
 the new version not suiting the old one; they no longer stop it.</p>
+<p><strong>An installation goes through to its end.</strong> On a new box, it could stop partway, without saying
+why.</p>
 <p><strong>Updates and installs are hardened.</strong> The update and the installers have been tightened.
 Updating is recommended.</p>
 <h3 id="licence">Licence</h3>

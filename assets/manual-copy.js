@@ -1,9 +1,12 @@
-/* Copy buttons on the manual's code blocks.
+/* Copy buttons on the manual's code blocks, and on the landing's install commands.
  *
  * Added by this script rather than written into the pages: a copy button with no script behind
  * it is a button that does nothing. A block flagged `nocopy` in the Markdown carries
  * data-copy="no" and gets none — it holds values the reader must replace before running it,
  * and a one-click copy of an example address or password is an invitation to run it as is.
+ * The landing holds to the same rule the other way round: its frames are already drawn, with
+ * comments around the command, so the command that runs as is carries data-copy="yes", and it
+ * alone is copied.
  *
  * The copied text has no trailing newline, so its last line waits for Enter. A terminal with
  * bracketed paste (bash's default since 5.1) holds the whole paste until then; one without runs
@@ -80,20 +83,47 @@
     }
 
     /**
-     * The browser refused the clipboard: select the block so it can be copied with the
-     * keyboard, and say so — a selection alone is easy to miss, and the reader would paste
-     * whatever the clipboard held before.
+     * Copy through the browser's older command, which a page served over plain HTTP still has:
+     * there `navigator.clipboard` does not exist. It works on a selection, so select first. A
+     * browser that has dropped it answers as one that refused.
+     * @param {string} text
+     * @returns {boolean} whether the text reached the clipboard
+     */
+    function copyByCommand(text) {
+        var copied = false;
+        function put(event) {
+            event.clipboardData.setData('text/plain', text);
+            event.preventDefault();
+            copied = true;
+        }
+        document.addEventListener('copy', put);
+        if (document.execCommand) document.execCommand('copy');
+        document.removeEventListener('copy', put);
+        return copied;
+    }
+
+    /**
+     * The browser refused the clipboard: select the block, and copy it the older way. If that
+     * is refused too, the selection can be copied with the keyboard — and the button says so:
+     * a selection alone is easy to miss, and the reader would paste whatever the clipboard
+     * held before.
      * @param {HTMLButtonElement} btn
      * @param {HTMLElement} pre
      */
     function refused(btn, pre) {
         selectText(pre);
+        if (copyByCommand(textOf(pre))) {
+            window.getSelection().removeAllRanges();
+            show(btn, 'is-copied', 'Copied', RESET_MS);
+            return;
+        }
         show(btn, 'is-failed', 'Copy failed — the text is selected, copy it with the keyboard', FAILED_MS);
     }
 
     /**
-     * Give one block its frame and its button. The button sits on the frame, not in the
-     * <pre>: the <pre> scrolls sideways on a long line, and would carry the button with it.
+     * Give one of the manual's blocks its frame and its button. The button sits on the frame,
+     * not in the <pre>: the <pre> scrolls sideways on a long line, and would carry the button
+     * with it.
      * @param {HTMLElement} pre
      */
     function attach(pre) {
@@ -104,7 +134,15 @@
         frame.className = 'man-code';
         pre.parentNode.insertBefore(frame, pre);
         frame.appendChild(pre);
+        addButton(frame, pre);
+    }
 
+    /**
+     * Put a copy button on a frame.
+     * @param {HTMLElement} frame - what the button sits on
+     * @param {HTMLElement} pre - what it copies
+     */
+    function addButton(frame, pre) {
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'man-copy';
@@ -125,4 +163,7 @@
     }
 
     document.querySelectorAll('.man-md pre').forEach(attach);
+    document.querySelectorAll('.terminal code[data-copy="yes"]').forEach(function (command) {
+        addButton(command.parentNode, command);
+    });
 })();

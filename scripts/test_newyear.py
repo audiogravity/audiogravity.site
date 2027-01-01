@@ -17,7 +17,9 @@ from functools import lru_cache
 
 import pytest
 
-from landing_days import PAGE, ROOT, SITE_CSS, column, contrast, grounds, needs_node, read_css, run_day, run_head, webp_size
+from landing_days import (
+    PAGE, ROOT, SITE_CSS, column, contrast, grounds, needs_node, read_css, run_day, run_head, sheet_sets, webp_size,
+)
 
 CSS = (ROOT / "assets" / "newyear.css").read_text(encoding="utf-8")
 JS = (ROOT / "assets" / "newyear.js").read_text(encoding="utf-8")
@@ -44,11 +46,7 @@ def _markup(now: str = EVENING, on: str | None = None) -> str:
 
 def _sets(selector: str, *around: str) -> dict:
     """What the day's sheet sets for a selector, under the at-rules given and no other."""
-    found = {}
-    for rule in RULES:
-        if rule.around == around and selector in rule.selectors:
-            found.update(rule.sets)
-    return found
+    return sheet_sets(RULES, [selector], lambda at: at == around)
 
 
 def _number(pattern: str, value: str) -> float:
@@ -284,11 +282,11 @@ class TestTheDecoration:
                     else:
                         assert red >= green > blue, (theme, name)
 
-    def test_the_page_itself_is_touched_in_six_places(self):
+    def test_the_page_itself_is_touched_in_five_places(self):
         """The rest of the sheet is the decoration's own: a rule more here changes the page's look."""
         touched = {selector for rule in RULES for selector in rule.selectors if selector.startswith(".newyear")}
         assert touched == {".newyear", ".newyear .hero", ".newyear .section", ".newyear footer", ".newyear .hero-right",
-                           ".newyear .hero-caption::before", ".newyear .hero-note::before", ".newyear .hero-cta", ".newyear .np-strip"}
+                           ".newyear .hero-caption::before", ".newyear .hero-note::before", ".newyear .hero-cta"}
         assert not [rule for rule in RULES if not rule.around or "keyframes" not in rule.around[-1]
                     for selector in rule.selectors if not re.match(r"\.ny-|\.newyear\b|:root\b|\[data-theme", selector)]
 
@@ -668,10 +666,10 @@ class TestTheWish:
         assert ran["strip"]["excerpt"], "it says to press play and there is nothing to hear"
 
     def test_the_strip_stops_under_the_pages_bar(self):
-        """The bar stays at the top of the screen, 60px tall, 61px where its links take a second row
-        (measured in Chromium, 2026-12-30): pressed, the wish brought the strip in behind it."""
-        assert re.search(r"^nav \{\s*position: sticky;[^}]*height: calc\(60px ", SITE_CSS, re.M), "the bar changed: measure it again"
-        assert _sets(".newyear .np-strip") == {"scroll-margin-top": "61px"}
+        """What a link brings into view stops under the bar all down the page
+        (test_landing_layout.py), and the day's sheet does not move the strip from there."""
+        assert not [rule for rule in RULES if any(".np-strip" in s for s in rule.selectors)
+                    and any(name.startswith("scroll-") for name in rule.sets)]
 
     def test_a_phone_reads_it_whole(self):
         """A phone's bar holds one line: 28 characters, as the days' other announcements."""

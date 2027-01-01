@@ -69,7 +69,7 @@
          Both come from this site, like every font on it (the FONTS block of style.css). -->
     <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/inter-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="assets/style.css?v=2faf2918c8">
+    <link rel="stylesheet" href="assets/style.css?v=f453fadd7c">
     <script>
         /* Apply saved theme before first paint to avoid flash */
         (function () {
@@ -793,8 +793,9 @@
                         <i>Chromecast built-in</i>: the whole album goes to it and plays track after track, your
                         Apple Lossless files converted to FLAC on the way, without loss. Your <b>AirPlay
                         speakers</b> as well — a HomePod, an Apple TV, an AirPlay amplifier: the box streams the
-                        album to it itself, without loss, up to 24 bits on Apple's own speakers. A live
-                        <b>"Up next"</b> strip shows the next track as it is loaded onto the speaker.</p>
+                        album to it itself in Apple Lossless — CD quality, or up to 24-bit / 48 kHz on Apple's own
+                        speakers. A live <b>"Up next"</b> strip shows the next track as it is loaded onto the
+                        speaker.</p>
                     <span class="fb-chip">UPnP renderers · DLNA · Google&nbsp;Cast · AirPlay · bit-perfect · output selector · Up&nbsp;next</span>
                 </div>
 
@@ -826,8 +827,8 @@
                     <div class="fb-icon"><svg viewBox="0 0 24 24"> <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></div>
                     <h3>Measure the stability, don't assume it</h3>
                     <p>Run the test from your browser and read the result in microseconds: proof that the machine really
-                        holds a steady beat, not just that the software is installed. Compare before and after, each
-                        run timestamped and kept.</p>
+                        holds a steady beat, not just that the software is installed. Compare before and after: your
+                        last ten results stay listed, with their date.</p>
                     <span class="fb-chip">cyclictest · iPerf3 · jitter histograms</span>
                 </div>
 
@@ -835,14 +836,14 @@
                     <span class="fb-tier pro">PRO</span>
                     <div class="fb-icon"><svg viewBox="0 0 24 24"> <path d="m12 14 4-4" /> <path d="M3.34 19a10 10 0 1 1 17.32 0" /></svg></div>
                     <h3>Full speed where it plays, quiet elsewhere</h3>
-                    <p>The cores playing music run flat out; the others stay quiet and cool. A per-core heat map shows
-                        where the warmth is, and a <b>THROTTLED</b> badge appears the moment the machine slows itself
-                        down to cope — before your ear catches it.
-                    </p>
-                    <span class="fb-chip">governor · Performance · Powersave · thermal map</span>
+                    <p>Let the cores that play music run flat out and keep the others quiet — core by core on a PC, all
+                        four together on a Raspberry Pi. A per-core map shows how hard each one works, and a
+                        <b>THROTTLED</b> badge appears the moment the machine slows itself down to cope — before your
+                        ear catches it.</p>
+                    <span class="fb-chip">governor · Performance · Powersave · core&nbsp;map</span>
                 </div>
 
-                <div class="fb span3 dark">
+                <div class="fb span3">
                     <span class="fb-tier starter">STARTER</span>
                     <div class="fb-icon"><svg viewBox="0 0 24 24"> <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></div>
                     <h3>Set up and edit audio service configs without breaking them</h3>
@@ -860,9 +861,9 @@
                     <h3>Live signal-path visualisation</h3>
                     <p>An interactive graph of your entire Hi-Fi chain — every source, every active audio process,
                         down to the DAC, or to the network speaker that plays. Each link shows the exact stream format (PCM / DSD · 44.1 kHz → 768 kHz ·
-                        16 → 32 bit), a <b>full-resolution badge</b> and live play state. Click a
-                        link to hot-reroute the audio to a different DAC — gapless on MPD; AirPlay warns you first,
-                        since its receiver has to restart.</p>
+                        16 → 32 bit), a <b>full-resolution badge</b> and live play state. Move the
+                        music to another output from the same view — gapless on MPD; AirPlay and HQPlayer Embedded
+                        restart to follow, and the app asks you first.</p>
                     <span class="fb-chip">interactive graph · pan · zoom · minimap · hot rerouting</span>
                 </div>
 
@@ -1012,9 +1013,9 @@
             <h2 class="section-title">Every device.<br>Every connection. <em>Live.</em></h2>
             <p class="section-sub">The pipeline graph is the signature view of Audiogravi<sup>ty</sup>. It renders your
                 <code class="ic">audio-topology.json</code> — the physical and
-                virtual map of your Hi-Fi chain — as a live, interactive SVG you can pan, zoom and steer from. Click any
-                link to open the steering popover and reroute the ALSA output — gapless on MPD; AirPlay warns
-                before restarting its receiver.
+                virtual map of your Hi-Fi chain — as a live, interactive SVG you can pan, zoom and steer from. Press ⇄
+                beside an output of the streamer and pick the player to send there, or tap the output on a phone —
+                gapless on MPD; AirPlay and HQPlayer Embedded restart to follow, and the app asks you first.
             </p>
             <div class="pipeline-frame">
                 <svg viewBox="0 0 1000 380" aria-label="Audio pipeline">
@@ -1145,9 +1146,9 @@
                             class="sub">UPnP · Cast · AirPlay</text>
                     </g>
 
-                    <text x="15" y="368" font-family="Inter,sans-serif" font-size="10.5" fill="#888" class="pl-note">Click any link →
-                        reroute the output to a different DAC (gapless on MPD).
-                        Click the streamer's network connection for its speed, Wi-Fi network and signal.</text>
+                    <text x="15" y="368" font-family="Inter,sans-serif" font-size="10.5" fill="#888" class="pl-note">In the app:
+                        ⇄ beside an output sends a player there (gapless on MPD). A click on a link gives its format;
+                        on the streamer's network connection, its speed, Wi-Fi network and signal.</text>
                 </svg>
                 <div class="pipeline-legend">
                     <span><span class="sw dashed"></span>Idle</span>
@@ -1163,9 +1164,9 @@
         <div class="w">
             <div class="section-label">Audio priority · Pro</div>
             <h2 class="section-title">End the jitter.</h2>
-            <p class="section-sub">A 200 µs interrupt is enough to make a DSD256 stream audibly grainy.
-                Audiogravi<sup>ty</sup>
-                gives each audio service the priority it needs, and writes those settings <em>beside</em> the
+            <p class="section-sub">On a busy box, a player kept waiting for the processor can empty its buffer —
+                and the DAC drops out. Audiogravi<sup>ty</sup> gives each audio service the priority it needs,
+                and writes those settings <em>beside</em> the
                 originals rather than over them — an update cannot undo your work, and one click puts everything
                 back. Then measure the result yourself, in microseconds.</p>
 
@@ -1179,22 +1180,28 @@
                         <li><span class="tag">Dedicated cores</span><span>Each service runs on the CPU cores you choose for it. <em>(affinity)</em></span></li>
                         <li><span class="tag">Memory</span><span>Audio stays in RAM — never pushed to disk mid-track. <em>(MEMLOCK)</em></span></li>
                         <li><span class="tag">Internal threads</span><span>A ceiling so a single service cannot starve the others. <em>(RTPRIO)</em></span></li>
-                        <li><span class="tag">CPU speed</span><span>Full speed on the cores playing music, low power on the idle ones — re-applied at boot. <em>(governor)</em></span></li>
+                        <li><span class="tag">CPU speed</span><span>Full speed or low power, for each core on a PC, for all of them on a Raspberry Pi — re-applied at boot. <em>(governor)</em></span></li>
                     </ul>
                 </div>
                 <div class="rt-col" style="padding:0">
+                    <!-- The settings the list speaks of, and Nice, in the order Audiogravity writes them
+                         (its own generator, run on 2027-01-01) and at the values of its Audio Optimized
+                         preset, but for the ceiling: at the preset's 99 it would hold nothing back. A real
+                         file has the other settings too. Not MPD's: MPD raises its sound threads itself,
+                         so the preset leaves its policy and priority alone, as the manual and the guide
+                         say. The path breaks after a slash where the panel is too narrow for it. -->
                     <div class="rt-config">
-                        <div class="cmt"># /etc/systemd/system/mpd.service.d/override.conf</div>
+                        <div class="cmt"># HQPlayer NAA</div>
+                        <div class="cmt">#&nbsp;/etc/systemd/system/<wbr>networkaudiod.service.d/<wbr>override.conf</div>
                         <div class="cmt"># written by Audiogravi<sup>ty</sup> · upgrade-safe drop-in</div>
                         <div>&nbsp;</div>
                         <div>[Service]</div>
                         <div><span class="k">CPUAffinity</span>=<span class="v">2 3</span></div>
+                        <div><span class="k">CPUSchedulingPolicy</span>=<span class="v">fifo</span></div>
+                        <div><span class="k">CPUSchedulingPriority</span>=<span class="v">80</span></div>
+                        <div><span class="k">Nice</span>=<span class="v">-10</span></div>
                         <div><span class="k">LimitMEMLOCK</span>=<span class="v">infinity</span></div>
                         <div><span class="k">LimitRTPRIO</span>=<span class="v">95</span></div>
-                        <div><span class="k">Nice</span>=<span class="v">-19</span></div>
-                        <div>&nbsp;</div>
-                        <div class="cmt"># verified by cyclictest</div>
-                        <div class="ok"># max latency 47 µs · ✓ bit-perfect</div>
                     </div>
                 </div>
             </div>
@@ -1208,15 +1215,19 @@
             <div class="detail-cols">
                 <div class="detail-col">
                     <div class="n">2<span class="n-unit">s</span></div>
-                    <h4>SSE telemetry, peak</h4>
-                    <p>Live CPU, temperature, I/O and network streamed to every connected browser. Backs off to 30 s at
+                    <h4>Live metrics, peak rate</h4>
+                    <p>CPU, temperature, I/O and network, streamed to every connected browser. Backs off to 30 s at
                         idle.</p>
                 </div>
+                <!-- The figure of the guide's table, with the machine and the core it was measured on
+                     (2026-10-17): they change together (test_landing_content.py). Audiogravity pins a
+                     service to a core and reserves none, so the file it writes, above, claims no figure. -->
                 <div class="detail-col">
-                    <div class="n">47<span class="n-unit">µs</span></div>
+                    <div class="n">43<span class="n-unit">µs</span></div>
                     <h4>Cyclictest max latency</h4>
-                    <p>On a tuned Pi 5 with FIFO/80, CPU pinning and MEMLOCK — measured from the browser, archived with
-                        timestamp.</p>
+                    <p>The worst delay in a minute on a core set aside at boot, in an idle x86 mini PC from 2014 —
+                        <a href="docs/guides/realtime-cpu-cores-audio-linux#what-it-changes-measured">the guide says how, with all the measurements</a>.
+                        Measure your own box from the browser: your last results stay listed, with their date.</p>
                 </div>
                 <div class="detail-col">
                     <div class="n">0</div>
@@ -1469,17 +1480,39 @@
                             <td class="cmp-no">—</td>
                         </tr>
                         <tr>
+                            <!-- Checked 2026-12-31. Roon: its help article "Zone" (help.roonlabs.com) —
+                                 "transfer or move your current track, queue, and radio station to another
+                                 zone". Volumio: its help centre has "Multiroom" (Premium), the same music in
+                                 sync on several Volumio devices, and nothing that moves it from one to
+                                 another. moOde: the same, a sender and its receivers, each switched from the
+                                 sender (its Quick help). HQPlayer (read 2027-01-01): its developer, on Roon's
+                                 forum — a configuration profile holds "all the device settings", and profiles
+                                 "can be switched remotely, but not on the fly" (community.roonlabs.com, topic
+                                 288547, 24 March 2025). JPLAY iOS: nothing in its App Store listing, FAQ or user
+                                 guide; a review pauses, picks the other streamer in Settings and goes on without
+                                 reloading the list (hifiandmusicsource.com, October 2025). -->
+                            <td class="cmp-cap">Switch speakers mid-track: the music follows</td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-part">partial (multiroom sync, Premium)</td>
+                            <td class="cmp-part">partial (multiroom sync)</td>
+                            <td class="cmp-part">partial (one profile per output, not mid-track)</td>
+                            <td class="cmp-part">partial (pause, then switch)</td>
+                        </tr>
+                        <tr>
+                            <!-- HQPlayer checked 2026-12-31: Signalyst's Desktop and Embedded pages both list
+                                 "UPnP 2.0 AV Media Renderer", and BubbleUPnP among its control applications. -->
                             <td class="cmp-cap">UPnP MediaRenderer (controllable from JPLAY / BubbleUPnP…)</td>
                             <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> via upmpdcli</td>
                             <td class="cmp-part">partial (RAAT)</td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
-                            <td class="cmp-no">—</td>
+                            <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-no">—</td>
                         </tr>
                         <tr>
                             <td class="cmp-cap">Roon Bridge integration</td>
-                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> or Roon Server, on a mini-PC</td>
                             <td>native</td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
@@ -1487,8 +1520,22 @@
                             <td class="cmp-no">—</td>
                         </tr>
                         <tr>
+                            <!-- Checked 2026-12-31. Volumio: "While Roon is playing, control the music from
+                                 the Roon app" (its help centre, "Roon"). moOde: a "RoonBridge Active" screen
+                                 while Roon plays, and a switch to restart it — nothing of Roon's library or
+                                 zones (its source, read that day). HQPlayer and JPLAY iOS: no word of
+                                 controlling Roon on Signalyst's pages or in the App Store listing. -->
+                            <td class="cmp-cap">Roon from the same app (library, zones, music moved from room to room)</td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td>native</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                        </tr>
+                        <tr>
                             <td class="cmp-cap">HQPlayer integration</td>
-                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> DSP remote + NAA</td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> Embedded on the box, on/off switch · DSP remote · NAA</td>
                             <td>as endpoint</td>
                             <td class="cmp-no">—</td>
                             <td class="cmp-no">—</td>
@@ -1550,12 +1597,15 @@
                             <td class="cmp-part">partial</td>
                         </tr>
                         <tr>
+                            <!-- HQPlayer checked 2027-01-01: the manual of its Desktop version (5.7.3) has a field that
+                                 takes "internet radio playlist or stream URLs", and names no directory of
+                                 stations. -->
                             <td class="cmp-cap">Internet radio (Radio Browser + custom stations)</td>
                             <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
-                            <td class="cmp-no">—</td>
+                            <td class="cmp-part">partial (by its address)</td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                         </tr>
                         <tr>
@@ -1614,7 +1664,7 @@
             </div>
             </div>
             <p class="cmp-note"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> supported · partial = limited · — not available. Comparison based on public
-                information from each vendor's documentation, checked on 17 October 2026.</p>
+                information, chiefly each vendor's documentation, checked between October 2026 and January 2027.</p>
         </div>
     </section>
 
@@ -2001,25 +2051,31 @@
                     </div>
                 </div>
                 <div>
+                    <!-- One command per frame, every other line a comment, and the command last: a
+                         visitor who pastes a whole frame runs that one command, and no line after it
+                         answers a question of the installer's. A command that runs as is carries
+                         data-copy="yes", which gives it a copy button (manual-copy.js); the last one
+                         holds a domain to replace, and gets none. -->
                     <div class="terminal">
-                        <code><span class="cmt"># All-in-one — core + ui, works on your LAN</span></code>
-                        <code><span class="cmd">curl</span> <span class="flag">-fsSL</span> <span class="url">https://audiogravity.app/install.sh</span> | <span class="cmd">sudo bash</span></code>
-                        <code></code>
-                        <code><span class="cmt"># Then open the address it prints — your streamer by name:</span></code>
-                        <code><span class="url">https://&lt;your-streamer&gt;.local</span></code>
+                        <code><span class="cmt"># All-in-one — core + ui, works on your LAN.</span></code>
+                        <code><span class="cmt"># It ends by printing your streamer's address:</span></code>
+                        <code><span class="cmt">#   <span class="url">https://&lt;your-streamer&gt;.local</span></span></code>
                         <code><span class="cmt"># Trust its certificate once on each phone (it prints how):</span></code>
                         <code><span class="cmt"># app icon, Face ID and notifications follow.</span></code>
-                        <code></code>
-                        <code><span class="cmt"># Behind your own HTTPS reverse proxy? Plain HTTP:</span></code>
-                        <code><span class="cmd">curl</span> <span class="flag">-fsSL</span> <span class="url">https://audiogravity.app/install.sh</span> | <span class="cmd">sudo bash</span> -s -- --http</code>
+                        <code data-copy="yes"><span class="cmd">curl</span> <span class="flag">-fsSL</span> <span class="url">https://audiogravity.app/install.sh</span> | <span class="cmd">sudo bash</span></code>
                     </div>
 
-                    <div class="terminal" style="margin-top:18px">
+                    <div class="terminal">
+                        <code><span class="cmt"># Behind your own HTTPS reverse proxy? Plain HTTP:</span></code>
+                        <code data-copy="yes"><span class="cmd">curl</span> <span class="flag">-fsSL</span> <span class="url">https://audiogravity.app/install.sh</span> | <span class="cmd">sudo bash</span> <span class="flag">-s -- --http</span></code>
+                    </div>
+
+                    <div class="terminal">
                         <code><span class="cmt"># Optional — your own domain: Face ID from any network,</span></code>
                         <code><span class="cmt"># and no certificate to trust on each phone:</span></code>
                         <code><span class="cmd">curl</span> <span class="flag">-fsSL</span> <span class="url">https://audiogravity.app/install.sh</span> \</code>
-                        <code>  | <span class="cmd">sudo bash</span> -s -- \</code>
-                        <code>      --public-url <span class="url">https://your-domain</span></code>
+                        <code>  | <span class="cmd">sudo bash</span> <span class="flag">-s --</span> \</code>
+                        <code>      <span class="flag">--public-url</span> <span class="url">https://your-domain</span></code>
                     </div>
                 </div>
             </div>
@@ -2035,7 +2091,7 @@
                     <div class="tagline">A conductor, not a soloist. Every engine, every source, total control.
                     </div>
                     <div class="version"><a
-                            href="docs/releases/changelog">v1.1.0</a> · Open core</div>
+                            href="docs/releases/changelog">v1.1.0</a> · Open-source interface</div>
                 </div>
                 <div class="footer-col">
                     <h4>Product</h4>
@@ -2105,8 +2161,9 @@
 
     <!-- Back to top: the button is built by the script, shared with the manual's pages. -->
     <script src="assets/to-top.js?v=61e28367a0" defer></script>
+    <script src="assets/manual-copy.js?v=4d76e11347" defer></script>
     <script src="assets/theme-toggle.js?v=0a2ce0015f" defer></script>
-    <script src="assets/main.js?v=3558ef867b"></script>
+    <script src="assets/main.js?v=970a168921"></script>
 
     <!-- Each day's decoration, asked for on its day only: Halloween's when <html> has the class
          halloween, Christmas's when it has christmas, New Year's when it has newyear (all set by
@@ -2129,7 +2186,7 @@
     </template>
     <template id="ny-assets" data-day="newyear">
         <link rel="stylesheet" href="assets/days.css?v=a3c9801bd9">
-        <link rel="stylesheet" href="assets/newyear.css?v=dfa596f8d2">
+        <link rel="stylesheet" href="assets/newyear.css?v=4f8d0d022d">
         <script src="assets/days.js?v=b7bf35fb19"></script>
         <script src="assets/newyear.js?v=d5c2d74001"></script>
     </template>

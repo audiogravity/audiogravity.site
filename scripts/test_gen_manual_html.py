@@ -16,7 +16,10 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from gen_manual_html import (  # noqa: E402
+    BLOG_DIR,
+    GUIDES_DIR,
     MANUAL_DIR,
+    RELEASES_DIR,
     REPO_DIR,
     build,
     heading_ids,
@@ -32,6 +35,7 @@ from gen_manual_html import (  # noqa: E402
     stamp_version,
     wrap_tables,
 )
+from landing_days import webp_size  # noqa: E402
 
 TOC = [("00-quick-start", "Quick start"), ("04-listening", "Listening")]
 
@@ -178,6 +182,31 @@ class TestLazyLoadImages:
 
     def test_a_page_of_one_image_loads_it_at_once(self):
         assert lazy_load_images('<p>x</p><img src="a.webp">') == '<p>x</p><img src="a.webp">'
+
+
+class TestFigures:
+    """The pictures of the chapters, the guides and the posts, as their Markdown writes them. The app shows
+    the manual from these same files: what a picture needs is written in them, not added to the pages."""
+
+    def test_each_says_the_room_it_takes(self):
+        """A picture is loaded as the reader comes near it, and has no room until then if its height is not
+        written: in Safari's engine, a link to a section then stops short of it, by the height of the
+        pictures above."""
+        figures = 0
+        for folder in (MANUAL_DIR, GUIDES_DIR, BLOG_DIR, RELEASES_DIR):
+            for source in sorted(folder.glob("*.md")):
+                text = source.read_text(encoding="utf-8")
+                assert not re.search(r"!\[[^\]]*\]\(", text), f"{source.name}: write <img>, ![]() cannot give a size"
+                for tag in re.findall(r"<img\b[^>]*>", text):
+                    said = dict(re.findall(r'\b(src|width|height)="([^"]*)"', tag))
+                    written = int(said.get("height", 0))
+                    if said["src"].endswith(".webp"):
+                        wide, high = webp_size(folder / said["src"])
+                        right = round(int(said["width"]) * high / wide)
+                        assert abs(written - right) <= 1, f'{source.name}: {said["src"]} takes height="{right}"'
+                    assert "width" in said and written > 0, f'{source.name}: {said["src"]}'
+                    figures += 1
+        assert figures > 80
 
 
 class TestStampVersion:
@@ -1312,11 +1341,13 @@ class TestSharing:
             ("Audiogravity", "https://audiogravity.app/"), ("Guides", None)]
 
     def test_a_chapter_is_an_article_of_the_manual_previewed_with_the_mark(self):
-        """Asked for after the guides and the blog (2026-11-01). The manual's figures are mostly
-        a phone's screenshots, standing tall: a wide preview would cut them to a strip."""
-        out = next(text for path, text in build().items() if path.name == "03-first-run.html")
-        assert _og(out)["og:image"] == "https://audiogravity.app/assets/icons/pwa-512.png"
-        assert '<meta name="twitter:card" content="summary">' in out
+        """Asked for after the guides and the blog (2026-11-01). The manual's figures are parts of a
+        phone's screen, standing tall or thin as a bar: a wide preview would cut them to a strip."""
+        pages = {path.name: text for path, text in build().items()}
+        for out in pages.values():
+            assert _og(out)["og:image"] == "https://audiogravity.app/assets/icons/pwa-512.png"
+            assert '<meta name="twitter:card" content="summary">' in out
+        out = pages["03-first-run.html"]
         page_, crumbs = _ld(out)["@graph"]
         assert page_["@type"] == "Article" and page_["headline"] == "First run"
         assert "datePublished" not in page_ and "dateModified" not in page_

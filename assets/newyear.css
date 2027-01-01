@@ -800,15 +800,11 @@
 }
 
 /* --------------------------------------------------------------------------
-   THE STRIP THAT SHOWS A TRACK PLAYING — a press on the wish in the announce bar leads to it: it
-   stops under the page's top bar, 61px, its border included. In it, the round button that plays an
+   THE STRIP THAT SHOWS A TRACK PLAYING — a press on the wish in the announce bar leads to it, under
+   the page's top bar (style.css, scroll-padding-top). In it, the round button that plays an
    excerpt of The Blue Danube (days.js and days.css, shared with the other days): gold, the icon
    black on it (6.8:1 where the gold is deepest).
    -------------------------------------------------------------------------- */
-
-.newyear .np-strip {
-    scroll-margin-top: 61px
-}
 
 .newyear {
     --day-np-bg: linear-gradient(160deg, #fbe3a4, #c8923a);

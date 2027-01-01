@@ -9,12 +9,14 @@ reads it rather than as the source reads to a person. Node is installed on the L
 runner; where it is not, those tests are skipped (needs_node).
 
 Shared by scripts/test_halloween.py, scripts/test_christmas.py, scripts/test_newyear.py,
-scripts/test_days.py and scripts/test_landing_footer.py; not a test file itself.
+scripts/test_days.py, scripts/test_landing_footer.py, scripts/test_landing_install.py and
+scripts/test_landing_layout.py; not a test file itself.
 """
 import json
 import re
 import shutil
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 from typing import NamedTuple
 
@@ -190,6 +192,25 @@ def read_css(css: str) -> list[Rule]:
                 rules.append(Rule(tuple(around), tuple(s.strip() for s in opened.split(",")), sets))
         text = "" if token in ("{", "}") else token
     return rules
+
+
+def sheet_sets(rules: list[Rule], selectors: list[str], counts: Callable[[tuple[str, ...]], bool]) -> dict[str, str]:
+    """What the rules written with these selectors give an element, taken together.
+
+    Args:
+        rules: The sheet, as read_css gives it.
+        selectors: The selectors that match the element, the least specific first.
+        counts: Whether a rule counts, from the at-rules around it.
+
+    Returns:
+        Its properties, the later and the more specific rule winning.
+    """
+    found = {}
+    for selector in selectors:
+        for rule in rules:
+            if selector in rule.selectors and counts(rule.around):
+                found.update(rule.sets)
+    return found
 
 
 def column() -> tuple[int, int, int]:

@@ -10,6 +10,9 @@ The manual's anchors come from its Markdown, through the generator's own rendere
 chapters from the Contents list the generator builds pages from — so a heading reworded, or a
 chapter left out of the Contents, fails here before the pages are even regenerated.
 
+The last tests hold the page's words to what they speak of: a measured figure to the guide that
+measured it, a card's fill to its edition, a gesture to the one the app answers to.
+
 The Landing workflow runs this file; run it locally with ``python3 -m pytest scripts/``.
 """
 
@@ -48,11 +51,11 @@ MANUAL_LINKS = sorted({
 })
 #: The chapters the generator turns into pages: the Contents list, not the files on disk.
 CHAPTERS = {cid for cid, _ in parse_toc((MANUAL / "README.md").read_text(encoding="utf-8"))}
-#: Every link to the guides, as (page, guide).
+#: Every link to the guides, as (page, guide, anchor).
 GUIDE_LINKS = sorted({
-    (name, guide)
+    (name, guide, anchor)
     for name, html in PAGES.items()
-    for guide in re.findall(r'href="/?docs/guides/([^"#]*)(?:#[^"]*)?"', html)
+    for guide, anchor in re.findall(r'href="/?docs/guides/([^"#]*)(?:#([^"]*))?"', html)
 })
 
 
@@ -86,13 +89,15 @@ def test_every_link_into_the_manual_lands_on_its_section(page, chapter, anchor):
         assert anchor in _anchors(f"{chapter}.md")
 
 
-@pytest.mark.parametrize("page,guide", GUIDE_LINKS, ids=lambda v: v or "-")
-def test_every_link_to_the_guides_lands_on_one(page, guide):
+@pytest.mark.parametrize("page,guide,anchor", GUIDE_LINKS, ids=lambda v: v or "-")
+def test_every_link_to_the_guides_lands_on_one(page, guide, anchor):
     """The guides' pages come from their README's list, like the chapters from the Contents."""
     if guide in ("", "index"):
         assert (GUIDES_DIR / "README.md").is_file()
         return
     assert guide in {gid for gid, _, _ in read_guides()}, f"{guide} is not in the guides' README"
+    if anchor:
+        assert anchor in heading_ids((GUIDES_DIR / f"{guide}.md").read_text(encoding="utf-8"))
 
 
 def test_the_bar_offers_the_guides_beside_the_manual():
@@ -309,3 +314,123 @@ def test_the_press_page_names_the_footer_s_articles():
     page = (ROOT / "docs" / "releases" / "press.md").read_text(encoding="utf-8")
     for name, lang, href in PRESS:
         assert f'<a href="{href}" hreflang="{lang}">{name}</a>' in page, name
+
+
+def _words() -> str:
+    """The landing's own words, without its comments, its scripts and its markup."""
+    page = re.sub(r"<!--.*?-->|<script\b.*?</script>", "", PAGES["index.html"], flags=re.S)
+    return " ".join(re.sub(r"<[^>]+>", "", page).split())
+
+
+def test_the_latency_shown_is_one_the_guide_measured():
+    """The figure under "End the jitter" is in the guide's table, which says on what machine and how: a
+    reader can follow it back to its measurement."""
+    page = PAGES["index.html"]
+    shown = re.findall(r'<div class="n">(\d+)<span class="n-unit">µs</span></div>', page)
+    assert len(shown) == 1
+    figure = page[page.index('<span class="n-unit">µs</span>'):]
+    guide = re.search(r'href="docs/guides/([a-z-]+)#', figure[:figure.index("</p>")]).group(1)
+    table = (GUIDES_DIR / f"{guide}.md").read_text(encoding="utf-8")
+    assert re.search(rf"^\|[^|]+\| {shown[0]} µs \|", table, re.M), f"{shown[0]} µs is not in the guide's table"
+
+
+def test_the_latency_shown_is_not_laid_to_audiogravity():
+    """It was measured on a core set aside at boot; Audiogravity pins a service to a core and reserves
+    none. The sentence says the first, and the file shown as written by it claims no figure."""
+    page = PAGES["index.html"]
+    written = page[page.index('<div class="rt-config">'):]
+    assert "written by Audiogravi" in written and "µs" not in written[:written.index("</section>")]
+    assert "on a core set aside at boot" in _words()
+    guide = (GUIDES_DIR / "realtime-cpu-cores-audio-linux.md").read_text(encoding="utf-8")
+    assert "It pins services to cores; it does not reserve cores." in " ".join(guide.split())
+
+
+def test_the_file_shown_is_an_example_to_follow():
+    """A reader takes the black panel for an example to follow: it holds the values the manual gives the
+    Audio Optimized preset, in the order Audiogravity writes them, and the diagram's NAA has the same. Its
+    ceiling lets that priority through and is one, under 99. It is not MPD's file: the preset leaves MPD's
+    policy and priority alone, since MPD raises its sound threads itself."""
+    page = PAGES["index.html"]
+    panel = re.sub(r"<!--.*?-->", "", page[page.index('<div class="rt-config">'):], flags=re.S)
+    lines = [re.sub(r"<[^>]+>", "", line).replace("&nbsp;", " ").strip() for line in panel[:panel.index("</section>")].splitlines()]
+    manual = " ".join((MANUAL / "07-administration.md").read_text(encoding="utf-8").split())
+    policy, priority, nice, locked = re.search(
+        r"\*Audio Optimized\* pre-fills SCHED_(\w+) (\d+), Nice −(\d+), LimitRTPRIO \d+, MEMLOCK (\w+)", manual).groups()
+    *settings, ceiling = [line for line in lines if "=" in line]
+    assert settings == ["CPUAffinity=2 3", f"CPUSchedulingPolicy={policy.lower()}", f"CPUSchedulingPriority={priority}",
+                        f"Nice=-{nice}", f"LimitMEMLOCK={locked}"]
+    assert int(priority) <= int(ceiling.removeprefix("LimitRTPRIO=")) < 99
+    assert "On MPD it leaves the policy and the priority at *Default*" in manual
+    assert "# /etc/systemd/system/networkaudiod.service.d/override.conf" in lines and "# HQPlayer NAA" in lines
+    assert f'class="sub">{policy} {priority} · MEMLOCK</text>' in page, "the diagram's NAA says otherwise"
+
+
+def test_the_results_kept_are_as_many_as_the_manual_says():
+    assert "your last ten results stay listed" in _words()
+    manual = " ".join((MANUAL / "07-administration.md").read_text(encoding="utf-8").split())
+    assert "keeps a **History** of the last ten tests" in manual
+
+
+def test_a_black_card_is_a_pro_one():
+    """The fill tells the edition down the feature grid, as the word in the card's corner does."""
+    cards = re.findall(r'<div class="fb ([^"]*)">\s*<span class="fb-tier (\w+)">', PAGES["index.html"])
+    assert len(cards) > 15 and {tier for _, tier in cards} == {"starter", "pro"}
+    assert [(classes, tier) for classes, tier in cards if ("dark" in classes.split()) != (tier == "pro")] == []
+
+
+def test_the_output_is_moved_the_way_the_app_does_it():
+    """A click on a link of the graph opens its details; the output is moved from the button beside it,
+    which asks which player to send there. Two players restart to follow, and the app asks first: the
+    card and the section both say so, as the manual does."""
+    words = _words()
+    assert not re.search(r"click (?:a|any) link (?:to|→)", words, re.I)
+    assert words.count("gapless on MPD; AirPlay and HQPlayer Embedded restart to follow, and the app asks you first") == 2
+    manual = " ".join((MANUAL / "06-outputs-engines.md").read_text(encoding="utf-8").split())
+    assert "**AirPlay** and **HQPlayer Embedded** are the exceptions: they restart to change output" in manual
+    drawing = PAGES["index.html"][PAGES["index.html"].index('<section class="section alt" id="pipeline">'):]
+    assert drawing[:drawing.index("</section>")].count("⇄") == 2, "the sentence and the drawing's note name the button"
+
+
+def test_open_source_is_said_of_the_interface_alone():
+    """The interface is open source, the engine is not: "open core" would say the reverse."""
+    words = _words()
+    assert "open core" not in words.lower()
+    assert "Open-source interface" in words
+
+
+def test_telemetry_is_only_ever_denied():
+    """The page promises none: the box's live figures go by another name."""
+    said = re.findall(r"(\w+) telemetry", _words())
+    assert said and {word.lower() for word in said} == {"no"}, said
+
+
+def test_the_cpu_speed_is_said_as_a_raspberry_pi_has_it():
+    """A PC sets the speed of each core, a Raspberry Pi one speed for its four: the card and the list
+    both say which."""
+    page = PAGES["index.html"]
+    card = page[page.index("<h3>Full speed where it plays, quiet elsewhere</h3>"):]
+    line = page[page.index('<span class="tag">CPU speed</span>'):]
+    assert "all four together on a Raspberry Pi" in " ".join(card[:card.index("</p>")].split())
+    assert "for all of them on a Raspberry Pi" in line[:line.index("</li>")]
+
+
+def test_the_priority_answers_a_dropout_as_the_guide_says_it():
+    """What the audio priority prevents is an empty buffer, and the silence it makes: the guide says a
+    wait too short for that changes nothing one can hear."""
+    page = PAGES["index.html"]
+    intro = page[page.index('<h2 class="section-title">End the jitter.</h2>'):]
+    intro = " ".join(re.sub(r"<[^>]+>", "", intro[:intro.index("</p>")]).split())
+    assert "can empty its buffer — and the DAC drops out" in intro
+    assert "audibl" not in intro
+
+
+def test_the_card_gives_an_airplay_speaker_what_the_manual_does():
+    """CD quality, or 24 bits at 48 kHz at most on Apple's own speakers: a Hi-Res track is converted on
+    the way, so "without loss" would not do."""
+    words = _words()
+    said = words[words.index("Your AirPlay speakers as well"):]
+    said = said[:said.index("speakers. A live")]
+    assert "CD quality, or up to 24-bit / 48 kHz on Apple's own" in said
+    assert "without loss" not in said
+    manual = " ".join((MANUAL / "06-outputs-engines.md").read_text(encoding="utf-8").split())
+    assert "receive up to 24 bits, at 44.1 or 48 kHz" in manual and "receive CD quality" in manual

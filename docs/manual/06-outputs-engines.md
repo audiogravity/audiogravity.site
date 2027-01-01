@@ -40,7 +40,7 @@ the box's outputs only, for that receiver. Streaming services and media servers 
 connected in **Manage**, at the top right of this tab and of **Sources** (see
 [5. Library & streaming](05-library-streaming.md#manage)).
 
-<img src="images/ios-outputs.webp" alt="The Outputs tab: the line Qobuz to Heed Abacus, playing, in FLAC 24-bit / 96 kHz; then, under This box, the analog output, the Heed Abacus on the optical output framed and marked PLAYING, and the three HDMI outputs" width="360">
+<img src="images/ios-outputs.webp" alt="The Outputs tab: the line Qobuz to Heed Abacus, playing, in FLAC 24-bit / 96 kHz; then, under This box, the analog output, the Heed Abacus on the optical output framed and marked PLAYING, and the three HDMI outputs" width="360" height="504">
 
 The line at the top of the tab says what you are listening to and where it goes, as on
 **Sources** (see [5. Library & streaming](05-library-streaming.md#what-plays-and-where)).
@@ -143,7 +143,7 @@ this off:
 1. Open **Config → MPD**, then the **Guided** view.
 2. Under **DSD**, turn off **Full DAC volume during DSD**, then **Apply changes**.
 
-<img src="images/ios-guided-dsd.webp" alt="The DSD settings of MPD's Guided view: Send DSD as DoP, off, and Full DAC volume during DSD, on, each with what it does" width="360">
+<img src="images/ios-guided-dsd.webp" alt="The DSD settings of MPD's Guided view: Send DSD as DoP, off, and Full DAC volume during DSD, on, each with what it does" width="360" height="246">
 
 It takes effect at once, even on a DSD track already playing, and stays with your DAC
 whichever player sends it DSD. To check that your DAC lowers DSD properly, turn your
@@ -223,7 +223,7 @@ speaker, an amplifier or a speaker *Chromecast built-in*.
    **Outputs** tab, where a tap makes it the output again later.
 3. Play an album, a playlist or a station as usual: the music goes to that speaker.
 
-<img src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, its line reading UPnP and its address, then the Google Cast speaker Salon, reading Google Cast and its address, selected and playing, with Disconnect and its volume" width="360">
+<img src="images/ios-cast-speakers.webp" alt="The Network speakers section of the Outputs tab: a UPnP renderer, its line reading UPnP and its address, then the Google Cast speaker Salon, reading Google Cast and its address, selected and playing, with Disconnect and its volume" width="360" height="238">
 
 - **Disconnect**, on the selected speaker, stops it and makes the output marked under
   **This box** the output again. To have the music go on at the box, pick that output
@@ -257,7 +257,7 @@ amplifier or a speaker that supports AirPlay, another Audiogravi<sup>ty</sup> bo
    becomes the output, and joins the speakers of the **Outputs** tab.
 3. Play an album, a playlist or a station as usual: the music goes to that speaker.
 
-<img src="images/ios-airplay-speakers.webp" alt="The AirPlay speakers, each saying AirPlay 2 or AirPlay and its address: a HomePod selected and playing, with Disconnect and its volume, then four more, an Apple TV among them that asks for a code, and the line New speaker? Search in Manage" width="360">
+<img src="images/ios-airplay-speakers.webp" alt="The AirPlay speakers, each saying AirPlay 2 or AirPlay and its address: a HomePod selected and playing, with Disconnect and its volume, then four more, an Apple TV among them that asks for a code, and the line New speaker? Search in Manage" width="360" height="493">
 
 Under each name, between what the speaker is — **AirPlay 2**, or **AirPlay** for an older
 one — and its address, the box says what it asks for before it plays, if anything:
@@ -269,7 +269,7 @@ one — and its address, the box says what it asks for before it plays, if anyth
   for* window and tap **Save**: the box keeps it, and gives it each time it plays there.
 - **not supported** — the first Apple TVs, which the box cannot play to.
 
-<img src="images/ios-airplay-pairing.webp" alt="The Pair with AD TV window: the field for the code shown on the TV, the note that the box keeps the pairing, Cancel and Pair" width="360">
+<img src="images/ios-airplay-pairing.webp" alt="The Pair with AD TV window: the field for the code shown on the TV, the note that the box keeps the pairing, Cancel and Pair" width="360" height="262">
 
 Then:
 
@@ -374,7 +374,7 @@ outputs again.
 
 ### Use as output
 
-<img src="images/ios-hqplayer-output.webp" alt="The HQPlayer card: HQPlayer Desktop and its version, its address, its output mode and rate, the Use as output switch turned on, its volume at -6.0 dB with a slider, and the DSP button" width="360">
+<img src="images/ios-hqplayer-output.webp" alt="The HQPlayer card: HQPlayer Desktop and its version, its address, its output mode and rate, the Use as output switch turned on, its volume at -6.0 dB with a slider, and the DSP button" width="360" height="206">
 
 With the switch on, playing an album routes it to HQPlayer, which processes it and
 sends it back to your DAC through the NAA. The player badges the track with where the
@@ -536,7 +536,7 @@ run it, the card says why.
    instead.
 5. Click **Install**. Once it is done, HQPlayer Embedded is running.
 
-<img src="images/ios-hqplayer-embedded-install.webp" alt="The install window of HQPlayer Embedded: the version to install, the 30-minute limit without a licence key, the password for its web page, and Signalyst's licence" width="360">
+<img src="images/ios-hqplayer-embedded-install.webp" alt="The install window of HQPlayer Embedded: the version to install, the 30-minute limit without a licence key, the password for its web page, and Signalyst's licence" width="360" height="778">
 
 **Choosing its output.** HQPlayer Embedded has no output after installation and plays
 nothing until you give it one. Until then, Audiogravi<sup>ty</sup> sends it nothing to play and
@@ -547,7 +547,7 @@ tells you so when you start an album or a station, and its card in **Library ›
 2. In **Guided**, under **Audio output**, pick the output your DAC is connected to, then
    click **Apply changes**.
 
-<img src="images/ios-hqplayer-embedded-output.webp" alt="HQPlayer Embedded in the Config tab: the Guided view, with the audio output to choose and the Apply changes button" width="360">
+<img src="images/ios-hqplayer-embedded-output.webp" alt="HQPlayer Embedded in the Config tab: the Guided view, with the audio output to choose and the Apply changes button" width="360" height="424">
 
 The tile then shows **CONFIGURED** and the output. Only the output changes: HQPlayer's
 other settings stay as they are, which is why there is no *Reset to default* for it. If
@@ -613,7 +613,7 @@ keeps your volume: whenever it starts again — with the box, with a profile, or
 the volume it had, or at the one of those settings if that is lower. **Before 1.1.0**, it
 starts at the volume of its own settings every time: lower it before you play.
 
-<img src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Use as output turned on, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360">
+<img src="images/ios-hqplayer-embedded-card.webp" alt="The HQPlayer card while HQPlayer Embedded runs: This box with its output mode and rate, Use as output turned on, the HQPlayer chosen before kept for when it stops, its volume at -3.0 dB with a slider, and the DSP button" width="360" height="287">
 
 **Playing without it.** Turn **Use as output** off on that card, and your music goes straight
 to your DAC again, through MPD. HQPlayer Embedded is not stopped: it keeps running without
@@ -735,7 +735,7 @@ station or a media server's track goes to a UPnP or Cast speaker straight from w
 is, so the link from the box stays still; to an AirPlay speaker, the box sends everything
 itself.
 
-<img src="images/ios-pipeline-network-speaker.webp" alt="The Pipeline on a phone while a Google Cast speaker plays: the card of the stream, Google Cast and the local library, then the chain from the Music Streamer over Cast to the speaker Salon" width="360">
+<img src="images/ios-pipeline-network-speaker.webp" alt="The Pipeline on a phone while a Google Cast speaker plays: the card of the stream, Google Cast and the local library, then the chain from the Music Streamer over Cast to the speaker Salon" width="360" height="409">
 
 Beside the graph — under it in a narrower window — the same chain reads as a list: one
 card per stream, with the chain it takes and, for a service that can be steered, pills
@@ -744,7 +744,7 @@ narrower window — **Audio events** notes when a source starts or stops playing
 new track — while the view is open on a computer. On a phone, the list is what the tab
 shows.
 
-<img src="images/ios-signal-chain.webp" alt="The Audio Pipeline on a phone: the Now Playing card, the output steering pills, and the signal chain from the streamer through the DAC and the amplifier to the speakers" width="360">
+<img src="images/ios-signal-chain.webp" alt="The Audio Pipeline on a phone: the Now Playing card, the output steering pills, and the signal chain from the streamer through the DAC and the amplifier to the speakers" width="360" height="780">
 
 The graph is drawn from a map you own, **`audio-topology.json`** — see
 [7. Administration → Audio topology](07-administration.md#audio-topology-signal-chain-map)

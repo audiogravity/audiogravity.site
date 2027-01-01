@@ -133,6 +133,14 @@ spark('ds1', 1.2); spark('ds2', 2.8);
     }).observe(drawing);
 })();
 
+// The FAQ's questions open with Enter as they do with Space. Each is a checkbox hidden from the eye
+// (style.css), which answers to Space alone, and nothing on screen says that it is one.
+document.querySelectorAll('.faq-item input').forEach(function (box) {
+    box.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.repeat) box.click();
+    });
+});
+
 // The footer's copyright year: the current one, by the visitor's own clock as the days'
 // decorations go by, so that nobody has to change it on 1 January. The year written in the page
 // stays for a browser that runs no script, and is the floor: a machine whose clock went back to

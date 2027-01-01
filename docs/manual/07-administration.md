@@ -42,7 +42,7 @@ Changing an account's password or role, disabling it or deleting it signs that a
 out on every device where it is open. When you change your own password, you stay signed
 in on the device you changed it from.
 
-<img src="images/ios-user-card.webp" alt="A user card: role, status, last login, the persist toggle, and the passkeys and edit actions" width="360">
+<img src="images/ios-user-card.webp" alt="A user card: role, status, last login, the persist toggle, and the passkeys and edit actions" width="360" height="146">
 
 **Passkeys** — the *Passkeys* button on your own card registers WebAuthn credentials
 (Face ID, Touch ID, a hardware key). Each passkey is tied to one device and can be
@@ -76,7 +76,7 @@ The **gear** in the top bar opens the app-wide Settings panel:
   registered device appears as a chip you can remove individually. (These are the
   same credentials as the *Passkeys* button on your user card above.)
 
-<img src="images/ios-settings.webp" alt="The Settings panel: the theme and appearance menus, then one toggle per row — notifications, animations, top bar metrics, portrait lock and Face ID / Touch ID" width="360">
+<img src="images/ios-settings.webp" alt="The Settings panel: the theme and appearance menus, then one toggle per row — notifications, animations, top bar metrics, portrait lock and Face ID / Touch ID" width="360" height="591">
 
 ### Push notifications
 
@@ -169,7 +169,7 @@ Monitor and control individual systemd services in real time.
 >
 > CPU and tasks are always measured.
 
-<img src="images/ios-services.webp" alt="The Services tab: per-service cards with live metrics, health bar and start/stop controls" width="360">
+<img src="images/ios-services.webp" alt="The Services tab: per-service cards with live metrics, health bar and start/stop controls" width="360" height="945">
 
 ## Config editor
 
@@ -204,7 +204,7 @@ and, for admins, whether a service Audiogravi<sup>ty</sup> can set up itself is
 **CONFIGURED** or still on its package defaults. HQPlayer Embedded is **CONFIGURED** once
 its output has been chosen here — or, from version 1.1.0, on its own web page.
 
-<img src="images/ios-config-editor.webp" alt="The Config tab: one tile per audio service with its file path, its output, its RUNNING or STOPPED state, its CONFIGURED badge and the Edit config button" width="360">
+<img src="images/ios-config-editor.webp" alt="The Config tab: one tile per audio service with its file path, its output, its RUNNING or STOPPED state, its CONFIGURED badge and the Edit config button" width="360" height="801">
 
 ### When the software behind a tile is not installed
 
@@ -461,9 +461,9 @@ Nothing is sent anywhere. The report is displayed for you to read; **Copy** puts
 your clipboard and **Download** saves it as a text file, so it travels only if you
 attach it to a message yourself.
 
-<img src="images/ios-system-info.webp" alt="The system information panel: hostname, OS, kernel, architecture, CPU model, cores, boot time and load average" width="360">
+<img src="images/ios-system-info.webp" alt="The system information panel: hostname, OS, kernel, architecture, CPU model, cores, boot time and load average" width="360" height="388">
 
-<img src="images/ios-system-actions.webp" alt="System actions: Restart Core and Support Report in neutral styling, Reboot OS framed in red with its double-confirmation warning" width="360">
+<img src="images/ios-system-actions.webp" alt="System actions: Restart Core and Support Report in neutral styling, Reboot OS framed in red with its double-confirmation warning" width="360" height="414">
 
 ## Performance tuning (Pro)
 
@@ -475,7 +475,7 @@ Each core has its card: its **frequency**, its **temperature** — green, amber 
 scale for every core, so the cores compare at a glance. The time the bars cover is
 written next to *Load*.
 
-<img src="images/ios-cpu-cards.webp" alt="Two CPU cards of the Performance tab: the core's number, socket and core, its frequency and temperature, its load in bars and its governor" width="360">
+<img src="images/ios-cpu-cards.webp" alt="Two CPU cards of the Performance tab: the core's number, socket and core, its frequency and temperature, its load in bars and its governor" width="360" height="524">
 
 - **CPU governor** — how the processor adjusts its speed. The choices are those your
   processor offers, typically *performance* (full speed at all times, the steadiest for
@@ -521,7 +521,7 @@ In the result, **Max** is the figure that matters: the worst delay seen, in
 microseconds. The histogram shows how often each delay occurred, in four bands: under
 50 µs, 50 to 200, 200 to 500, and 500 and over — the last two in orange and red.
 
-<img src="images/ios-latency-test.webp" alt="The latency test after a run: its settings, the minimum, average and maximum delay, the percentiles and the histogram" width="360">
+<img src="images/ios-latency-test.webp" alt="The latency test after a run: its settings, the minimum, average and maximum delay, the percentiles and the histogram" width="360" height="1039">
 
 ### Network test
 
@@ -546,7 +546,7 @@ Roon, AirPlay or a NAS stalls. Choose a mode, set it, and click **TEST**.
 The verdict — **EXCELLENT**, **GOOD**, **FAIR** or **CRITICAL** — sums up the jitter, the
 loss and, for iperf3, the bandwidth reached.
 
-<img src="images/ios-network-test.webp" alt="The network stability test after a ping run: an EXCELLENT verdict with min, average, max latency, jitter and packet loss" width="360">
+<img src="images/ios-network-test.webp" alt="The network stability test after a ping run: an EXCELLENT verdict with min, average, max latency, jitter and packet loss" width="360" height="702">
 
 Each test keeps a **History** of the last ten tests run from this browser, latency and
 network together; **Clear** empties both.
@@ -624,17 +624,17 @@ brings you here too, with the *License activation* window open over the panel.
   request (see
   [9. Troubleshooting](09-troubleshooting.md#licence-not-recognised-after-a-reinstall-or-a-new-machine)).
 
-<img src="images/ios-license.webp" alt="The licence panel during the trial: days remaining, server status, the Device ID with its copy button, the activation steps, and the buttons to pay, to restore the licence, and to download or import its file" width="360">
+<img src="images/ios-license.webp" alt="The licence panel during the trial: days remaining, server status, the Device ID with its copy button, the activation steps, and the buttons to pay, to restore the licence, and to download or import its file" width="360" height="486">
 
 When the trial ends without a licence, the badge reads **Starter** and the panel keeps the
 steps to buy one; the box carries on in the Starter Edition.
 
-<img src="images/ios-license-starter.webp" alt="The licence panel on a Starter box: the Starter badge, the trial-expired message, the Device ID with its copy button, the purchase steps, and the buttons to pay, to restore the licence, and to download or import its file" width="360">
+<img src="images/ios-license-starter.webp" alt="The licence panel on a Starter box: the Starter badge, the trial-expired message, the Device ID with its copy button, the purchase steps, and the buttons to pay, to restore the licence, and to download or import its file" width="360" height="503">
 
 Once the licence is activated the same panel changes shape: the countdown gives way to
 the plan, the order the key came from, and the date it was activated.
 
-<img src="images/ios-license-active.webp" alt="The licence panel on an activated box: the Lifetime badge, the licence-server status, the Device ID and Order ID with their copy buttons, the activation date and the plan" width="360">
+<img src="images/ios-license-active.webp" alt="The licence panel on an activated box: the Lifetime badge, the licence-server status, the Device ID and Order ID with their copy buttons, the activation date and the plan" width="360" height="292">
 
 ### Activating a licence key
 
@@ -655,9 +655,9 @@ turn green.
    the plan, and all three steps in green. Every Pro feature is open at once.
    **DOWNLOAD .LIC FILE ↓** saves a copy of the licence file.
 
-<img src="images/ios-license-activation.webp" alt="The License activation window at its second step: Key validated with the plan, the Device ID filled in, the Hostname field, and the Back and Activate this machine buttons" width="360">
+<img src="images/ios-license-activation.webp" alt="The License activation window at its second step: Key validated with the plan, the Device ID filled in, the Hostname field, and the Back and Activate this machine buttons" width="360" height="383">
 
-<img src="images/ios-license-activated.webp" alt="The License activation window after a successful activation: all three steps in green, the key, the Device ID, the activation date, the plan, the Active status and the Download .lic file button" width="360">
+<img src="images/ios-license-activated.webp" alt="The License activation window after a successful activation: all three steps in green, the key, the Device ID, the activation date, the plan, the Active status and the Download .lic file button" width="360" height="494">
 
 When a key is refused, the window says why. At **CHECK KEY**:
 
@@ -690,7 +690,7 @@ time-limited licence, and the key's status:
 - *No license found for this key on this device.* — the key does not exist, or it is
   tied to another box.
 
-<img src="images/ios-license-verify.webp" alt="Verify existing license: the key typed in, this box's Device ID, the Verify button, and the answer with the key, the plan and the Active status" width="360">
+<img src="images/ios-license-verify.webp" alt="Verify existing license: the key typed in, this box's Device ID, the Verify button, and the answer with the key, the plan and the Active status" width="360" height="433">
 
 ### Deleting the licence
 

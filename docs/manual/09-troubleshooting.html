@@ -19,8 +19,8 @@
     <meta name="twitter:card" content="summary">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Troubleshooting", "description": "Troubleshooting — common issues, logs, FAQ. From the Audiogravity user manual.", "url": "https://audiogravity.app/docs/manual/09-troubleshooting", "mainEntityOfPage": "https://audiogravity.app/docs/manual/09-troubleshooting", "inLanguage": "en", "author": {"@type": "Organization", "name": "Audiogravity", "url": "https://audiogravity.app/"}, "publisher": {"@type": "Organization", "name": "Audiogravity", "url": "https://audiogravity.app/", "logo": {"@type": "ImageObject", "url": "https://audiogravity.app/assets/icons/pwa-512.png"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Audiogravity", "item": "https://audiogravity.app/"}, {"@type": "ListItem", "position": 2, "name": "Manual", "item": "https://audiogravity.app/docs/manual/"}, {"@type": "ListItem", "position": 3, "name": "Troubleshooting"}]}]}</script>
     <link rel="icon" href="../../assets/icons/favicon.ico" sizes="any">
-    <link rel="stylesheet" href="../../assets/style.css?v=2faf2918c8">
-    <link rel="stylesheet" href="../../assets/manual.css?v=c2dfdf95a3">
+    <link rel="stylesheet" href="../../assets/style.css?v=f453fadd7c">
+    <link rel="stylesheet" href="../../assets/manual.css?v=a0b11e1127">
     <script>
         /* Applied before first paint: reading the stored theme after the stylesheet has painted
            shows a flash of the wrong one. Same key as the landing, so the toggle carries over. */
@@ -31,7 +31,7 @@
             } catch (e) { /* private mode: fall back to the media query */ }
         })();
     </script>
-    <script src="../../assets/manual-copy.js?v=994f51e4e3" defer></script>
+    <script src="../../assets/manual-copy.js?v=4d76e11347" defer></script>
     <script src="../../assets/manual-outline.js?v=112b4d63b5" defer></script>
     <script src="../../assets/to-top.js?v=61e28367a0" defer></script>
     <script src="../../assets/theme-toggle.js?v=0a2ce0015f" defer></script>
@@ -248,7 +248,7 @@ Playback begins immediately and the check runs behind it, so a problem shows up
 under the output shortly after, not at the moment of the tap. It clears on its own
 as soon as the music plays.</p>
 </blockquote>
-<img src="images/ios-output-busy.webp" alt="The fullscreen player showing, under the output, the reason playback will not start: the output is in use by another player" width="360">
+<img src="images/ios-output-busy.webp" alt="The fullscreen player showing, under the output, the reason playback will not start: the output is in use by another player" width="360" height="780">
 <p>If nothing is displayed:</p>
 <ul>
 <li>Check the <strong>output selector</strong> (<strong>Library → Outputs</strong>) — is the right destination (Local
@@ -667,7 +667,7 @@ switch</strong> and turn <strong>Keep a history of what plays</strong> back on.<
 <a href="07-administration#network-test">Network test</a> (Performance tab, Pro) to check
 jitter/loss.</li>
 </ul>
-<img loading="lazy" src="images/ios-network-test.webp" alt="The network stability test after a ping run: an EXCELLENT verdict with min, average, max latency, jitter and packet loss" width="360">
+<img loading="lazy" src="images/ios-network-test.webp" alt="The network stability test after a ping run: an EXCELLENT verdict with min, average, max latency, jitter and packet loss" width="360" height="702">
 <h2 id="a-upnp-renderer-or-media-server-isnt-discovered">A UPnP renderer or media server isn't discovered</h2>
 <p>UPnP discovery rides on <strong>multicast</strong> (SSDP). If a device you know is on doesn't
 show up after a scan in the Library's <strong>Manage</strong>:</p>

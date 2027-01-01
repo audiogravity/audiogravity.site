@@ -375,19 +375,16 @@ nav.man-sections {
     border-radius: 6px
 }
 
-/* A link to a section lands the heading at the very top of the viewport, which is exactly
-   where .man-top sits — so the title, and the first line under it, arrive hidden behind the
-   bar and the reader believes the link is broken. Every anchor in the manual is concerned,
-   including the ones chapters use to point at each other.
+/* What a link or the keyboard brings into view stops under .man-top, which stays over the top of
+   the page: brought to the very top, a title would arrive hidden behind the bar, and the reader
+   would believe the link broken. Said on the page, it holds for every anchor a link may point at
+   — a title, a paragraph, a table row — and for every link and button reached with Shift+Tab.
 
    The value is the bar's own height plus a little air, NOT a step of the spacing scale: it
    is a compensation for a fixed piece of chrome, and it has to follow that chrome if it ever
-   changes height. `:target` covers anything else a link may point at — a paragraph, a table
-   row — that carries an id today or tomorrow. */
-.man-md h2[id],
-.man-md h3[id],
-.man-md :target {
-    scroll-margin-top: calc(52px + env(safe-area-inset-top, 0px) + 16px)
+   changes height. It replaces the landing's (style.css), whose bar is taller. */
+html {
+    scroll-padding-top: calc(52px + env(safe-area-inset-top, 0px) + 16px)
 }
 
 .man-md h2 {
@@ -494,7 +491,8 @@ nav.man-sections {
 /* A code block's frame and its copy button, both added by manual-copy.js. The button sits on
    the frame rather than inside the <pre>, which scrolls sideways on a long line and would carry
    it off. A block the script leaves alone — flagged nocopy, or no script at all — keeps the
-   plain rule above, margin included. */
+   plain rule above, margin included. The button's own look is in style.css (.man-copy), which
+   the landing's install frames share. */
 .man-md .man-code {
     position: relative;
     margin: 18px 0
@@ -505,60 +503,6 @@ nav.man-sections {
 
     /* Room for the button, so the end of a short first line is never drawn under it. */
     padding-right: 52px
-}
-
-.man-copy {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    padding: 0;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text3);
-    cursor: pointer;
-    transition: color var(--ease), border-color var(--ease);
-
-    /* A coat of the block's own ground over the gap to the button's right, up to the block's
-       1px border: a long line scrolled under the button otherwise shows through that gap as
-       stray fragments of letters. */
-    box-shadow: 7px 0 0 var(--bg2)
-}
-
-.man-copy:hover,
-.man-copy.is-copied {
-    color: var(--text);
-    border-color: var(--border2)
-}
-
-.man-copy:focus-visible {
-    outline: 2px solid var(--text);
-    outline-offset: 2px
-}
-
-.man-copy-icon {
-    display: inline-flex
-}
-
-.man-copy-done,
-.man-copy.is-copied .man-copy-icon {
-    display: none
-}
-
-.man-copy.is-copied .man-copy-done {
-    display: inline-flex
-}
-
-/* The clipboard was refused and the text selected instead (see manual-copy.js): the button says
-   so in red for a moment — its label says what to do. */
-.man-copy.is-failed {
-    color: var(--err);
-    border-color: var(--err)
 }
 
 /* Syntax colours: the tokens style.css declares for both themes, mapped as the app maps them —

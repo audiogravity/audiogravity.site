@@ -398,6 +398,11 @@ to AirPlay speakers with, whose complete source code comes with every release th
 **The landing names AirPlay speakers**, beside UPnP renderers and Google Cast speakers, in the
 comparison table too.
 
+**The landing shows this version.** The screens that changed are taken anew, and one joins them,
+*Outputs*: your DAC, HQPlayer and your speakers in one list. Its cards say what is new — the music
+that follows you from one output to another, Roon from room to room, HQPlayer set aside with one
+switch — and its questions, where you now sign in to your streaming services: **Library › Manage**.
+
 **The comparison table shows what this version brings**: the music that follows you from one speaker
 to another, and Roon from the same app, with its library, its zones and its music moved from room to
 room. It also gives HQPlayer its due: HQPlayer is a UPnP renderer, and plays a radio station by its

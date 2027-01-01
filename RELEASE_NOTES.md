@@ -249,12 +249,18 @@ says to pick one.
 **Only what your box can run.** The Services, Systemd and Profiles tabs no longer show,
 greyed out for good, software your box can never run: Roon Server on a Raspberry Pi, which
 Roon makes no version of, or Roon Bridge beside an installed Roon Server, which already
-contains it. Software you could still install stays listed, greyed out, until you do.
+contains it. Software you could still install stays listed, greyed out, until you do. And the
+figures beside Services and Profiles in the menu count what these tabs show.
 
 **Tiles that say what their filter says.** In the Services tab, a tile now reads **RUNNING**,
 **STOPPED** or **FAILED**, the words of the filter above it, where it said *UP* or *IDLE*; in the
 Profiles tab, the profile in use reads **ACTIVE**. And a service that is starting or stopping
 reads **PENDING** until it is done: just after **START**, its tile could read as stopped.
+
+**For how long a service has run, even after a power cut.** A Raspberry Pi does not keep the time
+while it is off, nor does a mini-PC whose battery is flat: the Services tab then counted the hours
+spent switched off as hours run. It now gives the time each service has really run, whatever the
+box's clock said when it started, and whatever the time zone of your phone.
 
 **Systemd settings, from two devices.** A phone left open on the Systemd tab could undo, without a
 word, what another device had changed there since: a save sends every setting of the service, and the
@@ -347,9 +353,15 @@ app as on audiogravity.app.
 **Signing in is what protects your box.** Everything you do on the box needs your signed-in
 session. A session lasts 12 hours, and a screen left open past it asks you to sign in again.
 
+**The Admin tab saves everything you change there.** Some of the changes were refused, with an
+error. Updating is recommended.
+
 **A failed update puts your box back as it was.** When an update cannot finish, the box returns
 to the version it had. That return could leave a box without its core, the settings written by
 the new version not suiting the old one; they no longer stop it.
+
+**An installation goes through to its end.** On a new box, it could stop partway, without saying
+why.
 
 **Updates and installs are hardened.** The update and the installers have been tightened.
 Updating is recommended.

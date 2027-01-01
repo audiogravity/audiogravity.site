@@ -1469,17 +1469,39 @@
                             <td class="cmp-no">—</td>
                         </tr>
                         <tr>
+                            <!-- Checked 2026-12-31. Roon: its help article "Zone" (help.roonlabs.com) —
+                                 "transfer or move your current track, queue, and radio station to another
+                                 zone". Volumio: its help centre has "Multiroom" (Premium), the same music in
+                                 sync on several Volumio devices, and nothing that moves it from one to
+                                 another. moOde: the same, a sender and its receivers, each switched from the
+                                 sender (its Quick help). HQPlayer (read 2027-01-01): its developer, on Roon's
+                                 forum — a configuration profile holds "all the device settings", and profiles
+                                 "can be switched remotely, but not on the fly" (community.roonlabs.com, topic
+                                 288547, 24 March 2025). JPLAY iOS: nothing in its App Store listing, FAQ or user
+                                 guide; a review pauses, picks the other streamer in Settings and goes on without
+                                 reloading the list (hifiandmusicsource.com, October 2025). -->
+                            <td class="cmp-cap">Switch speakers mid-track: the music follows</td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-part">partial (multiroom sync, Premium)</td>
+                            <td class="cmp-part">partial (multiroom sync)</td>
+                            <td class="cmp-part">partial (one profile per output, not mid-track)</td>
+                            <td class="cmp-part">partial (pause, then switch)</td>
+                        </tr>
+                        <tr>
+                            <!-- HQPlayer checked 2026-12-31: Signalyst's Desktop and Embedded pages both list
+                                 "UPnP 2.0 AV Media Renderer", and BubbleUPnP among its control applications. -->
                             <td class="cmp-cap">UPnP MediaRenderer (controllable from JPLAY / BubbleUPnP…)</td>
                             <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> via upmpdcli</td>
                             <td class="cmp-part">partial (RAAT)</td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
-                            <td class="cmp-no">—</td>
+                            <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-no">—</td>
                         </tr>
                         <tr>
                             <td class="cmp-cap">Roon Bridge integration</td>
-                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> or Roon Server, on a mini-PC</td>
                             <td>native</td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
@@ -1487,8 +1509,22 @@
                             <td class="cmp-no">—</td>
                         </tr>
                         <tr>
+                            <!-- Checked 2026-12-31. Volumio: "While Roon is playing, control the music from
+                                 the Roon app" (its help centre, "Roon"). moOde: a "RoonBridge Active" screen
+                                 while Roon plays, and a switch to restart it — nothing of Roon's library or
+                                 zones (its source, read that day). HQPlayer and JPLAY iOS: no word of
+                                 controlling Roon on Signalyst's pages or in the App Store listing. -->
+                            <td class="cmp-cap">Roon from the same app (library, zones, music moved from room to room)</td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
+                            <td>native</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                            <td class="cmp-no">—</td>
+                        </tr>
+                        <tr>
                             <td class="cmp-cap">HQPlayer integration</td>
-                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> DSP remote + NAA</td>
+                            <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> Embedded on the box, on/off switch · DSP remote · NAA</td>
                             <td>as endpoint</td>
                             <td class="cmp-no">—</td>
                             <td class="cmp-no">—</td>
@@ -1550,12 +1586,15 @@
                             <td class="cmp-part">partial</td>
                         </tr>
                         <tr>
+                            <!-- HQPlayer checked 2027-01-01: the manual of its Desktop version (5.7.3) has a field that
+                                 takes "internet radio playlist or stream URLs", and names no directory of
+                                 stations. -->
                             <td class="cmp-cap">Internet radio (Radio Browser + custom stations)</td>
                             <td class="cmp-ag cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
-                            <td class="cmp-no">—</td>
+                            <td class="cmp-part">partial (by its address)</td>
                             <td class="cmp-yes"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg></td>
                         </tr>
                         <tr>
@@ -1614,7 +1653,7 @@
             </div>
             </div>
             <p class="cmp-note"><svg class="cmp-ic" viewBox="0 0 24 24" aria-label="yes" role="img"><use href="#ic-check" /></svg> supported · partial = limited · — not available. Comparison based on public
-                information from each vendor's documentation, checked on 17 October 2026.</p>
+                information, chiefly each vendor's documentation, checked between October 2026 and January 2027.</p>
         </div>
     </section>
 

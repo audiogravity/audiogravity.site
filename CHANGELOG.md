@@ -9,6 +9,9 @@ and this landing) are documented here. Format based on
 
 ## [Unreleased]
 
+### Removed
+- **[ui] The code nothing used is gone from the interface.** What the drawing of the signal path kept for elements the core no longer sends, a curve the small charts no longer draw, 59 of the 68 icons of the common button, two shapes of placeholder card that no page asks for, polling functions left empty since the event stream took over, and the options, styles and names that went with them. Nothing changes on screen. Opening the app asks the box for one thing less, `GET /sysinfo/status`, read for an uptime that `GET /sysinfo/current` had just given; and the interface is 30 kB smaller.
+
 ### Fixed
 - **[ops] GitHub dates a release the day it goes out, as the landing does.** GitHub keeps the day a release was first published, be it as a prerelease: 1.1.0 went out on 1 January 2027 and its page read 29 November 2026. `release.sh verify` now has GitHub date it the day it promotes it, with the same files at the same addresses. It asks again when GitHub does not answer, takes over from a promotion cut short, refuses to run twice at once, and stops when it cannot read which release is the latest, rather than put an older one in its place.
 

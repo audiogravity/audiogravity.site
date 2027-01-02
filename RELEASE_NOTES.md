@@ -7,7 +7,18 @@ Synthesized overview of each release. Every change, line by line, is in
 
 ## Unreleased
 
-_Nothing yet._
+### Interface
+
+**A page opened while your box restarts fills in by itself.** It kept saying that it could not
+connect, or showed your streaming accounts as signed out, until you left the page or reloaded the
+app. It now shows what it should as soon as the box is back.
+
+**The System tab's event list says what happened.** The box's own measurements filled it within
+two minutes. They no longer go there, and its lines read in words: the track that starts, the
+package being installed, why a test failed.
+
+**The login history shows who signed in.** In the Admin tab, the sign-ins that succeed are now
+listed with the refused ones, and so are the sign-outs and the changes made to the accounts.
 
 ---
 

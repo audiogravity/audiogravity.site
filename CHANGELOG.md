@@ -11,8 +11,15 @@ and this landing) are documented here. Format based on
 
 ### Removed
 - **[ui] The code nothing used is gone from the interface.** What the drawing of the signal path kept for elements the core no longer sends, a curve the small charts no longer draw, 59 of the 68 icons of the common button, two shapes of placeholder card that no page asks for, polling functions left empty since the event stream took over, and the options, styles and names that went with them. Nothing changes on screen. Opening the app asks the box for one thing less, `GET /sysinfo/status`, read for an uptime that `GET /sysinfo/current` had just given; and the interface is 30 kB smaller.
+- **[ui] Six pictures no page shows are out of the package, which is 1.9 MB lighter.** Two logos and four icons. Gone too is the number of the live connection, which the "Live updates" tile was ready to write and never received.
+
+### Changed
+- **[ui] The network speakers are read once for all their cards.** The UPnP, Cast and AirPlay cards, on Outputs and on Manage, each asked the box for the same list. Opening the library now takes three requests of `GET /player/outputs` instead of nine, and a change of output takes one for all the cards instead of one for each.
 
 ### Fixed
+- **[ui] The Performance page no longer asks the box for its real-time processes once it is left.** Opened once, it went on asking every 10 seconds, from any other tab and with the app in the background, until the app was closed. It now asks while it is shown, and the table is up to date the moment you come back to it.
+- **[ui] On the signal path, the cable to an AirPlay speaker takes the colour of the service that plays, as those to UPnP and Cast speakers do.** It was grey, the colour of analog cables. And the legend no longer gives XLR a purple that no cable was drawn in: it stands with the other analog cables, in grey.
+- **[ui] The Admin page says "No users found" in English.** It was the one sentence of the app in French.
 - **[ops] GitHub dates a release the day it goes out, as the landing does.** GitHub keeps the day a release was first published, be it as a prerelease: 1.1.0 went out on 1 January 2027 and its page read 29 November 2026. `release.sh verify` now has GitHub date it the day it promotes it, with the same files at the same addresses. It asks again when GitHub does not answer, takes over from a promotion cut short, refuses to run twice at once, and stops when it cannot read which release is the latest, rather than put an older one in its place.
 
 ## [1.1.0] - 2027-01-01
